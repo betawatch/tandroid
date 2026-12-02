@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class yz8 extends tnc {
     public boolean a;
@@ -104,13 +104,13 @@ public final class yz8 extends tnc {
     @Override // tnc
     public final CharSequence g(int i) {
         if (i == 0) {
-            return ue6.M0(2131744433, null);
+            return ue6.M0(2131744430, null);
         }
         if (!this.a || i != e() - 1) {
             return ((yab) this.b.c.h.get(i - 1)).b;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131744454, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131744451, null));
         zn2 zn2Var = new zn2(R.drawable.poll_add_plus, 0);
         zn2Var.H = 0.8f;
         spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);

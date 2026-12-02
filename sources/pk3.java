@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class pk3 implements ai4 {
     public final /* synthetic */ Context a;
@@ -260,7 +260,7 @@ public final class pk3 implements ai4 {
                         }
                         boolean z8 = z;
                         K.l(i3, M0, new kd7(this, arrayList, z3, (byte) 16), z7);
-                        K.l(R.drawable.msg_markread, ue6.M0(2131748428, null), new bi3(this, arrayList, (byte) 5), z6);
+                        K.l(R.drawable.msg_markread, ue6.M0(2131748425, null), new bi3(this, arrayList, (byte) 5), z6);
                         boolean z9 = lf7Var3 == null;
                         if (z4) {
                             i4 = R.drawable.msg_markunread;
@@ -270,7 +270,7 @@ public final class pk3 implements ai4 {
                             i5 = 2131750658;
                         }
                         K.l(i4, ue6.M0(i5, null), new nk3(this, lf7Var3, z4), z9);
-                        K.l(R.drawable.msg_share, lh4.E0((lf7Var2 == null && lf7Var2.e()) ? -1 : 0, ue6.M0(2131748671, null), true), new kw2(this, zArr, lf7Var2, (byte) 5), z2);
+                        K.l(R.drawable.msg_share, lh4.E0((lf7Var2 == null && lf7Var2.e()) ? -1 : 0, ue6.M0(2131748668, null), true), new kw2(this, zArr, lf7Var2, (byte) 5), z2);
                         K.m(R.drawable.msg_delete, new bi3(this, lf7Var, (byte) 6), ue6.M0(2131750744, null), !z8, true);
                         K.s = (short) 96;
                         K.i = (byte) 3;
@@ -312,13 +312,13 @@ public final class pk3 implements ai4 {
                 }
                 boolean z82 = z;
                 K2.l(i3, M0, new kd7(this, arrayList, z3, (byte) 16), z7);
-                K2.l(R.drawable.msg_markread, ue6.M0(2131748428, null), new bi3(this, arrayList, (byte) 5), z62);
+                K2.l(R.drawable.msg_markread, ue6.M0(2131748425, null), new bi3(this, arrayList, (byte) 5), z62);
                 if (lf7Var3 == null) {
                 }
                 if (z4) {
                 }
                 K2.l(i4, ue6.M0(i5, null), new nk3(this, lf7Var3, z4), z9);
-                K2.l(R.drawable.msg_share, lh4.E0((lf7Var2 == null && lf7Var2.e()) ? -1 : 0, ue6.M0(2131748671, null), true), new kw2(this, zArr2, lf7Var2, (byte) 5), z2);
+                K2.l(R.drawable.msg_share, lh4.E0((lf7Var2 == null && lf7Var2.e()) ? -1 : 0, ue6.M0(2131748668, null), true), new kw2(this, zArr2, lf7Var2, (byte) 5), z2);
                 K2.m(R.drawable.msg_delete, new bi3(this, lf7Var, (byte) 6), ue6.M0(2131750744, null), !z82, true);
                 K2.s = (short) 96;
                 K2.i = (byte) 3;

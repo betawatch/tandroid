@@ -10,7 +10,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class cna extends FrameLayout implements xsb {
     public final atb a;
@@ -36,7 +36,7 @@ public final class cna extends FrameLayout implements xsb {
         addView(view, vxe.c(60.0f, -1));
         o51 o51Var = new o51(atbVar, context, true);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ue6.M0(z ? 2131748075 : 2131748073, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(z ? 2131748072 : 2131748070, null));
         spannableStringBuilder.append((CharSequence) " ");
         SpannableString spannableString = new SpannableString("l");
         spannableString.setSpan(new zn2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
@@ -51,7 +51,7 @@ public final class cna extends FrameLayout implements xsb {
         cub.X(t96Var, etb.G6, atbVar);
         cub.G(t96Var, etb.n6, atbVar);
         t96Var.setLineSpacing(gl.M(3.0f), 1.0f);
-        SpannableStringBuilder O2 = gl.O2(ue6.M0(z ? 2131748074 : 2131748072, null), -1, 2, new n0a(n0aVar, (byte) 29), null);
+        SpannableStringBuilder O2 = gl.O2(ue6.M0(z ? 2131748071 : 2131748069, null), -1, 2, new n0a(n0aVar, (byte) 29), null);
         SpannableString spannableString2 = new SpannableString(String.valueOf(fg7.s1(i).l4.a2.f()));
         spannableString2.setSpan(new edc(gl.o()), 0, spannableString2.length(), 33);
         t96Var.setText(gl.H2(O2, spannableString2, "%s"));

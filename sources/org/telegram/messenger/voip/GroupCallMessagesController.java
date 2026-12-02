@@ -18,7 +18,7 @@ import org.telegram.tgnet.json.TLJsonParser;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class GroupCallMessagesController extends bg0 {
     private static volatile GroupCallMessagesController[] Instance = new GroupCallMessagesController[4];
@@ -26,7 +26,7 @@ public class GroupCallMessagesController extends bg0 {
     private final LongSparseArray<List<CallMessageListener>> callMessagesListeners;
     private final Set<String> sentMessageIds;
 
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     public interface CallMessageListener {
         void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage);
 
@@ -323,7 +323,7 @@ public class GroupCallMessagesController extends bg0 {
         }
     }
 
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     private static class MessagesList {
         private final List<GroupCallMessage> messages;
         private final Set<Long> randomIds;

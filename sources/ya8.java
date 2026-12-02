@@ -63,7 +63,7 @@ import org.telegram.ui.Components.r;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class ya8 extends wra implements kr7 {
     public static final /* synthetic */ int U3 = 0;
@@ -372,7 +372,7 @@ public abstract class ya8 extends wra implements kr7 {
         int M = gl.M(8.0f);
         imageView.setPadding(M, M, M, M);
         imageView.setOnClickListener(new f98(this, (byte) 2));
-        imageView.setContentDescription(ue6.M0(2131745177, null));
+        imageView.setContentDescription(ue6.M0(2131745174, null));
         g4f.a(imageView);
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageDrawable(wa8Var.n);
@@ -434,7 +434,7 @@ public abstract class ya8 extends wra implements kr7 {
                             if (!ohb.D1) {
                                 fg7.e1().edit().putInt("taptostorysoundhint", 3).apply();
                             }
-                            ya8Var.o0.setContentDescription(ue6.M0(!ohb.D1 ? 2131748060 : 2131743494, null));
+                            ya8Var.o0.setContentDescription(ue6.M0(!ohb.D1 ? 2131748057 : 2131743491, null));
                             break;
                         }
                     default:
@@ -528,7 +528,7 @@ public abstract class ya8 extends wra implements kr7 {
                             if (!ohb.D1) {
                                 fg7.e1().edit().putInt("taptostorysoundhint", 3).apply();
                             }
-                            ya8Var.o0.setContentDescription(ue6.M0(!ohb.D1 ? 2131748060 : 2131743494, null));
+                            ya8Var.o0.setContentDescription(ue6.M0(!ohb.D1 ? 2131748057 : 2131743491, null));
                             break;
                         }
                     default:
@@ -842,11 +842,11 @@ public abstract class ya8 extends wra implements kr7 {
         sc6Var.g = jArr[0];
         nc6 nc6Var = new nc6(i2, context, true);
         LinearLayout i7 = nm9.i(context, 0);
-        yc ycVar = new yc(context, ue6.M0(2131748560, null), d73Var);
+        yc ycVar = new yc(context, ue6.M0(2131748557, null), d73Var);
         i7.addView(ycVar, vxe.q(-1, -1, 1.0f, or7.w1, 0, 0, 5, 0));
-        yc ycVar2 = new yc(context, ue6.M0(2131748561, null), d73Var);
+        yc ycVar2 = new yc(context, ue6.M0(2131748558, null), d73Var);
         i7.addView(ycVar2, vxe.q(-1, -1, 1.0f, or7.w1, 5, 0, 5, 0));
-        yc ycVar3 = new yc(context, ue6.M0(2131748562, null), d73Var);
+        yc ycVar3 = new yc(context, ue6.M0(2131748559, null), d73Var);
         i7.addView(ycVar3, vxe.q(-1, -1, 1.0f, or7.w1, 5, 0, 0, 0));
         cj5 cj5Var = new cj5(context, d73Var, r6);
         k98 k98Var3 = k98Var;
@@ -895,11 +895,11 @@ public abstract class ya8 extends wra implements kr7 {
         i3.addView(i7, vxe.k(16.0f, 0.0f, 16.0f, 0.0f, -1, 56));
         int i12 = etb.j5;
         TextView b = v5f.b(context, 20.0f, i12, true, d73Var);
-        nm9.p(b, 17, null, 2131748557);
+        nm9.p(b, 17, null, 2131748554);
         i3.addView(b, vxe.k(42.0f, 18.0f, 42.0f, 9.0f, -1, -2));
         TextView b2 = v5f.b(context, 14.0f, i12, false, d73Var);
         b2.setGravity(17);
-        nm9.q(null, null, 2131748558, new Object[]{r}, b2);
+        nm9.q(null, null, 2131748555, new Object[]{r}, b2);
         i3.addView(b2, vxe.k(42.0f, 0.0f, 42.0f, 0.0f, -1, -2));
         i3.addView(nc6Var, vxe.t(-2, -2, 17, 42, 22, 42, 20));
         i3.addView(o51Var, vxe.k(16.0f, 0.0f, 16.0f, 12.0f, -1, 48));
@@ -1420,7 +1420,7 @@ public abstract class ya8 extends wra implements kr7 {
             return;
         }
         if (this.s1 && !z2) {
-            va8Var.b.l(ue6.M0(2131745359, null), false);
+            va8Var.b.l(ue6.M0(2131745356, null), false);
             va8Var.b.i(null);
             return;
         }
@@ -1473,7 +1473,7 @@ public abstract class ya8 extends wra implements kr7 {
                     Intent intent = new Intent("android.intent.action.SEND");
                     intent.setType("text/plain");
                     intent.putExtra("android.intent.extra.TEXT", b);
-                    LaunchActivity.H1.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                    LaunchActivity.H1.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                     return;
                 }
                 w98 w98Var = new w98(this, ohbVar.f.getContext(), b, b, fg7.s1(this.s2).k5() && (!(this.t1 || rgc.C(this.r1)) || ae2.t0(this.t1 ? fg7.s1(this.s2).M0(Long.valueOf(-this.r1)) : null)), new bv0(this.r0, (byte) 5));
@@ -1491,7 +1491,7 @@ public abstract class ya8 extends wra implements kr7 {
     public final void U0() {
         da8 da8Var = this.S0;
         d73 d73Var = this.r0;
-        new p31(da8Var, d73Var).t(ue6.M0(2131743478, null), d73Var).j();
+        new p31(da8Var, d73Var).t(ue6.M0(2131743475, null), d73Var).j();
     }
 
     public final void V0() {
@@ -1499,8 +1499,8 @@ public abstract class ya8 extends wra implements kr7 {
         String M0 = ue6.M0(R.string.AppName, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
-        hdVar.U = ue6.M0(2131746935, null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
+        hdVar.U = ue6.M0(2131746932, null);
         ((fhb) this.G1).h(hdVar);
     }
 
@@ -1543,7 +1543,7 @@ public abstract class ya8 extends wra implements kr7 {
             kj5Var.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
             this.S0.addView(this.w0, vxe.d(-1, -2.0f, 55, 0.0f, 52.0f, 0.0f, 0.0f));
         }
-        this.w0.u(ue6.M0(z ? 2131744251 : 2131744101, null));
+        this.w0.u(ue6.M0(z ? 2131744248 : 2131744098, null));
         this.w0.w();
     }
 
@@ -1574,7 +1574,7 @@ public abstract class ya8 extends wra implements kr7 {
         boolean M3 = fg7.s1(this.s2).M3();
         d73 d73Var = this.r0;
         da8 da8Var = this.S0;
-        (M3 ? new p31(da8Var, d73Var).Q(R.raw.star_premium_2, 36, gl.T2(ue6.a0(null, null, 2131743403, r))) : new p31(da8Var, d73Var).K(R.raw.star_premium_2, gl.T2(ue6.a0(null, null, 2131743403, r)), ue6.M0(2131743404, null), new e98(this, (byte) 11))).j();
+        (M3 ? new p31(da8Var, d73Var).Q(R.raw.star_premium_2, 36, gl.T2(ue6.a0(null, null, 2131743400, r))) : new p31(da8Var, d73Var).K(R.raw.star_premium_2, gl.T2(ue6.a0(null, null, 2131743400, r)), ue6.M0(2131743401, null), new e98(this, (byte) 11))).j();
     }
 
     public final boolean Z0(boolean z) {
@@ -1615,7 +1615,7 @@ public abstract class ya8 extends wra implements kr7 {
             currentPeerView.i0();
         }
         if (z) {
-            h31 J = new p31(this.S0, this.r0).J(R.raw.forward, ue6.M0(2131748229, null), ue6.M0(2131743194, null), 5000, false, new e98(this, (byte) 4));
+            h31 J = new p31(this.S0, this.r0).J(R.raw.forward, ue6.M0(2131748226, null), ue6.M0(2131743191, null), 5000, false, new e98(this, (byte) 4));
             J.s = false;
             J.k(false);
         }
@@ -2180,7 +2180,7 @@ public abstract class ya8 extends wra implements kr7 {
                                         b2 = 2;
                                         charSequence = null;
                                     } else if (storyItem20.media instanceof TLRPC.TL_messageMediaVideoStream) {
-                                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.L0(2131748571));
+                                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.L0(2131748568));
                                         spannableStringBuilder.setSpan(new kc6((byte) 1), 0, spannableStringBuilder.length(), 33);
                                         spannableStringBuilder.append((CharSequence) "  ");
                                         ohb ohbVar9 = this.z0;
@@ -2597,11 +2597,11 @@ public abstract class ya8 extends wra implements kr7 {
                                         this.q0.setVisibility(8);
                                         b6 b6Var2 = this.o0;
                                         this.z0.getClass();
-                                        b6Var2.setContentDescription(ue6.L0(!ohb.D1 ? 2131748060 : 2131743494));
+                                        b6Var2.setContentDescription(ue6.L0(!ohb.D1 ? 2131748057 : 2131743491));
                                     } else {
                                         w69Var.setVisibility(8);
                                         this.q0.setVisibility(0);
-                                        this.o0.setContentDescription(ue6.L0(2131747872));
+                                        this.o0.setContentDescription(ue6.L0(2131747869));
                                     }
                                     this.o0.setAlpha((1.0f - this.T3) * this.U2);
                                 }
@@ -3133,9 +3133,9 @@ public abstract class ya8 extends wra implements kr7 {
         wja.b0 = i2;
         wja.Q(i2);
         hd hdVar = new hd(0, this.r0, getContext());
-        hdVar.setTitle(ue6.M0(2131744532, null));
-        hdVar.m(ue6.M0(2131744533, null));
-        String M0 = ue6.M0(2131746462, null);
+        hdVar.setTitle(ue6.M0(2131744529, null));
+        hdVar.m(ue6.M0(2131744530, null));
+        String M0 = ue6.M0(2131746459, null);
         sd sdVar = new sd(runnable, (byte) 15);
         hdVar.m0 = M0;
         hdVar.n0 = sdVar;
@@ -4061,7 +4061,7 @@ public abstract class ya8 extends wra implements kr7 {
         TextView textView = this.X1;
         if (z) {
             if (textView != null) {
-                textView.setText(ue6.M0(2131748569, null));
+                textView.setText(ue6.M0(2131748566, null));
             }
             TextView textView2 = this.Y1;
             if (textView2 != null) {
@@ -4071,12 +4071,12 @@ public abstract class ya8 extends wra implements kr7 {
             return;
         }
         if (textView != null) {
-            textView.setText(ue6.M0(this.u1 ? 2131744309 : 2131744137, null));
+            textView.setText(ue6.M0(this.u1 ? 2131744306 : 2131744134, null));
         }
         TextView textView3 = this.Y1;
         if (textView3 != null) {
             textView3.setVisibility(0);
-            this.Y1.setText(ue6.M0(2131744136, null));
+            this.Y1.setText(ue6.M0(2131744133, null));
         }
     }
 
@@ -4151,20 +4151,20 @@ public abstract class ya8 extends wra implements kr7 {
         }
         if (z) {
             if (Math.abs(ohb.B1 - 0.2f) < 0.05f) {
-                this.t3.setSubtext(ue6.M0(2131743216, null));
+                this.t3.setSubtext(ue6.M0(2131743213, null));
             } else if (Math.abs(ohb.B1 - 0.5f) < 0.05f) {
-                this.t3.setSubtext(ue6.M0(2131743218, null));
+                this.t3.setSubtext(ue6.M0(2131743215, null));
             } else if (Math.abs(ohb.B1 - 1.0f) < 0.05f) {
-                this.t3.setSubtext(ue6.M0(2131743219, null));
+                this.t3.setSubtext(ue6.M0(2131743216, null));
             } else if (Math.abs(ohb.B1 - 1.5f) < 0.05f) {
-                this.t3.setSubtext(ue6.M0(2131743220, null));
+                this.t3.setSubtext(ue6.M0(2131743217, null));
             } else {
                 float abs = Math.abs(ohb.B1 - 2.0f);
                 a8 a8Var2 = this.t3;
                 if (abs < 0.05f) {
-                    a8Var2.setSubtext(ue6.M0(2131743217, null));
+                    a8Var2.setSubtext(ue6.M0(2131743214, null));
                 } else {
-                    a8Var2.setSubtext(ue6.a0(null, null, 2131743221, yta.a(ohb.B1).concat("x")));
+                    a8Var2.setSubtext(ue6.a0(null, null, 2131743218, yta.a(ohb.B1).concat("x")));
                 }
             }
         }
@@ -4223,7 +4223,7 @@ public abstract class ya8 extends wra implements kr7 {
             if (this.x1 > 0) {
                 this.a3 = false;
                 this.R1.setEnabled(true);
-                this.R1.W1(m4b.T0(ue6.a0(null, null, 2131743571, ue6.E(this.x1, ','))), z);
+                this.R1.W1(m4b.T0(ue6.a0(null, null, 2131743568, ue6.E(this.x1, ','))), z);
                 return;
             }
             if (!xa8Var.f && tL_storiesStealthMode != null) {
@@ -4235,19 +4235,19 @@ public abstract class ya8 extends wra implements kr7 {
                     int i2 = currentTime2 / 60;
                     int i3 = currentTime2 % 60;
                     Locale locale = Locale.US;
-                    int measureText = (int) this.R1.getEditField().getPaint().measureText(ue6.a0(null, null, 2131744535, String.format(locale, "%02d:%02d", 99, 99)));
+                    int measureText = (int) this.R1.getEditField().getPaint().measureText(ue6.a0(null, null, 2131744532, String.format(locale, "%02d:%02d", 99, 99)));
                     this.R1.setEnabled(true);
                     float f = measureText * 1.2f;
                     float measuredWidth = this.R1.getEditField().getMeasuredWidth();
                     q98 q98Var = this.R1;
                     if (f >= measuredWidth) {
-                        String a0 = ue6.a0(null, null, 2131744535, "");
+                        String a0 = ue6.a0(null, null, 2131744532, "");
                         String format = String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(i3));
                         q98Var.e = a0;
                         q98Var.f = format;
                         q98Var.z2(z);
                     } else {
-                        q98Var.W1(ue6.a0(null, null, 2131744536, String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(i3))), z);
+                        q98Var.W1(ue6.a0(null, null, 2131744533, String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(i3))), z);
                     }
                     gl.e3(e98Var, 1000L);
                     return;
@@ -4258,7 +4258,7 @@ public abstract class ya8 extends wra implements kr7 {
             boolean z3 = xa8Var.f;
             q98 q98Var2 = this.R1;
             if (!z3) {
-                q98Var2.W1(ue6.M0(this.u1 ? 2131745967 : 2131745972, null), z);
+                q98Var2.W1(ue6.M0(this.u1 ? 2131745964 : 2131745969, null), z);
                 return;
             }
             long starsPrice = q98Var2.getStarsPrice();
@@ -4473,7 +4473,7 @@ public abstract class ya8 extends wra implements kr7 {
             if (!z3) {
                 int i3 = 3;
                 if (storyViews == null || storyViews.views_count <= 0) {
-                    this.q2.setText(ohbVar.O0 == null ? ue6.M0(2131747844, null) : ue6.M0(2131747843, null));
+                    this.q2.setText(ohbVar.O0 == null ? ue6.M0(2131747841, null) : ue6.M0(2131747840, null));
                     this.q2.setTranslationX(gl.M(16.0f));
                     this.r2.setVisibility(8);
                     this.v2.setVisibility(8);
@@ -4571,7 +4571,7 @@ public abstract class ya8 extends wra implements kr7 {
             }
             TLRPC.Chat M0 = fg7.s1(this.s2).M0(Long.valueOf(-this.r1));
             if (!(this.u1 && (ae2.q(M0) || ae2.s0(M0))) && storyItem.views.views_count > 0) {
-                this.q2.setText(ohbVar.O0 == null ? ue6.M0(2131747844, null) : ue6.M0(2131747843, null));
+                this.q2.setText(ohbVar.O0 == null ? ue6.M0(2131747841, null) : ue6.M0(2131747840, null));
                 this.q2.setTranslationX(gl.M(16.0f));
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
                 spannableStringBuilder2.append((CharSequence) "d  ");
@@ -4909,7 +4909,7 @@ public abstract class ya8 extends wra implements kr7 {
                     f = 8.0f;
                     a99 a99Var3 = new a99(1, this.s2, new bv0(this.r0, (byte) 6), getContext(), LaunchActivity.Q());
                     this.V1 = a99Var3;
-                    a99Var3.setHint(ue6.M0(this.u1 ? 2131744310 : 2131744147, null));
+                    a99Var3.setHint(ue6.M0(this.u1 ? 2131744307 : 2131744144, null));
                     a99 a99Var4 = this.V1;
                     a99Var4.O0 = true;
                     addView(a99Var4, this.y0, vxe.d(-2, 72.0f, 49, 0.0f, 0.0f, 0.0f, 64.0f));
@@ -4919,7 +4919,7 @@ public abstract class ya8 extends wra implements kr7 {
                     f = 8.0f;
                 }
                 this.V1.setFragment(LaunchActivity.Q());
-                this.V1.setHint(ue6.M0(this.u1 ? 2131744310 : 2131744147, null));
+                this.V1.setHint(ue6.M0(this.u1 ? 2131744307 : 2131744144, null));
                 k99 k99Var = k99.B;
                 if (k99Var != null) {
                     k99Var.l = true;
@@ -4994,7 +4994,7 @@ public abstract class ya8 extends wra implements kr7 {
                             fg7.e1().edit().putInt("taptostoryhighlighthint", fg7.e1().getInt("taptostoryhighlighthint", 0) + 1).apply();
                             kj5 kj5Var2 = new kj5(getContext(), 3);
                             this.T1 = kj5Var2;
-                            kj5Var2.u(ue6.M0(2131748559, null));
+                            kj5Var2.u(ue6.M0(2131748556, null));
                             this.T1.setPadding(gl.M(f), 0, gl.M(f), 0);
                             kj5 kj5Var3 = this.T1;
                             kj5Var3.L = Layout.Alignment.ALIGN_OPPOSITE;
@@ -5162,7 +5162,7 @@ public abstract class ya8 extends wra implements kr7 {
         this.X1 = textView;
         textView.setTextColor(-8026747);
         this.X1.setTextSize(1, 16.0f);
-        this.X1.setText(ue6.M0(this.u1 ? 2131744309 : 2131744137, null));
+        this.X1.setText(ue6.M0(this.u1 ? 2131744306 : 2131744134, null));
         TextView textView2 = new TextView(getContext());
         this.Y1 = textView2;
         textView2.setTextColor(-1);
@@ -5172,7 +5172,7 @@ public abstract class ya8 extends wra implements kr7 {
         textView3.setBackground(etb.i0(M, M, M, M, 452984831, 855638015, 855638015));
         this.Y1.setGravity(17);
         g4f.a(this.Y1);
-        this.Y1.setText(ue6.M0(2131744136, null));
+        this.Y1.setText(ue6.M0(2131744133, null));
         this.Y1.setPadding(gl.M(7.0f), 0, gl.M(7.0f), 0);
         this.W1.addView(imageView, vxe.t(22, 22, 16, 12, 1, 4, 0));
         this.W1.addView(this.X1, vxe.s(-2, -2, 16, 0.0f, -0.33f, 0.0f, 0.0f));
@@ -5189,7 +5189,7 @@ public abstract class ya8 extends wra implements kr7 {
         wbVar.setTextSize(1, 14.0f);
         this.R2.setTextColor(yn2.f(0.5f, -16777216, -1));
         this.R2.setGravity(19);
-        this.R2.setText(ue6.M0(2131744135, null));
+        this.R2.setText(ue6.M0(2131744132, null));
         addView(this.R2, vxe.d(-2, 40.0f, 3, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
@@ -5231,13 +5231,13 @@ public abstract class ya8 extends wra implements kr7 {
         boolean p = dgc.h(this.s2).p();
         d73 d73Var = this.r0;
         if (p) {
-            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_stories_stealth2, ue6.M0(2131744534, null), false, d73Var).setOnClickListener(new f98(this, (byte) 12));
+            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_stories_stealth2, ue6.M0(2131744531, null), false, d73Var).setOnClickListener(new f98(this, (byte) 12));
             return;
         }
         Drawable drawable = getContext().getDrawable(R.drawable.msg_gallery_locked2);
         drawable.setColorFilter(new PorterDuffColorFilter(yn2.f(0.5f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
         m98 m98Var = new m98(getContext().getDrawable(R.drawable.msg_stealth_locked), drawable, (byte) 0);
-        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_stories_stealth2, ue6.M0(2131744534, null), false, d73Var);
+        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_stories_stealth2, ue6.M0(2131744531, null), false, d73Var);
         c.setOnClickListener(new f98(this, (byte) 13));
         c.setIcon(m98Var);
     }
@@ -5329,7 +5329,7 @@ public abstract class ya8 extends wra implements kr7 {
         textView.setTypeface(gl.o());
         textView.setGravity(1);
         textView.setTextSize(1, 16.0f);
-        textView.setText(ue6.M0(2131744097, null));
+        textView.setText(ue6.M0(2131744094, null));
         int i = etb.G6;
         d73 d73Var = this.r0;
         cub.X(textView, i, d73Var);

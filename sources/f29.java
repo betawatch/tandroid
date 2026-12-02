@@ -30,7 +30,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f29 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -152,7 +152,7 @@ public final /* synthetic */ class f29 implements View.OnClickListener {
                 Intent intent2 = new Intent("android.intent.action.SEND");
                 intent2.setType("text/plain");
                 intent2.putExtra("android.intent.extra.TEXT", str2);
-                Intent createChooser = Intent.createChooser(intent2, ue6.M0(2131745176, null));
+                Intent createChooser = Intent.createChooser(intent2, ue6.M0(2131745173, null));
                 createChooser.setFlags(TLObject.FLAG_28);
                 context3.startActivity(createChooser);
                 break;
@@ -187,9 +187,9 @@ public final /* synthetic */ class f29 implements View.OnClickListener {
                 hi9 hi9Var = (hi9) this.c;
                 gi9 gi9Var = (gi9) this.b;
                 hx5 I = hx5.I(hi9Var.c, hi9Var.H0, hi9Var.R1);
-                I.b(R.drawable.menu_sort_value, ue6.M0(2131745856, null), new di9(gi9Var, (byte) 3), false);
-                I.b(R.drawable.menu_sort_date, ue6.M0(2131745860, null), new di9(gi9Var, (byte) 4), false);
-                I.b(R.drawable.menu_sort_number, ue6.M0(2131745858, null), new di9(gi9Var, (byte) 5), false);
+                I.b(R.drawable.menu_sort_value, ue6.M0(2131745853, null), new di9(gi9Var, (byte) 3), false);
+                I.b(R.drawable.menu_sort_date, ue6.M0(2131745857, null), new di9(gi9Var, (byte) 4), false);
+                I.b(R.drawable.menu_sort_number, ue6.M0(2131745855, null), new di9(gi9Var, (byte) 5), false);
                 I.t = false;
                 I.j0 = true;
                 I.d0(0.0f, gl.M(-8.0f));
@@ -236,7 +236,7 @@ public final /* synthetic */ class f29 implements View.OnClickListener {
                         FrameLayout frameLayout = new FrameLayout(context4);
                         zhVar.addView(frameLayout, vxe.t(-1, -2, 51, 22, 0, 0, 4));
                         TextView textView = new TextView(context4);
-                        textView.setText(ue6.M0(2131745244, null));
+                        textView.setText(ue6.M0(2131745241, null));
                         textView.setTextColor(w0);
                         et2.s(textView, 1, 20.0f);
                         frameLayout.addView(textView, vxe.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
@@ -291,7 +291,7 @@ public final /* synthetic */ class f29 implements View.OnClickListener {
                         wbVar.setTypeface(gl.o());
                         int M = gl.M(8.0f);
                         wbVar.setBackgroundDrawable(etb.i0(M, M, M, M, w04, w05, w05));
-                        wbVar.setText(ue6.M0(2131745246, null));
+                        wbVar.setText(ue6.M0(2131745243, null));
                         zhVar.addView(wbVar, vxe.t(-1, 48, 83, 16, 15, 16, 16));
                         sed sedVar4 = sedVar;
                         sedVar2 = sedVar4;

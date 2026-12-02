@@ -15,7 +15,7 @@ import java.util.Map;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class wx3 extends cc9 {
     public final TLRPC.TL_inputStickerSetShortName F;
@@ -130,7 +130,7 @@ public final class wx3 extends cc9 {
                     j02.add(0, iy3Var2.k1);
                 }
                 this.H.set = new TLRPC.TL_stickerSet();
-                this.H.set.title = ue6.M0(2131746081, null);
+                this.H.set.title = ue6.M0(2131746078, null);
                 arrayList5.add(this.H);
             }
         }
@@ -521,7 +521,7 @@ public final class wx3 extends cc9 {
             TextView textView = new TextView(context2);
             textView.setTextSize(1, 14.0f);
             textView.setTextColor(-8553090);
-            textView.setText(ue6.M0(z ? 2131747934 : 2131747870, null));
+            textView.setText(ue6.M0(z ? 2131747931 : 2131747867, null));
             tx3Var.addView(textView, vxe.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
             view = tx3Var;
         } else if (i == 4) {

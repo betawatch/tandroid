@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class d5b extends yx0 implements kr7 {
     public final oa4 A1;
@@ -247,7 +247,7 @@ public final class d5b extends yx0 implements kr7 {
             cub.X(u59Var, i12, atbVar);
             u59Var.setTextSize(1, 20.0f);
             u59Var.setGravity(17);
-            u59Var.setText(ue6.M0(2131744685, null));
+            u59Var.setText(ue6.M0(2131744682, null));
             u59Var.setTypeface(gl.o());
             u59Var.setEllipsize(TextUtils.TruncateAt.END);
             linearLayout3.addView(u59Var, vxe.q(-1, -2, 1.0f, or7.D1, 2, 0, 2, 0));
@@ -303,7 +303,7 @@ public final class d5b extends yx0 implements kr7 {
                 iArr = null;
             } else {
                 iArr = null;
-                a0 = ue6.a0(null, null, 2131744690, M0 == null ? "" : M0.title);
+                a0 = ue6.a0(null, null, 2131744687, M0 == null ? "" : M0.title);
             }
             textView.setText(yw3.m(gl.T2(a0), textView.getPaint().getFontMetricsInt(), false, iArr, 0));
             if (z && !z2) {
@@ -360,11 +360,11 @@ public final class d5b extends yx0 implements kr7 {
                 int i13 = etb.j5;
                 TextView b2 = v5f.b(context, 20.0f, i13, true, atbVar);
                 b2.setGravity(17);
-                b2.setText(ue6.M0(z ? 2131748537 : 2131748539, str));
+                b2.setText(ue6.M0(z ? 2131748534 : 2131748536, str));
                 this.l1.addView(b2, vxe.t(-1, -2, 7, 32, 6, 32, 9));
                 TextView b3 = v5f.b(context, 14.0f, i13, false, atbVar);
                 b3.setGravity(17);
-                nm9.q(null, null, z ? 2131748538 : z4 ? 2131748540 : 2131748541, new Object[]{bh3.k(dgc.t0, j)}, b3);
+                nm9.q(null, null, z ? 2131748535 : z4 ? 2131748537 : 2131748538, new Object[]{bh3.k(dgc.t0, j)}, b3);
                 this.l1.addView(b3, vxe.t(-1, -2, 7, 32, 0, 32, 20));
             }
             if (z2) {
@@ -390,7 +390,7 @@ public final class d5b extends yx0 implements kr7 {
             TextView textView2 = new TextView(context);
             cub.X(textView2, i12, atbVar);
             textView2.setTextSize(1, 14.0f);
-            textView2.setText(ue6.M0(2131744693, null));
+            textView2.setText(ue6.M0(2131744690, null));
             i2 = nm9.i(context, 0);
             i2.setPadding(gl.M(12.0f), gl.M(8.0f), gl.M(12.0f), gl.M(8.0f));
             i2.addView(qh2Var, vxe.t(21, 21, 16, 0, 0, 9, 0));
@@ -443,7 +443,7 @@ public final class d5b extends yx0 implements kr7 {
                     o51Var.setEnabled(false);
                 }
                 D0(0L);
-                o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131744694, ue6.E(50L, ',')), this.I1), true, true);
+                o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131744691, ue6.E(50L, ',')), this.I1), true, true);
                 if (z) {
                     r14 = 0;
                     j3 = 0;
@@ -503,9 +503,9 @@ public final class d5b extends yx0 implements kr7 {
                 cub.X(t96Var, etb.z6, atbVar);
                 if (z2 || z) {
                     i3 = 0;
-                    t96Var.setText(gl.O2(ue6.M0(2131744692, r14), -1, 0, new lg1(context2, (byte) 21), r14));
+                    t96Var.setText(gl.O2(ue6.M0(2131744689, r14), -1, 0, new lg1(context2, (byte) 21), r14));
                 } else {
-                    t96Var.setText(ue6.M0(2131748542, r14));
+                    t96Var.setText(ue6.M0(2131748539, r14));
                     i3 = 0;
                 }
                 t96Var.setGravity(17);
@@ -544,7 +544,7 @@ public final class d5b extends yx0 implements kr7 {
             }
             this.l1.addView(o51Var, vxe.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
             D0(0L);
-            o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131744694, ue6.E(50L, ',')), this.I1), true, true);
+            o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131744691, ue6.E(50L, ',')), this.I1), true, true);
             if (z) {
             }
             frameLayout2.setOnClickListener(new View.OnClickListener() { // from class: r4b
@@ -597,7 +597,7 @@ public final class d5b extends yx0 implements kr7 {
             if (z2) {
             }
             i3 = 0;
-            t96Var.setText(gl.O2(ue6.M0(2131744692, r14), -1, 0, new lg1(context2, (byte) 21), r14));
+            t96Var.setText(gl.O2(ue6.M0(2131744689, r14), -1, 0, new lg1(context2, (byte) 21), r14));
             t96Var.setGravity(17);
             cub.G(t96Var, etb.k5, atbVar);
             if (!z) {
@@ -658,7 +658,7 @@ public final class d5b extends yx0 implements kr7 {
         cub.X(u59Var2, i122, atbVar);
         u59Var2.setTextSize(1, 20.0f);
         u59Var2.setGravity(17);
-        u59Var2.setText(ue6.M0(2131744685, null));
+        u59Var2.setText(ue6.M0(2131744682, null));
         u59Var2.setTypeface(gl.o());
         u59Var2.setEllipsize(TextUtils.TruncateAt.END);
         linearLayout32.addView(u59Var2, vxe.q(-1, -2, 1.0f, or7.D1, 2, 0, 2, 0));
@@ -734,7 +734,7 @@ public final class d5b extends yx0 implements kr7 {
         TextView textView22 = new TextView(context);
         cub.X(textView22, i122, atbVar);
         textView22.setTextSize(1, 14.0f);
-        textView22.setText(ue6.M0(2131744693, null));
+        textView22.setText(ue6.M0(2131744690, null));
         i2 = nm9.i(context, 0);
         i2.setPadding(gl.M(12.0f), gl.M(8.0f), gl.M(12.0f), gl.M(8.0f));
         i2.addView(qh2Var2, vxe.t(21, 21, 16, 0, 0, 9, 0));
@@ -785,7 +785,7 @@ public final class d5b extends yx0 implements kr7 {
         }
         this.l1.addView(o51Var2, vxe.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
         D0(0L);
-        o51Var2.i(m4b.Z0(false, ue6.a0(null, null, 2131744694, ue6.E(50L, ',')), this.I1), true, true);
+        o51Var2.i(m4b.Z0(false, ue6.a0(null, null, 2131744691, ue6.E(50L, ',')), this.I1), true, true);
         if (z) {
         }
         frameLayout22.setOnClickListener(new View.OnClickListener() { // from class: r4b
@@ -838,7 +838,7 @@ public final class d5b extends yx0 implements kr7 {
         if (z2) {
         }
         i3 = 0;
-        t96Var.setText(gl.O2(ue6.M0(2131744692, r14), -1, 0, new lg1(context2, (byte) 21), r14));
+        t96Var.setText(gl.O2(ue6.M0(2131744689, r14), -1, 0, new lg1(context2, (byte) 21), r14));
         t96Var.setGravity(17);
         cub.G(t96Var, etb.k5, atbVar);
         if (!z) {

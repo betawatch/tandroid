@@ -27,7 +27,7 @@ import org.telegram.ui.WallpapersListActivity;
 import org.telegram.utils.twidget.x;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class vyc implements Runnable {
     public final /* synthetic */ byte a;
@@ -526,9 +526,9 @@ public final /* synthetic */ class vyc implements Runnable {
                 }
                 e6d.i = true;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, S.getResourceProvider(), parentActivity2);
-                alertDialog$Builder.a.S = ue6.M0(2131742420, null);
-                alertDialog$Builder.a.U = ue6.a0(null, null, 2131742421, optString3);
-                alertDialog$Builder.j(ue6.M0(2131747534, null), new u1a(parentActivity2, optString3, (byte) 28));
+                alertDialog$Builder.a.S = ue6.M0(2131742417, null);
+                alertDialog$Builder.a.U = ue6.a0(null, null, 2131742418, optString3);
+                alertDialog$Builder.j(ue6.M0(2131747531, null), new u1a(parentActivity2, optString3, (byte) 28));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.setOnDismissListener(new h5((byte) 7));

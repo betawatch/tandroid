@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ap2 extends e implements xq5, kr7, y94 {
     public RadialProgressView E;
@@ -216,7 +216,7 @@ public final class ap2 extends e implements xq5, kr7, y94 {
         t8 t8Var = new t8(this, context);
         this.I = t8Var;
         cub.X(t8Var, etb.Ji, getResourceProvider());
-        this.I.setText(ue6.M0(2131745664, null));
+        this.I.setText(ue6.M0(2131745661, null));
         this.I.setTypeface(gl.o());
         this.I.setTextSize(1, 14.0f);
         this.I.setGravity(17);

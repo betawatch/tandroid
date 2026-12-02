@@ -30,7 +30,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e implements kr7 {
     public int E;
@@ -106,7 +106,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
         this.d.clear();
         this.c.f();
         if (getParentActivity() != null) {
-            Toast.makeText(getParentActivity(), ue6.M0(2131745811, "ResetNotificationsText"), 0).show();
+            Toast.makeText(getParentActivity(), ue6.M0(2131745808, "ResetNotificationsText"), 0).show();
         }
         vi7 messagesStorage = getMessagesStorage();
         messagesStorage.a.c(new rg7(messagesStorage, (byte) 12));
@@ -612,7 +612,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
         int i = 1;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ue6.M0(2131747639, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131747636, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 13));
         wn5 wn5Var = this.parentLayout;
         if (wn5Var != null && ((ActionBarLayout) wn5Var).U0) {
@@ -676,7 +676,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
             if (uri == null || (ringtone = RingtoneManager.getRingtone(getParentActivity(), uri)) == null) {
                 str = null;
             } else {
-                str = i == this.J ? uri.equals(Settings.System.DEFAULT_RINGTONE_URI) ? ue6.M0(2131751556, "DefaultRingtone") : ringtone.getTitle(getParentActivity()) : uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI) ? ue6.M0(2131744998, "SoundDefault") : ringtone.getTitle(getParentActivity());
+                str = i == this.J ? uri.equals(Settings.System.DEFAULT_RINGTONE_URI) ? ue6.M0(2131751556, "DefaultRingtone") : ringtone.getTitle(getParentActivity()) : uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI) ? ue6.M0(2131744995, "SoundDefault") : ringtone.getTitle(getParentActivity());
                 ringtone.stop();
             }
             SharedPreferences.Editor edit = fg7.s1(this.currentAccount).X3.edit();
@@ -828,9 +828,9 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
                 }
             } else if (i == this.resetNotificationsRow) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                alertDialog$Builder.a.S = ue6.M0(2131745812, "ResetNotificationsAlertTitle");
-                alertDialog$Builder.a.U = ue6.M0(2131745813, "ResetNotificationsAlert");
-                alertDialog$Builder.j(ue6.M0(2131745835, "Reset"), new bu7(this));
+                alertDialog$Builder.a.S = ue6.M0(2131745809, "ResetNotificationsAlertTitle");
+                alertDialog$Builder.a.U = ue6.M0(2131745810, "ResetNotificationsAlert");
+                alertDialog$Builder.j(ue6.M0(2131745832, "Reset"), new bu7(this));
                 alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
                 hd hdVar = alertDialog$Builder.a;
                 showDialog(hdVar);
@@ -969,8 +969,8 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
                     }
                 } else if (i == this.R) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder2.a.S = ue6.M0(2131745992, "RepeatNotifications");
-                    alertDialog$Builder2.e(new CharSequence[]{ue6.M0(2131745994, "RepeatDisabled"), ue6.G(5, "Minutes", new Object[0]), ue6.G(10, "Minutes", new Object[0]), ue6.G(30, "Minutes", new Object[0]), ue6.G(1, "Hours", new Object[0]), ue6.G(2, "Hours", new Object[0]), ue6.G(4, "Hours", new Object[0])}, new wv3(this, i, b2));
+                    alertDialog$Builder2.a.S = ue6.M0(2131745989, "RepeatNotifications");
+                    alertDialog$Builder2.e(new CharSequence[]{ue6.M0(2131745991, "RepeatDisabled"), ue6.G(5, "Minutes", new Object[0]), ue6.G(10, "Minutes", new Object[0]), ue6.G(30, "Minutes", new Object[0]), ue6.G(1, "Hours", new Object[0]), ue6.G(2, "Hours", new Object[0]), ue6.G(4, "Hours", new Object[0])}, new wv3(this, i, b2));
                     alertDialog$Builder2.g(ue6.M0(2131752562, "Cancel"), null);
                     showDialog(alertDialog$Builder2.a);
                 }
@@ -1041,14 +1041,14 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
                 } else {
                     AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(getParentActivity());
                     if (arrayList3.size() == 1) {
-                        alertDialog$Builder3.a.U = gl.T2(ue6.a0(null, null, 2131747627, G));
+                        alertDialog$Builder3.a.U = gl.T2(ue6.a0(null, null, 2131747624, G));
                     } else {
-                        alertDialog$Builder3.a.U = gl.T2(ue6.a0(null, null, 2131747628, G));
+                        alertDialog$Builder3.a.U = gl.T2(ue6.a0(null, null, 2131747625, G));
                     }
-                    alertDialog$Builder3.a.S = ue6.M0(2131747629, "NotificationsExceptions");
+                    alertDialog$Builder3.a.S = ue6.M0(2131747626, "NotificationsExceptions");
                     byte b4 = 20;
-                    alertDialog$Builder3.h(ue6.M0(2131743196, "ViewExceptions"), new iv2(this, arrayList3, arrayList4, b4));
-                    alertDialog$Builder3.g(ue6.M0(2131747548, "OK"), new gp6(cu7Var, b4));
+                    alertDialog$Builder3.h(ue6.M0(2131743193, "ViewExceptions"), new iv2(this, arrayList3, arrayList4, b4));
+                    alertDialog$Builder3.g(ue6.M0(2131747545, "OK"), new gp6(cu7Var, b4));
                     showDialog(alertDialog$Builder3.a);
                 }
             }

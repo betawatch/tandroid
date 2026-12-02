@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ayb extends e implements kr7 {
     public vec a;
@@ -29,18 +29,18 @@ public final class ayb extends e implements kr7 {
         ArrayList arrayList2 = b.d;
         if (!z) {
             qecVar.V();
-            String M0 = ue6.M0(2131743763, null);
+            String M0 = ue6.M0(2131743760, null);
             hdc hdcVar = new hdc(9);
             hdcVar.d = -1;
             hdcVar.m = M0;
             hdcVar.M(this.h);
             arrayList.add(hdcVar);
             qecVar.U();
-            arrayList.add(hdc.D(ue6.a0(null, null, 2131743762, b.d(this.n, true))));
+            arrayList.add(hdc.D(ue6.a0(null, null, 2131743759, b.d(this.n, true))));
         }
         qecVar.V();
         if (!z) {
-            pp1.o(2131743761, null, arrayList);
+            pp1.o(2131743758, null, arrayList);
         }
         boolean z2 = true;
         int i = 0;
@@ -125,12 +125,12 @@ public final class ayb extends e implements kr7 {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ue6.M0(2131743759, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131743756, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 20));
         sqa a = this.simpleActionBar.F().a(1, R.drawable.outline_header_search);
         a.N();
         a.E0 = new b20(this, (byte) 23);
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         FrameLayout frameLayout = new FrameLayout(context);
         vec vecVar = new vec(this, new h9b(this, (byte) 7), new ioa(this, (byte) 29), null);
         this.a = vecVar;
@@ -147,7 +147,7 @@ public final class ayb extends e implements kr7 {
         nv6.d0(this.currentAccount).f2(ne0Var, "RestrictedEmoji", "🌖", "130_130");
         this.b.addView(ne0Var, vxe.t(or7.N1, or7.N1, 49, 0, 42, 0, 12));
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(2131743760, null));
+        textView.setText(ue6.M0(2131743757, null));
         cub.X(textView, etb.y6, this.resourceProvider);
         textView.setTextSize(1, 15.0f);
         this.b.addView(textView, vxe.t(-2, -2, 49, 0, 0, 0, 0));

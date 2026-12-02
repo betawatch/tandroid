@@ -10,7 +10,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w66 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -101,7 +101,7 @@ public final /* synthetic */ class w66 implements View.OnClickListener {
                                     hdVar.U = gl.T2(ue6.a0("ChatsLeaveAlert", null, 2131752133, new Object[0]));
                                 }
                                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                                alertDialog$Builder.j(ue6.M0(2131743006, null), new iv2(o76Var2, arrayList, X1, false, (byte) 15));
+                                alertDialog$Builder.j(ue6.M0(2131743003, null), new iv2(o76Var2, arrayList, X1, false, (byte) 15));
                                 hdVar.show();
                                 TextView textView = (TextView) hdVar.c(-1);
                                 if (textView != null) {

@@ -12,7 +12,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class rna extends tb9 {
     public int F;
@@ -86,8 +86,8 @@ public final class rna extends tb9 {
                     if (j == 2666000) {
                         str2 = ue6.M0(2131754237, null);
                     } else if (j == dgc.h(i4).e()) {
-                        str2 = ue6.M0(2131748049, null);
-                        str3 = ue6.M0(2131745619, null);
+                        str2 = ue6.M0(2131748046, null);
+                        str3 = ue6.M0(2131745616, null);
                     } else if (gy9Var.a >= 0) {
                         str2 = rgc.r(fg7.s1(i4).X1(Long.valueOf(gy9Var.a)));
                     } else {
@@ -199,9 +199,9 @@ public final class rna extends tb9 {
                 if (zmaVarArr[i3].F == 11 && arrayList2.isEmpty() && this.e.isEmpty()) {
                     sua suaVar = zmaVarArr[i3].w.d;
                     if (this.y == null || !TextUtils.isEmpty(this.x)) {
-                        a0 = ue6.a0(null, null, 2131747887, this.x);
+                        a0 = ue6.a0(null, null, 2131747884, this.x);
                     } else {
-                        String M0 = ue6.M0(2131747885, null);
+                        String M0 = ue6.M0(2131747882, null);
                         o99 o99Var = this.y;
                         Paint.FontMetricsInt fontMetricsInt = zmaVarArr[i3].w.d.getPaint().getFontMetricsInt();
                         if (TextUtils.isEmpty(o99Var.f)) {

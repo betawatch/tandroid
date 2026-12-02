@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ga7 extends tb9 {
     public final Context c;
@@ -94,12 +94,12 @@ public final class ga7 extends tb9 {
                 if (i == ia7Var.P) {
                     li5Var.setTopMargin(9);
                     li5Var.setPadding(0, 0, 0, gl.M(8.0f));
-                    li5Var.setText(ue6.a0("StatisticOverview", null, 2131744542, new Object[0]));
+                    li5Var.setText(ue6.a0("StatisticOverview", null, 2131744539, new Object[0]));
                     return;
                 } else {
                     li5Var.setTopMargin(11);
                     li5Var.setPadding(0, 0, 0, 0);
-                    li5Var.setText(ue6.a0("PublicShares", null, 2131746300, new Object[0]));
+                    li5Var.setText(ue6.a0("PublicShares", null, 2131746297, new Object[0]));
                     return;
                 }
             }
@@ -150,17 +150,17 @@ public final class ga7 extends tb9 {
                 i6 = i9;
             }
             textViewArr[0].setText(gl.p0(i3, 0));
-            textViewArr2[0].setText(ue6.M0(2131744540, null));
+            textViewArr2[0].setText(ue6.M0(2131744537, null));
             textViewArr[1].setText(gl.p0(ia7Var2.V, 0));
-            textViewArr2[1].setText(ue6.a0("PublicShares", null, 2131746300, new Object[0]));
+            textViewArr2[1].setText(ue6.a0("PublicShares", null, 2131746297, new Object[0]));
             textViewArr[2].setText(gl.p0(i4, 0));
-            textViewArr2[2].setText(ue6.a0("Reactions", null, 2131746104, new Object[0]));
+            textViewArr2[2].setText(ue6.a0("Reactions", null, 2131746101, new Object[0]));
             TLRPC.ChatFull chatFull = ia7Var2.a;
             if (chatFull != null && (chatFull.available_reactions instanceof TLRPC.TL_chatReactionsNone) && i4 == 0) {
                 ((ViewGroup) textViewArr2[2].getParent()).setVisibility(8);
             }
             textViewArr[3].setText(gl.p0(Math.max(0, i6 - ia7Var2.V), 0));
-            textViewArr2[3].setText(ue6.a0("PrivateShares", null, 2131746463, new Object[0]));
+            textViewArr2[3].setText(ue6.a0("PrivateShares", null, 2131746460, new Object[0]));
             ha7Var.a();
             return;
         }
@@ -173,7 +173,7 @@ public final class ga7 extends tb9 {
         if (z77Var2.w4()) {
             TLObject X1 = bh3.D(B0) ? ia7Var.getMessagesController().X1(Long.valueOf(B0)) : ia7Var.getMessagesController().M0(Long.valueOf(-B0));
             TL_stories.StoryViews storyViews = storyItem2.views;
-            rm6Var.c(X1, null, (storyViews == null || (i2 = storyViews.views_count) == 0) ? ue6.M0(2131747853, null) : ue6.G(i2, "Views", new Object[0]), i != ia7Var.K - 1);
+            rm6Var.c(X1, null, (storyViews == null || (i2 = storyViews.views_count) == 0) ? ue6.M0(2131747850, null) : ue6.G(i2, "Views", new Object[0]), i != ia7Var.K - 1);
             wy5 wy5Var = new wy5(this, z77Var2, b);
             rm6Var.r = storyItem2;
             rm6Var.a.setOnClickListener(wy5Var);

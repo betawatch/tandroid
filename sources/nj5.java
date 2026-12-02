@@ -13,7 +13,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class nj5 extends sec {
     public final vhc e;
@@ -96,7 +96,7 @@ public final class nj5 extends sec {
 
     @Override // sec
     public final CharSequence a0() {
-        return ue6.M0(2131742468, null);
+        return ue6.M0(2131742465, null);
     }
 
     @Override // sec
@@ -141,15 +141,15 @@ public final class nj5 extends sec {
         b.N();
         b.I = new nm0(this);
         this.x = b;
-        b.setSearchFieldHint(ue6.M0(2131745554, null));
-        this.x.setContentDescription(ue6.M0(2131745554, null));
+        b.setSearchFieldHint(ue6.M0(2131745551, null));
+        this.x.setContentDescription(ue6.M0(2131745551, null));
         EditTextBoldCursor searchField = this.x.getSearchField();
         cub.X(searchField, i2, getResourceProvider());
         cub.D(searchField, etb.Jj, getResourceProvider());
         cub.v(searchField, i2, getResourceProvider());
         a8b a8bVar = new a8b(context, null, 1, null);
         this.y = a8bVar;
-        a8bVar.d.setText(ue6.M0(TextUtils.isEmpty(this.r) ? 2131742466 : 2131742465, null));
+        a8bVar.d.setText(ue6.M0(TextUtils.isEmpty(this.r) ? 2131742463 : 2131742462, null));
         this.y.e.setVisibility(8);
         this.y.e(false, false);
         this.y.setAnimateLayoutChange(true);

@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class c22 extends tb9 {
     public int E;
@@ -352,7 +352,7 @@ public final class c22 extends tb9 {
         Context context = this.c;
         if (i != i7) {
             if (i == this.r) {
-                z12Var.a(17, ue6.M0(2131742835, null), i25.P);
+                z12Var.a(17, ue6.M0(2131742832, null), i25.P);
                 z12Var.setTag(17);
             } else if (i == this.n) {
                 z12Var.a(4, ue6.M0(2131752197, null), i25.y);
@@ -366,7 +366,7 @@ public final class c22 extends tb9 {
                 z12Var.a(3, ue6.M0(2131753937, null), i25.J);
                 z12Var.setTag(3);
             } else if (i == this.w) {
-                z12Var.a(9, ue6.M0(2131746902, null), i25.K);
+                z12Var.a(9, ue6.M0(2131746899, null), i25.K);
                 z12Var.setTag(9);
             } else {
                 if (i != this.y) {
@@ -374,7 +374,7 @@ public final class c22 extends tb9 {
                         z12Var.a(11, ue6.M0(2131753927, null), i25.M);
                         z12Var.setTag(11);
                     } else if (i == this.x) {
-                        z12Var.a(12, ue6.M0(2131743752, null), i25.w);
+                        z12Var.a(12, ue6.M0(2131743749, null), i25.w);
                         z12Var.setTag(12);
                     } else if (i == this.G) {
                         z12Var.a(13, ue6.M0(2131752166, null), i25.G);

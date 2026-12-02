@@ -36,7 +36,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class joa extends FrameLayout {
     public static long F0;
@@ -500,7 +500,7 @@ public class joa extends FrameLayout {
                     upb upbVar = joaVar.p0;
                     if (upbVar == null) {
                         f9 = 0.075f;
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x ".concat(ue6.M0(2131748231, null)));
+                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x ".concat(ue6.M0(2131748228, null)));
                         i = 1;
                         spannableStringBuilder.setSpan(new zn2(R.drawable.filled_sensitive, 0), 0, 1, 33);
                         upb upbVar2 = new upb(spannableStringBuilder, 14.0f, gl.o1("fonts/rmedium.ttf"));
@@ -513,7 +513,7 @@ public class joa extends FrameLayout {
                     if (f11 >= (gl.M(13.0f) << i) + upbVar.c || (upbVar = joaVar.q0) != null) {
                         i2 = 1;
                     } else {
-                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x ".concat(ue6.M0(2131748230, null)));
+                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x ".concat(ue6.M0(2131748227, null)));
                         i2 = 1;
                         spannableStringBuilder2.setSpan(new zn2(R.drawable.filled_sensitive, 0), 0, 1, 33);
                         upb upbVar3 = new upb(spannableStringBuilder2, 14.0f, gl.o1("fonts/rmedium.ttf"));
@@ -523,7 +523,7 @@ public class joa extends FrameLayout {
                     if (f11 < (gl.M(26.0f) << i2) + upbVar.c) {
                         upbVar = joaVar.r0;
                         if (upbVar == null) {
-                            upb upbVar4 = new upb(new SpannableStringBuilder(ue6.M0(2131748230, null)), 13.0f, gl.o1("fonts/rmedium.ttf"));
+                            upb upbVar4 = new upb(new SpannableStringBuilder(ue6.M0(2131748227, null)), 13.0f, gl.o1("fonts/rmedium.ttf"));
                             joaVar.r0 = upbVar4;
                             upbVar = upbVar4;
                         }

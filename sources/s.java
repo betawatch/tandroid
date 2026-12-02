@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -42,8 +42,8 @@ public final /* synthetic */ class s implements View.OnLongClickListener {
                     }
                     boolean z = b1Var.c2 == dgc.h(b1Var.a).e();
                     hx5 I = hx5.I(b1Var.c, atbVar, b1Var.y2);
-                    I.l(R.drawable.input_notify_off, ue6.M0(2131745301, null), new a(b1Var, (byte) 4), !z);
-                    I.b(R.drawable.msg_calendar2, ue6.M0(z ? 2131745232 : 2131745577, null), new gv6(b1Var, context, atbVar, (byte) 6), false);
+                    I.l(R.drawable.input_notify_off, ue6.M0(2131745298, null), new a(b1Var, (byte) 4), !z);
+                    I.b(R.drawable.msg_calendar2, ue6.M0(z ? 2131745229 : 2131745574, null), new gv6(b1Var, context, atbVar, (byte) 6), false);
                     I.c0();
                     break;
                 }

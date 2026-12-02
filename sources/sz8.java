@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class sz8 extends e implements kr7 {
     public int E;
@@ -131,8 +131,8 @@ public final class sz8 extends e implements kr7 {
         }
         lqa lqaVar = this.simpleActionBar;
         if (this.n) {
-            lqaVar.setSubtitle(ue6.M0(2131747612, null));
-            this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+            lqaVar.setSubtitle(ue6.M0(2131747609, null));
+            this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         } else {
             lqaVar.setSubtitle(ue6.M0(2131751641, null));
         }
@@ -222,11 +222,11 @@ public final class sz8 extends e implements kr7 {
             Parcelable parcelable = null;
             if (i == i2) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-                String M0 = ue6.M0(2131745819, null);
+                String M0 = ue6.M0(2131745816, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131745820, null);
-                alertDialog$Builder.j(ue6.M0(2131745835, null), new nz8(this, str));
+                hdVar.U = ue6.M0(2131745817, null);
+                alertDialog$Builder.j(ue6.M0(2131745832, null), new nz8(this, str));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 showDialog(hdVar);
                 TextView textView = (TextView) hdVar.c(-1);
@@ -610,7 +610,7 @@ public final class sz8 extends e implements kr7 {
                     FrameLayout frameLayout = new FrameLayout(parentActivity2);
                     zhVar.addView(frameLayout, vxe.t(-1, -2, 51, 22, 0, 0, 4));
                     TextView textView2 = new TextView(parentActivity2);
-                    textView2.setText(ue6.M0(2131747838, null));
+                    textView2.setText(ue6.M0(2131747835, null));
                     textView2.setTextColor(w0);
                     et2.s(textView2, 1, 20.0f);
                     frameLayout.addView(textView2, vxe.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
@@ -655,7 +655,7 @@ public final class sz8 extends e implements kr7 {
         Uri uri = (Uri) intent.getParcelableExtra("android.intent.extra.ringtone.PICKED_URI");
         String str = null;
         if (uri != null && (ringtone = RingtoneManager.getRingtone(a.b, uri)) != null) {
-            str = i == 13 ? uri.equals(Settings.System.DEFAULT_RINGTONE_URI) ? ue6.M0(2131751556, null) : ringtone.getTitle(getParentActivity()) : uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI) ? ue6.M0(2131744998, null) : ringtone.getTitle(getParentActivity());
+            str = i == 13 ? uri.equals(Settings.System.DEFAULT_RINGTONE_URI) ? ue6.M0(2131751556, null) : ringtone.getTitle(getParentActivity()) : uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI) ? ue6.M0(2131744995, null) : ringtone.getTitle(getParentActivity());
             ringtone.stop();
         }
         SharedPreferences.Editor edit = fg7.s1(this.currentAccount).X3.edit();

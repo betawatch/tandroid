@@ -73,7 +73,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class nv6 extends bg0 {
     public static final Pattern U1 = Pattern.compile("\\*\\*(.+?)\\*\\*");
@@ -1533,7 +1533,7 @@ public final class nv6 extends bg0 {
         linearLayout.addView(ub9Var, vxe.k(0.0f, 10.0f, 0.0f, 0.0f, -1, -2));
         w9bVar.g(ue6.M0(2131751998, null), new wka((byte) 13));
         if (eVar2 != null) {
-            w9bVar.j(ue6.M0(2131745213, null), new ioa(w9bVar, (byte) 15));
+            w9bVar.j(ue6.M0(2131745210, null), new ioa(w9bVar, (byte) 15));
         }
         eVar.showDialog(hdVar);
     }
@@ -1626,8 +1626,8 @@ public final class nv6 extends bg0 {
             ipaVar.a = context;
             ipaVar.b = "compose";
             String str4 = 0;
-            ipaVar.e = ue6.M0(2131748021, null);
-            ipaVar.f = ue6.M0(2131748021, null);
+            ipaVar.e = ue6.M0(2131748018, null);
+            ipaVar.f = ue6.M0(2131748018, null);
             ipaVar.h = IconCompat.d(a.b, R.drawable.shortcut_compose);
             ipaVar.m = 0;
             ipaVar.c = new Intent[]{intent};
@@ -9115,9 +9115,9 @@ public final class nv6 extends bg0 {
                 fileLocation2 = null;
             } else {
                 if (rgc.B(user)) {
-                    M02 = ue6.M0(2131745983, null);
+                    M02 = ue6.M0(2131745980, null);
                 } else if (rgc.D(user)) {
-                    M02 = ue6.M0(2131745619, null);
+                    M02 = ue6.M0(2131745616, null);
                 } else {
                     m = pw2.m(0, user.first_name, user.last_name);
                     TLRPC.UserProfilePhoto userProfilePhoto2 = user.photo;

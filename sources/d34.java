@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class d34 extends FrameLayout implements xsb {
     public final ImageView a;
@@ -35,7 +35,7 @@ public final class d34 extends FrameLayout implements xsb {
         addView(imageView, vxe.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         this.b = textView;
-        nf4.v(16.0f, 2131747928, 1, textView, null);
+        nf4.v(16.0f, 2131747925, 1, textView, null);
         cub.X(textView, i, atbVar);
         addView(textView, vxe.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, atbVar);

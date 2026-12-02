@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class fb5 extends he5 {
     public final /* synthetic */ kb5 n1;
@@ -34,9 +34,9 @@ public final class fb5 extends he5 {
         viewGroup.setPadding(i2, 0, i2, 0);
         TextView textView = new TextView(getContext());
         if (ae2.W(chat)) {
-            textView.setText(ue6.M0(2131743108, null));
+            textView.setText(ue6.M0(2131743105, null));
         } else {
-            textView.setText(ue6.M0(2131742890, null));
+            textView.setText(ue6.M0(2131742887, null));
         }
         textView.setTextColor(-1);
         byte b2 = 1;
@@ -45,7 +45,7 @@ public final class fb5 extends he5 {
         textView.setGravity((ue6.a0 ? 5 : 3) | 48);
         this.b.addView(textView, vxe.d(-2, -2.0f, (ue6.a0 ? 5 : 3) | 48, 24.0f, 29.0f, 24.0f, 0.0f));
         TextView textView2 = new TextView(getContext());
-        textView2.setText(ue6.M0(2131742889, null));
+        textView2.setText(ue6.M0(2131742886, null));
         textView2.setTextColor(-1);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity((ue6.a0 ? 5 : 3) | 48);
@@ -77,7 +77,7 @@ public final class fb5 extends he5 {
         cub.X(fe5Var, i3, null);
         fe5Var.setGravity(17);
         fe5Var.setTypeface(gl.o());
-        fe5Var.setText(ue6.M0(2131742891, null));
+        fe5Var.setText(ue6.M0(2131742888, null));
         int M = gl.M(6.0f);
         int o = yn2.o(etb.w0(null, i3, false), 76);
         fe5Var.setForeground(etb.i0(M, M, M, M, 0, o, o));
@@ -103,11 +103,11 @@ public final class fb5 extends he5 {
             this.j1.addView(this.k1[i4], vxe.o(-2, -1));
             TextView[] textViewArr2 = this.k1;
             if (i4 == 0) {
-                textViewArr2[i4].setText(ue6.M0(2131742894, null));
+                textViewArr2[i4].setText(ue6.M0(2131742891, null));
             } else if (i4 == 1) {
-                textViewArr2[i4].setText(ue6.M0(2131742892, null));
+                textViewArr2[i4].setText(ue6.M0(2131742889, null));
             } else {
-                textViewArr2[i4].setText(ue6.M0(2131742893, null));
+                textViewArr2[i4].setText(ue6.M0(2131742890, null));
             }
             this.k1[i4].setOnClickListener(new w0(this, i4, (byte) 8));
             i4++;
@@ -124,14 +124,14 @@ public final class fb5 extends he5 {
         hdVar.J = i2;
         jc5 jc5Var = this.n1.b;
         jc5Var.m2 = false;
-        hdVar.S = ue6.M0(2131742968, null);
+        hdVar.S = ue6.M0(2131742965, null);
         if (i == 0) {
-            hdVar.U = ue6.M0(jc5Var.P2.b.rtmp_stream ? 2131742971 : 2131742969, null);
+            hdVar.U = ue6.M0(jc5Var.P2.b.rtmp_stream ? 2131742968 : 2131742966, null);
         } else {
             if (ae2.W(jc5Var.O2)) {
-                hdVar.U = ue6.M0(jc5Var.P2.b.rtmp_stream ? 2131742970 : 2131743099, null);
+                hdVar.U = ue6.M0(jc5Var.P2.b.rtmp_stream ? 2131742967 : 2131743096, null);
             } else {
-                hdVar.U = ue6.M0(jc5Var.P2.b.rtmp_stream ? 2131742970 : 2131742967, null);
+                hdVar.U = ue6.M0(jc5Var.P2.b.rtmp_stream ? 2131742967 : 2131742964, null);
             }
         }
         hdVar.z0 = false;
@@ -148,7 +148,7 @@ public final class fb5 extends he5 {
         editTextBoldCursor.setInputType(16385);
         editTextBoldCursor.setGravity(51);
         editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setHint(ue6.M0(2131742985, null));
+        editTextBoldCursor.setHint(ue6.M0(2131742982, null));
         editTextBoldCursor.setImeOptions(6);
         cub.D(editTextBoldCursor, etb.fh, null);
         cub.l(editTextBoldCursor, 30, i3, null);
@@ -161,7 +161,7 @@ public final class fb5 extends he5 {
         hdVar.j(etb.w0(null, etb.Wg, false));
         hdVar.setOnShowListener(new eb5(this, hdVar, editTextBoldCursor, (byte) 1));
         hdVar.setOnDismissListener(new dg4(editTextBoldCursor, b));
-        alertDialog$Builder.j(ue6.M0(2131744562, null), new af((Object) this, (Object) editTextBoldCursor, i, (byte) 6));
+        alertDialog$Builder.j(ue6.M0(2131744559, null), new af((Object) this, (Object) editTextBoldCursor, i, (byte) 6));
         alertDialog$Builder.g(ue6.M0(2131752562, null), new ag4(editTextBoldCursor, b));
         hdVar.j(etb.w0(null, etb.lh, false));
         hdVar.show();

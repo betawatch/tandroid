@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class k34 extends FrameLayout implements xsb, y94 {
     public ValueAnimator E;
@@ -145,7 +145,7 @@ public abstract class k34 extends FrameLayout implements xsb, y94 {
         i34Var2.setLines(1);
         i34Var2.setSingleLine(true);
         i34Var2.setImeOptions(268435459);
-        i34Var2.setHint(ue6.M0(2131745554, null));
+        i34Var2.setHint(ue6.M0(2131745551, null));
         cub.l(i34Var2, 30, etb.Di, atbVar);
         i34Var2.setCursorSize(gl.M(20.0f));
         i34Var2.setCursorWidth(1.5f);

@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class zdb extends FrameLayout implements om4 {
     public final ydb a;
@@ -38,7 +38,7 @@ public abstract class zdb extends FrameLayout implements om4 {
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(gl.o());
         textView.setTextColor(-1);
-        textView.setText(ue6.M0(2131744275, null));
+        textView.setText(ue6.M0(2131744272, null));
         frameLayout.addView(textView, vxe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
         ydbVar.addView(frameLayout, vxe.s(-2, -1, or7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
         frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: xdb
@@ -73,7 +73,7 @@ public abstract class zdb extends FrameLayout implements om4 {
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(gl.o());
         textView2.setTextColor(-1);
-        textView2.setText(ue6.M0(2131744229, null));
+        textView2.setText(ue6.M0(2131744226, null));
         frameLayout2.addView(textView2, vxe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
         ydbVar.addView(frameLayout2, vxe.s(-2, -1, or7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
         frameLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: xdb
@@ -108,7 +108,7 @@ public abstract class zdb extends FrameLayout implements om4 {
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(gl.o());
         textView3.setTextColor(-1);
-        textView3.setText(ue6.M0(2131744094, null));
+        textView3.setText(ue6.M0(2131744091, null));
         frameLayout3.addView(textView3, vxe.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
         ydbVar.addView(frameLayout3, vxe.t(-2, -1, or7.w1, 0, 0, 0, 0));
         final byte b3 = 2;

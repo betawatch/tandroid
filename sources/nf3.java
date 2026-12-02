@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nf3 implements yhc, jb9, pi7 {
     public final /* synthetic */ byte a;
@@ -192,11 +192,11 @@ public final /* synthetic */ class nf3 implements yhc, jb9, pi7 {
                 if (i3 == 39) {
                     if (G.u) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(sf3Var.getContext());
-                        String M0 = ue6.M0(2131743364, null);
+                        String M0 = ue6.M0(2131743361, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131743363, null);
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        hdVar.U = ue6.M0(2131743360, null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         hdVar.show();
                         return;
                     }
@@ -273,11 +273,11 @@ public final /* synthetic */ class nf3 implements yhc, jb9, pi7 {
             if (i3 == 35) {
                 if (G.u) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(sf3Var.getContext());
-                    String M02 = ue6.M0(2131743364, null);
+                    String M02 = ue6.M0(2131743361, null);
                     hd hdVar2 = alertDialog$Builder2.a;
                     hdVar2.S = M02;
-                    hdVar2.U = ue6.M0(2131743363, null);
-                    alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
+                    hdVar2.U = ue6.M0(2131743360, null);
+                    alertDialog$Builder2.j(ue6.M0(2131747545, null), null);
                     hdVar2.show();
                     return;
                 }

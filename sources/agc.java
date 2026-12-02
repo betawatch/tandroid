@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.CheckBoxSquare;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class agc extends FrameLayout implements kr7, xsb {
     public final atb E;
@@ -325,25 +325,25 @@ public class agc extends FrameLayout implements kr7, xsb {
         boolean z2 = du7Var.e;
         int i = this.Q;
         if (z2) {
-            M0 = du7Var.c <= 0 ? du7Var.f ? ue6.M0(2131747757, null) : ue6.M0(2131747758, null) : ue6.M0(2131747762, null);
+            M0 = du7Var.c <= 0 ? du7Var.f ? ue6.M0(2131747754, null) : ue6.M0(2131747755, null) : ue6.M0(2131747759, null);
         } else {
             boolean z3 = du7Var.b;
             int i2 = du7Var.c;
             int i3 = du7Var.a;
-            int i4 = 2131747573;
+            int i4 = 2131747570;
             if (i2 != 3 || i3 == Integer.MAX_VALUE) {
                 if (i2 != 0 && i2 != 1) {
-                    i4 = 2131747618;
+                    i4 = 2131747615;
                 } else if (z3) {
-                    M0 = ue6.M0(2131747635, null);
+                    M0 = ue6.M0(2131747632, null);
                 }
                 M0 = ue6.M0(i4, null);
             } else {
                 int currentTime = i3 - ConnectionsManager.getInstance(i).getCurrentTime();
-                M0 = currentTime <= 0 ? z3 ? ue6.M0(2131747635, null) : ue6.M0(2131747573, null) : currentTime < 3600 ? ue6.a0("WillUnmuteIn", null, 2131742413, ue6.G(currentTime / 60, "Minutes", new Object[0])) : currentTime < 86400 ? ue6.a0("WillUnmuteIn", null, 2131742413, ue6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0])) : currentTime < 31536000 ? ue6.a0("WillUnmuteIn", null, 2131742413, ue6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0])) : null;
+                M0 = currentTime <= 0 ? z3 ? ue6.M0(2131747632, null) : ue6.M0(2131747570, null) : currentTime < 3600 ? ue6.a0("WillUnmuteIn", null, 2131742410, ue6.G(currentTime / 60, "Minutes", new Object[0])) : currentTime < 86400 ? ue6.a0("WillUnmuteIn", null, 2131742410, ue6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0])) : currentTime < 31536000 ? ue6.a0("WillUnmuteIn", null, 2131742410, ue6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0])) : null;
             }
             if (M0 == null) {
-                M0 = ue6.M0(2131747611, null);
+                M0 = ue6.M0(2131747608, null);
             }
             if (du7Var.f) {
                 M0 = M0.concat(", Auto");
@@ -390,7 +390,7 @@ public class agc extends FrameLayout implements kr7, xsb {
                 int i2 = M02.participants_count;
                 M0 = V ? ue6.H(',', "Subscribers", i2) : ue6.H(',', "Members", i2);
             } else {
-                M0 = !ae2.t0(M02) ? (!ae2.T(M02) || M02.megagroup) ? ue6.M0(2131748387, null) : ue6.M0(2131752291, null) : (!ae2.T(M02) || M02.megagroup) ? ue6.M0(2131748384, null) : ue6.M0(2131752280, null);
+                M0 = !ae2.t0(M02) ? (!ae2.T(M02) || M02.megagroup) ? ue6.M0(2131748384, null) : ue6.M0(2131752291, null) : (!ae2.T(M02) || M02.megagroup) ? ue6.M0(2131748381, null) : ue6.M0(2131752280, null);
             }
             d(M02, null, M0, z);
         }
@@ -670,7 +670,7 @@ public class agc extends FrameLayout implements kr7, xsb {
                 }
             } else {
                 if (this.L && rgc.D(user)) {
-                    eraVar2.l(ue6.M0(2131745619, null), true);
+                    eraVar2.l(ue6.M0(2131745616, null), true);
                     eraVar.l(null, false);
                     bc0Var2.f(1);
                     ne0Var2.n(null, "50_50", bc0Var2, user);
@@ -800,7 +800,7 @@ public class agc extends FrameLayout implements kr7, xsb {
                 } else if (user.id == dgc.h(i5).e() || (((userStatus = user.status) != null && userStatus.expires > ConnectionsManager.getInstance(i5).getCurrentTime()) || fg7.s1(i5).a0.containsKey(Long.valueOf(user.id)))) {
                     i2 = 0;
                     eraVar.setTextColor(this.S);
-                    eraVar.l(ue6.M0(2131747543, r10), false);
+                    eraVar.l(ue6.M0(2131747540, r10), false);
                 } else {
                     eraVar.setTextColor(this.R);
                     i2 = 0;

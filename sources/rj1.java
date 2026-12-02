@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class rj1 extends tnc {
     public final Activity a;
@@ -41,7 +41,7 @@ public final class rj1 extends tnc {
     @Override // tnc
     public final CharSequence g(int i) {
         int h = h(i);
-        return h != 0 ? h != 1 ? "" : ue6.M0(2131748098, null) : ue6.M0(2131748099, null);
+        return h != 0 ? h != 1 ? "" : ue6.M0(2131748095, null) : ue6.M0(2131748096, null);
     }
 
     @Override // tnc

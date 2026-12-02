@@ -16,7 +16,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yd implements Runnable {
     public final /* synthetic */ byte a;
@@ -371,14 +371,14 @@ public final /* synthetic */ class yd implements Runnable {
                         vhcVar2.a(Integer.valueOf(i10));
                     }
                     if (i10 == 0) {
-                        T2 = ue6.M0(hc1Var.q1 ? 2131743771 : 2131743776, null);
+                        T2 = ue6.M0(hc1Var.q1 ? 2131743768 : 2131743773, null);
                         kj5Var.h = hc1Var.getMeasuredWidth();
                         kj5Var.q(false);
                         kj5Var.n(13.0f, 4.0f, 10.0f, 4.0f);
                         kj5Var.f0 = gl.M(0.0f);
                         kj5Var.e0 = -gl.M(1.0f);
                     } else if (i10 == Integer.MAX_VALUE) {
-                        T2 = ue6.M0(hc1Var.q1 ? 2131743770 : 2131743775, null);
+                        T2 = ue6.M0(hc1Var.q1 ? 2131743767 : 2131743772, null);
                         kj5Var.h = hc1Var.getMeasuredWidth();
                         kj5Var.q(false);
                         kj5Var.n(13.0f, 4.0f, 10.0f, 4.0f);

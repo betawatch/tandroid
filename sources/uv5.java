@@ -32,7 +32,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uv5 implements Runnable {
     public final /* synthetic */ byte a;
@@ -201,7 +201,7 @@ public final /* synthetic */ class uv5 implements Runnable {
                 String str = LaunchActivity.C1;
                 if (tL_error3 == null) {
                     if (user != null && !rgc.D(user)) {
-                        m00.v(ue6.a0(null, null, 2131747905, rgc.k(user, true)), p31.b0(ov1Var), R.raw.contact_check, 36);
+                        m00.v(ue6.a0(null, null, 2131747902, rgc.k(user, true)), p31.b0(ov1Var), R.raw.contact_check, 36);
                         break;
                     }
                 } else {
@@ -249,7 +249,7 @@ public final /* synthetic */ class uv5 implements Runnable {
                 try {
                     tj5Var2.run();
                     if ("APP_VERSION_OUTDATED".equals(tL_error4.text)) {
-                        ij.u0(launchActivity3, ue6.M0(2131743465, null), true);
+                        ij.u0(launchActivity3, ue6.M0(2131743462, null), true);
                     } else {
                         launchActivity3.F0(ij.K(launchActivity3, null, ue6.M0(2131751062, null) + "\n" + tL_error4.text));
                     }
@@ -366,7 +366,7 @@ public final /* synthetic */ class uv5 implements Runnable {
                 if (tLObject5 != null) {
                     TL_account.Password password = (TL_account.Password) tLObject5;
                     if (!TwoStepVerificationActivity.b0(password, false)) {
-                        ij.u0(i96Var.a, ue6.M0(2131743465, null), true);
+                        ij.u0(i96Var.a, ue6.M0(2131743462, null), true);
                     }
                     z86 z86Var = new z86(i96Var, str13, (byte) 2);
                     if (!password.has_password) {
@@ -685,18 +685,18 @@ public final /* synthetic */ class uv5 implements Runnable {
                         ak6Var2.f0 = true;
                         if (b9 != 3) {
                             if (tL_error7.text.contains("PHONE_NUMBER_INVALID")) {
-                                xk6Var3.z1(ue6.M0(2131745788, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
+                                xk6Var3.z1(ue6.M0(2131745785, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
                             } else if (tL_error7.text.contains("PHONE_CODE_EMPTY") || tL_error7.text.contains("PHONE_CODE_INVALID")) {
                                 ak6Var2.w();
                                 break;
                             } else if (tL_error7.text.contains("PHONE_CODE_EXPIRED")) {
                                 ak6Var2.c(true);
                                 xk6Var3.J1(0, true, null, true);
-                                xk6Var3.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, "CodeExpired"));
+                                xk6Var3.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, "CodeExpired"));
                             } else if (tL_error7.text.startsWith("FLOOD_WAIT")) {
-                                xk6Var3.z1(ue6.M0(2131745788, null), ue6.M0(2131750639, "FloodWait"));
+                                xk6Var3.z1(ue6.M0(2131745785, null), ue6.M0(2131750639, "FloodWait"));
                             } else {
-                                xk6Var3.z1(ue6.M0(2131745788, null), ue6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error7.text);
+                                xk6Var3.z1(ue6.M0(2131745785, null), ue6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error7.text);
                             }
                             int i17 = 0;
                             while (true) {
@@ -776,13 +776,13 @@ public final /* synthetic */ class uv5 implements Runnable {
                             String str15 = tL_error8.text;
                             if (str15 != null && "PHONE_CODE_EXPIRED".equalsIgnoreCase(str15)) {
                                 xk6Var4.J1(0, true, null, true);
-                                xk6Var4.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, null));
+                                xk6Var4.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, null));
                                 break;
                             } else {
                                 fk6Var.e = tL_error8.text;
                                 fk6Var.f = false;
                                 o51Var.setLoading(false);
-                                new p31(xk6Var4.a0, null).H(R.raw.error, ue6.a0(null, null, 2131743523, tL_error8.text));
+                                new p31(xk6Var4.a0, null).H(R.raw.error, ue6.a0(null, null, 2131743520, tL_error8.text));
                                 break;
                             }
                         }

@@ -41,7 +41,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class rt extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -1288,14 +1288,14 @@ public final class rt extends FrameLayout {
         setWillNotDraw(false);
         TextView textView = new TextView(activity);
         textView.setTextColor(-1);
-        nf4.v(15.0f, 2131742896, 1, textView, null);
+        nf4.v(15.0f, 2131742893, 1, textView, null);
         textView.setGravity(1);
         textView.setTypeface(gl.o());
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 15.0f);
         textView2.setTextColor(-1);
         textView2.setGravity(1);
-        textView2.setText(ue6.M0(2131742897, null));
+        textView2.setText(ue6.M0(2131742894, null));
         addView(textView, vxe.d(-1, -2.0f, 3, 0.0f, 24.0f, 0.0f, 0.0f));
         addView(textView2, vxe.d(-1, -2.0f, 3, 0.0f, 50.0f, 0.0f, 0.0f));
     }
@@ -1376,7 +1376,7 @@ public final class rt extends FrameLayout {
         this.c = paint2;
         setWillNotDraw(false);
         TextView textView = new TextView(context);
-        nf4.v(16.0f, 2131744982, 1, textView, null);
+        nf4.v(16.0f, 2131744979, 1, textView, null);
         textView.setTextColor(i);
         textView.setSingleLine(true);
         textView.setGravity(16);

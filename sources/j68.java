@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j68 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -83,15 +83,15 @@ public final /* synthetic */ class j68 implements View.OnClickListener {
                 break;
             case 9:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pVar.getParentActivity());
-                String M0 = ue6.M0(2131743585, null);
+                String M0 = ue6.M0(2131743582, null);
                 if (pVar.b0.has_secure_values) {
                     StringBuilder l = m00.l(M0, "\n\n");
-                    l.append(ue6.M0(2131743586, null));
+                    l.append(ue6.M0(2131743583, null));
                     M0 = l.toString();
                 }
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.U = M0;
-                hdVar.S = ue6.M0(2131743584, null);
+                hdVar.S = ue6.M0(2131743581, null);
                 alertDialog$Builder.j(ue6.M0(2131751392, null), new l68(pVar, (byte) 3));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 pVar.showDialog(hdVar);

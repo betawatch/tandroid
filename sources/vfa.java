@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class vfa extends tb9 {
     public final Context c;
@@ -187,10 +187,10 @@ public final class vfa extends tb9 {
             xpbVar.g(i5, i5);
             xpbVar.setTag(Integer.valueOf(i5));
             if (this.d.w) {
-                xpbVar.o(R.drawable.msg_block2, ue6.M0(2131743850, null), false);
+                xpbVar.o(R.drawable.msg_block2, ue6.M0(2131743847, null), false);
                 return;
             } else {
-                xpbVar.o(R.drawable.msg_block2, ue6.M0(2131743851, null), false);
+                xpbVar.o(R.drawable.msg_block2, ue6.M0(2131743848, null), false);
                 return;
             }
         }
@@ -209,18 +209,18 @@ public final class vfa extends tb9 {
             }
             if (i == sessionsActivity.O) {
                 if (sessionsActivity.w) {
-                    nqbVar.setText(ue6.M0(2131743846, null));
+                    nqbVar.setText(ue6.M0(2131743843, null));
                     return;
                 } else if (sessionsActivity.d.isEmpty()) {
                     nqbVar.setText("");
                     return;
                 } else {
-                    nqbVar.setText(ue6.M0(2131745272, null));
+                    nqbVar.setText(ue6.M0(2131745269, null));
                     return;
                 }
             }
             if (i == sessionsActivity.I) {
-                nqbVar.setText(ue6.M0(2131748484, null));
+                nqbVar.setText(ue6.M0(2131748481, null));
                 return;
             } else {
                 if (i == sessionsActivity.R || i == sessionsActivity.U || i == sessionsActivity.P) {
@@ -240,19 +240,19 @@ public final class vfa extends tb9 {
             }
             if (i == sessionsActivity2.J) {
                 if (sessionsActivity2.w) {
-                    li5Var.setText(ue6.M0(2131747480, null));
+                    li5Var.setText(ue6.M0(2131747477, null));
                     return;
                 } else {
-                    li5Var.setText(ue6.M0(2131747483, null));
+                    li5Var.setText(ue6.M0(2131747480, null));
                     return;
                 }
             }
             if (i == sessionsActivity2.F) {
-                li5Var.setText(ue6.M0(2131748485, null));
+                li5Var.setText(ue6.M0(2131748482, null));
                 return;
             } else {
                 if (i == sessionsActivity2.T) {
-                    li5Var.setText(ue6.M0(2131743849, null));
+                    li5Var.setText(ue6.M0(2131743846, null));
                     return;
                 }
                 return;

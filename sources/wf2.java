@@ -22,7 +22,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.web.BotWebViewContainer$WebViewProxy;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wf2 implements vhc {
     public final /* synthetic */ byte a;
@@ -154,7 +154,7 @@ public final /* synthetic */ class wf2 implements vhc {
                     o21Var.b.setSingleLine(false);
                     o21Var.b.setMaxLines(2);
                     f31 f31Var = new f31(Q.getResourceProvider(), Q.getParentActivity(), true);
-                    f31Var.e(ue6.M0(2131748756, null));
+                    f31Var.e(ue6.M0(2131748753, null));
                     f31Var.b = new ge7(payments_giveawayinfo, z, b2, j, tL_messageMediaGiveaway2, Q);
                     o21Var.setButton(f31Var);
                     h31.g(Q, o21Var, 2750).j();

@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class sf8 extends d6 {
     public final /* synthetic */ atb a;
@@ -186,11 +186,11 @@ public final class sf8 extends d6 {
                         }
                     }
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.b.E, this.a);
-                    alertDialog$Builder.k(ue6.M0(2131745659, "SaveGroupMedia"));
-                    alertDialog$Builder.f(ue6.M0(2131745658, "SaveGroupMediaMessage"));
+                    alertDialog$Builder.k(ue6.M0(2131745656, "SaveGroupMedia"));
+                    alertDialog$Builder.f(ue6.M0(2131745655, "SaveGroupMediaMessage"));
                     alertDialog$Builder.a.J = etb.gh;
                     z77 z77Var6 = this.b.S4;
-                    String M02 = (z77Var6 == null || !z77Var6.G4() || this.b.S4.D3()) ? ue6.M0(2131743784, "ThisPhoto") : ue6.M0(2131743785, "ThisMedia");
+                    String M02 = (z77Var6 == null || !z77Var6.G4() || this.b.S4.D3()) ? ue6.M0(2131743781, "ThisPhoto") : ue6.M0(2131743782, "ThisMedia");
                     final byte b3 = true ? (byte) 1 : (byte) 0;
                     alertDialog$Builder.g(M02, new ed(this) { // from class: kf8
                         public final /* synthetic */ sf8 b;
@@ -658,7 +658,7 @@ public final class sf8 extends d6 {
                     alertDialog$Builder2.f(ue6.M0(2131750536, "ForwardGroupMediaMessage"));
                     alertDialog$Builder2.a.J = etb.gh;
                     final byte b4 = 0;
-                    alertDialog$Builder2.g(r0 != false ? ue6.M0(2131743784, "ThisPhoto") : ue6.M0(2131743785, "ThisMedia"), new ed(this) { // from class: kf8
+                    alertDialog$Builder2.g(r0 != false ? ue6.M0(2131743781, "ThisPhoto") : ue6.M0(2131743782, "ThisMedia"), new ed(this) { // from class: kf8
                         public final /* synthetic */ sf8 b;
 
                         {

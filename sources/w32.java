@@ -18,7 +18,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class w32 extends x12 implements xsb, kr7, y94 {
     public final qm0 J;
@@ -50,7 +50,7 @@ public final class w32 extends x12 implements xsb, kr7, y94 {
         h22 h22Var = new h22(context, this.d, new fe1((Object) b22Var, (byte) 20));
         this.T = h22Var;
         b22Var.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
-        String M0 = ue6.M0(2131745485, null);
+        String M0 = ue6.M0(2131745482, null);
         l7 l7Var = b22Var.r;
         l7Var.setHint(M0);
         byte b = 8;
@@ -62,7 +62,7 @@ public final class w32 extends x12 implements xsb, kr7, y94 {
         j44 j44Var = new j44(context, atbVar);
         this.S = j44Var;
         j44Var.c();
-        j44Var.setText(ue6.M0(2131747944, null));
+        j44Var.setText(ue6.M0(2131747941, null));
         addView(j44Var, vxe.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
         eu euVar = new eu(this, context, atbVar, b);
         this.L = euVar;
@@ -198,7 +198,7 @@ public final class w32 extends x12 implements xsb, kr7, y94 {
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             hdVar.U = a0;
-            m00.u(null, 2131747548, alertDialog$Builder, null);
+            m00.u(null, 2131747545, alertDialog$Builder, null);
             return;
         }
         m32 a = m32.a(obj);

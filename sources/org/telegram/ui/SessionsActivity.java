@@ -28,7 +28,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7 {
     public int E;
@@ -106,7 +106,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7
         lqa lqaVar = this.simpleActionBar;
         boolean z = this.w;
         if (z) {
-            lqaVar.setTitle(ue6.M0(2131742459, null));
+            lqaVar.setTitle(ue6.M0(2131742456, null));
         } else {
             lqaVar.setTitle(ue6.M0(2131751412, null));
         }
@@ -241,7 +241,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7
                 int i4 = this.s;
                 int i5 = i4 <= 7 ? 0 : i4 <= 93 ? 1 : i4 <= 183 ? 2 : 3;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M02 = ue6.M0(2131745271, null);
+                String M02 = ue6.M0(2131745268, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M02;
                 String[] strArr = {ue6.G(1, "Weeks", new Object[0]), ue6.G(3, "Months", new Object[0]), ue6.G(6, "Months", new Object[0]), ue6.G(1, "Years", new Object[0])};
@@ -278,12 +278,12 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7
                     hd hdVar2 = alertDialog$Builder2.a;
                     if (z3) {
                         hdVar2.U = ue6.M0(2131754047, null);
-                        hdVar2.S = ue6.M0(2131743842, null);
+                        hdVar2.S = ue6.M0(2131743839, null);
                         M0 = ue6.M0(2131751348, null);
                     } else {
                         hdVar2.U = ue6.M0(2131754057, null);
                         hdVar2.S = ue6.M0(2131754056, null);
-                        M0 = ue6.M0(2131743852, null);
+                        M0 = ue6.M0(2131743849, null);
                     }
                     alertDialog$Builder2.j(M0, new pfa(this, b));
                     alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
@@ -317,7 +317,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7
                         }
                     }
                 }
-                ij.f0(getParentActivity(), ue6.M0(2131754056, null), ue6.M0(2131754057, null), ue6.V(null, null, 2131754256, spannableStringBuilder), ue6.M0(2131743852, null), new kfa(this, b), this.resourceProvider, false);
+                ij.f0(getParentActivity(), ue6.M0(2131754056, null), ue6.M0(2131754057, null), ue6.V(null, null, 2131754256, spannableStringBuilder), ue6.M0(2131743849, null), new kfa(this, b), this.resourceProvider, false);
                 return;
             }
             return;
@@ -342,15 +342,15 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7
             hd hdVar3 = alertDialog$Builder3.a;
             if (z3) {
                 TLRPC.TL_webAuthorization tL_webAuthorization = (TLRPC.TL_webAuthorization) arrayList4.get(i - this.K);
-                hdVar3.U = ue6.a0("TerminateWebSessionText", null, 2131743844, tL_webAuthorization.domain);
-                hdVar3.S = ue6.M0(2131743843, null);
+                hdVar3.U = ue6.a0("TerminateWebSessionText", null, 2131743841, tL_webAuthorization.domain);
+                hdVar3.S = ue6.M0(2131743840, null);
                 CharSequence M03 = ue6.M0(2131751348, null);
                 FrameLayout frameLayout = new FrameLayout(getParentActivity());
                 TLRPC.User X12 = fg7.s1(this.currentAccount).X1(Long.valueOf(tL_webAuthorization.bot_id));
                 String k = X12 != null ? rgc.k(X12, true) : "";
                 vh2 vh2Var = new vh2(getParentActivity(), 1);
                 vh2Var.setBackgroundDrawable(etb.L0(false));
-                vh2Var.e(ue6.a0("TerminateWebSessionStop", null, 2131743845, k), "", false, false, false);
+                vh2Var.e(ue6.a0("TerminateWebSessionStop", null, 2131743842, k), "", false, false, false);
                 vh2Var.setPadding(ue6.a0 ? gl.M(16.0f) : gl.M(8.0f), 0, ue6.a0 ? gl.M(8.0f) : gl.M(16.0f), 0);
                 frameLayout.addView(vh2Var, vxe.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                 vh2Var.setOnClickListener(new ce(zArr, (byte) 13));
@@ -358,9 +358,9 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7
                 alertDialog$Builder3.n(frameLayout);
                 charSequence = M03;
             } else {
-                hdVar3.U = ue6.M0(2131743847, null);
+                hdVar3.U = ue6.M0(2131743844, null);
                 hdVar3.S = ue6.M0(2131754058, null);
-                charSequence = ue6.M0(2131743852, null);
+                charSequence = ue6.M0(2131743849, null);
             }
             alertDialog$Builder3.j(charSequence, new af(this, i, zArr, b3));
             alertDialog$Builder3.g(ue6.M0(2131752562, null), null);
@@ -406,7 +406,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7
             textView4.setTextSize(2, 13.0f);
             textView4.setGravity(17);
             linearLayout2.addView(textView4, vxe.t(-1, -2, 1, 21, 4, 21, 21));
-            textView4.setText((tL_authorization.flags & 1) != 0 ? ue6.M0(2131747543, null) : ue6.x(tL_authorization.date_active, true));
+            textView4.setText((tL_authorization.flags & 1) != 0 ? ue6.M0(2131747540, null) : ue6.x(tL_authorization.date_active, true));
             StringBuilder sb = new StringBuilder();
             if (tL_authorization.device_model.length() != 0) {
                 sb.append(tL_authorization.device_model);
@@ -503,7 +503,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7
                 View view2 = qz1Var2.c;
                 cub.x((ImageView) view2, mutate2, i11, null, mode);
                 ((ImageView) view2).setImageDrawable(mutate2);
-                ((TextView) qz1Var2.e).setText(ue6.M0(2131748503, null));
+                ((TextView) qz1Var2.e).setText(ue6.M0(2131748500, null));
                 qz1Var2.setOnClickListener(new wda(deaVar, tL_authorization));
                 qz1Var2.setOnLongClickListener(new xda(deaVar, tL_authorization));
                 int i12 = etb.i6;
@@ -581,7 +581,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7
                 textView5.setGravity(17);
                 textView5.setTextSize(1, 14.0f);
                 textView5.setTypeface(gl.o());
-                textView5.setText(ue6.M0(2131743848, null));
+                textView5.setText(ue6.M0(2131743845, null));
                 cub.X(textView5, etb.Ji, null);
                 int M6 = gl.M(24.0f);
                 int i17 = etb.ka;
@@ -703,8 +703,8 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements kr7
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746220, null));
-        alertDialog$Builder.j(ue6.M0(2131747017, null), new pfa(this, b));
+        alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746217, null));
+        alertDialog$Builder.j(ue6.M0(2131747014, null), new pfa(this, b));
         alertDialog$Builder.g(ue6.M0(2131751729, null), null);
         int i2 = etb.L5;
         alertDialog$Builder.l(R.raw.permission_request_camera, 72, etb.w0(null, i2, false), null);

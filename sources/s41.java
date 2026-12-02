@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class s41 extends sec implements kr7 {
     public String E;
@@ -186,7 +186,7 @@ public final class s41 extends sec implements kr7 {
         this.a.setSectionsDrawBackground(true);
         this.a.g3.r = false;
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 12));
-        this.f = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.f = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         g0(false);
         this.a.addOnLayoutChangeListener(new uw0(this, b));
         byte b3 = 10;
@@ -485,7 +485,7 @@ public final class s41 extends sec implements kr7 {
         final byte b = 0;
         if (z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131743480, null);
+            String M0 = ue6.M0(2131743477, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             hdVar.U = ue6.M0(2131752690, null);
@@ -511,7 +511,7 @@ public final class s41 extends sec implements kr7 {
                 }
             });
             final byte b2 = 1;
-            alertDialog$Builder.g(ue6.M0(2131747297, null), new ed(this) { // from class: m41
+            alertDialog$Builder.g(ue6.M0(2131747294, null), new ed(this) { // from class: m41
                 public final /* synthetic */ s41 b;
 
                 {

@@ -14,7 +14,7 @@ import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class hg4 extends e {
     public boolean E;
@@ -73,10 +73,10 @@ public final class hg4 extends e {
         final byte b2 = 0;
         if (z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131743480, null);
+            String M0 = ue6.M0(2131743477, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131743479, null);
+            hdVar.U = ue6.M0(2131743476, null);
             alertDialog$Builder.j(ue6.M0(2131754201, null), new ed(this) { // from class: uf4
                 public final /* synthetic */ hg4 b;
 
@@ -98,7 +98,7 @@ public final class hg4 extends e {
                     }
                 }
             });
-            alertDialog$Builder.g(ue6.M0(2131747297, null), new ed(this) { // from class: uf4
+            alertDialog$Builder.g(ue6.M0(2131747294, null), new ed(this) { // from class: uf4
                 public final /* synthetic */ hg4 b;
 
                 {
@@ -158,7 +158,7 @@ public final class hg4 extends e {
         if (!z) {
             arrayList.addAll(arrayList2.subList(0, Math.min(d0(), arrayList2.size())));
         }
-        lp4Var.a(ue6.M0(arrayList.size() >= Math.min(d0(), arrayList2.size()) ? 2131751414 : 2131745388, null), new kd7((Object) this, (Object) lp4Var, z, (byte) 19));
+        lp4Var.a(ue6.M0(arrayList.size() >= Math.min(d0(), arrayList2.size()) ? 2131751414 : 2131745385, null), new kd7((Object) this, (Object) lp4Var, z, (byte) 19));
         this.G = true;
         b0();
         a0();
@@ -192,7 +192,7 @@ public final class hg4 extends e {
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         i0(false);
         this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 15));
-        this.n = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.n = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         a0();
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
@@ -457,7 +457,7 @@ public final class hg4 extends e {
             ArrayList arrayList2 = this.f;
             if (arrayList2.size() > 1) {
                 boolean z2 = arrayList.size() >= Math.min(d0(), arrayList2.size());
-                this.P.a(ue6.M0(!z2 ? 2131745388 : 2131751414, null), new cgc((byte) 19, this, z2));
+                this.P.a(ue6.M0(!z2 ? 2131745385 : 2131751414, null), new cgc((byte) 19, this, z2));
             } else {
                 this.P.a("", null);
             }

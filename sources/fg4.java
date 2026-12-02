@@ -11,7 +11,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class fg4 extends zf4 {
     public final /* synthetic */ gg4 F;
@@ -80,7 +80,7 @@ public final class fg4 extends zf4 {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append((CharSequence) "..").setSpan(new zn2(0, activity.getDrawable(R.drawable.msg_copy_filled)), 0, 1, 0);
         spannableStringBuilder.setSpan(new rg3(gl.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131748672, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131748669, null));
         spannableStringBuilder.append((CharSequence) ".").setSpan(new rg3(gl.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
         wbVar.setText(spannableStringBuilder);
         wbVar.setOnClickListener(new wf4(this, (byte) 2));
@@ -97,7 +97,7 @@ public final class fg4 extends zf4 {
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
         spannableStringBuilder2.append((CharSequence) "..").setSpan(new zn2(0, activity.getDrawable(R.drawable.msg_share_filled)), 0, 1, 0);
         spannableStringBuilder2.setSpan(new rg3(gl.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) ue6.M0(2131748671, null));
+        spannableStringBuilder2.append((CharSequence) ue6.M0(2131748668, null));
         spannableStringBuilder2.append((CharSequence) ".").setSpan(new rg3(gl.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
         wbVar2.setText(spannableStringBuilder2);
         wbVar2.setOnClickListener(new wf4(this, (byte) 3));

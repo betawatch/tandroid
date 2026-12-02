@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zc7 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
@@ -96,7 +96,7 @@ public final /* synthetic */ class zc7 implements RequestDelegate {
                         if (!(tLObject2 instanceof TLRPC.TL_payments_paymentResult)) {
                             if (tL_error2 == null || !"BALANCE_TOO_LOW".equals(tL_error2.text)) {
                                 ohcVar2.a(0L, Boolean.FALSE);
-                                b0.Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
+                                b0.Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
                                 return;
                             } else if (!fg7.s1(j2bVar2.a).i5()) {
                                 ohcVar2.a(0L, Boolean.FALSE);
@@ -124,7 +124,7 @@ public final /* synthetic */ class zc7 implements RequestDelegate {
                         }
                         ohcVar2.a(Long.valueOf(j3), Boolean.TRUE);
                         if (j3 == 0) {
-                            b0.I(R.raw.stars_send, ue6.M0(2131744641, null), gl.T2(ue6.G((int) j2, "StarsSubscriptionCompletedText", str3))).j();
+                            b0.I(R.raw.stars_send, ue6.M0(2131744638, null), gl.T2(ue6.G((int) j2, "StarsSubscriptionCompletedText", str3))).j();
                         }
                         LaunchActivity launchActivity = LaunchActivity.H1;
                         if (launchActivity != null && (a56Var = launchActivity.w0) != null) {

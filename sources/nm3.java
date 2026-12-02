@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nm3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -160,7 +160,7 @@ public final /* synthetic */ class nm3 implements Runnable {
                         xm3Var2.d = false;
                         stb stbVar = xm3Var2.F0;
                         if (stbVar != null) {
-                            ((TextView) stbVar.b).setText(ue6.a0(null, null, 2131745468, xm3Var2.a0));
+                            ((TextView) stbVar.b).setText(ue6.a0(null, null, 2131745465, xm3Var2.a0));
                         }
                         xm3Var2.f();
                         xm3Var2.P = i;

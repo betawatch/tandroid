@@ -21,7 +21,7 @@ import org.telegram.tgnet.tl.TL_ephemeral;
 import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ok6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -351,12 +351,12 @@ public final /* synthetic */ class ok6 implements Runnable {
                 TextView textView2 = d97Var.e;
                 if (tL_error != null) {
                     if ("USER_PRIVACY_RESTRICTED".equals(tL_error.text)) {
-                        textView2.setText(ue6.M0(2131746910, null));
+                        textView2.setText(ue6.M0(2131746907, null));
                         textView.setVisibility(8);
                     } else if ("YOUR_PRIVACY_RESTRICTED".equals(tL_error.text)) {
                         d97Var.F = true;
-                        textView2.setText(ue6.M0(2131746914, null));
-                        textView.setText(ue6.M0(2131746912, null));
+                        textView2.setText(ue6.M0(2131746911, null));
+                        textView.setText(ue6.M0(2131746909, null));
                     } else {
                         textView2.setText(ue6.N0("UnknownError"));
                         textView.setVisibility(8);
@@ -371,7 +371,7 @@ public final /* synthetic */ class ok6 implements Runnable {
                         calendar.setTimeInMillis(j2);
                         int i14 = calendar.get(6);
                         int i15 = calendar.get(1);
-                        str = (i14 == i12 && i13 == i15) ? ue6.a0(null, null, 2131746911, ue6.D0().o0().format(new Date(j2))) : (i14 + 1 == i12 && i13 == i15) ? ue6.a0(null, null, 2131746909, ue6.D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? ue6.a0(null, null, 2131746913, ue6.D0().p0().format(new Date(j2)), ue6.D0().o0().format(new Date(j2))) : ue6.a0(null, null, 2131746913, ue6.D0().B0().format(new Date(j2)), ue6.D0().o0().format(new Date(j2)));
+                        str = (i14 == i12 && i13 == i15) ? ue6.a0(null, null, 2131746908, ue6.D0().o0().format(new Date(j2))) : (i14 + 1 == i12 && i13 == i15) ? ue6.a0(null, null, 2131746906, ue6.D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? ue6.a0(null, null, 2131746910, ue6.D0().p0().format(new Date(j2)), ue6.D0().o0().format(new Date(j2))) : ue6.a0(null, null, 2131746910, ue6.D0().B0().format(new Date(j2)), ue6.D0().o0().format(new Date(j2)));
                     } catch (Exception e2) {
                         zd4.g(e2, true);
                         str = "LOC_ERR";

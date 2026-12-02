@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oj6 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -67,23 +67,23 @@ public final /* synthetic */ class oj6 implements RequestDelegate {
                                         } else if (b5 == 3) {
                                             gl.y3(true);
                                             or7.e().a(ak6Var2, or7.k4);
-                                            gl.d3(new on3((byte) 29));
+                                            gl.d3(new nn3((byte) 29));
                                         }
                                         ak6Var2.f0 = true;
                                         if (b5 != 3) {
                                             if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
-                                                xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
+                                                xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
                                             } else if (tL_error2.text.contains("PHONE_CODE_EMPTY") || tL_error2.text.contains("PHONE_CODE_INVALID")) {
                                                 ak6Var2.w();
                                                 break;
                                             } else if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
                                                 ak6Var2.c(true);
                                                 xk6Var.J1(0, true, null, true);
-                                                xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, "CodeExpired"));
+                                                xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, "CodeExpired"));
                                             } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                                xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131750639, "FloodWait"));
+                                                xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131750639, "FloodWait"));
                                             } else {
-                                                xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error2.text);
+                                                xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error2.text);
                                             }
                                             int i5 = 0;
                                             while (true) {
@@ -151,12 +151,12 @@ public final /* synthetic */ class oj6 implements RequestDelegate {
                                 xk6 xk6Var2 = ak6Var2.v0;
                                 xk6Var2.K1(false, true);
                                 if (tL_error2 != null) {
-                                    xk6Var2.z1(ue6.M0(2131745788, null), tL_error2.text);
+                                    xk6Var2.z1(ue6.M0(2131745785, null), tL_error2.text);
                                     break;
                                 } else {
                                     TL_account.Password password = (TL_account.Password) tLObject2;
                                     if (!TwoStepVerificationActivity.b0(password, true)) {
-                                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743465, "UpdateAppAlert"), true);
+                                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743462, "UpdateAppAlert"), true);
                                         break;
                                     } else {
                                         final Bundle bundle2 = new Bundle();
@@ -229,23 +229,23 @@ public final /* synthetic */ class oj6 implements RequestDelegate {
                                         } else if (b5 == 3) {
                                             gl.y3(true);
                                             or7.e().a(ak6Var22, or7.k4);
-                                            gl.d3(new on3((byte) 29));
+                                            gl.d3(new nn3((byte) 29));
                                         }
                                         ak6Var22.f0 = true;
                                         if (b5 != 3) {
                                             if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
-                                                xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
+                                                xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
                                             } else if (tL_error2.text.contains("PHONE_CODE_EMPTY") || tL_error2.text.contains("PHONE_CODE_INVALID")) {
                                                 ak6Var22.w();
                                                 break;
                                             } else if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
                                                 ak6Var22.c(true);
                                                 xk6Var.J1(0, true, null, true);
-                                                xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, "CodeExpired"));
+                                                xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, "CodeExpired"));
                                             } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                                xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131750639, "FloodWait"));
+                                                xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131750639, "FloodWait"));
                                             } else {
-                                                xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error2.text);
+                                                xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error2.text);
                                             }
                                             int i5 = 0;
                                             while (true) {
@@ -313,12 +313,12 @@ public final /* synthetic */ class oj6 implements RequestDelegate {
                                 xk6 xk6Var2 = ak6Var22.v0;
                                 xk6Var2.K1(false, true);
                                 if (tL_error2 != null) {
-                                    xk6Var2.z1(ue6.M0(2131745788, null), tL_error2.text);
+                                    xk6Var2.z1(ue6.M0(2131745785, null), tL_error2.text);
                                     break;
                                 } else {
                                     TL_account.Password password = (TL_account.Password) tLObject2;
                                     if (!TwoStepVerificationActivity.b0(password, true)) {
-                                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743465, "UpdateAppAlert"), true);
+                                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743462, "UpdateAppAlert"), true);
                                         break;
                                     } else {
                                         final Bundle bundle2 = new Bundle();

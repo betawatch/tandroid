@@ -41,7 +41,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class ha2 extends e implements xq5, kr7 {
     public TLRPC.TL_chatBannedRights A0;
@@ -235,12 +235,12 @@ public class ha2 extends e implements xq5, kr7 {
             if ((tv3Var2 != null && !this.D0.first_name.equals(tv3Var2.getText().toString())) || ((editTextBoldCursor2 = this.F) != null && !str3.equals(editTextBoldCursor2.getText().toString()))) {
                 if (z) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = ue6.M0(2131743371, null);
+                    String M0 = ue6.M0(2131743368, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
                     hdVar.U = ue6.M0(2131752956, null);
                     alertDialog$Builder.j(ue6.M0(2131754201, null), new ba2(this, b2));
-                    alertDialog$Builder.g(ue6.M0(2131747297, null), new ba2(this, b));
+                    alertDialog$Builder.g(ue6.M0(2131747294, null), new ba2(this, b));
                     showDialog(hdVar);
                     return false;
                 }
@@ -255,7 +255,7 @@ public class ha2 extends e implements xq5, kr7 {
         if ((chatFull != null && ae2.T(this.x0) && this.y0.hidden_prehistory != this.K0) || (((tv3Var = this.w) != null && !this.x0.title.equals(tv3Var.getText().toString())) || (((editTextBoldCursor = this.F) != null && !str3.equals(editTextBoldCursor.getText().toString())) || this.F0 != this.x0.forum))) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = ue6.M0(2131743371, "UserRestrictionsApplyChanges");
+                String M02 = ue6.M0(2131743368, "UserRestrictionsApplyChanges");
                 hd hdVar2 = alertDialog$Builder2.a;
                 hdVar2.S = M02;
                 if (this.J0) {
@@ -264,7 +264,7 @@ public class ha2 extends e implements xq5, kr7 {
                     hdVar2.U = ue6.M0(2131749147, "GroupSettingsChangedAlert");
                 }
                 alertDialog$Builder2.j(ue6.M0(2131754201, "ApplyTheme"), new ba2(this, (byte) 2));
-                alertDialog$Builder2.g(ue6.M0(2131747297, "PassportDiscard"), new ba2(this, (byte) 3));
+                alertDialog$Builder2.g(ue6.M0(2131747294, "PassportDiscard"), new ba2(this, (byte) 3));
                 showDialog(hdVar2);
             }
             return false;
@@ -1681,7 +1681,7 @@ public class ha2 extends e implements xq5, kr7 {
                 xpb xpbVar10 = new xpb(context);
                 this.L = xpbVar10;
                 cub.Q(xpbVar10, etb.L0(true), cub.M(i9), cub.M(etb.i6));
-                this.L.s(ue6.L0(2131746813), "", R.drawable.msg_markunread, true);
+                this.L.s(ue6.L0(2131746810), "", R.drawable.msg_markunread, true);
                 i7 = -1;
                 this.G.addView(this.L, vxe.o(-1, -2));
                 final byte b8 = 18;
@@ -2531,7 +2531,7 @@ public class ha2 extends e implements xq5, kr7 {
         }
         ha2Var.simpleActionBar.F();
         if (ha2Var.D0 != null || ae2.d(ha2Var.x0) || ha2Var.O != null) {
-            ha2Var.a = ha2Var.simpleActionBar.E(ue6.L0(2131745664));
+            ha2Var.a = ha2Var.simpleActionBar.E(ue6.L0(2131745661));
         }
         if (ha2Var.I == null && ha2Var.O == null && ha2Var.J == null && ha2Var.K == null && ha2Var.R == null) {
             i4 = -2;
@@ -4734,7 +4734,7 @@ public class ha2 extends e implements xq5, kr7 {
                     if (ae2.R(ha2Var.x0)) {
                         xpb xpbVar24 = new xpb(context2);
                         ha2Var.b0 = xpbVar24;
-                        xpbVar24.o(R.drawable.msg_stats, ue6.L0(2131744538), true);
+                        xpbVar24.o(R.drawable.msg_stats, ue6.L0(2131744535), true);
                         cub.Q(ha2Var.b0, etb.L0(false), null, cub.M(i12));
                         final byte b23 = 6;
                         ha2Var.b0.setOnClickListener(new View.OnClickListener(ha2Var) { // from class: v92
@@ -8451,7 +8451,7 @@ public class ha2 extends e implements xq5, kr7 {
                             public final void onClick(View view) {
                                 String M0 = ue6.M0(2131751872, null);
                                 ha2 ha2Var4 = ha2.this;
-                                ij.s0(ha2Var4, M0, ue6.M0(z8 ? 2131751874 : ha2Var4.J0 ? 2131751873 : 2131751871, null), ue6.M0(2131746038, null), true, new g30(ha2Var4, j5, j6, (byte) 2));
+                                ij.s0(ha2Var4, M0, ue6.M0(z8 ? 2131751874 : ha2Var4.J0 ? 2131751873 : 2131751871, null), ue6.M0(2131746035, null), true, new g30(ha2Var4, j5, j6, (byte) 2));
                             }
                         });
                         u1Var.addView(ha2Var2.j0, vxe.o(-1, -2));
@@ -9080,9 +9080,9 @@ public class ha2 extends e implements xq5, kr7 {
         }
         TLRPC.ChatFull chatFull = this.y0;
         if (chatFull != null && !chatFull.has_welcome_messages && str == null) {
-            str = ue6.M0(2131742440, null);
+            str = ue6.M0(2131742437, null);
         }
-        this.f0.u(ue6.M0(2131742446, null), str, false, R.drawable.menu_welcome_messages, true);
+        this.f0.u(ue6.M0(2131742443, null), str, false, R.drawable.menu_welcome_messages, true);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:33:0x0056, code lost:
@@ -10209,12 +10209,12 @@ public class ha2 extends e implements xq5, kr7 {
                         boolean isEmpty2 = TextUtils.isEmpty(K2);
                         xpb xpbVar13 = this.K;
                         if (isEmpty2) {
-                            String M04 = ue6.M0(2131748629, "LinkedChannel");
+                            String M04 = ue6.M0(2131748626, "LinkedChannel");
                             String str4 = M03.title;
                             xpb xpbVar14 = this.R;
                             xpbVar13.u(M04, str4, false, R.drawable.msg_channel, xpbVar14 != null && xpbVar14.getVisibility() == 0);
                         } else {
-                            String M05 = ue6.M0(2131748629, "LinkedChannel");
+                            String M05 = ue6.M0(2131748626, "LinkedChannel");
                             String i8 = m00.i("@", K2);
                             xpb xpbVar15 = this.R;
                             xpbVar13.u(M05, i8, false, R.drawable.msg_channel, xpbVar15 != null && xpbVar15.getVisibility() == 0);
@@ -10247,25 +10247,25 @@ public class ha2 extends e implements xq5, kr7 {
                 if (this.J0) {
                     if (t0) {
                         str3 = "TypePublic";
-                        i7 = 2131743565;
+                        i7 = 2131743562;
                     } else if (z5) {
                         str3 = "TypePrivateRestrictedForwards";
-                        i7 = 2131743566;
+                        i7 = 2131743563;
                     } else {
                         str3 = "TypePrivate";
-                        i7 = 2131743569;
+                        i7 = 2131743566;
                     }
                     M0 = ue6.M0(i7, str3);
                 } else {
                     if (t0) {
                         str2 = "TypePublicGroup";
-                        i6 = 2131743564;
+                        i6 = 2131743561;
                     } else if (z5) {
                         str2 = "TypePrivateGroupRestrictedForwards";
-                        i6 = 2131743567;
+                        i6 = 2131743564;
                     } else {
                         str2 = "TypePrivateGroup";
-                        i6 = 2131743568;
+                        i6 = 2131743565;
                     }
                     M0 = ue6.M0(i6, str2);
                 }
@@ -10282,9 +10282,9 @@ public class ha2 extends e implements xq5, kr7 {
                     xpbVar18.u(M07, str5, false, R.drawable.msg_groups, (xpbVar20 != null && xpbVar20.getVisibility() == 0) || ((xpbVar = this.K) != null && xpbVar.getVisibility() == 0) || ((xpbVar2 = this.R) != null && xpbVar2.getVisibility() == 0));
                 }
             } else {
-                String M08 = !t0 ? ue6.M0(2131743574, "TypeLocationGroupEdit") : String.format(m00.k(new StringBuilder("https://"), getMessagesController().N2, "/%s"), ae2.K(this.x0, false));
+                String M08 = !t0 ? ue6.M0(2131743571, "TypeLocationGroupEdit") : String.format(m00.k(new StringBuilder("https://"), getMessagesController().N2, "/%s"), ae2.K(this.x0, false));
                 xpb xpbVar21 = this.J;
-                String M09 = ue6.M0(2131743575, "TypeLocationGroup");
+                String M09 = ue6.M0(2131743572, "TypeLocationGroup");
                 xpb xpbVar22 = this.O;
                 xpbVar21.u(M09, M08, false, R.drawable.msg_channel, (xpbVar22 != null && xpbVar22.getVisibility() == 0) || ((xpbVar5 = this.K) != null && xpbVar5.getVisibility() == 0) || ((xpbVar6 = this.R) != null && xpbVar6.getVisibility() == 0));
             }
@@ -10441,7 +10441,7 @@ public class ha2 extends e implements xq5, kr7 {
                     }
                     xpb xpbVar29 = this.V;
                     if (xpbVar29 != null) {
-                        CharSequence M014 = ue6.M0(2131748381, "MemberRequests");
+                        CharSequence M014 = ue6.M0(2131748378, "MemberRequests");
                         Object[] objArr5 = new Object[1];
                         objArr5[i] = Integer.valueOf(this.y0.requests_pending);
                         CharSequence format2 = String.format("%d", objArr5);
@@ -10609,10 +10609,10 @@ public class ha2 extends e implements xq5, kr7 {
         boolean V = ae2.V(this.x0);
         TLRPC.ChatReactions chatReactions = this.L0;
         if (chatReactions == null || (chatReactions instanceof TLRPC.TL_chatReactionsNone)) {
-            String M0 = ue6.M0(2131746096, null);
+            String M0 = ue6.M0(2131746093, null);
             if (N0 == null || !N0.paid_reactions_available) {
                 str = M0;
-                this.P.u(ue6.M0(2131746104, null), str, z, R.drawable.msg_reactions2, true);
+                this.P.u(ue6.M0(2131746101, null), str, z, R.drawable.msg_reactions2, true);
             }
             str2 = "1";
         } else if (chatReactions instanceof TLRPC.TL_chatReactionsSome) {
@@ -10636,16 +10636,16 @@ public class ha2 extends e implements xq5, kr7 {
                 if (N0 != null && N0.paid_reactions_available) {
                     i2++;
                 }
-                str2 = i2 == 0 ? ue6.M0(2131746096, null) : String.valueOf(i2);
+                str2 = i2 == 0 ? ue6.M0(2131746093, null) : String.valueOf(i2);
             } else {
                 int min = Math.min(getMediaDataController().n.size(), i2);
-                str2 = min == 0 ? ue6.M0(2131746096, null) : ue6.a0(null, null, 2131746101, Integer.valueOf(min), Integer.valueOf(getMediaDataController().n.size()));
+                str2 = min == 0 ? ue6.M0(2131746093, null) : ue6.a0(null, null, 2131746098, Integer.valueOf(min), Integer.valueOf(getMediaDataController().n.size()));
             }
         } else {
-            str2 = ue6.M0(2131746103, null);
+            str2 = ue6.M0(2131746100, null);
         }
         str = str2;
-        this.P.u(ue6.M0(2131746104, null), str, z, R.drawable.msg_reactions2, true);
+        this.P.u(ue6.M0(2131746101, null), str, z, R.drawable.msg_reactions2, true);
     }
 
     public final void y0(Long l) {
@@ -10655,7 +10655,7 @@ public class ha2 extends e implements xq5, kr7 {
         }
         long j = 0;
         if (!(l != null ? l.longValue() >= 0 : chat.broadcast_messages_allowed)) {
-            this.L.u(ue6.M0(2131746813, null), ue6.M0(2131746803, null), false, R.drawable.msg_markunread, true);
+            this.L.u(ue6.M0(2131746810, null), ue6.M0(2131746800, null), false, R.drawable.msg_markunread, true);
             return;
         }
         TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(this.x0.linked_monoforum_id));
@@ -10664,7 +10664,7 @@ public class ha2 extends e implements xq5, kr7 {
         } else if (M0 != null) {
             j = M0.send_paid_messages_stars;
         }
-        this.L.u(ue6.M0(2131746813, null), m4b.b1(false, ue6.a0(null, null, 2131746787, Long.valueOf(j)), 0.66f, null), false, R.drawable.msg_markunread, true);
+        this.L.u(ue6.M0(2131746810, null), m4b.b1(false, ue6.a0(null, null, 2131746784, Long.valueOf(j)), 0.66f, null), false, R.drawable.msg_markunread, true);
     }
 
     @Override // xq5

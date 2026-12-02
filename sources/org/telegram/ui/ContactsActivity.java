@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94, kr7, km6, c7d {
     public boolean E;
@@ -185,9 +185,9 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
             boolean z = this.J;
             lqa lqaVar = this.simpleActionBar;
             if (z) {
-                lqaVar.setTitle(ue6.M0(2131745379, null));
+                lqaVar.setTitle(ue6.M0(2131745376, null));
             } else {
-                lqaVar.setTitle(ue6.M0(this.K ? 2131748009 : 2131748016, null));
+                lqaVar.setTitle(ue6.M0(this.K ? 2131748006 : 2131748013, null));
             }
         } else {
             this.simpleActionBar.setTitle(ue6.M0(2131751737, null));
@@ -201,7 +201,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
         rqa F = this.simpleActionBar.F();
         sqa a = F.a(0, R.drawable.outline_header_search);
         this.b0 = a;
-        a.setContentDescription(ue6.M0(2131745530, null));
+        a.setContentDescription(ue6.M0(2131745527, null));
         sqa sqaVar = this.b0;
         sqaVar.N();
         byte b2 = 7;
@@ -244,8 +244,8 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
                 a8bVar.addView(rm4Var, 0);
                 this.c.setAnimateLayoutChange(true);
                 this.c.e(true, false);
-                this.c.d.setText(ue6.M0(2131747888, null));
-                this.c.e.setText(ue6.M0(2131745525, null));
+                this.c.d.setText(ue6.M0(2131747885, null));
+                this.c.e.setText(ue6.M0(2131745522, null));
                 this.x.addView(this.c, vxe.d(-1, -1.0f, or7.D1, 12.0f, 12.0f, 12.0f, 0.0f));
                 fd3 fd3Var = new fd3();
                 fd3Var.C = false;
@@ -324,8 +324,8 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
         a8bVar2.addView(rm4Var2, 0);
         this.c.setAnimateLayoutChange(true);
         this.c.e(true, false);
-        this.c.d.setText(ue6.M0(2131747888, null));
-        this.c.e.setText(ue6.M0(2131745525, null));
+        this.c.d.setText(ue6.M0(2131747885, null));
+        this.c.e.setText(ue6.M0(2131745522, null));
         this.x.addView(this.c, vxe.d(-1, -1.0f, or7.D1, 12.0f, 12.0f, 12.0f, 0.0f));
         fd3 fd3Var2 = new fd3();
         fd3Var2.C = false;
@@ -471,7 +471,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
         if (this.n0 == z && this.o0) {
             return;
         }
-        this.b0.setSearchFieldHint(ue6.M0(z ? 2131745452 : 2131745530, null));
+        this.b0.setSearchFieldHint(ue6.M0(z ? 2131745449 : 2131745527, null));
         this.n0 = z;
         this.o0 = true;
     }
@@ -541,7 +541,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                     } else {
                         hdVar.U = ue6.M0(2131752539, null);
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                     }
                     showDialog(hdVar);
                     return;
@@ -569,7 +569,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
                 alertDialog$Builder2.n(editTextBoldCursor);
             }
             hdVar2.U = b0;
-            alertDialog$Builder2.j(ue6.M0(2131747548, null), new iv2(this, user, editTextBoldCursor, b));
+            alertDialog$Builder2.j(ue6.M0(2131747545, null), new iv2(this, user, editTextBoldCursor, b));
             alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
             showDialog(hdVar2);
             if (editTextBoldCursor != null) {
@@ -765,7 +765,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.U = M0;
                 hdVar.S = ue6.M0(R.string.AppName, null);
-                alertDialog$Builder.j(ue6.M0(2131747548, null), new r82((Object) this, (Object) str2, (byte) 11));
+                alertDialog$Builder.j(ue6.M0(2131747545, null), new r82((Object) this, (Object) str2, (byte) 11));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 showDialog(hdVar);
                 return;

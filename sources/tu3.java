@@ -8,7 +8,7 @@ import android.view.ActionMode;
 import android.view.Menu;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class tu3 extends tv3 {
     public final /* synthetic */ atb d0;
@@ -44,19 +44,19 @@ public final class tu3 extends tv3 {
             return;
         }
         menu.removeItem(android.R.id.shareText);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, ue6.M0(2131744909, null));
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, ue6.M0(2131744906, null));
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131753656, null));
         spannableStringBuilder.setSpan(new edc(gl.o()), 0, spannableStringBuilder.length(), 33);
         menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 7, spannableStringBuilder);
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131748833, null));
         spannableStringBuilder2.setSpan(new edc(gl.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
         menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ue6.M0(2131744080, null));
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ue6.M0(2131744077, null));
         wrb wrbVar = new wrb();
         wrbVar.a |= 8;
         spannableStringBuilder3.setSpan(new xrb(wrbVar, 0), 0, spannableStringBuilder3.length(), 33);
         menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 9, spannableStringBuilder3);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, ue6.M0(2131746054, null));
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, ue6.M0(2131746051, null));
     }
 
     @Override // android.view.View

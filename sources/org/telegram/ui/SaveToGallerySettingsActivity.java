@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
     public int a;
@@ -65,19 +65,19 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             boolean z = this.d;
             lqa lqaVar = this.simpleActionBar;
             if (z) {
-                lqaVar.setTitle(ue6.M0(2131747612, null));
+                lqaVar.setTitle(ue6.M0(2131747609, null));
             } else {
-                lqaVar.setTitle(ue6.M0(2131745645, null));
+                lqaVar.setTitle(ue6.M0(2131745642, null));
             }
         } else {
             int i = this.a;
             lqa lqaVar2 = this.simpleActionBar;
             if (i == 1) {
-                lqaVar2.setTitle(ue6.M0(2131745637, null));
+                lqaVar2.setTitle(ue6.M0(2131745634, null));
             } else if (i == 2) {
-                lqaVar2.setTitle(ue6.M0(2131745644, null));
+                lqaVar2.setTitle(ue6.M0(2131745641, null));
             } else {
-                lqaVar2.setTitle(ue6.M0(2131745646, null));
+                lqaVar2.setTitle(ue6.M0(2131745643, null));
             }
         }
         ub9 ub9Var = new ub9(context, null);
@@ -103,7 +103,7 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             frameLayout2.setBackground(wsb.f(etb.Fi, 8.0f));
             TextView textView = new TextView(getParentActivity());
             textView.setTextSize(1, 14.0f);
-            textView.setText(ue6.M0(this.d ? 2131754425 : 2131745661, null));
+            textView.setText(ue6.M0(this.d ? 2131754425 : 2131745658, null));
             textView.setGravity(17);
             textView.setTypeface(gl.o());
             cub.X(textView, etb.Ji, null);
@@ -148,20 +148,20 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             arrayList2.add(new ay9(9));
             arrayList2.add(new ay9(3));
         }
-        arrayList2.add(new ay9(5, ue6.M0(2131745647, null)));
+        arrayList2.add(new ay9(5, ue6.M0(2131745644, null)));
         this.e = arrayList2.size();
         arrayList2.add(new ay9(6));
         this.f = arrayList2.size();
         arrayList2.add(new ay9(6));
         if (this.c != null) {
-            M0 = ue6.M0(2131745642, null);
+            M0 = ue6.M0(2131745639, null);
         } else {
             int i = this.a;
-            M0 = i == 1 ? ue6.M0(2131745640, null) : i == 4 ? ue6.M0(2131745643, null) : i == 2 ? ue6.M0(2131745641, null) : null;
+            M0 = i == 1 ? ue6.M0(2131745637, null) : i == 4 ? ue6.M0(2131745640, null) : i == 2 ? ue6.M0(2131745638, null) : null;
         }
         arrayList2.add(new ay9(7, M0));
         if (c0().b) {
-            arrayList2.add(new ay9(5, ue6.M0(2131748414, null)));
+            arrayList2.add(new ay9(5, ue6.M0(2131748411, null)));
             this.maxVideoSizeRow = arrayList2.size();
             arrayList2.add(new ay9(8));
             this.h = arrayList2.size();

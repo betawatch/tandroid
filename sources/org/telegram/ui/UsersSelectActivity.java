@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements kr7, View.OnClickListener {
     public int E;
@@ -265,7 +265,7 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
                 TLRPC.Chat chat = (TLRPC.Chat) object;
                 j = -chat.id;
                 if (this.y == 1 && !ae2.y(13, chat)) {
-                    psb.y(null, 2131748045, p31.b0(this), null);
+                    psb.y(null, 2131748042, p31.b0(this), null);
                     return;
                 }
             }
@@ -427,7 +427,7 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
         byte b5 = 16;
         this.c.setGravity((ue6.a0 ? 5 : 3) | 16);
         this.b.addView(this.c);
-        this.c.setHintText(ue6.M0(2131745486, null));
+        this.c.setHintText(ue6.M0(2131745483, null));
         this.c.setCustomSelectionActionModeCallback(new a38((byte) 4));
         final byte b6 = 1;
         this.c.setOnKeyListener(new jf5(this, b6));
@@ -446,7 +446,7 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
         of5 of5Var = new of5(context, this.e, 1, atbVar, (byte) 2);
         this.f = of5Var;
         of5Var.e(pw2.r(this.currentAccount).y(), true);
-        this.f.d.setText(ue6.M0(2131747944, null));
+        this.f.d.setText(ue6.M0(2131747941, null));
         s8Var.addView(this.f);
         a86 a86Var = new a86(1, false);
         ub9 ub9Var = new ub9(context, null);
@@ -492,7 +492,7 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
                 }
             }
         });
-        this.r.setContentDescription(ue6.M0(2131747971, null));
+        this.r.setContentDescription(ue6.M0(2131747968, null));
         int i5 = z2 ? 5 : 3;
         for (int i6 = 1; i6 <= i5; i6++) {
             String str = "non_contacts";
@@ -574,7 +574,7 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
             int i = this.x;
             org.telegram.ui.ActionBar.a aVar = this.actionBar;
             if (i == 0) {
-                aVar.setSubtitle(ue6.a0("MembersCountZero", null, 2131748365, ue6.G(f, "Chats", new Object[0])));
+                aVar.setSubtitle(ue6.a0("MembersCountZero", null, 2131748362, ue6.G(f, "Chats", new Object[0])));
                 return;
             } else {
                 aVar.setSubtitle(String.format(ue6.J0(i, "MembersCountSelected"), Integer.valueOf(this.x), Integer.valueOf(f)));
@@ -587,14 +587,14 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
             int i2 = this.x;
             il ilVar = this.F;
             if (i2 == 0) {
-                ilVar.getTitle().c(ue6.M0(2131745386, null), true, true);
+                ilVar.getTitle().c(ue6.M0(2131745383, null), true, true);
                 int i3 = this.T;
                 il ilVar2 = this.F;
                 if (i3 > 0) {
-                    ilVar2.getSubtitleTextView().c(ue6.M0(2131745385, null), true, true);
+                    ilVar2.getSubtitleTextView().c(ue6.M0(2131745382, null), true, true);
                     return;
                 } else {
-                    ilVar2.getSubtitleTextView().c(ue6.M0(2131745383, null), true, true);
+                    ilVar2.getSubtitleTextView().c(ue6.M0(2131745380, null), true, true);
                     return;
                 }
             }
@@ -604,9 +604,9 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
             int i5 = this.T;
             il ilVar3 = this.F;
             if (i5 > 0) {
-                ilVar3.getSubtitleTextView().setText(ue6.M0(2131745384, null));
+                ilVar3.getSubtitleTextView().setText(ue6.M0(2131745381, null));
             } else {
-                ilVar3.getSubtitleTextView().setText(ue6.M0(2131745382, null));
+                ilVar3.getSubtitleTextView().setText(ue6.M0(2131745379, null));
             }
         }
     }

@@ -19,7 +19,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class mc1 extends dc1 {
     public static final int[] Q1 = {21600, 43200, 86400, 172800};
@@ -143,7 +143,7 @@ public abstract class mc1 extends dc1 {
         imageView2.setImageDrawable(cc1Var);
         imageView2.setBackground(etb.f0(1090519039, 1, gl.M(18.0f)));
         imageView2.setScaleType(scaleType);
-        imageView2.setContentDescription(ue6.M0(2131744234, null));
+        imageView2.setContentDescription(ue6.M0(2131744231, null));
         A(86400, false);
         addView(imageView2, vxe.d(44, 44.0f, 85, 0.0f, 0.0f, 51.0f, 6.0f));
         imageView2.setOnClickListener(new c0(lgbVar, frameLayout, d73Var, (byte) 13));
@@ -171,11 +171,11 @@ public abstract class mc1 extends dc1 {
     public final void B() {
         if (this.Z0) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.a, getContext());
-            String M0 = ue6.M0(2131744142, null);
+            String M0 = ue6.M0(2131744139, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131744143, null);
-            alertDialog$Builder.j(ue6.M0(2131746038, null), new ng0(this, (byte) 28));
+            hdVar.U = ue6.M0(2131744140, null);
+            alertDialog$Builder.j(ue6.M0(2131746035, null), new ng0(this, (byte) 28));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             TextView textView = (TextView) alertDialog$Builder.o().c(-1);
             if (textView != null) {
@@ -443,7 +443,7 @@ public abstract class mc1 extends dc1 {
             }
             if (f3 > 0.0f) {
                 if (this.x1 == null) {
-                    this.x1 = new upb(ue6.M0(2131745031, null), 15.0f, null);
+                    this.x1 = new upb(ue6.M0(2131745028, null), 15.0f, null);
                 }
                 if (this.y1 == null) {
                     Path path = new Path();

@@ -20,7 +20,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class zf5 extends View implements xsb {
     public static final TextPaint M = new TextPaint(1);
@@ -104,7 +104,7 @@ public final class zf5 extends View implements xsb {
                         this.d = true;
                         bc0Var2.h(etb.v0(etb.T7, atbVar), etb.v0(etb.a8, atbVar));
                         this.J = (byte) 2;
-                        str3 = ue6.M0(2131746525, null);
+                        str3 = ue6.M0(2131746522, null);
                         break;
                     }
                     bc0Var2.f(11);
@@ -149,7 +149,7 @@ public final class zf5 extends View implements xsb {
                         this.d = true;
                         bc0Var2.g(etb.v0(etb.Hk, atbVar));
                         this.J = (byte) 1;
-                        str3 = ue6.M0(2131746499, null);
+                        str3 = ue6.M0(2131746496, null);
                         break;
                     }
                     bc0Var2.f(11);
@@ -319,11 +319,11 @@ public final class zf5 extends View implements xsb {
             TLRPC.User user = (TLRPC.User) obj;
             this.b = user.id;
             if (rgc.B(user)) {
-                str3 = ue6.M0(2131745983, null);
+                str3 = ue6.M0(2131745980, null);
                 bc0Var2.p = 0.8f;
                 bc0Var2.f(12);
             } else if (rgc.D(user)) {
-                str3 = ue6.M0(2131745619, null);
+                str3 = ue6.M0(2131745616, null);
                 bc0Var2.p = 0.8f;
                 bc0Var2.f(1);
             } else {

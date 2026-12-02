@@ -39,7 +39,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class s20 extends yx0 implements kr7, qr3 {
     public static s20 O2;
@@ -264,12 +264,12 @@ public final class s20 extends yx0 implements kr7, qr3 {
         v7Var.setRoundRadiusDp(6.0f);
         v7Var.setDrawShadow(true);
         v7Var.setOnValueChange(new g10(this, b2));
-        a8VarArr[0] = r7Var.e(0, R.drawable.msg_speed_slow, ue6.M0(2131744913, null));
-        a8VarArr[1] = r7Var.e(1, R.drawable.msg_speed_normal, ue6.M0(2131744914, null));
-        a8VarArr[2] = r7Var.e(2, R.drawable.msg_speed_medium, ue6.M0(2131744915, null));
-        a8VarArr[3] = r7Var.e(3, R.drawable.msg_speed_fast, ue6.M0(2131744917, null));
-        a8VarArr[4] = r7Var.e(4, R.drawable.msg_speed_veryfast, ue6.M0(2131744911, null));
-        a8VarArr[5] = r7Var.e(5, R.drawable.msg_speed_superfast, ue6.M0(2131744912, null));
+        a8VarArr[0] = r7Var.e(0, R.drawable.msg_speed_slow, ue6.M0(2131744910, null));
+        a8VarArr[1] = r7Var.e(1, R.drawable.msg_speed_normal, ue6.M0(2131744911, null));
+        a8VarArr[2] = r7Var.e(2, R.drawable.msg_speed_medium, ue6.M0(2131744912, null));
+        a8VarArr[3] = r7Var.e(3, R.drawable.msg_speed_fast, ue6.M0(2131744914, null));
+        a8VarArr[4] = r7Var.e(4, R.drawable.msg_speed_veryfast, ue6.M0(2131744908, null));
+        a8VarArr[5] = r7Var.e(5, R.drawable.msg_speed_superfast, ue6.M0(2131744909, null));
         if (gl.p >= 3.0f) {
             r7Var.setPadding(0, 1, 0, 0);
         }
@@ -326,19 +326,19 @@ public final class s20 extends yx0 implements kr7, qr3 {
                                 J.k();
                             }
                             J.l(R.drawable.msg_forward, ue6.M0(2131750539, null), new n10(s20Var, J, b4), !s20Var.o2);
-                            J.l(R.drawable.msg_shareout, ue6.M0(2131745177, null), new n10(s20Var, J, c == true ? 1 : 0), !s20Var.o2);
-                            J.l(R.drawable.msg_message, ue6.M0(2131745060, null), new n10(s20Var, J, (byte) 2), z77Var2.e1() > 0);
+                            J.l(R.drawable.msg_shareout, ue6.M0(2131745174, null), new n10(s20Var, J, c == true ? 1 : 0), !s20Var.o2);
+                            J.l(R.drawable.msg_message, ue6.M0(2131745057, null), new n10(s20Var, J, (byte) 2), z77Var2.e1() > 0);
                             if (s20Var.G1) {
                                 a8 a8Var = new a8(0, J.d, J.e, false, false);
                                 J.c(a8Var);
                                 s20Var.E1 = a8Var;
-                                a8Var.j(ue6.M0(2131743234, null), R.drawable.menu_video_chromecast, null);
+                                a8Var.j(ue6.M0(2131743231, null), R.drawable.menu_video_chromecast, null);
                                 s20Var.E1.setOnClickListener(new t(s20Var, J, (byte) 20));
                                 gl.C2(z10Var);
                                 s20Var.E1.addView(z10Var, 0, vxe.c(-1.0f, -1));
                                 s20Var.updateColors();
                             }
-                            J.m(R.drawable.msg_delete, new n10(s20Var, J, (byte) 3), ue6.M0(2131746362, null), s20Var.D0(), true);
+                            J.m(R.drawable.msg_delete, new n10(s20Var, J, (byte) 3), ue6.M0(2131746359, null), s20Var.D0(), true);
                             J.a0(gl.M(64.0f));
                             J.c0();
                             break;
@@ -347,12 +347,12 @@ public final class s20 extends yx0 implements kr7, qr3 {
                 }
             }
         });
-        this.R1 = r7Var2.e(3, R.drawable.player_new_repeatone, ue6.M0(2131745990, null));
-        this.S1 = r7Var2.e(4, R.drawable.player_new_repeatall, ue6.M0(2131745993, null));
+        this.R1 = r7Var2.e(3, R.drawable.player_new_repeatone, ue6.M0(2131745987, null));
+        this.S1 = r7Var2.e(4, R.drawable.player_new_repeatall, ue6.M0(2131745990, null));
         r7Var2.a(-1).getLayoutParams().height = gl.M(4.0f);
-        this.T1 = r7Var2.e(2, R.drawable.player_new_shuffle, ue6.M0(2131745040, null));
+        this.T1 = r7Var2.e(2, R.drawable.player_new_shuffle, ue6.M0(2131745037, null));
         r7Var2.a(-1).getLayoutParams().height = gl.M(4.0f);
-        this.U1 = r7Var2.e(1, R.drawable.player_new_order, ue6.M0(2131745744, null));
+        this.U1 = r7Var2.e(1, R.drawable.player_new_order, ue6.M0(2131745741, null));
         r7Var2.setShowedFromBottom(true);
         r7Var2.setDelegate(new f10(this, b));
         int i6 = etb.Nj;
@@ -402,7 +402,7 @@ public final class s20 extends yx0 implements kr7, qr3 {
         y10Var.setBackground(f04);
         cub.j(y10Var, f04, null, M4, atbVar);
         v10Var2.addView(y10Var, vxe.e(48, 48, 51));
-        y10Var.setContentDescription(ue6.M0(2131747971, null));
+        y10Var.setContentDescription(ue6.M0(2131747968, null));
         r7 r7Var3 = new r7(activity, null, 0, v0, false, atbVar);
         this.C1 = r7Var3;
         viewArr[4] = r7Var3;
@@ -448,19 +448,19 @@ public final class s20 extends yx0 implements kr7, qr3 {
                                 J.k();
                             }
                             J.l(R.drawable.msg_forward, ue6.M0(2131750539, null), new n10(s20Var, J, b4), !s20Var.o2);
-                            J.l(R.drawable.msg_shareout, ue6.M0(2131745177, null), new n10(s20Var, J, c == true ? 1 : 0), !s20Var.o2);
-                            J.l(R.drawable.msg_message, ue6.M0(2131745060, null), new n10(s20Var, J, (byte) 2), z77Var2.e1() > 0);
+                            J.l(R.drawable.msg_shareout, ue6.M0(2131745174, null), new n10(s20Var, J, c == true ? 1 : 0), !s20Var.o2);
+                            J.l(R.drawable.msg_message, ue6.M0(2131745057, null), new n10(s20Var, J, (byte) 2), z77Var2.e1() > 0);
                             if (s20Var.G1) {
                                 a8 a8Var = new a8(0, J.d, J.e, false, false);
                                 J.c(a8Var);
                                 s20Var.E1 = a8Var;
-                                a8Var.j(ue6.M0(2131743234, null), R.drawable.menu_video_chromecast, null);
+                                a8Var.j(ue6.M0(2131743231, null), R.drawable.menu_video_chromecast, null);
                                 s20Var.E1.setOnClickListener(new t(s20Var, J, (byte) 20));
                                 gl.C2(z10Var);
                                 s20Var.E1.addView(z10Var, 0, vxe.c(-1.0f, -1));
                                 s20Var.updateColors();
                             }
-                            J.m(R.drawable.msg_delete, new n10(s20Var, J, (byte) 3), ue6.M0(2131746362, null), s20Var.D0(), true);
+                            J.m(R.drawable.msg_delete, new n10(s20Var, J, (byte) 3), ue6.M0(2131746359, null), s20Var.D0(), true);
                             J.a0(gl.M(64.0f));
                             J.c0();
                             break;
@@ -504,7 +504,7 @@ public final class s20 extends yx0 implements kr7, qr3 {
         int i8 = etb.X5;
         cub.X(textView2, i8, atbVar);
         textView2.setGravity(17);
-        textView2.setText(ue6.M0(2131747964, null));
+        textView2.setText(ue6.M0(2131747961, null));
         textView2.setTypeface(gl.o());
         textView2.setTextSize(1, 17.0f);
         textView2.setPadding(gl.M(40.0f), 0, gl.M(40.0f), 0);
@@ -635,9 +635,9 @@ public final class s20 extends yx0 implements kr7, qr3 {
         a.N();
         a.I = new b20(this, (byte) 0);
         this.a2 = a;
-        a.setContentDescription(ue6.M0(2131745554, null));
+        a.setContentDescription(ue6.M0(2131745551, null));
         EditTextBoldCursor searchField = a.getSearchField();
-        searchField.setHint(ue6.M0(2131745554, null));
+        searchField.setHint(ue6.M0(2131745551, null));
         int i9 = etb.Fj;
         cub.X(searchField, i9, atbVar);
         cub.D(searchField, etb.Jj, atbVar);
@@ -670,9 +670,9 @@ public final class s20 extends yx0 implements kr7, qr3 {
             long e2 = dgc.h(this.a).e();
             h20 h20Var3 = this.i1;
             if (j == e2) {
-                h20Var3.setTitle(ue6.M0(2131746360, null));
+                h20Var3.setTitle(ue6.M0(2131746357, null));
             } else {
-                h20Var3.setTitle(ue6.a0(null, null, 2131746361, bh3.s(this.l2.b)));
+                h20Var3.setTitle(ue6.a0(null, null, 2131746358, bh3.s(this.l2.b)));
             }
         } else if (z77Var != null && MediaController.z().D0 == null) {
             long B0 = z77.B0(z77Var.k);
@@ -689,7 +689,7 @@ public final class s20 extends yx0 implements kr7, qr3 {
                 if (P1 == 2666000) {
                     h20Var4.setTitle(ue6.M0(2131754237, null));
                 } else {
-                    h20Var4.setTitle(ue6.M0(2131745619, null));
+                    h20Var4.setTitle(ue6.M0(2131745616, null));
                 }
             } else {
                 boolean D = bh3.D(B0);
@@ -1046,8 +1046,8 @@ public final class s20 extends yx0 implements kr7, qr3 {
             if (!file.exists()) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.v2);
                 alertDialog$Builder.a.S = ue6.M0(R.string.AppName, null);
-                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
-                alertDialog$Builder.a.U = ue6.M0(2131746935, null);
+                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
+                alertDialog$Builder.a.U = ue6.M0(2131746932, null);
                 alertDialog$Builder.o();
                 return;
             }
@@ -1065,7 +1065,7 @@ public final class s20 extends yx0 implements kr7, qr3 {
             } else {
                 intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(file));
             }
-            this.v2.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745177, null)), 500);
+            this.v2.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745174, null)), 500);
         } catch (Exception e) {
             zd4.g(e, true);
         }
@@ -1130,7 +1130,7 @@ public final class s20 extends yx0 implements kr7, qr3 {
         byte b2 = 3;
         if (D0()) {
             J.l(R.drawable.msg_forward, ue6.M0(2131750539, null), new o10(this, J, z77Var, b2), !this.o2);
-            J.l(R.drawable.msg_shareout, ue6.M0(2131745177, null), new o10(this, J, z77Var, (byte) 4), !this.o2);
+            J.l(R.drawable.msg_shareout, ue6.M0(2131745174, null), new o10(this, J, z77Var, (byte) 4), !this.o2);
             J.b(R.drawable.msg_delete, ue6.M0(2131751555, null), new o10(this, z77Var, J, r1), true);
         } else {
             J.l(R.drawable.msg_stories_save, ue6.M0(2131753901, null), new m10(J, y0(J, z77Var), b), !this.o2);
@@ -1139,8 +1139,8 @@ public final class s20 extends yx0 implements kr7, qr3 {
             }
             J.k();
             J.l(R.drawable.msg_forward, ue6.M0(2131750539, null), new o10(this, J, z77Var, (byte) 6), !this.o2);
-            J.l(R.drawable.msg_share, ue6.M0(2131745177, null), new o10(this, J, z77Var, (byte) 7), !this.o2);
-            J.l(R.drawable.msg_view_file, ue6.M0(2131745060, null), new j10(this, z77Var, b), z77Var.e1() > 0);
+            J.l(R.drawable.msg_share, ue6.M0(2131745174, null), new o10(this, J, z77Var, (byte) 7), !this.o2);
+            J.l(R.drawable.msg_view_file, ue6.M0(2131745057, null), new j10(this, z77Var, b), z77Var.e1() > 0);
         }
         J.Y(ue6.a0 ? (byte) 3 : (byte) 5);
         J.c0();
@@ -1501,9 +1501,9 @@ public final class s20 extends yx0 implements kr7, qr3 {
         if (i != 0) {
             r7Var.setContentDescription(ue6.M0(2131754782, null));
         } else if (wja.J0) {
-            r7Var.setContentDescription(ue6.M0(2131745040, null));
+            r7Var.setContentDescription(ue6.M0(2131745037, null));
         } else {
-            r7Var.setContentDescription(ue6.M0(2131745744, null));
+            r7Var.setContentDescription(ue6.M0(2131745741, null));
         }
     }
 

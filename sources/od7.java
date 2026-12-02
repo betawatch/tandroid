@@ -42,7 +42,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class od7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -173,10 +173,10 @@ public final /* synthetic */ class od7 implements Runnable {
             if (tL_error != null) {
                 if ("TO_LANG_INVALID".equals(tL_error.text)) {
                     gacVar.K(j, false);
-                    or7.e().k(or7.S4, 1, ue6.M0(2131743591, null));
+                    or7.e().k(or7.S4, 1, ue6.M0(2131743588, null));
                 } else if ("QUOTA_EXCEEDED".equals(tL_error.text)) {
                     i = 0;
-                    or7.e().k(or7.S4, 1, ue6.M0(2131743592, null));
+                    or7.e().k(or7.S4, 1, ue6.M0(2131743589, null));
                     for (i2 = i; i2 < arrayList2.size(); i2++) {
                         ((qhc) arrayList2.get(i2)).a((Integer) arrayList.get(i2), null, aacVar.e);
                     }
@@ -831,7 +831,7 @@ public final /* synthetic */ class od7 implements Runnable {
                         xzaVar.j().g0(tL_error2, false);
                         return;
                     } else {
-                        xzaVar.j().t(ue6.M0(2131743524, null), null).k(false);
+                        xzaVar.j().t(ue6.M0(2131743521, null), null).k(false);
                         return;
                     }
                 }
@@ -948,7 +948,7 @@ public final /* synthetic */ class od7 implements Runnable {
                 gl.e3(new xz8(profileActivity2, b3), 200L);
                 p31 b0 = p31.b0(profileActivity2);
                 TLRPC.Document document3 = starGift2.sticker;
-                String M0 = ue6.M0(2131744756, null);
+                String M0 = ue6.M0(2131744753, null);
                 if (spannableStringBuilder3 == null) {
                     spannableStringBuilder3 = gl.T2(ue6.G((int) j19, "StarsGiftCompletedChannelText", str11));
                 }
@@ -1037,9 +1037,9 @@ public final /* synthetic */ class od7 implements Runnable {
                     if (tL_error4 != null) {
                         if ("TO_LANG_INVALID".equals(tL_error4.text)) {
                             gacVar.K(j24, false);
-                            or7.e().k(or7.S4, 1, ue6.M0(2131743591, null));
+                            or7.e().k(or7.S4, 1, ue6.M0(2131743588, null));
                         } else if ("QUOTA_EXCEEDED".equals(tL_error4.text)) {
-                            or7.e().k(or7.S4, 1, ue6.M0(2131743592, null));
+                            or7.e().k(or7.S4, 1, ue6.M0(2131743589, null));
                         }
                     }
                     for (int i15 = 0; i15 < arrayList3.size(); i15++) {

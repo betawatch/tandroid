@@ -29,7 +29,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class te2 extends e implements kr7 {
     public int A0;
@@ -557,12 +557,12 @@ public class te2 extends e implements kr7 {
                 byte b = 0;
                 if (z) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = ue6.M0(2131743371, null);
+                    String M0 = ue6.M0(2131743368, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = gl.T2(ue6.a0("UserRestrictionsApplyChangesText", null, 2131743370, fg7.s1(this.currentAccount).M0(Long.valueOf(this.s)).title));
+                    hdVar.U = gl.T2(ue6.a0("UserRestrictionsApplyChangesText", null, 2131743367, fg7.s1(this.currentAccount).M0(Long.valueOf(this.s)).title));
                     alertDialog$Builder.j(ue6.M0(2131754201, null), new ke2(this, b));
-                    alertDialog$Builder.g(ue6.M0(2131747297, null), new ke2(this, (byte) 4));
+                    alertDialog$Builder.g(ue6.M0(2131747294, null), new ke2(this, (byte) 4));
                     showDialog(hdVar);
                 }
                 return false;
@@ -583,11 +583,11 @@ public class te2 extends e implements kr7 {
         } else if (i2 == 2) {
             lqaVar.setTitle(ue6.M0(2131754456, null));
         } else {
-            lqaVar.setTitle(ue6.M0(2131743372, null));
+            lqaVar.setTitle(ue6.M0(2131743369, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 27));
         if (this.J || (!this.F && this.x.creator && rgc.D(this.w))) {
-            this.h = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+            this.h = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         }
         l81 l81Var = new l81(this, context, (byte) 1);
         this.fragmentView = l81Var;
@@ -756,7 +756,7 @@ public class te2 extends e implements kr7 {
                                         te2Var2.a.g(te2Var2.N0);
                                     }
                                 }, 0, 0, true);
-                                timePickerDialog.setButton(-1, ue6.M0(2131745268, null), timePickerDialog);
+                                timePickerDialog.setButton(-1, ue6.M0(2131745265, null), timePickerDialog);
                                 timePickerDialog.setButton(-2, ue6.M0(2131752562, null), new oe2());
                                 te2Var.showDialog(timePickerDialog);
                             } catch (Exception e) {
@@ -778,7 +778,7 @@ public class te2 extends e implements kr7 {
                     calendar2.set(13, calendar2.getMaximum(13));
                     calendar2.set(14, calendar2.getMaximum(14));
                     datePicker.setMaxDate(calendar2.getTimeInMillis());
-                    datePickerDialog.setButton(-1, ue6.M0(2131745268, null), datePickerDialog);
+                    datePickerDialog.setButton(-1, ue6.M0(2131745265, null), datePickerDialog);
                     datePickerDialog.setButton(-2, ue6.M0(2131752562, null), new oe2());
                     datePickerDialog.setOnShowListener(new hg(datePicker, b));
                     showDialog(datePickerDialog);
@@ -952,7 +952,7 @@ public class te2 extends e implements kr7 {
                     LinearLayout i9 = nm9.i(context, 1);
                     li5 li5Var = new li5(context, etb.n5, 23, 15, false, null);
                     li5Var.setHeight(47);
-                    li5Var.setText(ue6.M0(2131743359, null));
+                    li5Var.setText(ue6.M0(2131743356, null));
                     i9.addView(li5Var);
                     LinearLayout linearLayout = new LinearLayout(context);
                     linearLayout.setOrientation(1);
@@ -966,7 +966,7 @@ public class te2 extends e implements kr7 {
                         sx0Var.setPadding(gl.M(7.0f), 0, gl.M(7.0f), 0);
                         sx0VarArr[i11].setTag(Integer.valueOf(i11));
                         sx0VarArr[i11].setBackgroundDrawable(etb.L0(false));
-                        sx0VarArr[i11].a(i11 != 0 ? i11 != 1 ? i11 != 2 ? i11 != 3 ? ue6.M0(2131743360, null) : ue6.G(1, "Months", new Object[0]) : ue6.G(1, "Weeks", new Object[0]) : ue6.G(1, "Days", new Object[0]) : ue6.M0(2131743329, null), 0, null, false);
+                        sx0VarArr[i11].a(i11 != 0 ? i11 != 1 ? i11 != 2 ? i11 != 3 ? ue6.M0(2131743357, null) : ue6.G(1, "Months", new Object[0]) : ue6.G(1, "Weeks", new Object[0]) : ue6.G(1, "Days", new Object[0]) : ue6.M0(2131743326, null), 0, null, false);
                         linearLayout.addView(sx0VarArr[i11], vxe.o(-1, i10));
                         sx0VarArr[i11].setOnClickListener(new fc1((Object) this, (Object) sedVar, (byte) 19));
                         i11++;
@@ -1022,11 +1022,11 @@ public class te2 extends e implements kr7 {
                 if (vh2Var.r.b != null) {
                     if (i2 != 2) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                        String M0 = ue6.M0(2131743364, null);
+                        String M0 = ue6.M0(2131743361, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131743363, null);
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        hdVar.U = ue6.M0(2131743360, null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         hdVar.show();
                         return;
                     }
@@ -1094,11 +1094,11 @@ public class te2 extends e implements kr7 {
                 if (r1.G != null) {
                     if (i2 != 2) {
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                        String M02 = ue6.M0(2131743364, null);
+                        String M02 = ue6.M0(2131743361, null);
                         hd hdVar2 = alertDialog$Builder2.a;
                         hdVar2.S = M02;
-                        hdVar2.U = ue6.M0(2131743363, null);
-                        alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
+                        hdVar2.U = ue6.M0(2131743360, null);
+                        alertDialog$Builder2.j(ue6.M0(2131747545, null), null);
                         hdVar2.show();
                         return;
                     }
@@ -1110,11 +1110,11 @@ public class te2 extends e implements kr7 {
                             return;
                         }
                         AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(getParentActivity());
-                        String M03 = ue6.M0(2131743364, null);
+                        String M03 = ue6.M0(2131743361, null);
                         hd hdVar3 = alertDialog$Builder3.a;
                         hdVar3.S = M03;
-                        hdVar3.U = ue6.M0(2131743362, null);
-                        alertDialog$Builder3.j(ue6.M0(2131747548, null), null);
+                        hdVar3.U = ue6.M0(2131743359, null);
+                        alertDialog$Builder3.j(ue6.M0(2131747545, null), null);
                         hdVar3.show();
                         return;
                     }
@@ -1493,7 +1493,7 @@ public class te2 extends e implements kr7 {
                 textView4.setTextSize(1, 16.0f);
                 nm9.p(textView4, (ue6.a0 ? i : 3) | 48, null, 2131751255);
                 linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                alertDialog$Builder2.g(ue6.M0(2131747548, null), null);
+                alertDialog$Builder2.g(ue6.M0(2131747545, null), null);
             }
             showDialog(hdVar2);
         }

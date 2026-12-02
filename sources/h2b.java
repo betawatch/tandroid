@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class h2b {
     public final c2b a;
@@ -45,7 +45,7 @@ public final class h2b {
         b31Var.a.f(R.raw.stars_topup, 32, 32, null);
         b31Var.b.setText(d());
         f31 f31Var = new f31(ov1Var.Da, q, true, false);
-        f31Var.e(ue6.M0(2131744670, null));
+        f31Var.e(ue6.M0(2131744667, null));
         f31Var.b = new f2b(this, (byte) 1);
         i2b i2bVar = new i2b(q, ov1Var.Da);
         this.f = i2bVar;
@@ -194,6 +194,6 @@ public final class h2b {
     }
 
     public final String d() {
-        return c() == 2666000 ? ue6.M0(2131744676, null) : (c() == 0 || c() == dgc.h(this.q.a).e()) ? ue6.M0(2131744672, null) : ue6.a0(null, null, 2131744671, bh3.s(c()));
+        return c() == 2666000 ? ue6.M0(2131744673, null) : (c() == 0 || c() == dgc.h(this.q.a).e()) ? ue6.M0(2131744669, null) : ue6.a0(null, null, 2131744668, bh3.s(c()));
     }
 }

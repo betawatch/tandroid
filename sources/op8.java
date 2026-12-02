@@ -14,7 +14,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class op8 extends yx0 implements kr7 {
     public static final /* synthetic */ int E1 = 0;
@@ -178,9 +178,9 @@ public final class op8 extends yx0 implements kr7 {
         cub.h(etb.h5, atbVar, frameLayout2);
         linearLayout.addView(frameLayout2, vxe.r(-1, 68, 80));
         if (i2 == 40) {
-            fp8Var.c(xza.f2(ue6.M0(2131743533, null)), true, false);
+            fp8Var.c(xza.f2(ue6.M0(2131743530, null)), true, false);
         } else if (dgc.h(i).p()) {
-            fp8Var.c(ue6.M0(2131747548, null), false, false);
+            fp8Var.c(ue6.M0(2131747545, null), false, false);
         }
         ScrollView scrollView = new ScrollView(getContext());
         scrollView.addView(linearLayout);
@@ -230,7 +230,7 @@ public final class op8 extends yx0 implements kr7 {
             boolean p = dgc.h(this.a).p();
             fp8 fp8Var = this.i1;
             if (p) {
-                fp8Var.c(ue6.M0(2131747548, null), false, true);
+                fp8Var.c(ue6.M0(2131747545, null), false, true);
             } else {
                 fp8Var.r = false;
                 fp8Var.d(true);
@@ -293,12 +293,12 @@ public final class op8 extends yx0 implements kr7 {
         int i2 = this.w1;
         ArrayList arrayList = this.j1;
         if (((kq8) arrayList.get(i2)).a == 14) {
-            this.D1.setTitle(ue6.M0(2131743450, null));
+            this.D1.setTitle(ue6.M0(2131743447, null));
             this.D1.requestLayout();
             return;
         }
         if (((kq8) arrayList.get(this.w1)).a == 28) {
-            this.D1.setTitle(ue6.M0(2131743895, null));
+            this.D1.setTitle(ue6.M0(2131743892, null));
             this.D1.requestLayout();
             return;
         }
@@ -389,12 +389,12 @@ public final class op8 extends yx0 implements kr7 {
         }
         byte b = this.t1;
         if (b == 4) {
-            fp8Var.f.setText(ue6.M0(2131743504, null));
+            fp8Var.f.setText(ue6.M0(2131743501, null));
             fp8Var.setIcon(R.raw.unlock_icon);
         } else if (b != 10) {
             fp8Var.f.setText(ue6.M0(2131754938, null));
         } else {
-            fp8Var.f.setText(ue6.M0(2131743505, null));
+            fp8Var.f.setText(ue6.M0(2131743502, null));
             fp8Var.setIcon(R.raw.unlock_icon);
         }
     }

@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class wg5 extends zy0 {
     public final /* synthetic */ byte O1 = 2;
@@ -50,7 +50,7 @@ public final class wg5 extends zy0 {
         frameLayout.addView(w69Var, vxe.d(80, 80.0f, 1, 0.0f, 20.0f, 0.0f, 0.0f));
         linearLayout.addView(frameLayout, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 100));
         TextView textView = new TextView(activity);
-        textView.setText(ue6.M0(2131745543, null));
+        textView.setText(ue6.M0(2131745540, null));
         textView.setTypeface(gl.o());
         int i2 = etb.G6;
         cub.X(textView, i2, atbVar);
@@ -58,28 +58,28 @@ public final class wg5 extends zy0 {
         textView.setGravity(1);
         linearLayout.addView(textView, vxe.t(-2, -2, 1, 22, 14, 22, 0));
         TextView textView2 = new TextView(activity);
-        textView2.setText(ue6.M0(2131745544, null));
+        textView2.setText(ue6.M0(2131745541, null));
         cub.X(textView2, i2, atbVar);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
         linearLayout.addView(textView2, vxe.t(-2, -2, 1, 22, 8, 22, 0));
-        linearLayout.addView(new bw8(this, activity, R.drawable.menu_privacy, ue6.M0(2131745551, null), (CharSequence) ue6.M0(2131745552, null)), vxe.q(-1, -2, 0.0f, 0, 0, 20, 0, 0));
+        linearLayout.addView(new bw8(this, activity, R.drawable.menu_privacy, ue6.M0(2131745548, null), (CharSequence) ue6.M0(2131745549, null)), vxe.q(-1, -2, 0.0f, 0, 0, 20, 0, 0));
         boolean p = dgc.h(this.a).p();
-        linearLayout.addView(new bw8(this, activity, R.drawable.menu_feature_noads, ue6.M0(2131745548, null), (CharSequence) gl.E2(gl.O2(ue6.M0(p ? 2131745549 : 2131745550, null), -1, 0, new yu6((Object) this, p, (Object) ko9Var, (byte) 21), null), true)), vxe.q(-1, -2, 0.0f, 0, 0, 16, 0, 0));
+        linearLayout.addView(new bw8(this, activity, R.drawable.menu_feature_noads, ue6.M0(2131745545, null), (CharSequence) gl.E2(gl.O2(ue6.M0(p ? 2131745546 : 2131745547, null), -1, 0, new yu6((Object) this, p, (Object) ko9Var, (byte) 21), null), true)), vxe.q(-1, -2, 0.0f, 0, 0, 16, 0, 0));
         View view = new View(getContext());
         cub.h(etb.d7, atbVar, view);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, 1);
         layoutParams.setMargins(gl.M(24.0f), gl.M(20.0f), gl.M(24.0f), gl.M(20.0f));
         linearLayout.addView(view, layoutParams);
         TextView textView3 = new TextView(activity);
-        textView3.setText(ue6.M0(2131745545, null));
+        textView3.setText(ue6.M0(2131745542, null));
         textView3.setTypeface(gl.o());
         cub.X(textView3, i2, atbVar);
         textView3.setTextSize(1, 20.0f);
         textView3.setTextAlignment(4);
         textView3.setGravity(17);
         linearLayout.addView(textView3, vxe.t(-2, -2, 1, 22, 0, 22, 0));
-        SpannableStringBuilder H2 = gl.H2(gl.T2(ue6.M0(2131745546, null)), gl.E2(gl.O2(ue6.M0(2131745547, null), -1, 0, new n0a(this, b), null), true), "%1$s");
+        SpannableStringBuilder H2 = gl.H2(gl.T2(ue6.M0(2131745543, null)), gl.E2(gl.O2(ue6.M0(2131745544, null), -1, 0, new n0a(this, b), null), true), "%1$s");
         t96 t96Var = new t96(activity, null);
         t96Var.setText(H2);
         cub.X(t96Var, i2, atbVar);
@@ -96,7 +96,7 @@ public final class wg5 extends zy0 {
         cub.X(textView4, etb.Ji, atbVar);
         textView4.setTypeface(gl.o());
         textView4.setTextSize(1, 14.0f);
-        textView4.setText(ue6.M0(2131745542, null));
+        textView4.setText(ue6.M0(2131745539, null));
         rf0 e = wsb.e(etb.v0(i, atbVar), 24.0f);
         ytb M2 = cub.M(i);
         ytb e2 = cub.e(i);
@@ -314,7 +314,7 @@ public final class wg5 extends zy0 {
                         break;
                     default:
                         wg5Var.dismiss();
-                        y01.u(wg5Var.getContext(), ue6.M0(2131746335, null));
+                        y01.u(wg5Var.getContext(), ue6.M0(2131746332, null));
                         break;
                 }
             }
@@ -360,11 +360,11 @@ public final class wg5 extends zy0 {
                 switch (b3) {
                     case 0:
                         wg5Var.dismiss();
-                        y01.u(wg5Var.getContext(), ue6.M0(2131746500, null));
+                        y01.u(wg5Var.getContext(), ue6.M0(2131746497, null));
                         break;
                     default:
                         wg5Var.dismiss();
-                        y01.u(wg5Var.getContext(), ue6.M0(2131746335, null));
+                        y01.u(wg5Var.getContext(), ue6.M0(2131746332, null));
                         break;
                 }
             }
@@ -384,11 +384,11 @@ public final class wg5 extends zy0 {
                 switch (b3) {
                     case 0:
                         wg5Var.dismiss();
-                        y01.u(wg5Var.getContext(), ue6.M0(2131746500, null));
+                        y01.u(wg5Var.getContext(), ue6.M0(2131746497, null));
                         break;
                     default:
                         wg5Var.dismiss();
-                        y01.u(wg5Var.getContext(), ue6.M0(2131746335, null));
+                        y01.u(wg5Var.getContext(), ue6.M0(2131746332, null));
                         break;
                 }
             }
@@ -414,7 +414,7 @@ public final class wg5 extends zy0 {
                         break;
                     default:
                         wg5Var.dismiss();
-                        y01.u(wg5Var.getContext(), ue6.M0(2131746335, null));
+                        y01.u(wg5Var.getContext(), ue6.M0(2131746332, null));
                         break;
                 }
             }

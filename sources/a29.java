@@ -16,7 +16,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class a29 extends FrameLayout implements xsb {
     public final TextView a;
@@ -135,7 +135,7 @@ public final class a29 extends FrameLayout implements xsb {
                 if (i2 == 3 || i2 == 5) {
                     i = etb.s6;
                     if (vjaVar2.b != 0) {
-                        textView.setText(ue6.M0(2131751769, null) + ", " + ue6.a0("Ping", null, 2131746953, Long.valueOf(this.d.b)));
+                        textView.setText(ue6.M0(2131751769, null) + ", " + ue6.a0("Ping", null, 2131746950, Long.valueOf(this.d.b)));
                     } else {
                         textView.setText(ue6.M0(2131751769, null));
                     }
@@ -163,13 +163,13 @@ public final class a29 extends FrameLayout implements xsb {
             i = etb.z6;
         } else if (vjaVar2.d) {
             if (vjaVar2.b != 0) {
-                textView.setText(ue6.M0(2131753746, null) + ", " + ue6.a0("Ping", null, 2131746953, Long.valueOf(this.d.b)));
+                textView.setText(ue6.M0(2131753746, null) + ", " + ue6.a0("Ping", null, 2131746950, Long.valueOf(this.d.b)));
             } else {
                 textView.setText(ue6.M0(2131753746, null));
             }
             i = etb.w6;
         } else {
-            textView.setText(ue6.M0(2131743558, null));
+            textView.setText(ue6.M0(2131743555, null));
             i = etb.p7;
         }
         this.r = etb.w0(null, i, false);

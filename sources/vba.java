@@ -20,7 +20,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vba implements Runnable {
     public final /* synthetic */ byte a;
@@ -140,7 +140,7 @@ public final /* synthetic */ class vba implements Runnable {
                 }
                 break;
             case 11:
-                p31.b0(((qma) this.b).f.y1).Q(R.raw.contact_check, 36, ue6.a0(null, null, 2131742384, ((TLRPC.Chat) this.c).title)).k(true);
+                p31.b0(((qma) this.b).f.y1).Q(R.raw.contact_check, 36, ue6.a0(null, null, 2131742381, ((TLRPC.Chat) this.c).title)).k(true);
                 break;
             case 12:
                 bna bnaVar = (bna) this.b;
@@ -181,7 +181,7 @@ public final /* synthetic */ class vba implements Runnable {
                         zma zmaVar2 = zmaVarArr[i2];
                         if (zmaVar2.F == bnaVar2.r) {
                             if (bnaVar2.s == 0 && b5 == 0) {
-                                zmaVar2.w.d.setText(ue6.M0(2131747888, "NoResult"));
+                                zmaVar2.w.d.setText(ue6.M0(2131747885, "NoResult"));
                                 zmaVarArr[i2].w.f.setVisibility(8);
                                 zmaVarArr[i2].w.e(false, true);
                             } else if (b4 == 0) {
@@ -251,7 +251,7 @@ public final /* synthetic */ class vba implements Runnable {
                     xzaVar2.g1();
                     break;
                 } else {
-                    h31 Q2 = xzaVar2.j().Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, "NO_BALANCE"));
+                    h31 Q2 = xzaVar2.j().Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, "NO_BALANCE"));
                     Q2.u = true;
                     Q2.j();
                     break;
@@ -264,7 +264,7 @@ public final /* synthetic */ class vba implements Runnable {
                 break;
             case 22:
                 xza xzaVar3 = (xza) this.b;
-                p31.b0((ov1) this.c).L(R.raw.gift, ue6.M0(2131744743, null), gl.T2(ue6.a0(null, null, 2131744741, bh3.s(xzaVar3.O1))), ue6.M0(2131744742, null), new iwa(xzaVar3, (byte) 10)).k(true);
+                p31.b0((ov1) this.c).L(R.raw.gift, ue6.M0(2131744740, null), gl.T2(ue6.a0(null, null, 2131744738, bh3.s(xzaVar3.O1))), ue6.M0(2131744739, null), new iwa(xzaVar3, (byte) 10)).k(true);
                 break;
             case 23:
                 xza xzaVar4 = (xza) this.b;
@@ -290,10 +290,10 @@ public final /* synthetic */ class vba implements Runnable {
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (tL_error == null || !"STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
-                        et2.u(null, 2131743526, p31.b0(S), R.raw.error, 36);
+                        et2.u(null, 2131743523, p31.b0(S), R.raw.error, 36);
                         break;
                     } else {
-                        et2.u(null, 2131743525, p31.b0(S), R.raw.fire_on, 36);
+                        et2.u(null, 2131743522, p31.b0(S), R.raw.fire_on, 36);
                         break;
                     }
                 }

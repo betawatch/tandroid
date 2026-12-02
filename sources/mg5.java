@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class mg5 extends e implements kr7 {
     public int E;
@@ -76,7 +76,7 @@ public final class mg5 extends e implements kr7 {
         this.M = a;
         a.N();
         a.E0 = new b20(this, (byte) 12);
-        this.M.setSearchFieldHint(ue6.M0(2131745554, null));
+        this.M.setSearchFieldHint(ue6.M0(2131745551, null));
         this.e = new kg5(this, context);
         this.f = new lg5(this, context);
         FrameLayout frameLayout = new FrameLayout(context);

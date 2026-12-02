@@ -27,7 +27,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b49 implements Runnable {
     public final /* synthetic */ byte a;
@@ -151,7 +151,7 @@ public final /* synthetic */ class b49 implements Runnable {
                                 default:
                                     z49 z49Var = l49Var3.d;
                                     if (z49Var != null && !l49Var3.isFinished) {
-                                        z49Var.d1(R.drawable.msg_download, ue6.M0(2131746188, null), null);
+                                        z49Var.d1(R.drawable.msg_download, ue6.M0(2131746185, null), null);
                                         break;
                                     }
                                     break;
@@ -188,7 +188,7 @@ public final /* synthetic */ class b49 implements Runnable {
                                 default:
                                     z49 z49Var = l49Var32.d;
                                     if (z49Var != null && !l49Var32.isFinished) {
-                                        z49Var.d1(R.drawable.msg_download, ue6.M0(2131746188, null), null);
+                                        z49Var.d1(R.drawable.msg_download, ue6.M0(2131746185, null), null);
                                         break;
                                     }
                                     break;

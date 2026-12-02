@@ -19,7 +19,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ygc extends zy0 implements kr7 {
     public final byte O1;
@@ -94,7 +94,7 @@ public final class ygc extends zy0 implements kr7 {
         cub.h(i2, c73Var, yl7Var);
         yl7Var.setOnSearchTextChange(new tgc(this, b2));
         hashSet.isEmpty();
-        yl7Var.b.r(ue6.M0(2131745554, null), false);
+        yl7Var.b.r(ue6.M0(2131745551, null), false);
         iv8 iv8Var = new iv8((byte) 16, getContext(), this);
         this.R1 = iv8Var;
         ViewGroup viewGroup = this.b;
@@ -177,7 +177,7 @@ public final class ygc extends zy0 implements kr7 {
                                         if (arrayList4.size() == 1) {
                                             long j = ((TLRPC.User) arrayList4.get(0)).id;
                                             if (rgc.b(j)) {
-                                                m00.v(ue6.a0(null, null, 2131743387, bh3.s(j)), new p31(ygcVar.c, ygcVar.H0), R.raw.error, 36);
+                                                m00.v(ue6.a0(null, null, 2131743384, bh3.s(j)), new p31(ygcVar.c, ygcVar.H0), R.raw.error, 36);
                                                 break;
                                             } else {
                                                 m05 m05Var = new m05(ygcVar.getContext(), ygcVar.a, j, d, new tgc(ygcVar, b5));
@@ -244,7 +244,7 @@ public final class ygc extends zy0 implements kr7 {
                                         if (arrayList4.size() == 1) {
                                             long j = ((TLRPC.User) arrayList4.get(0)).id;
                                             if (rgc.b(j)) {
-                                                m00.v(ue6.a0(null, null, 2131743387, bh3.s(j)), new p31(ygcVar.c, ygcVar.H0), R.raw.error, 36);
+                                                m00.v(ue6.a0(null, null, 2131743384, bh3.s(j)), new p31(ygcVar.c, ygcVar.H0), R.raw.error, 36);
                                                 break;
                                             } else {
                                                 m05 m05Var = new m05(ygcVar.getContext(), ygcVar.a, j, d, new tgc(ygcVar, b5));
@@ -317,7 +317,7 @@ public final class ygc extends zy0 implements kr7 {
                 return ue6.M0(2131749370, null);
             }
             if (b != 2) {
-                return b != 4 ? ue6.M0(2131749363, null) : ue6.M0(2131743067, null);
+                return b != 4 ? ue6.M0(2131749363, null) : ue6.M0(2131743064, null);
             }
         }
         return ue6.M0(2131749364, null);
@@ -558,7 +558,7 @@ public final class ygc extends zy0 implements kr7 {
                 M = 0;
             }
             if (this.n2 != null && b == 4) {
-                String M02 = ue6.M0(2131743062, null);
+                String M02 = ue6.M0(2131743059, null);
                 i7a i7aVar3 = new i7a(9, false);
                 i7aVar3.h = (byte) 3;
                 i7aVar3.i = R.drawable.msg2_link2;

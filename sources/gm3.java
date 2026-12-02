@@ -8,7 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class gm3 extends LinearLayout implements kr7 {
     public final int a;
@@ -142,19 +142,19 @@ public abstract class gm3 extends LinearLayout implements kr7 {
         TextView textView2 = this.d;
         TextView textView3 = this.e;
         if (z) {
-            textView.setText(ue6.M0(2131747865, null));
-            textView2.setText(ue6.M0(2131747864, null));
+            textView.setText(ue6.M0(2131747862, null));
+            textView2.setText(ue6.M0(2131747861, null));
             textView3.setVisibility(0);
             textView3.setText(ue6.M0(2131751709, null));
             return;
         }
         if (!(requestPeerType instanceof TLRPC.TL_requestPeerTypeChat)) {
-            textView.setText(ue6.M0(2131747861, null));
-            textView2.setText(ue6.M0(2131747860, null));
+            textView.setText(ue6.M0(2131747858, null));
+            textView2.setText(ue6.M0(2131747857, null));
             textView3.setVisibility(8);
         } else {
-            textView.setText(ue6.M0(2131747863, null));
-            textView2.setText(ue6.M0(2131747862, null));
+            textView.setText(ue6.M0(2131747860, null));
+            textView2.setText(ue6.M0(2131747859, null));
             textView3.setVisibility(0);
             textView3.setText(ue6.M0(2131751703, null));
         }

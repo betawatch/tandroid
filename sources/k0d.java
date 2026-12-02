@@ -14,7 +14,7 @@ import java.util.Collections;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class k0d extends e {
     public final String[] a;
@@ -178,13 +178,13 @@ public final class k0d extends e {
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(gl.o());
         textView.setGravity(1);
-        zo8.x(textView, i, this.resourceProvider, null, 2131742567);
+        zo8.x(textView, i, this.resourceProvider, null, 2131742564);
         TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 1, 32, 0, 32, 10), context);
         m.setTextSize(1, 14.0f);
         m.setGravity(1);
         cub.X(m, etb.z6, this.resourceProvider);
         int[] iArr = this.b;
-        nm9.q(null, null, 2131742566, new Object[]{Integer.valueOf(iArr[0] + 1), Integer.valueOf(iArr[1] + 1), Integer.valueOf(iArr[2] + 1)}, m);
+        nm9.q(null, null, 2131742563, new Object[]{Integer.valueOf(iArr[0] + 1), Integer.valueOf(iArr[1] + 1), Integer.valueOf(iArr[2] + 1)}, m);
         linearLayout.addView(m, vxe.t(-1, -2, 1, 32, 0, 32, 8));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
@@ -217,7 +217,7 @@ public final class k0d extends e {
         o51 o51Var = new o51(this.resourceProvider, context, true);
         this.h = o51Var;
         o51Var.f();
-        this.h.setText(ue6.M0(2131742795, null));
+        this.h.setText(ue6.M0(2131742792, null));
         this.h.setOnClickListener(new View.OnClickListener(this) { // from class: j0d
             public final /* synthetic */ k0d b;
 

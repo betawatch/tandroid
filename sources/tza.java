@@ -27,7 +27,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class tza extends FrameLayout {
     public float A0;
@@ -238,7 +238,7 @@ public class tza extends FrameLayout {
         }
         rt rtVar = new rt(context);
         this.K = rtVar;
-        rtVar.e(R.drawable.filled_card_color, ue6.M0(2131742749, null), false);
+        rtVar.e(R.drawable.filled_card_color, ue6.M0(2131742746, null), false);
         rtVar.setBackground(etb.Z(0, 285212671, 16, 16));
         g4f.b(rtVar, 0.075f, 1.5f);
         rtVar.setVisibility(8);
@@ -1359,10 +1359,10 @@ public class tza extends FrameLayout {
         rt rtVar = this.J[1];
         if (z) {
             i = R.drawable.filled_card_remove;
-            i2 = 2131742742;
+            i2 = 2131742739;
         } else {
             i = R.drawable.filled_card_add;
-            i2 = 2131742750;
+            i2 = 2131742747;
         }
         rtVar.e(i, ue6.M0(i2, null), false);
     }
@@ -1376,7 +1376,7 @@ public class tza extends FrameLayout {
         String str;
         if (tLObject instanceof TLRPC.User) {
             str = rgc.r((TLRPC.User) tLObject);
-            H = ue6.M0(2131747543, null);
+            H = ue6.M0(2131747540, null);
         } else {
             if (!(tLObject instanceof TLRPC.Chat)) {
                 return;

@@ -34,7 +34,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ed2 {
     public int A;
@@ -381,21 +381,21 @@ public final class ed2 {
                 boolean z6 = poll.public_voters;
                 CharSequence charSequence = null;
                 if (this.t) {
-                    charSequence = ue6.M0(2131746894, null);
+                    charSequence = ue6.M0(2131746891, null);
                     b = 84;
                 } else if (!z4 || (poll.multiple_choice && z5 && z2)) {
                     if (poll.multiple_choice && z5) {
-                        charSequence = ue6.M0(2131746873, null);
+                        charSequence = ue6.M0(2131746870, null);
                         b = 83;
                     } else if (!yc2Var.j6 && z6 && ((z3 && (!this.v || this.w)) || (yc2Var.X4 && pollResults.total_voters != 0))) {
-                        charSequence = ue6.a0(null, null, 2131746822, Integer.valueOf(pollResults.total_voters));
+                        charSequence = ue6.a0(null, null, 2131746819, Integer.valueOf(pollResults.total_voters));
                         b = 80;
                     }
                 } else if (z6) {
-                    charSequence = ue6.a0(null, null, 2131746822, Integer.valueOf(pollResults.total_voters));
+                    charSequence = ue6.a0(null, null, 2131746819, Integer.valueOf(pollResults.total_voters));
                     b = 80;
                 } else if (z77Var.M0) {
-                    charSequence = gl.G2(ue6.M0(2131746828, null), false, -gl.M(2.6666667f), 0.0f, 1.0f, R.drawable.msg_mini_forumarrow);
+                    charSequence = gl.G2(ue6.M0(2131746825, null), false, -gl.M(2.6666667f), 0.0f, 1.0f, R.drawable.msg_mini_forumarrow);
                     b = 82;
                 } else {
                     charSequence = gl.E2(ue6.G(pollResults.total_voters, "PollViewVotesAsAdmin", new Object[0]), false);
@@ -527,7 +527,7 @@ public final class ed2 {
                             sc2Var2.m(yc2Var2, pollAnswer, messageMedia, i7);
                         }
                     } else if (yc2Var2.Q5.r1) {
-                        Toast.makeText(yc2Var2.getContext(), ue6.M0(yc2Var2.Q5.C4() ? 2131748239 : 2131748237, null), 1).show();
+                        Toast.makeText(yc2Var2.getContext(), ue6.M0(yc2Var2.Q5.C4() ? 2131748236 : 2131748234, null), 1).show();
                     } else {
                         xc2 xc2Var2 = (xc2) arrayList.get(yc2Var2.i5);
                         TLRPC.PollAnswer pollAnswer2 = xc2Var2.s;
@@ -2207,7 +2207,7 @@ public final class ed2 {
             } else {
                 boolean z22 = poll2.quiz;
                 boolean z23 = poll2.public_voters;
-                L02 = z22 ? ue6.L0(z23 ? 2131746162 : 2131754233) : z23 ? ue6.L0(2131746305) : ue6.L0(2131754234);
+                L02 = z22 ? ue6.L0(z23 ? 2131746159 : 2131754233) : z23 ? ue6.L0(2131746302) : ue6.L0(2131754234);
             }
             L0 = L02;
             yc2Var.j5 = tL_messageMediaPoll.poll;
@@ -2257,7 +2257,7 @@ public final class ed2 {
                         this.n.a();
                     }
                 }
-                this.c = new StaticLayout(TextUtils.ellipsize(ue6.L0(2131746163), etb.Y2, min - gl.M(30.0f), TextUtils.TruncateAt.END), etb.Y2, min - gl.M(30.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                this.c = new StaticLayout(TextUtils.ellipsize(ue6.L0(2131746160), etb.Y2, min - gl.M(30.0f), TextUtils.TruncateAt.END), etb.Y2, min - gl.M(30.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                 x77 x77Var = new x77(z77Var2, this.d, etb.a3, i19 - gl.M(11.0f));
                 yc2Var.q3 = x77Var;
                 int M3 = gl.M(37.0f) + x77Var.b();
@@ -2284,7 +2284,7 @@ public final class ed2 {
             this.v = false;
             TLRPC.TodoList todoList = ((TLRPC.TL_messageMediaToDo) n1).todo;
             TLRPC.TL_textWithEntities tL_textWithEntities5 = todoList.title;
-            L0 = ue6.L0((!todoList.others_can_complete || z77Var2.A0() == dgc.h(i20).e()) ? 2131748214 : 2131748334);
+            L0 = ue6.L0((!todoList.others_can_complete || z77Var2.A0() == dgc.h(i20).e()) ? 2131748211 : 2131748331);
             tL_textWithEntities = tL_textWithEntities5;
             i = 0;
             z3 = true;
@@ -2362,9 +2362,9 @@ public final class ed2 {
                 TLRPC.TL_messageMediaToDo tL_messageMediaToDo2 = (TLRPC.TL_messageMediaToDo) n1;
                 ellipsize = (yc2Var.Q5.O3() || yc2Var.Q5.A0() < 0 || tL_messageMediaToDo2.todo.others_can_complete) ? ue6.J(tL_messageMediaToDo2.todo.list.size(), "TodoCompleted", Integer.valueOf(z77.z0(tL_messageMediaToDo2))) : ue6.J(tL_messageMediaToDo2.todo.list.size(), "TodoCompletedBy", Integer.valueOf(z77.z0(tL_messageMediaToDo2)), bh3.k(dgc.t0, yc2Var.Q5.Z0()));
             } else if (z7) {
-                ellipsize = TextUtils.ellipsize(i == 0 ? ue6.L0(2131747850) : ue6.G(i, "Answer", new Object[0]), textPaint, M4, truncateAt);
+                ellipsize = TextUtils.ellipsize(i == 0 ? ue6.L0(2131747847) : ue6.G(i, "Answer", new Object[0]), textPaint, M4, truncateAt);
             } else {
-                ellipsize = TextUtils.ellipsize(i == 0 ? ue6.L0(2131747851) : ue6.G(i, "Vote", new Object[0]), textPaint, M4, truncateAt);
+                ellipsize = TextUtils.ellipsize(i == 0 ? ue6.L0(2131747848) : ue6.G(i, "Vote", new Object[0]), textPaint, M4, truncateAt);
             }
             if (!yc2Var.X4 && z2) {
                 TLRPC.TL_messageMediaPoll tL_messageMediaPoll2 = (TLRPC.TL_messageMediaPoll) n1;
@@ -3084,7 +3084,7 @@ public final class ed2 {
             int i64 = 0;
             i8 = 3;
             while (i63 < 3) {
-                i64 = Math.max(i64, (int) Math.ceil(etb.M2.measureText(i63 == 0 ? ue6.L0(2131746827) : i63 == 1 ? ue6.L0(2131746873) : ue6.L0(2131747851))));
+                i64 = Math.max(i64, (int) Math.ceil(etb.M2.measureText(i63 == 0 ? ue6.L0(2131746824) : i63 == 1 ? ue6.L0(2131746870) : ue6.L0(2131747848))));
                 i63++;
             }
             int extraTimeX = yc2Var.getExtraTimeX() + yc2Var.N9 + (z77Var2.O3() ? gl.M(20.0f) : 0);

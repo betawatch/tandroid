@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class gw5 extends tb9 {
     public final /* synthetic */ mw5 c;
@@ -99,7 +99,7 @@ public final class gw5 extends tb9 {
                     boolean z = false;
                     if (i != 5) {
                         om6 om6Var = new om6(context);
-                        om6Var.b(R.drawable.msg_link, 7, ue6.M0(2131743032, null), true);
+                        om6Var.b(R.drawable.msg_link, 7, ue6.M0(2131743029, null), true);
                         int i3 = etb.n5;
                         om6Var.a(i3, i3);
                         view2 = om6Var;
@@ -112,7 +112,7 @@ public final class gw5 extends tb9 {
                         if (ov3Var != null) {
                             suaVar.setText(ue6.M0(2131750683, null));
                         } else {
-                            suaVar.setText(ue6.M0(2131747944, null));
+                            suaVar.setText(ue6.M0(2131747941, null));
                         }
                         of5Var.setAnimateLayoutChange(true);
                         view2 = of5Var;

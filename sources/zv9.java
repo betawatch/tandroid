@@ -36,7 +36,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zv9 implements vhc {
     public final /* synthetic */ byte a;
@@ -160,7 +160,7 @@ public final /* synthetic */ class zv9 implements vhc {
                 if (((Boolean) obj).booleanValue()) {
                     fg7Var.S4(true);
                     if (S != null) {
-                        p31.b0(S).P(R.raw.chats_infotip, gl.E2(gl.O2(ue6.M0(2131745292, null), -1, 2, new ww8(S, (byte) 26), null), true)).k(true);
+                        p31.b0(S).P(R.raw.chats_infotip, gl.E2(gl.O2(ue6.M0(2131745289, null), -1, 2, new ww8(S, (byte) 26), null), true)).k(true);
                     }
                     cx5Var.a(Boolean.TRUE);
                     break;
@@ -192,7 +192,7 @@ public final /* synthetic */ class zv9 implements vhc {
                     xzaVar.m2.setVisibility(8);
                     xzaVar.l2.setVisibility(8);
                     o51Var.setFilled(true);
-                    o51Var.i(ue6.M0(2131747548, null), false, true);
+                    o51Var.i(ue6.M0(2131747545, null), false, true);
                     o51Var.g(null, false);
                     o51Var.setOnClickListener(new gwa(xzaVar, (byte) 17));
                     xzaVar.show();
@@ -276,8 +276,8 @@ public final /* synthetic */ class zv9 implements vhc {
                         LinearLayout linearLayout2 = new LinearLayout(xzaVar2.getContext());
                         linearLayout2.setOrientation(0);
                         linearLayout2.setGravity(16);
-                        xzaVar2.W0(linearLayout2, R.drawable.msg_openprofile, 14, i3, ue6.M0(2131748048, null), true);
-                        xzaVar2.W0(linearLayout2, R.drawable.menu_gift, 14, i3, ue6.M0(2131746393, null), false);
+                        xzaVar2.W0(linearLayout2, R.drawable.msg_openprofile, 14, i3, ue6.M0(2131748045, null), true);
+                        xzaVar2.W0(linearLayout2, R.drawable.menu_gift, 14, i3, ue6.M0(2131746390, null), false);
                         linearLayout.addView(linearLayout2, vxe.t(-2, -2, 1, 0, 7, 0, 3));
                         linearLayout.addView(textView, vxe.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
                         alertDialog$Builder.n(linearLayout);

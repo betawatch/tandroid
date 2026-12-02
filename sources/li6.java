@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class li6 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -62,11 +62,11 @@ public final /* synthetic */ class li6 implements Runnable {
                         if (tL_error != null) {
                             pi6Var.x = false;
                             if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                                xk6Var.z1(ue6.M0(2131745788, null), tL_error.text);
+                                xk6Var.z1(ue6.M0(2131745785, null), tL_error.text);
                                 break;
                             } else {
                                 int intValue = Utilities.z(tL_error.text).intValue();
-                                xk6Var.z1(ue6.M0(2131745788, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
+                                xk6Var.z1(ue6.M0(2131745785, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
                                 break;
                             }
                         }
@@ -76,11 +76,11 @@ public final /* synthetic */ class li6 implements Runnable {
                         boolean isEmpty = TextUtils.isEmpty(str2);
                         hd hdVar = alertDialog$Builder.a;
                         if (isEmpty) {
-                            hdVar.U = ue6.M0(2131742347, null);
+                            hdVar.U = ue6.M0(2131742344, null);
                         } else {
-                            hdVar.U = ue6.M0(2131742352, null);
+                            hdVar.U = ue6.M0(2131742349, null);
                         }
-                        hdVar.S = ue6.M0(2131743576, null);
+                        hdVar.S = ue6.M0(2131743573, null);
                         Dialog showDialog = xk6Var.showDialog(hdVar);
                         if (showDialog != null) {
                             showDialog.setCanceledOnTouchOutside(false);

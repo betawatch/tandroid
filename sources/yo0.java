@@ -14,7 +14,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class yo0 extends FrameLayout {
     public final atb a;
@@ -148,7 +148,7 @@ public final class yo0 extends FrameLayout {
                 ne0Var.setVisibility(8);
                 imageView.setVisibility(0);
                 z2 = false;
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131744905, null));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131744902, null));
                 int i = etb.Fi;
                 atb atbVar = this.a;
                 spannableStringBuilder.setSpan(new gq4(i, atbVar), 0, spannableStringBuilder.length(), 33);
@@ -160,7 +160,7 @@ public final class yo0 extends FrameLayout {
                 measureText2 = ((M - textView2.getPaint().measureText(textView2.getText().toString())) - gl.M(32.0f)) - gl.M(!z2 ? 58.0f : 0.0f);
                 TextView textView3 = this.e;
                 if (measureText <= measureText2) {
-                    spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131744905, null));
+                    spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131744902, null));
                     spannableStringBuilder.setSpan(new gq4(i, atbVar), 0, spannableStringBuilder.length(), 33);
                     textView3.setVisibility(0);
                     textView3.setText(m);
@@ -198,7 +198,7 @@ public final class yo0 extends FrameLayout {
             imageView.setVisibility(8);
         }
         z2 = z;
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131744905, null));
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131744902, null));
         int i2 = etb.Fi;
         atb atbVar2 = this.a;
         spannableStringBuilder2.setSpan(new gq4(i2, atbVar2), 0, spannableStringBuilder2.length(), 33);

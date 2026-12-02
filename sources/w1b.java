@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w1b implements Runnable {
     public final /* synthetic */ byte a;
@@ -97,7 +97,7 @@ public final /* synthetic */ class w1b implements Runnable {
                 }
                 break;
             case 2:
-                new p31(((yx0[]) obj2)[0].E, (atb) obj).Q(R.raw.copy, 36, ue6.M0(2131744594, null)).k(false);
+                new p31(((yx0[]) obj2)[0].E, (atb) obj).Q(R.raw.copy, 36, ue6.M0(2131744591, null)).k(false);
                 break;
             case 3:
                 d5b d5bVar = (d5b) obj2;

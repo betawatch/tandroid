@@ -33,7 +33,7 @@ import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p implements ohc {
     public final /* synthetic */ byte a;
@@ -807,7 +807,7 @@ public final /* synthetic */ class p implements ohc {
                         atb resourceProvider = sycVar.getResourceProvider();
                         vh2Var.setBackground(f0);
                         cub.j(vh2Var, f0, null, M, resourceProvider);
-                        vh2Var.e(ue6.M0(2131742517, null), "", false, false, false);
+                        vh2Var.e(ue6.M0(2131742514, null), "", false, false, false);
                         vh2Var.setMultiline(true);
                         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) vh2Var.getCheckBoxView().getLayoutParams();
                         layoutParams.topMargin = 0;
@@ -826,22 +826,22 @@ public final /* synthetic */ class p implements ohc {
                         textView.setBackground(b02);
                         cub.j(textView, b02, M3, null, resourceProvider2);
                         textView.setPadding(gl.M(16.0f), gl.M(12.0f), gl.M(16.0f), gl.M(12.0f));
-                        textView.setText(l2.longValue() > 0 ? ue6.V(null, null, 2131742515, c.r(l2.longValue(), false), cVar8.q(l2.longValue(), true)) : ue6.M0(2131742516, null));
+                        textView.setText(l2.longValue() > 0 ? ue6.V(null, null, 2131742512, c.r(l2.longValue(), false), cVar8.q(l2.longValue(), true)) : ue6.M0(2131742513, null));
                         textView.setVisibility(8);
                         vh2Var.setOnClickListener(new hnb(vh2Var, textView, (byte) 20));
                         LinearLayout l3 = nf4.l(parentActivity, 1);
                         l3.addView(vh2Var, vxe.t(-1, -2, 83, 8, 0, 8, 0));
                         l3.addView(textView, vxe.k(16.0f, 8.0f, 16.0f, 16.0f, -1, -2));
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, sycVar.getResourceProvider(), parentActivity);
-                        alertDialog$Builder.a.S = ue6.M0(2131742772, null);
-                        String M0 = ue6.M0(2131742773, null);
+                        alertDialog$Builder.a.S = ue6.M0(2131742769, null);
+                        String M0 = ue6.M0(2131742770, null);
                         hd hdVar5 = alertDialog$Builder.a;
                         hdVar5.U = M0;
                         hdVar5.H = (byte) 6;
                         alertDialog$Builder.n(l3);
                         alertDialog$Builder.a.a = gl.M(312.0f);
                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(ue6.M0(2131742777, null), new nt((Object) sycVar, (Object) vh2Var, (Object) cVar8, (Object) l2, (byte) 27));
+                        alertDialog$Builder.j(ue6.M0(2131742774, null), new nt((Object) sycVar, (Object) vh2Var, (Object) cVar8, (Object) l2, (byte) 27));
                         hd hdVar6 = alertDialog$Builder.a;
                         sycVar.showDialog(hdVar6);
                         TextView textView2 = (TextView) hdVar6.c(-1);

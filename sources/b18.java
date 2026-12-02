@@ -5,7 +5,7 @@ import android.content.Context;
 import android.os.Build;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class b18 extends iy3 {
     public final /* synthetic */ m18 A1;
@@ -73,7 +73,7 @@ public final class b18 extends iy3 {
                     px0Var.performHapticFeedback(3);
                 } catch (Exception unused2) {
                 }
-                new p31(px0Var, this.H0).I(R.raw.chats_infotip, ue6.M0(2131748724, "LimitReached"), ue6.G(fg7.s1(this.a).l4.H1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
+                new p31(px0Var, this.H0).I(R.raw.chats_infotip, ue6.M0(2131748721, "LimitReached"), ue6.G(fg7.s1(this.a).l4.H1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
                 return false;
             }
         }

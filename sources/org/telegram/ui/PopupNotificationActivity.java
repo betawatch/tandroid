@@ -32,7 +32,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.PopupNotificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class PopupNotificationActivity extends Activity implements kr7 {
     public static final /* synthetic */ int c0 = 0;
@@ -1518,9 +1518,9 @@ public class PopupNotificationActivity extends Activity implements kr7 {
         String M0 = ue6.M0(R.string.AppName, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ue6.M0(2131747028, null);
-        alertDialog$Builder.g(ue6.M0(2131747017, null), new s38(this, (byte) 12));
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        hdVar.U = ue6.M0(2131747025, null);
+        alertDialog$Builder.g(ue6.M0(2131747014, null), new s38(this, (byte) 12));
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         alertDialog$Builder.o();
     }
 
@@ -1636,10 +1636,10 @@ public class PopupNotificationActivity extends Activity implements kr7 {
         if (user2 != null) {
             long j2 = user2.id;
             if (j2 == 489000) {
-                this.e.setText(ue6.M0(2131743261, null));
+                this.e.setText(ue6.M0(2131743258, null));
                 return;
             } else if (j2 == 777000) {
-                this.e.setText(ue6.M0(2131745279, null));
+                this.e.setText(ue6.M0(2131745276, null));
                 return;
             }
         }

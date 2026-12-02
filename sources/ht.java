@@ -24,7 +24,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ht implements Runnable {
     public final /* synthetic */ byte a;
@@ -109,14 +109,14 @@ public final /* synthetic */ class ht implements Runnable {
                         Context context = (eVar == null || eVar.getParentActivity() == null) ? c52Var.getContext() : eVar.getParentActivity();
                         if (context != null) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar2, context);
-                            String M0 = ue6.M0(2131742846, null);
+                            String M0 = ue6.M0(2131742843, null);
                             hd hdVar = alertDialog$Builder.a;
                             hdVar.S = M0;
                             a52 a52Var = new a52(c52Var, context);
                             a52Var.setTextSize(1, 18.0f);
                             cub.X(a52Var, etb.j5, atbVar2);
                             cub.D(a52Var, etb.t5, atbVar2);
-                            a52Var.setHint(ue6.M0(2131742810, null));
+                            a52Var.setHint(ue6.M0(2131742807, null));
                             a52Var.setText(c52Var.E0);
                             a52Var.setSelection(a52Var.length());
                             a52Var.setInputType(147457);
@@ -131,7 +131,7 @@ public final /* synthetic */ class ht implements Runnable {
                             ytb M = cub.M(i4);
                             vh2Var.setBackground(f0);
                             cub.j(vh2Var, f0, null, M, atbVar2);
-                            vh2Var.e(ue6.M0(2131742717, null), "", !c52Var.F0 || c52Var.getPublicKey() == null, false, false);
+                            vh2Var.e(ue6.M0(2131742714, null), "", !c52Var.F0 || c52Var.getPublicKey() == null, false, false);
                             vh2Var.setMultiline(true);
                             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) vh2Var.getCheckBoxView().getLayoutParams();
                             layoutParams.topMargin = 0;

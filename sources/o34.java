@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class o34 extends tb9 {
     public final Context c;
@@ -456,11 +456,11 @@ public final class o34 extends tb9 {
             return;
         }
         if (obj2 == w34Var.k1) {
-            v8bVar.b(ue6.M0(2131746081, null), R.drawable.msg_close, ue6.M0(2131752020, null), 0, 0);
+            v8bVar.b(ue6.M0(2131746078, null), R.drawable.msg_close, ue6.M0(2131752020, null), 0, 0);
         } else if (obj2 == w34Var.l1) {
             v8bVar.a(0, ue6.M0(2131750798, null));
         } else if (obj2 == w34Var.m1) {
-            v8bVar.a(0, ue6.M0(2131746666, null));
+            v8bVar.a(0, ue6.M0(2131746663, null));
         }
     }
 

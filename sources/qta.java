@@ -15,7 +15,7 @@ import android.text.TextPaint;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class qta extends View {
     public final String E;
@@ -50,7 +50,7 @@ public final class qta extends View {
         this.e = textPaint;
         this.f = new Path();
         this.h = new Paint(1);
-        this.E = ue6.M0(2131744944, null).concat(" · ");
+        this.E = ue6.M0(2131744941, null).concat(" · ");
         this.F = new rk0(12, -1);
         this.G = new rk0(11, -1);
         int v0 = etb.v0(i, atbVar);

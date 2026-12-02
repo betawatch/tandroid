@@ -12,7 +12,7 @@ import android.view.animation.DecelerateInterpolator;
 import java.io.File;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class qy7 extends ta9 implements qr3 {
     public static final Paint I;
@@ -177,11 +177,11 @@ public final class qy7 extends ta9 implements qr3 {
         canvas.drawText(this.F, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, gl.M(96.0f) + D, L);
         canvas.drawText(this.G, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, gl.M(125.0f) + D, M);
         if (this.x) {
-            upperCase = ue6.M0(2131747523, null);
+            upperCase = ue6.M0(2131747520, null);
             textPaint = P;
             M2 = 0;
         } else {
-            upperCase = this.w ? ue6.M0(2131752562, null).toUpperCase() : ue6.M0(2131743901, null);
+            upperCase = this.w ? ue6.M0(2131752562, null).toUpperCase() : ue6.M0(2131743898, null);
             M2 = gl.M(28.0f);
             textPaint = N;
         }

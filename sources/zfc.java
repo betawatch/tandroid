@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class zfc extends FrameLayout implements xsb {
     public final atb a;
@@ -116,7 +116,7 @@ public final class zfc extends FrameLayout implements xsb {
                 int i = this.r;
                 if (j == dgc.h(i).e() || (((userStatus = user.status) != null && userStatus.expires > ConnectionsManager.getInstance(i).getCurrentTime()) || fg7.s1(i).a0.containsKey(Long.valueOf(user.id)))) {
                     eraVar.setTextColor(this.w);
-                    eraVar.l(ue6.M0(2131747543, null), false);
+                    eraVar.l(ue6.M0(2131747540, null), false);
                 } else {
                     eraVar.setTextColor(this.s);
                     eraVar.l(ue6.d0(i, user, null, null), false);
@@ -130,11 +130,11 @@ public final class zfc extends FrameLayout implements xsb {
                 if (i2 != 0) {
                     eraVar.l(ue6.G(i2, "Members", new Object[0]), false);
                 } else if (chat.has_geo) {
-                    eraVar.l(ue6.M0(2131748388, null), false);
+                    eraVar.l(ue6.M0(2131748385, null), false);
                 } else if (ae2.t0(chat)) {
-                    eraVar.l(ue6.M0(2131748384, null), false);
+                    eraVar.l(ue6.M0(2131748381, null), false);
                 } else {
-                    eraVar.l(ue6.M0(2131748387, null), false);
+                    eraVar.l(ue6.M0(2131748384, null), false);
                 }
             } else {
                 int i3 = chat.participants_count;

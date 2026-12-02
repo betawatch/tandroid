@@ -13,7 +13,7 @@ import java.util.Locale;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class bg6 extends zg0 {
     public int E;
@@ -274,18 +274,18 @@ public class bg6 extends zg0 {
         if (x9aVar != null) {
             byte b = this.L;
             if (b == 8) {
-                x9aVar.b(ue6.M0(2131745229, null), !TextUtils.isEmpty(this.I) ? this.I : !TextUtils.isEmpty(this.J) ? this.J : this.R ? ue6.M0(2131748525, null) : ue6.M0(2131743522, null));
+                x9aVar.b(ue6.M0(2131745226, null), !TextUtils.isEmpty(this.I) ? this.I : !TextUtils.isEmpty(this.J) ? this.J : this.R ? ue6.M0(2131748522, null) : ue6.M0(2131743519, null));
                 x9aVar.setHasLocation(true);
                 return;
             }
             str = "";
             if (b != 4 && this.H == null) {
                 if (this.G != null) {
-                    x9aVar.b(ue6.M0(2131745329, null), ue6.a0(null, null, 2131754688, ue6.G((int) this.G.getAccuracy(), "Meters", new Object[0])));
+                    x9aVar.b(ue6.M0(2131745326, null), ue6.a0(null, null, 2131754688, ue6.G((int) this.G.getAccuracy(), "Meters", new Object[0])));
                     x9aVar.setHasLocation(true);
                     return;
                 } else {
-                    x9aVar.b(ue6.M0(2131745329, null), this.b0 ? "" : ue6.M0(2131748525, null));
+                    x9aVar.b(ue6.M0(2131745326, null), this.b0 ? "" : ue6.M0(2131748522, null));
                     x9aVar.setHasLocation(!this.b0);
                     return;
                 }
@@ -295,7 +295,7 @@ public class bg6 extends zg0 {
             } else if (TextUtils.isEmpty(this.J)) {
                 Location location = this.H;
                 if ((location == null && this.G == null) || this.R) {
-                    str = ue6.M0(2131748525, null);
+                    str = ue6.M0(2131748522, null);
                 } else if (location != null) {
                     str = String.format(Locale.US, "(%f,%f)", Double.valueOf(location.getLatitude()), Double.valueOf(this.H.getLongitude()));
                 } else {
@@ -303,7 +303,7 @@ public class bg6 extends zg0 {
                     if (location2 != null) {
                         str = String.format(Locale.US, "(%f,%f)", Double.valueOf(location2.getLatitude()), Double.valueOf(this.G.getLongitude()));
                     } else if (!this.b0) {
-                        str = ue6.M0(2131748525, null);
+                        str = ue6.M0(2131748522, null);
                     }
                 }
             } else {
@@ -314,7 +314,7 @@ public class bg6 extends zg0 {
             } else if (b == 4) {
                 x9aVar.b(ue6.M0(2131752168, null), str);
             } else {
-                x9aVar.b(ue6.M0(2131745308, null), str);
+                x9aVar.b(ue6.M0(2131745305, null), str);
             }
             x9aVar.setHasLocation(true);
         }
@@ -436,7 +436,7 @@ public class bg6 extends zg0 {
         }
         int i3 = 2;
         if (i2 == 2) {
-            ((li5) view).setText(ue6.M0(2131748583, null));
+            ((li5) view).setText(ue6.M0(2131748580, null));
             return;
         }
         if (i2 == 6) {

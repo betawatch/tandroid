@@ -7,7 +7,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class bi0 extends View {
     public Bitmap a;
@@ -49,7 +49,7 @@ public final class bi0 extends View {
                 if (ai0Var != null) {
                     View view = ((pm0) ai0Var).a;
                     view.setEnabled(i > 0);
-                    ((TextView) view).setText(ue6.M0(i < 4 ? 2131747971 : 2131745358, null).toUpperCase());
+                    ((TextView) view).setText(ue6.M0(i < 4 ? 2131747968 : 2131745355, null).toUpperCase());
                 }
                 invalidate();
                 return true;

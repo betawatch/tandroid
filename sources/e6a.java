@@ -27,7 +27,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class e6a extends Dialog {
     public final int E;
@@ -89,7 +89,7 @@ public abstract class e6a extends Dialog {
         this.w = actionBarPopupWindow$ActionBarPopupWindowLayout;
         linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, vxe.t(-2, -2, 17, 0, 0, 0, 0));
         final byte b2 = 0;
-        r7.c(true, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131745250, null), false, atbVar).setOnClickListener(new View.OnClickListener() { // from class: z5a
+        r7.c(true, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131745247, null), false, atbVar).setOnClickListener(new View.OnClickListener() { // from class: z5a
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 byte b3 = b2;
@@ -111,7 +111,7 @@ public abstract class e6a extends Dialog {
             }
         });
         final byte b3 = 1;
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131745248, null), false, atbVar).setOnClickListener(new View.OnClickListener() { // from class: z5a
+        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131745245, null), false, atbVar).setOnClickListener(new View.OnClickListener() { // from class: z5a
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 byte b32 = b3;
@@ -133,7 +133,7 @@ public abstract class e6a extends Dialog {
             }
         });
         final byte b4 = 2;
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131745247, null), false, atbVar).setOnClickListener(new View.OnClickListener() { // from class: z5a
+        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131745244, null), false, atbVar).setOnClickListener(new View.OnClickListener() { // from class: z5a
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 byte b32 = b4;
@@ -155,7 +155,7 @@ public abstract class e6a extends Dialog {
             }
         });
         final byte b5 = 3;
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131745249, null), false, atbVar).setOnClickListener(new View.OnClickListener() { // from class: z5a
+        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131745246, null), false, atbVar).setOnClickListener(new View.OnClickListener() { // from class: z5a
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 byte b32 = b5;
@@ -176,7 +176,7 @@ public abstract class e6a extends Dialog {
                 }
             }
         });
-        r7.c(false, true, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131745245, null), false, atbVar).setOnClickListener(new f29(x4aVar, context, (byte) 7));
+        r7.c(false, true, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131745242, null), false, atbVar).setOnClickListener(new f29(x4aVar, context, (byte) 7));
         f56Var.addView(linearLayout, vxe.e(-2, -2, 17));
         Window window = getWindow();
         if (window != null) {

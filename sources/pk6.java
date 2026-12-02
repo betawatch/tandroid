@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pk6 implements qhc {
     public final /* synthetic */ byte a;
@@ -95,7 +95,7 @@ public final /* synthetic */ class pk6 implements qhc {
                         break;
                     }
                 } else if (t96Var != null && "CANCELLED".equals(str2)) {
-                    t96Var.setText(gl.E2(gl.O2(ue6.M0(2131744553, null), -1, 0, new lk6(wk6Var, b2), null), true));
+                    t96Var.setText(gl.E2(gl.O2(ue6.M0(2131744550, null), -1, 0, new lk6(wk6Var, b2), null), true));
                     break;
                 }
                 break;
@@ -173,7 +173,7 @@ public final /* synthetic */ class pk6 implements qhc {
                         }
                         yx0Var.O = str;
                         yx0Var.P = false;
-                        String M0 = ue6.M0(2131747534, null);
+                        String M0 = ue6.M0(2131747531, null);
                         String M02 = ue6.M0(2131751719, null);
                         CharSequence[] charSequenceArr = new CharSequence[2];
                         charSequenceArr[0] = M0;
@@ -190,7 +190,7 @@ public final /* synthetic */ class pk6 implements qhc {
                                 if (i6 == 1) {
                                     String str3 = str;
                                     gl.g(str3);
-                                    String M03 = z2 ? ue6.M0(2131747012, "PhoneCopied") : str3.startsWith("#") ? ue6.M0(2131749108, "HashtagCopied") : str3.startsWith("@") ? ue6.M0(2131743310, "UsernameCopied") : ue6.M0(2131748667, "LinkCopied");
+                                    String M03 = z2 ? ue6.M0(2131747009, "PhoneCopied") : str3.startsWith("#") ? ue6.M0(2131749108, "HashtagCopied") : str3.startsWith("@") ? ue6.M0(2131743307, "UsernameCopied") : ue6.M0(2131748664, "LinkCopied");
                                     if (gl.D3()) {
                                         new p31(photoViewer2.f0, photoViewer2.w2).Q(R.raw.voip_invite, 36, M03).j();
                                     }
@@ -222,7 +222,7 @@ public final /* synthetic */ class pk6 implements qhc {
                     }
                     yx0Var.O = str;
                     yx0Var.P = false;
-                    String M03 = ue6.M0(2131747534, null);
+                    String M03 = ue6.M0(2131747531, null);
                     String M022 = ue6.M0(2131751719, null);
                     CharSequence[] charSequenceArr2 = new CharSequence[2];
                     charSequenceArr2[0] = M03;
@@ -239,7 +239,7 @@ public final /* synthetic */ class pk6 implements qhc {
                             if (i6 == 1) {
                                 String str3 = str;
                                 gl.g(str3);
-                                String M032 = z2 ? ue6.M0(2131747012, "PhoneCopied") : str3.startsWith("#") ? ue6.M0(2131749108, "HashtagCopied") : str3.startsWith("@") ? ue6.M0(2131743310, "UsernameCopied") : ue6.M0(2131748667, "LinkCopied");
+                                String M032 = z2 ? ue6.M0(2131747009, "PhoneCopied") : str3.startsWith("#") ? ue6.M0(2131749108, "HashtagCopied") : str3.startsWith("@") ? ue6.M0(2131743307, "UsernameCopied") : ue6.M0(2131748664, "LinkCopied");
                                 if (gl.D3()) {
                                     new p31(photoViewer2.f0, photoViewer2.w2).Q(R.raw.voip_invite, 36, M032).j();
                                 }

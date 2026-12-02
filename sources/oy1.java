@@ -16,7 +16,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oy1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -242,7 +242,7 @@ public final /* synthetic */ class oy1 implements Runnable {
                 } catch (Exception e) {
                     zd4.g(e, true);
                 }
-                launchActivity.F0(ij.E(launchActivity, ue6.M0(2131751411, null), ue6.M0(2131748641, null)));
+                launchActivity.F0(ij.E(launchActivity, ue6.M0(2131751411, null), ue6.M0(2131748638, null)));
                 break;
             case 3:
                 LaunchActivity launchActivity2 = (LaunchActivity) obj8;
@@ -286,12 +286,12 @@ public final /* synthetic */ class oy1 implements Runnable {
                         }
                     } else {
                         fk6Var.e = "RESPONSE_FALSE";
-                        new p31(xk6Var.a0, null).H(R.raw.error, ue6.a0(null, null, 2131743523, "RESPONSE_FALSE"));
+                        new p31(xk6Var.a0, null).H(R.raw.error, ue6.a0(null, null, 2131743520, "RESPONSE_FALSE"));
                         break;
                     }
                 } else {
-                    o51Var.i(ue6.a0(null, null, 2131745685, mt8Var.a), false, true);
-                    o51Var.g(i == 7 ? ue6.M0(2131745689, null) : ue6.H(',', "SMSFeePurchaseTextDays", i), false);
+                    o51Var.i(ue6.a0(null, null, 2131745682, mt8Var.a), false, true);
+                    o51Var.g(i == 7 ? ue6.M0(2131745686, null) : ue6.H(',', "SMSFeePurchaseTextDays", i), false);
                     o51Var.setLoading(false);
                     o51Var.setOnClickListener(new mh(fk6Var, pt8Var, tL_inputStorePaymentAuthCode, str7, tL_payments_canPurchaseStore, (byte) 9));
                     break;

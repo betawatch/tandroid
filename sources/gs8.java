@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class gs8 extends FrameLayout {
     public he0 a;
@@ -43,7 +43,7 @@ public final class gs8 extends FrameLayout {
         i2 = ((e) privacyControlActivity).currentAccount;
         TLRPC.User X1 = s1.X1(Long.valueOf(dgc.h(i2).e()));
         TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.message = ue6.M0(2131746551, null);
+        tL_message.message = ue6.M0(2131746548, null);
         tL_message.date = currentTimeMillis - 3540;
         tL_message.dialog_id = 1L;
         tL_message.flags = or7.j4;

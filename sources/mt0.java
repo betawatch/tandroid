@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class mt0 extends e implements kr7 {
     public final tj1 E;
@@ -134,7 +134,7 @@ public final class mt0 extends e implements kr7 {
             return i4 == 0 ? String.format(Locale.ENGLISH, "%02d:%02d", Integer.valueOf(i6), Integer.valueOf(i7)) : String.format(Locale.ENGLISH, "%02d:%02d:%02d", Integer.valueOf(i4), Integer.valueOf(i6), Integer.valueOf(i7));
         }
         Locale locale = Locale.ENGLISH;
-        return ue6.a0(null, null, 2131747039, String.format(locale, "%02d", Integer.valueOf(i2)), String.format(locale, "%02d", Integer.valueOf(i4)), String.format(locale, "%02d", Integer.valueOf(i6)));
+        return ue6.a0(null, null, 2131747036, String.format(locale, "%02d", Integer.valueOf(i2)), String.format(locale, "%02d", Integer.valueOf(i4)), String.format(locale, "%02d", Integer.valueOf(i6)));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -295,7 +295,7 @@ public final class mt0 extends e implements kr7 {
         o51Var.setRoundRadius(24);
         this.c0 = o51Var;
         o51Var.setEnabled(true);
-        this.c0.i(ue6.M0(2131748120, null), false, true);
+        this.c0.i(ue6.M0(2131748117, null), false, true);
         this.c0.setOnClickListener(new t(this, context, (byte) 24));
         this.S.addView(this.b0, vxe.p(-1, 48, 1.0f, or7.D1));
         if (!this.c) {
@@ -327,7 +327,7 @@ public final class mt0 extends e implements kr7 {
         this.i0 = o51Var2;
         o51Var2.setEnabled(fg7.s1(this.currentAccount).l4.c3.f);
         final byte b5 = 1;
-        this.i0.i(ue6.M0(this.c ? 2131748121 : 2131748097, null), false, true);
+        this.i0.i(ue6.M0(this.c ? 2131748118 : 2131748094, null), false, true);
         this.i0.setVisibility(8);
         this.i0.setOnClickListener(new View.OnClickListener(this) { // from class: ht0
             public final /* synthetic */ mt0 b;
@@ -538,7 +538,7 @@ public final class mt0 extends e implements kr7 {
             arrayList.add(hdc.w(this.E));
             arrayList.add(hdc.w(this.F));
             arrayList.add(hdc.w(this.G));
-            arrayList.add(hdc.C(-2, ue6.M0(this.c ? 2131745363 : 2131752933, null)));
+            arrayList.add(hdc.C(-2, ue6.M0(this.c ? 2131745360 : 2131752933, null)));
             arrayList.add(hdc.b(ue6.M0(2131752945, null)));
             arrayList.add(hdc.j(1, this.R));
             arrayList.add(hdc.C(-3, this.K));
@@ -805,7 +805,7 @@ public final class mt0 extends e implements kr7 {
         cub.X(textView, i2, null);
         textView.setTextSize(1, 16.0f);
         textView.setGravity((ue6.a0 ? 5 : 3) | 48);
-        textView.setText(gl.T2(ue6.M0(2131742412, null)));
+        textView.setText(gl.T2(ue6.M0(2131742409, null)));
         linearLayout.addView(textView, vxe.o(-1, -2));
         LinearLayout linearLayout2 = new LinearLayout(activity);
         linearLayout2.setOrientation(0);
@@ -856,7 +856,7 @@ public final class mt0 extends e implements kr7 {
             textView4.setTextSize(1, 16.0f);
             nm9.p(textView4, (ue6.a0 ? i : 3) | 48, null, 2131751255);
             linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-            alertDialog$Builder.g(ue6.M0(2131747548, null), null);
+            alertDialog$Builder.g(ue6.M0(2131747545, null), null);
         }
         if (twoStepVerificationActivity != null) {
             twoStepVerificationActivity.showDialog(hdVar);

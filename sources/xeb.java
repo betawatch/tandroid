@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class xeb {
     public final int a;
@@ -142,16 +142,16 @@ public final class xeb {
         }
         ArrayList arrayList2 = this.b;
         if (arrayList2.isEmpty()) {
-            return ue6.M0(2131744177, null);
+            return ue6.M0(2131744174, null);
         }
         TLRPC.InputPrivacyRule inputPrivacyRule = (TLRPC.InputPrivacyRule) arrayList2.get(0);
         int i = this.a;
         if (i == 4) {
             TLRPC.InputPrivacyRule inputPrivacyRule2 = arrayList2.size() >= 2 ? (TLRPC.InputPrivacyRule) arrayList2.get(1) : null;
-            return (!(inputPrivacyRule2 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) || (size = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule2).users.size()) <= 0) ? ue6.M0(2131744189, null) : ue6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
+            return (!(inputPrivacyRule2 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) || (size = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule2).users.size()) <= 0) ? ue6.M0(2131744186, null) : ue6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
         }
         if (i == 1) {
-            return ue6.M0(2131744196, null);
+            return ue6.M0(2131744193, null);
         }
         if (i == 3 && (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers)) {
             return ue6.G(((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule).users.size(), "StoryPrivacyContacts", new Object[0]);
@@ -159,19 +159,19 @@ public final class xeb {
         if (i == 2) {
             TLRPC.InputPrivacyRule inputPrivacyRule3 = arrayList2.size() >= 2 ? (TLRPC.InputPrivacyRule) arrayList2.get(1) : null;
             if (!(inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers)) {
-                return ue6.M0(2131744204, null);
+                return ue6.M0(2131744201, null);
             }
             int size2 = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule3).users.size();
-            return size2 > 0 ? ue6.G(size2, "StoryPrivacyContactsExclude", new Object[0]) : ue6.M0(2131744204, null);
+            return size2 > 0 ? ue6.G(size2, "StoryPrivacyContactsExclude", new Object[0]) : ue6.M0(2131744201, null);
         }
         if (i != 0) {
-            return ue6.M0(2131744177, null);
+            return ue6.M0(2131744174, null);
         }
         if (!(inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers)) {
-            return ue6.M0(2131744177, null);
+            return ue6.M0(2131744174, null);
         }
         int size3 = ((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule).users.size();
-        return size3 <= 0 ? ue6.M0(2131744177, null) : ue6.G(size3, "StoryPrivacyContacts", new Object[0]);
+        return size3 <= 0 ? ue6.M0(2131744174, null) : ue6.G(size3, "StoryPrivacyContacts", new Object[0]);
     }
 
     public xeb() {

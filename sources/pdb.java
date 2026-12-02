@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Cells.f;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class pdb implements Runnable {
     public final /* synthetic */ byte a;
@@ -299,10 +299,10 @@ public final /* synthetic */ class pdb implements Runnable {
                 }
                 if (w8cVar.K1) {
                     w8cVar.dismiss();
-                    or7.e().k(or7.S4, 1, ue6.M0(2131743591, null));
+                    or7.e().k(or7.S4, 1, ue6.M0(2131743588, null));
                     break;
                 } else {
-                    psb.y(null, 2131743591, new p31((FrameLayout) w8cVar.b, w8cVar.H0), null);
+                    psb.y(null, 2131743588, new p31((FrameLayout) w8cVar.b, w8cVar.H0), null);
                     r8c r8cVar = w8cVar.s1.e;
                     String str3 = w8cVar.r1;
                     w8cVar.q1 = str3;

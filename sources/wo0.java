@@ -20,7 +20,7 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class wo0 extends b45 implements kr7 {
     public final long S;
@@ -184,7 +184,7 @@ public final class wo0 extends b45 implements kr7 {
         this.d0.clear();
         this.d0.add(new vo0(14, false));
         if (this.U != null) {
-            this.d0.add(new vo0(16, ue6.M0(2131744542, null)));
+            this.d0.add(new vo0(16, ue6.M0(2131744539, null)));
             this.d0.add(new vo0(0, false));
             this.d0.add(new vo0(2, false));
             if (this.U.prepaid_giveaways.size() > 0) {
@@ -240,7 +240,7 @@ public final class wo0 extends b45 implements kr7 {
                 }
                 this.d0.add(new vo0(6, ue6.M0(ae2.V(this.j0) ? 2131753590 : 2131753589, null)));
             }
-            this.d0.add(new vo0(1, ue6.M0(2131748660, null)));
+            this.d0.add(new vo0(1, ue6.M0(2131748657, null)));
             this.d0.add(new vo0(3, this.U.boost_url));
             if (fg7.s1(this.T).l4.X1.f && ae2.N(this.j0)) {
                 this.d0.add(new vo0(6, ue6.M0(ae2.V(this.j0) ? 2131753254 : 2131753253, null)));

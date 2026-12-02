@@ -7,7 +7,7 @@ import android.widget.TextView;
 import java.util.List;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class xv0 implements DownloadListener {
     public final /* synthetic */ yv0 a;
@@ -53,9 +53,9 @@ public final class xv0 implements DownloadListener {
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yv0Var.getContext());
             hd hdVar = alertDialog$Builder.a;
-            hdVar.S = ue6.M0(2131742478, null);
-            hdVar.U = gl.T2(j > 0 ? ue6.a0(null, null, 2131742479, V, gl.j0(j, false, false)) : ue6.a0(null, null, 2131742480, V));
-            alertDialog$Builder.j(ue6.M0(2131742477, null), new ng0(wd7Var, (byte) 15));
+            hdVar.S = ue6.M0(2131742475, null);
+            hdVar.U = gl.T2(j > 0 ? ue6.a0(null, null, 2131742476, V, gl.j0(j, false, false)) : ue6.a0(null, null, 2131742477, V));
+            alertDialog$Builder.j(ue6.M0(2131742474, null), new ng0(wd7Var, (byte) 15));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             TextView textView = (TextView) alertDialog$Builder.o().c(-2);
             if (textView != null) {

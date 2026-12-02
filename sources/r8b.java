@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class r8b extends FrameLayout implements xsb {
     public final TextView E;
@@ -121,7 +121,7 @@ public final class r8b extends FrameLayout implements xsb {
         this.F = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(gl.o());
-        textView2.setText(ue6.M0(2131744502, null));
+        textView2.setText(ue6.M0(2131744499, null));
         cub.X(textView2, etb.Ii, null);
         rf0 d2 = wsb.d(0, etb.w0(null, i4, false) & 452984831, 14.0f);
         ytb g = cub.g(i4, 26);
@@ -135,7 +135,7 @@ public final class r8b extends FrameLayout implements xsb {
         fp8 fp8Var = new fp8(gl.M(4.0f), null, context, false);
         this.G = fp8Var;
         fp8Var.setIcon(R.raw.unlock_icon);
-        fp8Var.b(ue6.M0(2131743521, null), new i10(this, b), false);
+        fp8Var.b(ue6.M0(2131743518, null), new i10(this, b), false);
         try {
             ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) fp8Var.getIconView().getLayoutParams();
             marginLayoutParams.leftMargin = gl.M(1.0f);
@@ -489,9 +489,9 @@ public final class r8b extends FrameLayout implements xsb {
         byte b = 15;
         fp8 fp8Var = this.G;
         if (i == 1) {
-            fp8Var.b(ue6.M0(2131743521, null), new i10(this, b), false);
+            fp8Var.b(ue6.M0(2131743518, null), new i10(this, b), false);
         } else if (i == 2) {
-            fp8Var.b(ue6.M0(2131745799, null), new i10(this, b), false);
+            fp8Var.b(ue6.M0(2131745796, null), new i10(this, b), false);
         }
         fp8Var.setEnabled(i == 1 || i == 2);
         boolean z = i == 3;

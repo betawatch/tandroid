@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class zt1 implements mz1 {
     public int a;
@@ -49,7 +49,7 @@ public final class zt1 implements mz1 {
                 }
                 TLRPC.UserFull userFull = ov1Var.t8;
                 if (userFull != null && userFull.voice_messages_forbidden) {
-                    kj5Var2.u(gl.T2(ue6.a0(null, null, ov1Var.a0.d1 ? 2131743239 : 2131743162, ov1Var.f.first_name)));
+                    kj5Var2.u(gl.T2(ue6.a0(null, null, ov1Var.a0.d1 ? 2131743236 : 2131743159, ov1Var.f.first_name)));
                 } else if (ae2.v(ov1Var.e) || ae2.s(ov1Var.e)) {
                     if (ae2.P(20, ov1Var.e)) {
                         ov1Var.u2.u(ue6.M0(2131749300, null));
@@ -793,7 +793,7 @@ public final class zt1 implements mz1 {
                 i5++;
             }
             if (z2) {
-                h31 I = p31.b0(ov1Var).I(R.raw.hint_swipe_reply, ue6.M0(2131743949, null), ue6.M0(2131743948, null));
+                h31 I = p31.b0(ov1Var).I(R.raw.hint_swipe_reply, ue6.M0(2131743946, null), ue6.M0(2131743945, null));
                 w69 w69Var = ((e31) I.e).a;
                 w69Var.setScaleX(1.8f);
                 w69Var.setScaleY(1.8f);

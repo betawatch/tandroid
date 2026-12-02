@@ -34,7 +34,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class p1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -80,7 +80,7 @@ public final class p1 implements Runnable {
                         yx0 h = nm9.h(1, null, t1Var.getContext(), false);
                         h.O = url;
                         h.P = false;
-                        CharSequence[] charSequenceArr = {ue6.M0(2131747534, null), ue6.M0(2131751724, null)};
+                        CharSequence[] charSequenceArr = {ue6.M0(2131747531, null), ue6.M0(2131751724, null)};
                         DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() { // from class: n1
                             @Override // android.content.DialogInterface.OnClickListener
                             public final void onClick(DialogInterface dialogInterface, int i4) {
@@ -95,11 +95,11 @@ public final class p1 implements Runnable {
                                     gl.g(str);
                                     if (gl.D3()) {
                                         if (str.startsWith("@")) {
-                                            et2.u(null, 2131743310, p31.b0(eVar), R.raw.copy, 36);
+                                            et2.u(null, 2131743307, p31.b0(eVar), R.raw.copy, 36);
                                         } else if (str.startsWith("#") || str.startsWith("$")) {
                                             et2.u(null, 2131749108, p31.b0(eVar), R.raw.copy, 36);
                                         } else {
-                                            et2.u(null, 2131748667, p31.b0(eVar), R.raw.copy, 36);
+                                            et2.u(null, 2131748664, p31.b0(eVar), R.raw.copy, 36);
                                         }
                                     }
                                 }

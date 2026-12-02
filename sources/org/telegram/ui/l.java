@@ -4,7 +4,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class l extends cw0 {
     public final /* synthetic */ m U0;
@@ -30,9 +30,9 @@ public final class l extends cw0 {
             bw bwVar2 = mVar.r;
             String url = getWebView() != null ? getWebView().getUrl() : null;
             TextView textView = bwVar2.e;
-            bwVar2.d.setText(ue6.M0(2131742470, null));
+            bwVar2.d.setText(ue6.M0(2131742467, null));
             String r = cw0.r(url);
-            textView.setText(yw3.m(gl.T2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? ue6.M0(2131742473, null) : ue6.a0(null, null, 2131742471, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(yw3.m(gl.T2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? ue6.M0(2131742470, null) : ue6.a0(null, null, 2131742468, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
             bwVar2.f.setText(str);
             bw bwVar3 = mVar.r;
             int i = etb.Gl;

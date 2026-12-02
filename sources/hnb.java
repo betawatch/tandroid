@@ -21,7 +21,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hnb implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -177,7 +177,7 @@ public final /* synthetic */ class hnb implements View.OnClickListener {
                 final ygc ygcVar2 = (ygc) this.b;
                 final TLRPC.User user = (TLRPC.User) this.c;
                 hx5 I = hx5.I(ygcVar2.c, ygcVar2.H0, (View) view.getParent());
-                I.b(R.drawable.profile_discuss, ue6.M0(2131745319, null), new Runnable() { // from class: vgc
+                I.b(R.drawable.profile_discuss, ue6.M0(2131745316, null), new Runnable() { // from class: vgc
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b3 = b2;
@@ -229,7 +229,7 @@ public final /* synthetic */ class hnb implements View.OnClickListener {
                         }
                     }
                 }, false);
-                I.b(R.drawable.msg_openprofile, ue6.M0(2131747503, null), new Runnable() { // from class: vgc
+                I.b(R.drawable.msg_openprofile, ue6.M0(2131747500, null), new Runnable() { // from class: vgc
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b3 = b;

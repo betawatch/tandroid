@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class rd8 implements mc8 {
     public final /* synthetic */ c30 a;
@@ -18,7 +18,7 @@ public final class rd8 implements mc8 {
         if (!ud8Var.J || (ov1Var = ud8Var.V) == null || (chat = ov1Var.e) == null || ae2.N(chat) || !chat.slowmode_enabled || ud8Var.X == 2) {
             return;
         }
-        ij.r0(ud8Var, ue6.M0(2131745028, null), ue6.M0(2131745021, null), null);
+        ij.r0(ud8Var, ue6.M0(2131745025, null), ue6.M0(2131745018, null), null);
         if (ud8Var.X == 1) {
             ud8Var.X = (byte) 2;
         }

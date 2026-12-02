@@ -11,7 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class rr0 extends FrameLayout {
     public final a8b E;
@@ -108,9 +108,9 @@ public final class rr0 extends FrameLayout {
         a8bVar.setOnTouchListener(new p8((byte) 18));
         a8bVar.e(true, false);
         a8bVar.b.setVisibility(8);
-        a8bVar.d.setText(ue6.M0(2131746415, null));
+        a8bVar.d.setText(ue6.M0(2131746412, null));
         a8bVar.e.setText(ue6.G(fg7.s1(blaVar.b).l4.B2.f(), "ProfileBotPreviewEmptyText", new Object[0]));
-        String M0 = ue6.M0(2131746419, null);
+        String M0 = ue6.M0(2131746416, null);
         o51 o51Var = a8bVar.f;
         o51Var.i(M0, false, true);
         o51Var.setVisibility(0);
@@ -120,7 +120,7 @@ public final class rr0 extends FrameLayout {
         int i = etb.y6;
         atb atbVar = blaVar.c;
         cub.X(t8Var, i, atbVar);
-        t8Var.setText(ue6.M0(2131746420, null));
+        t8Var.setText(ue6.M0(2131746417, null));
         t8Var.setTextSize(1, 14.0f);
         t8Var.setTextAlignment(4);
         t8Var.setGravity(17);
@@ -245,11 +245,11 @@ public final class rr0 extends FrameLayout {
         int i3 = size > 0 ? 0 : 8;
         or0 or0Var = this.K;
         or0Var.setVisibility(i3);
-        String M02 = z ? ue6.M0(2131746412, null) : ue6.a0(null, null, 2131746411, w8c.E0(this.a.E, null, null));
-        String M03 = ue6.M0(2131746434, null);
+        String M02 = z ? ue6.M0(2131746409, null) : ue6.a0(null, null, 2131746408, w8c.E0(this.a.E, null, null));
+        String M03 = ue6.M0(2131746431, null);
         rz rzVar = new rz(this, (byte) 25);
         if (z) {
-            i = 2131746414;
+            i = 2131746411;
         } else {
             if (size > 0) {
                 M0 = null;
@@ -274,23 +274,23 @@ public final class rr0 extends FrameLayout {
                 a8b a8bVar = this.E;
                 if (z) {
                     a8bVar.d.setVisibility(8);
-                    a8bVar.e.setText(ue6.a0(null, null, 2131746411, w8c.E0(this.a.E, null, null)));
-                    a8bVar.f.i(ue6.M0(2131746419, null), false, true);
+                    a8bVar.e.setText(ue6.a0(null, null, 2131746408, w8c.E0(this.a.E, null, null)));
+                    a8bVar.f.i(ue6.M0(2131746416, null), false, true);
                     t8Var2.setVisibility(0);
                     o51Var2.setVisibility(0);
-                    o51Var2.i(ue6.M0(2131746413, null), false, true);
+                    o51Var2.i(ue6.M0(2131746410, null), false, true);
                     o51Var2.setOnClickListener(new hr0(this, b));
                 } else {
                     a8bVar.d.setVisibility(0);
-                    a8bVar.d.setText(ue6.M0(2131746415, null));
+                    a8bVar.d.setText(ue6.M0(2131746412, null));
                     a8bVar.e.setText(ue6.G(fg7.s1(i2).l4.B2.f(), "ProfileBotPreviewEmptyText", new Object[0]));
-                    a8bVar.f.i(ue6.M0(2131746419, null), false, true);
+                    a8bVar.f.i(ue6.M0(2131746416, null), false, true);
                     t8Var2.setVisibility(8);
                     o51Var2.setVisibility(8);
                 }
                 a8bVar.f.setVisibility(this.w.b() >= fg7.s1(i2).l4.B2.f() ? 8 : 0);
             }
-            i = 2131746413;
+            i = 2131746410;
         }
         M0 = ue6.M0(i, null);
         if (z) {

@@ -12,7 +12,7 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public abstract class tb4 extends FrameLayout implements xsb {
     public int E;
@@ -75,7 +75,7 @@ public abstract class tb4 extends FrameLayout implements xsb {
         imageView.setImageDrawable(gj2Var);
         frameLayout.addView(imageView, vxe.e(32, 32, 17));
         frameLayout.setImportantForAccessibility(2);
-        String M0 = ue6.M0(2131746057, null);
+        String M0 = ue6.M0(2131746054, null);
         c54 c54Var = new c54((wp7) this, xh7Var, (byte) 1);
         ArrayList f3 = pmc.f(dq7Var);
         int i3 = 0;

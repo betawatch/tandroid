@@ -26,7 +26,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class r05 {
     public static final HashMap Y;
@@ -628,7 +628,7 @@ public final class r05 {
             String format = ue6.D0().r0().format(date);
             String format2 = ue6.D0().o0().format(date);
             spannableStringBuilder4.append((CharSequence) "\n");
-            spannableStringBuilder4.append((CharSequence) ue6.a0("formatDateAtTime", null, 2131742331, format, format2));
+            spannableStringBuilder4.append((CharSequence) ue6.a0("formatDateAtTime", null, 2131742328, format, format2));
             TextPaint textPaint2 = this.E;
             Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
             float M2 = gl.M(2.0f);

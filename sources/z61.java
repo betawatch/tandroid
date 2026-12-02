@@ -12,7 +12,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class z61 extends FrameLayout implements xsb {
     public float[] E;
@@ -50,7 +50,7 @@ public final class z61 extends FrameLayout implements xsb {
         hnVar.b(0.35f, 350L, q53Var);
         hnVar.setTypeface(gl.o());
         hnVar.setTextSize(gl.M(20.0f));
-        hnVar.setText(ue6.M0(2131744463, null));
+        hnVar.setText(ue6.M0(2131744460, null));
         hnVar.setGravity(17);
         cub.U(hnVar, etb.G6, null);
         addView(hnVar, vxe.e(-2, 26, 49));
@@ -61,13 +61,13 @@ public final class z61 extends FrameLayout implements xsb {
             this.b[i].setGravity(17);
             this.b[i].setPadding(gl.M(24.0f), 0, gl.M(24.0f), 0);
             if (i == 0) {
-                this.b[i].setText(ue6.M0(2131744462, null));
+                this.b[i].setText(ue6.M0(2131744459, null));
             } else if (i == 1) {
                 this.b[i].setAlpha(0.0f);
-                this.b[i].setText(ue6.M0(2131744460, null));
+                this.b[i].setText(ue6.M0(2131744457, null));
                 this.b[i].setVisibility(4);
             } else if (i == 2) {
-                this.b[i].setText(ue6.M0(2131744468, null));
+                this.b[i].setText(ue6.M0(2131744465, null));
                 this.b[i].setAlpha(0.0f);
                 this.b[i].setVisibility(4);
             }
@@ -110,13 +110,13 @@ public final class z61 extends FrameLayout implements xsb {
     }
 
     public final void b(float f, float f2, boolean z) {
-        this.a.setText(z ? ue6.M0(2131744463, null) : ue6.M0(2131744469, null));
+        this.a.setText(z ? ue6.M0(2131744460, null) : ue6.M0(2131744466, null));
         if (z) {
             TextView[] textViewArr = this.b;
             if (f < 0.01f) {
-                textViewArr[1].setText(ue6.a0(null, null, 2131744459, l71.l0(f)));
+                textViewArr[1].setText(ue6.a0(null, null, 2131744456, l71.l0(f)));
             } else {
-                textViewArr[1].setText(ue6.a0(null, null, 2131744460, l71.l0(f)));
+                textViewArr[1].setText(ue6.a0(null, null, 2131744457, l71.l0(f)));
             }
             c(1);
         } else {

@@ -27,7 +27,7 @@ import org.telegram.ui.Components.r;
 import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ko9 implements Runnable {
     public final /* synthetic */ byte a;
@@ -160,10 +160,10 @@ public final /* synthetic */ class ko9 implements Runnable {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
                 int i8 = tr9Var.a;
                 if (tL_error.text.equals("RINGTONE_DURATION_TOO_LONG")) {
-                    or7.e().k(or7.S4, 4, ue6.a0("TooLongError", null, 2131743685, new Object[0]), ue6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(fg7.s1(i8).l4.b1.f())));
+                    or7.e().k(or7.S4, 4, ue6.a0("TooLongError", null, 2131743682, new Object[0]), ue6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(fg7.s1(i8).l4.b1.f())));
                     return;
                 } else if (tL_error.text.equals("RINGTONE_SIZE_TOO_BIG")) {
-                    or7.e().k(or7.S4, 4, ue6.a0("TooLargeError", null, 2131743686, new Object[0]), ue6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(fg7.s1(i8).l4.a1.f() / 1024)));
+                    or7.e().k(or7.S4, 4, ue6.a0("TooLargeError", null, 2131743683, new Object[0]), ue6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(fg7.s1(i8).l4.a1.f() / 1024)));
                     return;
                 } else {
                     or7.e().k(or7.S4, 4, ue6.a0("InvalidFormatError", null, 2131748927, new Object[0]), ue6.M0(2131751060, null));

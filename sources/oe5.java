@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class oe5 {
     public static void a(hd hdVar, x01 x01Var, TLObject tLObject, final int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
@@ -44,7 +44,7 @@ public abstract class oe5 {
                 if ("GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
                     e S = LaunchActivity.S();
                     if (S != null) {
-                        et2.u(null, 2131748647, p31.b0(S), R.raw.error, 36);
+                        et2.u(null, 2131748644, p31.b0(S), R.raw.error, 36);
                         return;
                     }
                     return;

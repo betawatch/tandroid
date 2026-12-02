@@ -45,7 +45,7 @@ import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class y4c extends e implements kr7, yz1, km6 {
     public static final HashSet s1 = new HashSet();
@@ -269,7 +269,7 @@ public class y4c extends e implements kr7, yz1, km6 {
             if (this.z0 == null || !z || N0 == null || N0.call != null || this.fragmentView == null || getParentActivity() == null) {
                 return;
             }
-            et2.u(null, 2131748659, p31.b0(this), R.raw.linkbroken, 36);
+            et2.u(null, 2131748656, p31.b0(this), R.raw.linkbroken, 36);
             this.z0 = null;
         }
     }
@@ -584,9 +584,9 @@ public class y4c extends e implements kr7, yz1, km6 {
         }
         a8 a8Var2 = new a8(getParentActivity(), z, z);
         if (getMessagesController().p2(j2, tL_forumTopic.id, null)) {
-            a8Var2.j(ue6.M0(2131743494, null), R.drawable.msg_mute, null);
+            a8Var2.j(ue6.M0(2131743491, null), R.drawable.msg_mute, null);
         } else {
-            a8Var2.j(ue6.M0(2131748060, null), R.drawable.msg_unmute, null);
+            a8Var2.j(ue6.M0(2131748057, null), R.drawable.msg_unmute, null);
         }
         a8Var2.setMinimumWidth(or7.p2);
         a8Var2.setOnClickListener(new hf((e) this, (Object) tL_forumTopic, (Serializable) r3, b, (byte) 7));
@@ -595,7 +595,7 @@ public class y4c extends e implements kr7, yz1, km6 {
         if (ae2.i(this.currentAccount, f(), tL_forumTopic)) {
             a8 a8Var3 = new a8(getParentActivity(), false, false);
             if (tL_forumTopic.closed) {
-                a8Var3.j(ue6.M0(2131745801, null), R.drawable.msg_topic_restart, null);
+                a8Var3.j(ue6.M0(2131745798, null), R.drawable.msg_topic_restart, null);
             } else {
                 a8Var3.j(ue6.M0(2131751996, null), R.drawable.msg_topic_close, null);
             }
@@ -752,14 +752,14 @@ public class y4c extends e implements kr7, yz1, km6 {
             r7 h = t.h(12, R.drawable.msg_archive_hide, gl.M(54.0f), ue6.M0(2131749071, null));
             this.i0 = h;
             h.setVisibility(8);
-            r7 h2 = t.h(13, R.drawable.msg_archive_show, gl.M(54.0f), ue6.M0(2131745071, null));
+            r7 h2 = t.h(13, R.drawable.msg_archive_show, gl.M(54.0f), ue6.M0(2131745068, null));
             this.j0 = h2;
             h2.setVisibility(8);
             r7 h3 = t.h(0, R.drawable.ic_ab_other, gl.M(54.0f), ue6.M0(2131754834, null));
             this.n0 = h3;
-            this.k0 = h3.e(8, R.drawable.msg_markread, ue6.M0(2131748427, null));
+            this.k0 = h3.e(8, R.drawable.msg_markread, ue6.M0(2131748424, null));
             this.l0 = this.n0.e(9, R.drawable.msg_topic_close, ue6.M0(2131751996, null));
-            this.m0 = this.n0.e(10, R.drawable.msg_topic_restart, ue6.M0(2131745801, null));
+            this.m0 = this.n0.e(10, R.drawable.msg_topic_restart, ue6.M0(2131745798, null));
         }
         if (this.inPreviewMode) {
             ((View) this.fragmentView.getParent()).invalidate();
@@ -810,7 +810,7 @@ public class y4c extends e implements kr7, yz1, km6 {
         if (i3 > 0) {
             a8Var.setVisibility(0);
             str = null;
-            this.k0.j(ue6.M0(2131748427, null), R.drawable.msg_markread, null);
+            this.k0.j(ue6.M0(2131748424, null), R.drawable.msg_markread, null);
             i = 8;
         } else {
             i = 8;
@@ -867,7 +867,7 @@ public class y4c extends e implements kr7, yz1, km6 {
         this.l0.setVisibility((i6 != 0 || i7 <= 0) ? 8 : 0);
         this.l0.setText(ue6.M0(i7 > 1 ? 2131751995 : 2131751996, null));
         this.m0.setVisibility((i7 != 0 || i6 <= 0) ? 8 : 0);
-        this.m0.setText(i6 > 1 ? ue6.M0(2131745800, null) : ue6.M0(2131745801, null));
+        this.m0.setText(i6 > 1 ? ue6.M0(2131745797, null) : ue6.M0(2131745798, null));
         this.h0.setVisibility(i8 == hashSet3.size() ? 0 : 8);
         this.i0.setVisibility((i9 == 1 && hashSet3.size() == 1) ? 0 : 8);
         this.j0.setVisibility((i10 == 1 && hashSet3.size() == 1) ? 0 : 8);
@@ -929,9 +929,9 @@ public class y4c extends e implements kr7, yz1, km6 {
         if (z6) {
             r12 = 0;
             if (this.x0) {
-                this.f.setTitle(ue6.M0(2131745969, null));
+                this.f.setTitle(ue6.M0(2131745966, null));
             } else if (this.w0) {
-                this.f.setTitle(ue6.M0(2131746146, null));
+                this.f.setTitle(ue6.M0(2131746143, null));
             } else if (this.y0) {
                 this.f.setTitle(ue6.M0(2131752950, null));
             } else {
@@ -939,7 +939,7 @@ public class y4c extends e implements kr7, yz1, km6 {
                 if (this.v0) {
                     g92Var.setTitle(ue6.M0(2131750527, null));
                 } else {
-                    g92Var.setTitle(ue6.M0(2131745367, null));
+                    g92Var.setTitle(ue6.M0(2131745364, null));
                 }
             }
             this.q0.setVisibility(8);
@@ -966,12 +966,12 @@ public class y4c extends e implements kr7, yz1, km6 {
                 int i = N0.participants_count;
                 if (i <= 0) {
                     TLRPC.Chat M04 = getMessagesController().M0(Long.valueOf(j));
-                    M0 = M04 == null ? ue6.M0(2131748525, str) : ae2.t0(M04) ? ue6.M0(2131748384, str).toLowerCase() : ue6.M0(2131748387, str).toLowerCase();
+                    M0 = M04 == null ? ue6.M0(2131748522, str) : ae2.t0(M04) ? ue6.M0(2131748381, str).toLowerCase() : ue6.M0(2131748384, str).toLowerCase();
                 } else {
                     M0 = ue6.G(i, "Members", new Object[0]);
                 }
             } else {
-                M0 = ue6.M0(2131748525, str);
+                M0 = ue6.M0(2131748522, str);
             }
             this.f.setSubtitle(M0);
             r12 = str;
@@ -1025,7 +1025,7 @@ public class y4c extends e implements kr7, yz1, km6 {
                 this.I0 = getMessagesController().g1(j, true, r12);
                 A0(false);
             }
-            this.M.setText(ue6.M0(2131745920, r12));
+            this.M.setText(ue6.M0(2131745917, r12));
             this.M.setClickable(true);
             this.M.setEnabled(true);
             gl.U3(this.o0, false, 0.5f, true, false);
@@ -1144,7 +1144,7 @@ public class y4c extends e implements kr7, yz1, km6 {
         zn2Var.c(gl.M(16.0f));
         spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
         if (ae2.y(15, f())) {
-            this.E0.e.setText(gl.H2(gl.T2(ue6.M0(2131747857, null)), spannableStringBuilder, "%s"));
+            this.E0.e.setText(gl.H2(gl.T2(ue6.M0(2131747854, null)), spannableStringBuilder, "%s"));
             return;
         }
         String M0 = ue6.M0(2131750427, null);
@@ -1152,7 +1152,7 @@ public class y4c extends e implements kr7, yz1, km6 {
         if (f != null) {
             M0 = f.title;
         }
-        this.E0.e.setText(gl.T2(ue6.a0("NoTopicsDescriptionUser", null, 2131747856, M0)));
+        this.E0.e.setText(gl.T2(ue6.a0("NoTopicsDescriptionUser", null, 2131747853, M0)));
     }
 
     public final void Z0(boolean z, boolean z2) {
@@ -1352,7 +1352,7 @@ public class y4c extends e implements kr7, yz1, km6 {
             a2.N();
             a2.K(new b20(this, b3));
             this.q0.setSearchPaddingStart(56);
-            this.q0.setSearchFieldHint(ue6.M0(2131745554, null));
+            this.q0.setSearchFieldHint(ue6.M0(2131745551, null));
             EditTextBoldCursor searchField = this.q0.getSearchField();
             cub.X(searchField, etb.G6, getResourceProvider());
             cub.D(searchField, etb.Jj, getResourceProvider());
@@ -1361,14 +1361,14 @@ public class y4c extends e implements kr7, yz1, km6 {
         r7 b5 = x.b(0, R.drawable.ic_ab_other, null);
         this.r0 = b5;
         b5.setContentDescription(ue6.M0(2131754834, null));
-        this.r0.e(1, R.drawable.msg_discussion, ue6.M0(2131743649, null));
+        this.r0.e(1, R.drawable.msg_discussion, ue6.M0(2131743646, null));
         final byte b6 = 2;
         this.S = this.r0.e(2, R.drawable.msg_addcontact, ue6.M0(2131754394, null));
         r7 r7Var = this.r0;
         this.U = r7Var.d(14, 0, new t69(R.raw.boosts, gl.M(24.0f), gl.M(24.0f)), ue6.M0(2131753570, null), true, false, r7Var.n0);
         this.R = this.r0.e(3, R.drawable.msg_topic_create, ue6.M0(2131751659, null));
-        this.V = this.r0.e(15, R.drawable.msg_report, ue6.M0(2131745947, null));
-        this.T = this.r0.d(11, R.drawable.msg_leave, null, ue6.M0(2131748736, null), true, false, null);
+        this.V = this.r0.e(15, R.drawable.msg_report, ue6.M0(2131745944, null));
+        this.T = this.r0.d(11, R.drawable.msg_leave, null, ue6.M0(2131748733, null), true, false, null);
         g92 g92Var = new g92(context, this, false, this.resourceProvider);
         this.f = g92Var;
         g92Var.getAvatarImageView().setRoundRadius(gl.M(16.0f));
@@ -1495,9 +1495,9 @@ public class y4c extends e implements kr7, yz1, km6 {
         if (ue6.a0) {
             spannableStringBuilder = new SpannableStringBuilder("  ");
             spannableStringBuilder.setSpan(new zn2(R.drawable.attach_arrow_left, 0), 0, 1, 0);
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131743902, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131743899, null));
         } else {
-            spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131743902, null));
+            spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131743899, null));
             spannableStringBuilder.append((CharSequence) "  ");
             spannableStringBuilder.setSpan(new zn2(R.drawable.arrow_newchat, 0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
         }
@@ -1516,7 +1516,7 @@ public class y4c extends e implements kr7, yz1, km6 {
         } catch (Exception unused) {
         }
         this.E0.e(this.K0, this.fragmentBeginToShow);
-        this.E0.d.setText(ue6.M0(2131747859, null));
+        this.E0.d.setText(ue6.M0(2131747856, null));
         Y0();
         this.n.addView(rm4Var);
         this.n.addView(this.E0);

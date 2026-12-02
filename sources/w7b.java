@@ -9,7 +9,7 @@ import android.view.View;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class w7b extends o51 {
     public final im0 m0;
@@ -81,7 +81,7 @@ public abstract class w7b extends o51 {
         zn2Var.s = gl.M(2.0f);
         zn2Var.H = 1.2f;
         spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131745398, null));
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131745395, null));
         i(spannableStringBuilder, z, true);
     }
 
@@ -92,7 +92,7 @@ public abstract class w7b extends o51 {
         zn2Var.c(gl.M(20.0f));
         zn2Var.r = gl.M(-3.0f);
         spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131745396, null));
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131745393, null));
         i(spannableStringBuilder, z, true);
     }
 
@@ -103,7 +103,7 @@ public abstract class w7b extends o51 {
         zn2Var.c(gl.M(20.0f));
         zn2Var.r = gl.M(-3.0f);
         spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131745395, null));
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131745392, null));
         i(spannableStringBuilder, z, true);
     }
 
@@ -119,7 +119,7 @@ public abstract class w7b extends o51 {
         zn2Var.c(gl.M(20.0f));
         zn2Var.r = gl.M(-3.0f);
         spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131745394, null));
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131745391, null));
         i(spannableStringBuilder, z, true);
     }
 
@@ -134,7 +134,7 @@ public abstract class w7b extends o51 {
         zn2Var.c(gl.M(20.0f));
         zn2Var.r = gl.M(-3.0f);
         spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131745392, null));
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131745389, null));
         i(spannableStringBuilder, z, true);
     }
 

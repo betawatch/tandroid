@@ -59,7 +59,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.utils.twidget.x;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class z77 {
     public static Pattern m3;
@@ -573,7 +573,7 @@ public class z77 {
                                 user2 = X1;
                                 str = "";
                                 tL_chatBannedRights = tL_chatBannedRights4;
-                                sb2 = new StringBuilder(ue6.L0(2131743329));
+                                sb2 = new StringBuilder(ue6.L0(2131743326));
                             } else {
                                 sb2 = new StringBuilder();
                                 int i10 = tL_chatBannedRights5.until_date - tL_channelAdminLogEvent2.date;
@@ -1461,7 +1461,7 @@ public class z77 {
                                                                 boolean z14 = ((TLRPC.TL_forumTopic) forumTopic).hidden;
                                                                 boolean z15 = ((TLRPC.TL_forumTopic) forumTopic2).hidden;
                                                                 if (z14 != z15) {
-                                                                    this.v = D5(ue6.L0(z15 ? 2131743664 : 2131743650), "%s", user);
+                                                                    this.v = D5(ue6.L0(z15 ? 2131743661 : 2131743647), "%s", user);
                                                                 }
                                                             }
                                                         }
@@ -3127,7 +3127,7 @@ public class z77 {
             return ue6.M0(2131754276, null);
         }
         if (!(chatReactions instanceof TLRPC.TL_chatReactionsSome)) {
-            return ue6.M0(2131747896, null);
+            return ue6.M0(2131747893, null);
         }
         TLRPC.TL_chatReactionsSome tL_chatReactionsSome = (TLRPC.TL_chatReactionsSome) chatReactions;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
@@ -3751,7 +3751,7 @@ public class z77 {
             return;
         }
         if (pageBlock instanceof TL_iv.pageBlockMap) {
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131748436, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131748433, null));
             TL_iv.PageCaption pageCaption = pageBlock.caption;
             if (pageCaption == null || (pageCaption.text instanceof TL_iv.textEmpty)) {
                 return;
@@ -3932,7 +3932,7 @@ public class z77 {
             return;
         }
         if (pageBlock instanceof TL_iv.pageBlockUnsupported) {
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131743478, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131743475, null));
             return;
         }
         if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
@@ -4258,7 +4258,7 @@ public class z77 {
 
     public static String f2(ArrayList arrayList) {
         if (arrayList == null || arrayList.size() == 0) {
-            return ue6.M0(2131743306, null).toLowerCase();
+            return ue6.M0(2131743303, null).toLowerCase();
         }
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < arrayList.size(); i++) {
@@ -6638,7 +6638,7 @@ public class z77 {
                 charSequence = r5(i, this.C.R1());
             }
         }
-        return charSequence2 != null ? charSequence != null ? new SpannableStringBuilder(charSequence).append((CharSequence) " ").append(charSequence2) : charSequence2 : charSequence != null ? charSequence : ue6.M0(2131748525, null);
+        return charSequence2 != null ? charSequence != null ? new SpannableStringBuilder(charSequence).append((CharSequence) " ").append(charSequence2) : charSequence2 : charSequence != null ? charSequence : ue6.M0(2131748522, null);
     }
 
     public boolean O3() {
@@ -7749,17 +7749,17 @@ public class z77 {
                                     TLRPC.Message message4 = this.k;
                                     if (z6) {
                                         if (((TLRPC.TL_messageMediaPoll) n1(message4)).poll.quiz) {
-                                            this.v = ue6.L0(2131746162);
+                                            this.v = ue6.L0(2131746159);
                                         } else {
-                                            this.v = ue6.L0(2131746902);
+                                            this.v = ue6.L0(2131746899);
                                         }
                                     } else if (n1(message4) instanceof TLRPC.TL_messageMediaToDo) {
                                         TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) n1(this.k);
                                         TLRPC.TodoList todoList = tL_messageMediaToDo.todo;
                                         if (todoList == null || (tL_textWithEntities = todoList.title) == null || tL_textWithEntities.text.isEmpty()) {
-                                            this.v = ue6.L0(2131748215);
+                                            this.v = ue6.L0(2131748212);
                                         } else {
-                                            this.v = ue6.U(2131748213, h0(tL_messageMediaToDo.todo.title, O3()));
+                                            this.v = ue6.U(2131748210, h0(tL_messageMediaToDo.todo.title, O3()));
                                         }
                                     } else if (R4()) {
                                         this.v = ue6.L0(2131753936);
@@ -7844,7 +7844,7 @@ public class z77 {
                                                 if (z10) {
                                                     this.v = n1(message8).description;
                                                 } else if (n1(message8) instanceof TLRPC.TL_messageMediaUnsupported) {
-                                                    this.v = ue6.L0(2131743474);
+                                                    this.v = ue6.L0(2131743471);
                                                 } else {
                                                     boolean z11 = n1(this.k) instanceof TLRPC.TL_messageMediaWidget;
                                                     TLRPC.Message message9 = this.k;
@@ -8133,15 +8133,15 @@ public class z77 {
                                         if (messageAction2 instanceof TLRPC.TL_messageActionSuggestedPostRefund) {
                                             boolean z12 = ((TLRPC.TL_messageActionSuggestedPostRefund) messageAction2).payer_initiated;
                                             if (q5 == null || (njVar2 = q5.a) == null) {
-                                                this.v = ue6.Z(z12 ? 2131744021 : 2131744023, l, i9);
+                                                this.v = ue6.Z(z12 ? 2131744018 : 2131744020, l, i9);
                                             } else {
-                                                this.v = m4b.V0(ue6.Z(z12 ? 2131744022 : 2131744024, l, i9, njVar2.b()), njVar2.a == ojVar);
+                                                this.v = m4b.V0(ue6.Z(z12 ? 2131744019 : 2131744021, l, i9, njVar2.b()), njVar2.a == ojVar);
                                             }
                                         } else if (messageAction2 instanceof TLRPC.TL_messageActionSuggestedPostSuccess) {
                                             if (q5 == null || (njVar = q5.a) == null) {
-                                                this.v = ue6.Z(2131744026, i9);
+                                                this.v = ue6.Z(2131744023, i9);
                                             } else {
-                                                this.v = m4b.V0(ue6.Z(2131744027, i9, njVar.b()), njVar.a == ojVar);
+                                                this.v = m4b.V0(ue6.Z(2131744024, i9, njVar.b()), njVar.a == ojVar);
                                             }
                                         }
                                     } else {
@@ -8168,7 +8168,7 @@ public class z77 {
                                                     } else if (w05 == null || !w05.megagroup) {
                                                         this.v = D5(ue6.L0(2131752493), "un1", tLObject3);
                                                     } else {
-                                                        this.v = D5(ue6.L0(2131748392), "un1", tLObject3);
+                                                        this.v = D5(ue6.L0(2131748389), "un1", tLObject3);
                                                     }
                                                 } else if (ae2.T(w05) && !w05.megagroup) {
                                                     this.h1 = true;
@@ -8231,9 +8231,9 @@ public class z77 {
                                             boolean isEmpty = TextUtils.isEmpty(tL_messageActionWalletTonConnectRequest.dapp_name);
                                             boolean z13 = tL_messageActionWalletTonConnectRequest.declined;
                                             if (isEmpty) {
-                                                this.v = ue6.L0(z13 ? 2131742559 : tL_messageActionWalletTonConnectRequest.accepted ? 2131742556 : tL_messageActionWalletTonConnectRequest.expires <= ConnectionsManager.getInstance(i2).getCurrentTime() ? 2131742558 : 2131742557);
+                                                this.v = ue6.L0(z13 ? 2131742556 : tL_messageActionWalletTonConnectRequest.accepted ? 2131742553 : tL_messageActionWalletTonConnectRequest.expires <= ConnectionsManager.getInstance(i2).getCurrentTime() ? 2131742555 : 2131742554);
                                             } else {
-                                                this.v = ue6.Z(z13 ? 2131742563 : tL_messageActionWalletTonConnectRequest.accepted ? 2131742560 : tL_messageActionWalletTonConnectRequest.expires <= ConnectionsManager.getInstance(i2).getCurrentTime() ? 2131742562 : 2131742561, tL_messageActionWalletTonConnectRequest.dapp_name);
+                                                this.v = ue6.Z(z13 ? 2131742560 : tL_messageActionWalletTonConnectRequest.accepted ? 2131742557 : tL_messageActionWalletTonConnectRequest.expires <= ConnectionsManager.getInstance(i2).getCurrentTime() ? 2131742559 : 2131742558, tL_messageActionWalletTonConnectRequest.dapp_name);
                                             }
                                         } else if (messageAction3 instanceof TLRPC.TL_messageActionBoostApply) {
                                             TLRPC.Peer peer6 = message11.peer_id;
@@ -8366,7 +8366,7 @@ public class z77 {
                                                             this.w = spannableStringBuilder3;
                                                         }
                                                     } else if (z15 && rgc.C(((TLRPC.User) tLObject3).id)) {
-                                                        this.v = TextUtils.replace(gl.T2(ue6.L0(2131754636)), new String[]{"un1"}, new CharSequence[]{ue6.L0(2131744572)});
+                                                        this.v = TextUtils.replace(gl.T2(ue6.L0(2131754636)), new String[]{"un1"}, new CharSequence[]{ue6.L0(2131744569)});
                                                     } else {
                                                         this.v = D5(gl.T2(ue6.L0(2131754636)), "un1", tLObject3);
                                                         TLRPC.TL_textWithEntities tL_textWithEntities3 = tL_messageActionStarGift.message;
@@ -8480,7 +8480,7 @@ public class z77 {
                                                         D5 = D5(gl.T2(ue6.L0(2131754635)), "un1", d2(abstractMap, fl6Var, message11.peer_id.user_id));
                                                         this.v = D5;
                                                     } else if (rgc.C(user3.id)) {
-                                                        D5 = TextUtils.replace(gl.T2(ue6.L0(2131754636)), new String[]{"un1"}, new CharSequence[]{ue6.L0(2131744572)});
+                                                        D5 = TextUtils.replace(gl.T2(ue6.L0(2131754636)), new String[]{"un1"}, new CharSequence[]{ue6.L0(2131744569)});
                                                         this.v = D5;
                                                     }
                                                     indexOf = D5.toString().indexOf("un2");
@@ -8751,19 +8751,19 @@ public class z77 {
                                                         }
                                                     } else if (messageAction6 instanceof TLRPC.TL_messageActionLoginUnknownLocation) {
                                                         long j14 = message12.date * 1000;
-                                                        String valueOf3 = (ue6.D0().o0() == null || ue6.D0().B0() == null) ? String.valueOf(this.k.date) : ue6.Z(2131742331, ue6.D0().B0().format(j14), ue6.D0().o0().format(j14));
+                                                        String valueOf3 = (ue6.D0().o0() == null || ue6.D0().B0() == null) ? String.valueOf(this.k.date) : ue6.Z(2131742328, ue6.D0().B0().format(j14), ue6.D0().o0().format(j14));
                                                         TLRPC.User f = dgc.h(i2).f();
                                                         if (f == null) {
                                                             f = d2(abstractMap, fl6Var, this.k.peer_id.user_id);
                                                         }
                                                         String j15 = f != null ? rgc.j(f) : str3;
                                                         TLRPC.MessageAction messageAction7 = this.k.action;
-                                                        this.v = ue6.Z(2131747644, j15, valueOf3, messageAction7.title, messageAction7.address);
+                                                        this.v = ue6.Z(2131747641, j15, valueOf3, messageAction7.title, messageAction7.address);
                                                     } else if ((messageAction6 instanceof TLRPC.TL_messageActionUserJoined) || (messageAction6 instanceof TLRPC.TL_messageActionContactSignUp)) {
                                                         str = str3;
-                                                        this.v = ue6.Z(2131747764, rgc.r(user));
+                                                        this.v = ue6.Z(2131747761, rgc.r(user));
                                                     } else if (messageAction6 instanceof TLRPC.TL_messageActionUserUpdatedPhoto) {
-                                                        this.v = ue6.Z(2131747763, rgc.r(user));
+                                                        this.v = ue6.Z(2131747760, rgc.r(user));
                                                     } else if (messageAction6 instanceof TLRPC.TL_messageEncryptedAction) {
                                                         TLRPC.DecryptedMessageAction decryptedMessageAction = messageAction6.encryptedAction;
                                                         if (decryptedMessageAction instanceof TLRPC.TL_decryptedMessageActionScreenshotMessages) {
@@ -8776,14 +8776,14 @@ public class z77 {
                                                             TLRPC.TL_decryptedMessageActionSetMessageTTL tL_decryptedMessageActionSetMessageTTL = (TLRPC.TL_decryptedMessageActionSetMessageTTL) decryptedMessageAction;
                                                             if (tL_decryptedMessageActionSetMessageTTL.ttl_seconds != 0) {
                                                                 if (N3()) {
-                                                                    this.v = ue6.Z(2131748331, ue6.c0(tL_decryptedMessageActionSetMessageTTL.ttl_seconds));
+                                                                    this.v = ue6.Z(2131748328, ue6.c0(tL_decryptedMessageActionSetMessageTTL.ttl_seconds));
                                                                 } else {
-                                                                    this.v = ue6.Z(2131748332, rgc.j(user), ue6.c0(tL_decryptedMessageActionSetMessageTTL.ttl_seconds));
+                                                                    this.v = ue6.Z(2131748329, rgc.j(user), ue6.c0(tL_decryptedMessageActionSetMessageTTL.ttl_seconds));
                                                                 }
                                                             } else if (N3()) {
-                                                                this.v = ue6.L0(2131748329);
+                                                                this.v = ue6.L0(2131748326);
                                                             } else {
-                                                                this.v = ue6.Z(2131748330, rgc.j(user));
+                                                                this.v = ue6.Z(2131748327, rgc.j(user));
                                                             }
                                                         }
                                                     } else if (messageAction6 instanceof TLRPC.TL_messageActionScreenshotTaken) {
@@ -8793,7 +8793,7 @@ public class z77 {
                                                             this.v = D5(ue6.L0(2131754528), "un1", tLObject3);
                                                         }
                                                     } else if (messageAction6 instanceof TLRPC.TL_messageActionCreatedBroadcastList) {
-                                                        this.v = ue6.L0(2131742386);
+                                                        this.v = ue6.L0(2131742383);
                                                     } else if (messageAction6 instanceof TLRPC.TL_messageActionChannelCreate) {
                                                         TLRPC.Peer peer21 = message12.peer_id;
                                                         if (peer21 != null) {
@@ -8820,13 +8820,13 @@ public class z77 {
                                                     } else if (messageAction6 instanceof TLRPC.TL_messageActionHistoryClear) {
                                                         this.v = ue6.L0(2131749040);
                                                     } else if (messageAction6 instanceof TLRPC.TL_messageActionTopicCreate) {
-                                                        this.v = ue6.L0(2131743668);
+                                                        this.v = ue6.L0(2131743665);
                                                         TLRPC.TL_messageActionTopicCreate tL_messageActionTopicCreate = (TLRPC.TL_messageActionTopicCreate) this.k.action;
                                                         TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
                                                         tL_forumTopic.icon_emoji_id = tL_messageActionTopicCreate.icon_emoji_id;
                                                         tL_forumTopic.title = tL_messageActionTopicCreate.title;
                                                         tL_forumTopic.icon_color = tL_messageActionTopicCreate.icon_color;
-                                                        this.w = gl.H2(ue6.L0(2131743646), qq4.k(tL_forumTopic, null, null), "%s");
+                                                        this.w = gl.H2(ue6.L0(2131743643), qq4.k(tL_forumTopic, null, null), "%s");
                                                     } else if (messageAction6 instanceof TLRPC.TL_messageActionTopicEdit) {
                                                         TLRPC.TL_messageActionTopicEdit tL_messageActionTopicEdit = (TLRPC.TL_messageActionTopicEdit) messageAction6;
                                                         if (user != null) {
@@ -8843,19 +8843,19 @@ public class z77 {
                                                         int i20 = messageAction8.flags;
                                                         if ((i20 & 8) > 0) {
                                                             if (((TLRPC.TL_messageActionTopicEdit) messageAction8).hidden) {
-                                                                this.v = D5(ue6.L0(2131743664), "%s", user);
-                                                                this.w = ue6.L0(2131743665);
+                                                                this.v = D5(ue6.L0(2131743661), "%s", user);
+                                                                this.w = ue6.L0(2131743662);
                                                             } else {
-                                                                this.v = D5(ue6.L0(2131743650), "%s", user);
-                                                                this.w = ue6.L0(2131743651);
+                                                                this.v = D5(ue6.L0(2131743647), "%s", user);
+                                                                this.w = ue6.L0(2131743648);
                                                             }
                                                         } else if ((i20 & 4) > 0) {
                                                             if (((TLRPC.TL_messageActionTopicEdit) messageAction8).closed) {
-                                                                this.v = D5(ue6.L0(2131743671), "%s", user);
-                                                                this.w = ue6.L0(2131743672);
+                                                                this.v = D5(ue6.L0(2131743668), "%s", user);
+                                                                this.w = ue6.L0(2131743669);
                                                             } else {
-                                                                this.v = D5(ue6.L0(2131743652), "%s", user);
-                                                                this.w = ue6.L0(2131743653);
+                                                                this.v = D5(ue6.L0(2131743649), "%s", user);
+                                                                this.w = ue6.L0(2131743650);
                                                             }
                                                         } else if ((i20 & 2) != 0) {
                                                             int i21 = i20 & 1;
@@ -8866,9 +8866,9 @@ public class z77 {
                                                                 tL_forumTopic2.title = tL_messageActionTopicEdit.title;
                                                                 tL_forumTopic2.icon_color = nq4.k[0];
                                                                 CharSequence k = qq4.k(tL_forumTopic2, null, drawableArr);
-                                                                this.v = gl.H2(gl.H2(ue6.L0(2131743674), trim, "%1$s"), k, "%2$s");
-                                                                this.w = ue6.L0(2131743656);
-                                                                this.x = gl.H2(ue6.L0(2131743673), k, "%s");
+                                                                this.v = gl.H2(gl.H2(ue6.L0(2131743671), trim, "%1$s"), k, "%2$s");
+                                                                this.w = ue6.L0(2131743653);
+                                                                this.x = gl.H2(ue6.L0(2131743670), k, "%s");
                                                             } else {
                                                                 TLRPC.TL_forumTopic tL_forumTopic3 = new TLRPC.TL_forumTopic();
                                                                 tL_forumTopic3.icon_emoji_id = tL_messageActionTopicEdit.icon_emoji_id;
@@ -8876,16 +8876,16 @@ public class z77 {
                                                                 tL_forumTopic3.title = str;
                                                                 tL_forumTopic3.icon_color = nq4.k[0];
                                                                 CharSequence k2 = qq4.k(tL_forumTopic3, null, drawableArr);
-                                                                this.v = gl.H2(gl.H2(ue6.L0(2131743662), trim, "%1$s"), k2, "%2$s");
-                                                                this.w = ue6.L0(2131743663);
-                                                                this.x = gl.H2(ue6.L0(2131743661), k2, "%s");
+                                                                this.v = gl.H2(gl.H2(ue6.L0(2131743659), trim, "%1$s"), k2, "%2$s");
+                                                                this.w = ue6.L0(2131743660);
+                                                                this.x = gl.H2(ue6.L0(2131743658), k2, "%s");
                                                             }
                                                         } else {
                                                             str = str3;
                                                             if ((i20 & 1) != 0) {
-                                                                this.v = gl.H2(gl.H2(ue6.L0(2131743655), trim, "%1$s"), tL_messageActionTopicEdit.title, "%2$s");
-                                                                this.w = ue6.L0(2131743656);
-                                                                this.x = gl.H2(ue6.L0(2131743654), tL_messageActionTopicEdit.title, "%s");
+                                                                this.v = gl.H2(gl.H2(ue6.L0(2131743652), trim, "%1$s"), tL_messageActionTopicEdit.title, "%2$s");
+                                                                this.w = ue6.L0(2131743653);
+                                                                this.x = gl.H2(ue6.L0(2131743651), tL_messageActionTopicEdit.title, "%s");
                                                             }
                                                         }
                                                     } else {
@@ -9080,9 +9080,9 @@ public class z77 {
                                                                 }
                                                             } else if (messageAction6 instanceof TLRPC.TL_messageActionChatJoinedByRequest) {
                                                                 if (rgc.D(user)) {
-                                                                    this.v = ae2.U(i2, this.k.peer_id.channel_id) ? ue6.L0(2131745890) : ue6.L0(2131745886);
+                                                                    this.v = ae2.U(i2, this.k.peer_id.channel_id) ? ue6.L0(2131745887) : ue6.L0(2131745883);
                                                                 } else {
-                                                                    this.v = D5(ue6.L0(2131743416), "un1", tLObject3);
+                                                                    this.v = D5(ue6.L0(2131743413), "un1", tLObject3);
                                                                 }
                                                             } else if (messageAction6 instanceof TLRPC.TL_messageActionPaidMessagesPrice) {
                                                                 TLRPC.TL_messageActionPaidMessagesPrice tL_messageActionPaidMessagesPrice = (TLRPC.TL_messageActionPaidMessagesPrice) messageAction6;
@@ -9099,18 +9099,18 @@ public class z77 {
                                                                     if (j19 > 0) {
                                                                         this.v = D5(ue6.I((int) j19, "PostSuggestionsPriceUpdated"), "un1", tLObject3);
                                                                     } else {
-                                                                        this.v = D5(ue6.L0(2131746807), "un1", tLObject3);
+                                                                        this.v = D5(ue6.L0(2131746804), "un1", tLObject3);
                                                                     }
                                                                 } else {
-                                                                    this.v = D5(ue6.L0(2131746808), "un1", tLObject3);
+                                                                    this.v = D5(ue6.L0(2131746805), "un1", tLObject3);
                                                                 }
                                                             } else if (messageAction6 instanceof TLRPC.TL_messageActionNoPaidMessagesTokenUsed) {
                                                                 if (O3()) {
                                                                     TLRPC.Message message13 = this.k;
                                                                     TLRPC.Peer peer23 = message13.saved_peer_id;
-                                                                    this.v = D5(ue6.L0(2131747903), "un1", peer23 != null ? d2(abstractMap, fl6Var, bh3.n(peer23)) : d2(abstractMap, fl6Var, bh3.n(message13.peer_id)));
+                                                                    this.v = D5(ue6.L0(2131747900), "un1", peer23 != null ? d2(abstractMap, fl6Var, bh3.n(peer23)) : d2(abstractMap, fl6Var, bh3.n(message13.peer_id)));
                                                                 } else {
-                                                                    this.v = D5(ue6.L0(2131747904), "un1", tLObject3);
+                                                                    this.v = D5(ue6.L0(2131747901), "un1", tLObject3);
                                                                 }
                                                             } else if (messageAction6 instanceof TLRPC.TL_messageActionPaidMessagesRefunded) {
                                                                 TLRPC.TL_messageActionPaidMessagesRefunded tL_messageActionPaidMessagesRefunded = (TLRPC.TL_messageActionPaidMessagesRefunded) messageAction6;
@@ -9140,14 +9140,14 @@ public class z77 {
                                                                     etb.O();
                                                                     Spannable g0 = g0(todoItem);
                                                                     if (O3()) {
-                                                                        this.v = ue6.U(!isEmpty2 ? 2131743705 : 2131743701, g0);
+                                                                        this.v = ue6.U(!isEmpty2 ? 2131743702 : 2131743698, g0);
                                                                     } else {
-                                                                        this.v = D5(ue6.U(!isEmpty2 ? 2131743706 : 2131743702, g0), "un1", tLObject3);
+                                                                        this.v = D5(ue6.U(!isEmpty2 ? 2131743703 : 2131743699, g0), "un1", tLObject3);
                                                                     }
                                                                 } else if (O3()) {
-                                                                    this.v = ue6.L0(!isEmpty2 ? 2131743704 : 2131743700);
+                                                                    this.v = ue6.L0(!isEmpty2 ? 2131743701 : 2131743697);
                                                                 } else {
-                                                                    this.v = D5(ue6.L0(!isEmpty2 ? 2131743703 : 2131743699), "un1", tLObject3);
+                                                                    this.v = D5(ue6.L0(!isEmpty2 ? 2131743700 : 2131743696), "un1", tLObject3);
                                                                 }
                                                             } else if (messageAction6 instanceof TLRPC.TL_messageActionTodoAppendTasks) {
                                                                 TLRPC.TL_messageActionTodoAppendTasks tL_messageActionTodoAppendTasks = (TLRPC.TL_messageActionTodoAppendTasks) messageAction6;
@@ -9157,17 +9157,17 @@ public class z77 {
                                                                     int size4 = arrayList7.size();
                                                                     ArrayList<TLRPC.TodoItem> arrayList8 = tL_messageActionTodoAppendTasks.list;
                                                                     if (size4 == 1) {
-                                                                        this.v = ue6.U(2131743741, g0(arrayList8.get(0)));
+                                                                        this.v = ue6.U(2131743738, g0(arrayList8.get(0)));
                                                                     } else {
                                                                         int size5 = arrayList8.size();
                                                                         ArrayList<TLRPC.TodoItem> arrayList9 = tL_messageActionTodoAppendTasks.list;
                                                                         if (size5 == 2) {
-                                                                            this.v = ue6.U(2131743737, g0(arrayList9.get(0)), g0(tL_messageActionTodoAppendTasks.list.get(1)));
+                                                                            this.v = ue6.U(2131743734, g0(arrayList9.get(0)), g0(tL_messageActionTodoAppendTasks.list.get(1)));
                                                                         } else {
                                                                             int size6 = arrayList9.size();
                                                                             ArrayList<TLRPC.TodoItem> arrayList10 = tL_messageActionTodoAppendTasks.list;
                                                                             if (size6 == 3) {
-                                                                                this.v = ue6.U(2131743739, g0(arrayList10.get(0)), g0(tL_messageActionTodoAppendTasks.list.get(1)), g0(tL_messageActionTodoAppendTasks.list.get(2)));
+                                                                                this.v = ue6.U(2131743736, g0(arrayList10.get(0)), g0(tL_messageActionTodoAppendTasks.list.get(1)), g0(tL_messageActionTodoAppendTasks.list.get(2)));
                                                                             } else if (arrayList10.size() >= 4) {
                                                                                 this.v = ue6.F("TodoAddedMoreTasksOut", tL_messageActionTodoAppendTasks.list.size() - 3, g0(tL_messageActionTodoAppendTasks.list.get(0)), g0(tL_messageActionTodoAppendTasks.list.get(1)), g0(tL_messageActionTodoAppendTasks.list.get(2)));
                                                                             }
@@ -9177,17 +9177,17 @@ public class z77 {
                                                                     int size7 = arrayList7.size();
                                                                     ArrayList<TLRPC.TodoItem> arrayList11 = tL_messageActionTodoAppendTasks.list;
                                                                     if (size7 == 1) {
-                                                                        this.v = D5(ue6.U(2131743742, g0(arrayList11.get(0))), "un1", tLObject3);
+                                                                        this.v = D5(ue6.U(2131743739, g0(arrayList11.get(0))), "un1", tLObject3);
                                                                     } else {
                                                                         int size8 = arrayList11.size();
                                                                         ArrayList<TLRPC.TodoItem> arrayList12 = tL_messageActionTodoAppendTasks.list;
                                                                         if (size8 == 2) {
-                                                                            this.v = D5(ue6.U(2131743738, g0(arrayList12.get(0)), g0(tL_messageActionTodoAppendTasks.list.get(1))), "un1", tLObject3);
+                                                                            this.v = D5(ue6.U(2131743735, g0(arrayList12.get(0)), g0(tL_messageActionTodoAppendTasks.list.get(1))), "un1", tLObject3);
                                                                         } else {
                                                                             int size9 = arrayList12.size();
                                                                             ArrayList<TLRPC.TodoItem> arrayList13 = tL_messageActionTodoAppendTasks.list;
                                                                             if (size9 == 3) {
-                                                                                this.v = D5(ue6.U(2131743740, g0(arrayList13.get(0)), g0(tL_messageActionTodoAppendTasks.list.get(1)), g0(tL_messageActionTodoAppendTasks.list.get(2))), "un1", tLObject3);
+                                                                                this.v = D5(ue6.U(2131743737, g0(arrayList13.get(0)), g0(tL_messageActionTodoAppendTasks.list.get(1)), g0(tL_messageActionTodoAppendTasks.list.get(2))), "un1", tLObject3);
                                                                             } else if (arrayList13.size() >= 4) {
                                                                                 this.v = D5(ue6.F("TodoAddedMoreTasks", tL_messageActionTodoAppendTasks.list.size() - 3, g0(tL_messageActionTodoAppendTasks.list.get(0)), g0(tL_messageActionTodoAppendTasks.list.get(1)), g0(tL_messageActionTodoAppendTasks.list.get(2))), "un1", tLObject3);
                                                                             }
@@ -9248,16 +9248,16 @@ public class z77 {
                                                             } else if (messageAction6 instanceof TLRPC.TL_messageActionPollAppendAnswer) {
                                                                 TLRPC.TL_messageActionPollAppendAnswer tL_messageActionPollAppendAnswer = (TLRPC.TL_messageActionPollAppendAnswer) messageAction6;
                                                                 if (N3()) {
-                                                                    this.v = ue6.U(2131746896, h0(tL_messageActionPollAppendAnswer.answer.text, O3()));
+                                                                    this.v = ue6.U(2131746893, h0(tL_messageActionPollAppendAnswer.answer.text, O3()));
                                                                 } else {
-                                                                    this.v = ue6.U(2131746897, bh3.t(d2(abstractMap, fl6Var, bh3.n(this.k.from_id))), h0(tL_messageActionPollAppendAnswer.answer.text, O3()));
+                                                                    this.v = ue6.U(2131746894, bh3.t(d2(abstractMap, fl6Var, bh3.n(this.k.from_id))), h0(tL_messageActionPollAppendAnswer.answer.text, O3()));
                                                                 }
                                                             } else if (messageAction6 instanceof TLRPC.TL_messageActionPollDeleteAnswer) {
                                                                 TLRPC.TL_messageActionPollDeleteAnswer tL_messageActionPollDeleteAnswer = (TLRPC.TL_messageActionPollDeleteAnswer) messageAction6;
                                                                 if (N3()) {
-                                                                    this.v = ue6.U(2131746879, h0(tL_messageActionPollDeleteAnswer.answer.text, O3()));
+                                                                    this.v = ue6.U(2131746876, h0(tL_messageActionPollDeleteAnswer.answer.text, O3()));
                                                                 } else {
-                                                                    this.v = ue6.U(2131746880, bh3.t(d2(abstractMap, fl6Var, bh3.n(this.k.from_id))), h0(tL_messageActionPollDeleteAnswer.answer.text, O3()));
+                                                                    this.v = ue6.U(2131746877, bh3.t(d2(abstractMap, fl6Var, bh3.n(this.k.from_id))), h0(tL_messageActionPollDeleteAnswer.answer.text, O3()));
                                                                 }
                                                             } else if (messageAction6 instanceof TLRPC.TL_messageActionNoForwardsToggle) {
                                                                 TLRPC.TL_messageActionNoForwardsToggle tL_messageActionNoForwardsToggle = (TLRPC.TL_messageActionNoForwardsToggle) messageAction6;
@@ -9272,52 +9272,52 @@ public class z77 {
                                                             } else if (messageAction6 instanceof TLRPC.TL_messageActionNoForwardsRequest) {
                                                                 String t6 = bh3.t(d2(abstractMap, fl6Var, bh3.n(message12.peer_id)));
                                                                 if (((TLRPC.TL_messageActionNoForwardsRequest) messageAction6).new_value) {
-                                                                    this.v = N3() ? ue6.L0(2131745099) : gl.T2(ue6.Z(2131745100, t6));
+                                                                    this.v = N3() ? ue6.L0(2131745096) : gl.T2(ue6.Z(2131745097, t6));
                                                                 } else {
-                                                                    this.v = N3() ? ue6.L0(2131745088) : gl.T2(ue6.Z(2131745089, t6));
+                                                                    this.v = N3() ? ue6.L0(2131745085) : gl.T2(ue6.Z(2131745086, t6));
                                                                 }
                                                             } else if (messageAction6 instanceof TLRPC.TL_messageActionGramTransfer) {
                                                                 TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageAction6;
                                                                 TLRPC.User d222 = d2(abstractMap, fl6Var, bh3.n(message12.peer_id));
                                                                 if (N3()) {
-                                                                    this.v = D5(gl.T2(ue6.Z(2131742850, c.v(tL_messageActionGramTransfer.amount))), "un1", d222);
+                                                                    this.v = D5(gl.T2(ue6.Z(2131742847, c.v(tL_messageActionGramTransfer.amount))), "un1", d222);
                                                                 } else if (!rgc.C(bh3.n(this.k.peer_id)) || TextUtils.isEmpty(tL_messageActionGramTransfer.onramp_provider_name)) {
                                                                     boolean C2 = rgc.C(bh3.n(this.k.peer_id));
                                                                     long j21 = tL_messageActionGramTransfer.amount;
                                                                     if (C2) {
-                                                                        this.v = gl.T2(ue6.Z(2131742851, c.v(j21)));
+                                                                        this.v = gl.T2(ue6.Z(2131742848, c.v(j21)));
                                                                     } else {
-                                                                        this.v = D5(gl.T2(ue6.Z(2131742853, c.v(j21))), "un1", tLObject3);
+                                                                        this.v = D5(gl.T2(ue6.Z(2131742850, c.v(j21))), "un1", tLObject3);
                                                                     }
                                                                 } else {
-                                                                    this.v = gl.T2(ue6.Z(2131742852, c.v(tL_messageActionGramTransfer.amount), y53.d(tL_messageActionGramTransfer.onramp_provider_name, Locale.getDefault())));
+                                                                    this.v = gl.T2(ue6.Z(2131742849, c.v(tL_messageActionGramTransfer.amount), y53.d(tL_messageActionGramTransfer.onramp_provider_name, Locale.getDefault())));
                                                                 }
                                                                 if (N3()) {
-                                                                    this.w = gl.T2(ue6.Z(2131742849, c.v(tL_messageActionGramTransfer.amount)));
+                                                                    this.w = gl.T2(ue6.Z(2131742846, c.v(tL_messageActionGramTransfer.amount)));
                                                                 } else if (!rgc.C(bh3.n(this.k.peer_id)) || TextUtils.isEmpty(tL_messageActionGramTransfer.onramp_provider_name)) {
                                                                     boolean C3 = rgc.C(bh3.n(this.k.peer_id));
                                                                     long j22 = tL_messageActionGramTransfer.amount;
                                                                     if (C3) {
-                                                                        this.w = gl.T2(ue6.Z(2131742851, c.v(j22)));
+                                                                        this.w = gl.T2(ue6.Z(2131742848, c.v(j22)));
                                                                     } else {
-                                                                        this.w = gl.T2(ue6.Z(2131742853, c.v(j22)).replace("un1", str).trim());
+                                                                        this.w = gl.T2(ue6.Z(2131742850, c.v(j22)).replace("un1", str).trim());
                                                                     }
                                                                 } else {
-                                                                    this.w = gl.T2(ue6.Z(2131742852, c.v(tL_messageActionGramTransfer.amount), y53.d(tL_messageActionGramTransfer.onramp_provider_name, Locale.getDefault())));
+                                                                    this.w = gl.T2(ue6.Z(2131742849, c.v(tL_messageActionGramTransfer.amount), y53.d(tL_messageActionGramTransfer.onramp_provider_name, Locale.getDefault())));
                                                                 }
                                                             }
                                                         }
                                                     }
                                                 } else if (messageAction6.ttl != 0) {
                                                     if (N3()) {
-                                                        this.v = ue6.Z(2131748331, ue6.c0(this.k.action.ttl));
+                                                        this.v = ue6.Z(2131748328, ue6.c0(this.k.action.ttl));
                                                     } else {
-                                                        this.v = ue6.Z(2131748332, rgc.j(user), ue6.c0(this.k.action.ttl));
+                                                        this.v = ue6.Z(2131748329, rgc.j(user), ue6.c0(this.k.action.ttl));
                                                     }
                                                 } else if (N3()) {
-                                                    this.v = ue6.L0(2131748329);
+                                                    this.v = ue6.L0(2131748326);
                                                 } else {
-                                                    this.v = ue6.Z(2131748330, rgc.j(user));
+                                                    this.v = ue6.Z(2131748327, rgc.j(user));
                                                 }
                                             }
                                         }
@@ -9708,8 +9708,8 @@ public class z77 {
         byte b = 2;
         if (z) {
             i = !arrayList.isEmpty() ? 1 << (arrayList.size() - 1) : 0;
-            arrayList.add(new rq0[]{new tq0(1, 2131746805, R.drawable.filled_bot_decline_24), new tq0(2, 2131746806, R.drawable.filled_bot_approve_24)});
-            arrayList.add(new rq0[]{new tq0(3, 2131746804, R.drawable.filled_bot_suggest_24)});
+            arrayList.add(new rq0[]{new tq0(1, 2131746802, R.drawable.filled_bot_decline_24), new tq0(2, 2131746803, R.drawable.filled_bot_approve_24)});
+            arrayList.add(new rq0[]{new tq0(3, 2131746801, R.drawable.filled_bot_suggest_24)});
         } else {
             i = 0;
         }
@@ -9740,7 +9740,7 @@ public class z77 {
                     sb2.append(i4);
                     sb2.append(i6);
                     if ((rq0Var instanceof sq0) && hmb.c(((sq0) rq0Var).a, TL_keyboard.TL_inlineButtonTypeBuy.class) && (n1(this.k).flags & 4) != 0) {
-                        m = ue6.M0(2131747099, null);
+                        m = ue6.M0(2131747096, null);
                     } else {
                         String d = rq0Var.d();
                         if (d == null) {
@@ -9801,7 +9801,7 @@ public class z77 {
             String str2 = (!this.L2 || (tL_textWithEntities = this.k.translatedVoiceTranscription) == null) ? this.k.voiceTranscription : tL_textWithEntities.text;
             return !TextUtils.isEmpty(str2) ? yw3.m(str2, etb.o2.getFontMetricsInt(), false, null, 0) : str2;
         }
-        SpannableString spannableString = new SpannableString(ue6.M0(2131747849, null));
+        SpannableString spannableString = new SpannableString(ue6.M0(2131747846, null));
         spannableString.setSpan(new t67((byte) 1), 0, spannableString.length(), 33);
         return spannableString;
     }
@@ -10721,7 +10721,7 @@ public class z77 {
                     }
                     f2 = 32.0f;
                     if (f52.getLineCount() > i13) {
-                        String M0 = ue6.M0(2131746088, null);
+                        String M0 = ue6.M0(2131746085, null);
                         f3 = f;
                         boolean z10 = true;
                         z = z8;
@@ -11771,17 +11771,17 @@ public class z77 {
             if (i != 0) {
                 long j = i;
                 if (z) {
-                    a0 = ue6.a0(null, null, 2131747082, k, str, ue6.x(j, false));
+                    a0 = ue6.a0(null, null, 2131747079, k, str, ue6.x(j, false));
                     this.v = a0;
                 } else {
-                    a0 = ue6.a0(null, null, 2131747076, str, k, ue6.x(j, false));
+                    a0 = ue6.a0(null, null, 2131747073, str, k, ue6.x(j, false));
                     this.v = a0;
                 }
             } else if (!messageAction2.recurring_init || z) {
-                a0 = ue6.a0(null, null, 2131747080, str, k);
+                a0 = ue6.a0(null, null, 2131747077, str, k);
                 this.v = a0;
             } else {
-                a0 = ue6.a0(null, null, 2131747079, str, k);
+                a0 = ue6.a0(null, null, 2131747076, str, k);
                 this.v = a0;
             }
         } else {
@@ -11789,17 +11789,17 @@ public class z77 {
             if (messageAction3.subscription_until_date != 0) {
                 z77 z77Var2 = this.C;
                 if (z) {
-                    a0 = ue6.a0(null, null, 2131747081, k, str, m1(z77Var2).title, ue6.x(this.k.action.subscription_until_date, false));
+                    a0 = ue6.a0(null, null, 2131747078, k, str, m1(z77Var2).title, ue6.x(this.k.action.subscription_until_date, false));
                     this.v = a0;
                 } else {
-                    a0 = ue6.a0(null, null, 2131747077, str, k, m1(z77Var2).title, ue6.x(this.k.action.subscription_until_date, false));
+                    a0 = ue6.a0(null, null, 2131747074, str, k, m1(z77Var2).title, ue6.x(this.k.action.subscription_until_date, false));
                     this.v = a0;
                 }
             } else if (!messageAction3.recurring_init || z) {
-                a0 = ue6.a0(null, null, 2131747083, str, k, m1(this.C).title);
+                a0 = ue6.a0(null, null, 2131747080, str, k, m1(this.C).title);
                 this.v = a0;
             } else {
-                a0 = ue6.a0(null, null, 2131747078, str, k, m1(this.C).title);
+                a0 = ue6.a0(null, null, 2131747075, str, k, m1(this.C).title);
                 this.v = a0;
             }
         }
@@ -12082,12 +12082,12 @@ public class z77 {
             return TextUtils.isEmpty(tL_messageMediaDice.emoticon) ? "🎲" : tL_messageMediaDice.emoticon.replace("️", "");
         }
         if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
-            return ((TLRPC.TL_messageMediaPoll) messageMedia).poll.quiz ? ue6.M0(2131746162, null) : ue6.M0(2131746902, null);
+            return ((TLRPC.TL_messageMediaPoll) messageMedia).poll.quiz ? ue6.M0(2131746159, null) : ue6.M0(2131746899, null);
         }
         if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
             TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
             TLRPC.TodoList todoList = tL_messageMediaToDo.todo;
-            return (todoList == null || (tL_textWithEntities = todoList.title) == null || tL_textWithEntities.text.isEmpty()) ? ue6.M0(2131748215, null) : ue6.V(null, null, 2131748213, h0(tL_messageMediaToDo.todo.title, O3()));
+            return (todoList == null || (tL_textWithEntities = todoList.title) == null || tL_textWithEntities.text.isEmpty()) ? ue6.M0(2131748212, null) : ue6.V(null, null, 2131748210, h0(tL_messageMediaToDo.todo.title, O3()));
         }
         if (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) {
             TLRPC.TL_messageMediaPaidMedia tL_messageMediaPaidMedia = (TLRPC.TL_messageMediaPaidMedia) messageMedia;
@@ -12145,7 +12145,7 @@ public class z77 {
             return messageMedia.description;
         }
         if (messageMedia instanceof TLRPC.TL_messageMediaUnsupported) {
-            return ue6.M0(2131743474, null);
+            return ue6.M0(2131743471, null);
         }
         if (messageMedia instanceof TLRPC.TL_messageMediaWidget) {
             return TextUtils.isEmpty(this.k.message) ? ue6.M0(2131753911, null) : this.k.message;
@@ -12626,7 +12626,7 @@ public class z77 {
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 boolean z4 = false;
                 if (tL_messageActionSuggestedPostApproval.balance_too_low) {
-                    rw6.t(null, null, 2131744010, new Object[]{str2}, spannableStringBuilder);
+                    rw6.t(null, null, 2131744007, new Object[]{str2}, spannableStringBuilder);
                     return spannableStringBuilder;
                 }
                 byte b = 2;
@@ -12640,7 +12640,7 @@ public class z77 {
                         z2 = n2 == bh3.n(this.C.k.saved_peer_id);
                         z = n2 == dgc.h(i).e();
                     }
-                    rw6.t(null, null, TextUtils.isEmpty(tL_messageActionSuggestedPostApproval.reject_comment) ? z ? 2131744012 : 2131744014 : z ? 2131744011 : 2131744013, new Object[]{z2 ? str : str2}, spannableStringBuilder);
+                    rw6.t(null, null, TextUtils.isEmpty(tL_messageActionSuggestedPostApproval.reject_comment) ? z ? 2131744009 : 2131744011 : z ? 2131744008 : 2131744010, new Object[]{z2 ? str : str2}, spannableStringBuilder);
                     if (!TextUtils.isEmpty(tL_messageActionSuggestedPostApproval.reject_comment)) {
                         spannableStringBuilder.append((CharSequence) "\n\n");
                         spannableStringBuilder.setSpan(new RelativeSizeSpan(0.8f), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
@@ -12655,24 +12655,24 @@ public class z77 {
                     int g = (int) fg7.s1(i).l4.h.g(TimeUnit.HOURS);
                     int i2 = tL_messageActionSuggestedPostApproval.schedule_date;
                     if (i2 > 0) {
-                        rw6.t(null, null, tL_messageActionSuggestedPostApproval.schedule_date > ConnectionsManager.getInstance(i).getCurrentTime() ? z3 ? 2131744008 : 2131744000 : z3 ? 2131744007 : 2131743999, new Object[]{str, ue6.x(i2, true)}, spannableStringBuilder);
+                        rw6.t(null, null, tL_messageActionSuggestedPostApproval.schedule_date > ConnectionsManager.getInstance(i).getCurrentTime() ? z3 ? 2131744005 : 2131743997 : z3 ? 2131744004 : 2131743996, new Object[]{str, ue6.x(i2, true)}, spannableStringBuilder);
                     } else {
-                        rw6.t(null, null, z3 ? 2131744006 : 2131743998, new Object[]{str}, spannableStringBuilder);
+                        rw6.t(null, null, z3 ? 2131744003 : 2131743995, new Object[]{str}, spannableStringBuilder);
                     }
                     if (m != null) {
                         oj ojVar = m.a;
                         if (!m.l()) {
                             oj ojVar2 = oj.b;
                             boolean z5 = ojVar == ojVar2;
-                            String a0 = z3 ? ue6.a0(null, null, 2131744005, str2, m.b()) : ue6.a0(null, null, 2131743997, m.b());
+                            String a0 = z3 ? ue6.a0(null, null, 2131744002, str2, m.b()) : ue6.a0(null, null, 2131743994, m.b());
                             spannableStringBuilder.append((CharSequence) "\n\n");
                             spannableStringBuilder.setSpan(new RelativeSizeSpan(0.6f), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                             spannableStringBuilder.append((CharSequence) m4b.V0(gl.T2(a0), ojVar == ojVar2));
-                            int i3 = z5 ? z3 ? 2131744003 : 2131743995 : z3 ? 2131744004 : 2131743996;
+                            int i3 = z5 ? z3 ? 2131744000 : 2131743992 : z3 ? 2131744001 : 2131743993;
                             spannableStringBuilder.append((CharSequence) "\n\n");
                             spannableStringBuilder.setSpan(new RelativeSizeSpan(0.6f), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                             rw6.t(null, null, i3, new Object[]{str, Integer.valueOf(g)}, spannableStringBuilder);
-                            int i4 = z5 ? z3 ? 2131744001 : 2131743993 : z3 ? 2131744002 : 2131743994;
+                            int i4 = z5 ? z3 ? 2131743998 : 2131743990 : z3 ? 2131743999 : 2131743991;
                             spannableStringBuilder.append((CharSequence) "\n\n");
                             spannableStringBuilder.setSpan(new RelativeSizeSpan(0.6f), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                             rw6.t(null, null, i4, new Object[]{str, Integer.valueOf(g)}, spannableStringBuilder);

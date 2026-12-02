@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class chc extends ps4 {
     public final l7 L;
@@ -16,7 +16,7 @@ public final class chc extends ps4 {
         l7 l7Var = this.r;
         this.L = l7Var;
         l7Var.setImeOptions(268435459);
-        l7Var.setHint(ue6.M0(2131742981, null));
+        l7Var.setHint(ue6.M0(2131742978, null));
         l7Var.addTextChangedListener(new uk6(this, (byte) 22));
         l7Var.setOnEditorActionListener(new j(this, (byte) 28));
     }

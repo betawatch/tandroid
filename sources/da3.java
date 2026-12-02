@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class da3 extends ub9 {
     public static final /* synthetic */ int x3 = 0;
@@ -267,7 +267,7 @@ public final class da3 extends ub9 {
         arrayList2.add(new y93(0, false));
         long j = 0;
         int i4 = 1;
-        String a0 = this.r3 > 0 ? ue6.a0(null, null, 2131742356, ue6.D0().y0().format(G1())) : ue6.a0(null, null, 2131747910, ue6.D0().y0().format(G1()));
+        String a0 = this.r3 > 0 ? ue6.a0(null, null, 2131742353, ue6.D0().y0().format(G1())) : ue6.a0(null, null, 2131747907, ue6.D0().y0().format(G1()));
         arrayList2.add(new y93(1, a0));
         ArrayList arrayList3 = new ArrayList();
         int i5 = 0;
@@ -404,7 +404,7 @@ public final class da3 extends ub9 {
             }
         }
         if (!this.u3) {
-            arrayList2.add(new y93(4, ue6.M0(2131743616, null)));
+            arrayList2.add(new y93(4, ue6.M0(2131743613, null)));
             arrayList2.add(new y93(-1, R.drawable.msg_filled_data_sent, -11565578, -13276952, ue6.M0(2131752624, null), gl.j0(this.t3, false, false)));
             arrayList2.add(new y93(-1, R.drawable.msg_filled_data_received, -11154873, -14175180, ue6.M0(2131752625, null), gl.j0(this.s3, false, false)));
         }
@@ -439,7 +439,7 @@ public final class da3 extends ub9 {
             str = null;
         }
         if (!arrayList3.isEmpty()) {
-            arrayList2.add(new y93(5, ue6.M0(2131745808, str)));
+            arrayList2.add(new y93(5, ue6.M0(2131745805, str)));
         }
         arrayList2.add(new y93(3, false));
         ba3 ba3Var = this.i3;

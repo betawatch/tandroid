@@ -25,7 +25,7 @@ import org.telegram.ui.SaveToGallerySettingsActivity;
 import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class is8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -240,7 +240,7 @@ public final /* synthetic */ class is8 implements View.OnClickListener {
                     textView3.setSingleLine(true);
                     textView3.setTextSize(1, 14.0f);
                     textView3.setTypeface(gl.o());
-                    textView3.setText(ue6.M0(2131748443, null));
+                    textView3.setText(ue6.M0(2131748440, null));
                     cub.X(textView3, etb.Ji, null);
                     int M2 = gl.M(8.0f);
                     int i5 = etb.Fi;

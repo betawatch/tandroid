@@ -56,7 +56,7 @@ import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r17 implements Runnable {
     public final /* synthetic */ byte a;
@@ -2058,7 +2058,7 @@ public final /* synthetic */ class r17 implements Runnable {
                 }
                 o51Var.setLoading(false);
                 c71Var.dismiss();
-                et2.u(null, 2131746762, p31.Y(), R.raw.chats_infotip, 36);
+                et2.u(null, 2131746759, p31.Y(), R.raw.chats_infotip, 36);
                 runnable.run();
                 return;
             case 5:
@@ -2463,14 +2463,14 @@ public final /* synthetic */ class r17 implements Runnable {
                 int i26 = z5 ? (z6 || z7) ? R.raw.stars_send : R.raw.stars_topup : R.raw.payment_success;
                 if (z5) {
                     if (z7) {
-                        i4 = 2131744739;
+                        i4 = 2131744736;
                         str = null;
                     } else {
                         str = null;
                         if (z6) {
-                            i4 = 2131744747;
+                            i4 = 2131744744;
                         } else {
-                            M02 = ue6.M0(2131744806, null);
+                            M02 = ue6.M0(2131744803, null);
                         }
                     }
                     M02 = ue6.M0(i4, str);
@@ -2482,7 +2482,7 @@ public final /* synthetic */ class r17 implements Runnable {
                     str2 = null;
                 } else {
                     str2 = null;
-                    a0 = ue6.a0(null, null, 2131747118, pVar.S0[0], pVar.r0);
+                    a0 = ue6.a0(null, null, 2131747115, pVar.S0[0], pVar.r0);
                 }
                 SpannableStringBuilder T2 = gl.T2(a0);
                 e S = LaunchActivity.S();
@@ -2492,7 +2492,7 @@ public final /* synthetic */ class r17 implements Runnable {
                         String str10 = M02;
                         I = str10 != null ? b0.I(i26, str10, T2) : b0.Q(i26, 36, T2);
                     } else {
-                        I = b0.L(i26, M02, T2, ue6.M0(2131743194, str2), new w27((byte) 1, f0));
+                        I = b0.L(i26, M02, T2, ue6.M0(2131743191, str2), new w27((byte) 1, f0));
                     }
                     I.s = false;
                     I.j = 5000;

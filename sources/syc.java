@@ -16,7 +16,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class syc extends sec implements kr7 {
     public final ArrayList e = new ArrayList();
@@ -88,12 +88,12 @@ public final class syc extends sec implements kr7 {
         textView.setTextSize(1, 17.0f);
         textView.setTypeface(gl.o());
         textView.setGravity(1);
-        zo8.x(textView, etb.G6, atbVar, null, 2131742503);
+        zo8.x(textView, etb.G6, atbVar, null, 2131742500);
         linearLayout.addView(textView, vxe.t(-2, -2, 1, 0, 0, 0, 0));
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
-        zo8.x(textView2, etb.z6, atbVar, null, 2131742658);
+        zo8.x(textView2, etb.z6, atbVar, null, 2131742655);
         textView2.setMaxWidth(gl.M(330.0f));
         textView2.setPadding(gl.M(12.0f), gl.M(4.0f), gl.M(12.0f), 0);
         textView2.setGravity(1);
@@ -127,12 +127,12 @@ public final class syc extends sec implements kr7 {
                 o51Var.setBackground(background);
                 cub.j(o51Var, background, M, null, atbVar);
             }
-            o51Var.setText(ue6.M0(2131742783, null));
+            o51Var.setText(ue6.M0(2131742780, null));
             yx0Var = i;
             o51Var.setOnClickListener(new bg((Object) activity, (Object) atbVar, (Object) olcVar, (Object) yx0Var, (byte) 18));
         } else {
             yx0Var = i;
-            o51Var.setText(ue6.M0(2131742769, null));
+            o51Var.setText(ue6.M0(2131742766, null));
             o51Var.setOnClickListener(new qg(yx0Var, (byte) 8));
         }
         yx0Var.show();
@@ -151,23 +151,23 @@ public final class syc extends sec implements kr7 {
         ne0Var.getImageReceiver().d = gl.u0();
         nv6.d0(gl.u0()).f2(ne0Var, "RestrictedEmoji", "📝", "100_100");
         l2.addView(w2cVar, vxe.r(-1, -2, 7));
-        String M0 = ue6.M0(2131742655, null);
+        String M0 = ue6.M0(2131742652, null);
         t96 t96Var = w2cVar.c;
         CharSequence m = yw3.m(M0, t96Var.getPaint().getFontMetricsInt(), false, null, 0);
-        String M02 = ue6.M0(2131742656, null);
+        String M02 = ue6.M0(2131742653, null);
         t96 t96Var2 = w2cVar.d;
         w2cVar.a(m, yw3.m(M02, t96Var2.getPaint().getFontMetricsInt(), false, null, 0));
         cub.X(t96Var, etb.G6, atbVar);
         cub.X(t96Var2, etb.z6, atbVar);
         or7.i(t96Var);
         or7.i(t96Var2);
-        l2.addView(i0(activity, atbVar, R.drawable.wallet_learn_hidden, ue6.M0(2131742654, null)));
-        l2.addView(i0(activity, atbVar, R.drawable.wallet_learn_warn, ue6.M0(2131742659, null)));
-        l2.addView(i0(activity, atbVar, R.drawable.wallet_learn_protected, ue6.M0(2131742653, null)));
+        l2.addView(i0(activity, atbVar, R.drawable.wallet_learn_hidden, ue6.M0(2131742651, null)));
+        l2.addView(i0(activity, atbVar, R.drawable.wallet_learn_warn, ue6.M0(2131742656, null)));
+        l2.addView(i0(activity, atbVar, R.drawable.wallet_learn_protected, ue6.M0(2131742650, null)));
         l.addView(l2, vxe.o(-1, -2));
         o51 o51Var = new o51(atbVar, activity, true);
         o51Var.setRoundRadius(24);
-        o51Var.i(ue6.M0(2131742657, null), false, true);
+        o51Var.i(ue6.M0(2131742654, null), false, true);
         l.addView(o51Var, vxe.d(-1, 48.0f, 7, 14.0f, 14.0f, 14.0f, 0.0f));
         i.N = l;
         i.G();
@@ -205,11 +205,11 @@ public final class syc extends sec implements kr7 {
                 if (i65Var != null) {
                 }
             }
-            arrayList.add(hdc.v(ue6.M0(2131742655, null)));
-            hdc e = hdc.e(1, ue6.M0(2131742657, null));
+            arrayList.add(hdc.v(ue6.M0(2131742652, null)));
+            hdc e = hdc.e(1, ue6.M0(2131742654, null));
             e.r = true;
             arrayList.add(e);
-            arrayList.add(hdc.D(ue6.M0(2131742652, null)));
+            arrayList.add(hdc.D(ue6.M0(2131742649, null)));
             TL_wallet.WalletState walletState2 = D.e;
             if (!(!(walletState2 instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState2).backup_enabled)) {
                 if (walletState2 instanceof TL_wallet.TL_walletState) {
@@ -220,7 +220,7 @@ public final class syc extends sec implements kr7 {
                         }
                     }
                 }
-                hdc e2 = hdc.e(4, ue6.M0(2131742781, null));
+                hdc e2 = hdc.e(4, ue6.M0(2131742778, null));
                 e2.s = true;
                 arrayList.add(e2);
                 list = D.K;
@@ -231,7 +231,7 @@ public final class syc extends sec implements kr7 {
                         } else {
                             if (z) {
                                 arrayList.add(hdc.D(null));
-                                arrayList.add(hdc.v(ue6.M0(2131742670, null)));
+                                arrayList.add(hdc.v(ue6.M0(2131742667, null)));
                                 z = false;
                             }
                             String str = q55Var.a;
@@ -250,25 +250,25 @@ public final class syc extends sec implements kr7 {
                     if (z) {
                         return;
                     }
-                    arrayList.add(hdc.D(ue6.M0(2131742669, null)));
+                    arrayList.add(hdc.D(ue6.M0(2131742666, null)));
                     return;
                 }
                 return;
             }
-            pp1.o(2131742767, null, arrayList);
+            pp1.o(2131742764, null, arrayList);
             TL_wallet.WalletState walletState3 = D.e;
             if (!(walletState3 instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState3).backup_enabled) {
-                hdc e3 = hdc.e(3, ue6.M0(2131742776, null));
+                hdc e3 = hdc.e(3, ue6.M0(2131742773, null));
                 e3.s = true;
                 arrayList.add(e3);
-                arrayList.add(hdc.D(ue6.M0(2131742828, null)));
+                arrayList.add(hdc.D(ue6.M0(2131742825, null)));
             } else {
-                hdc e4 = hdc.e(2, ue6.M0(2131742768, null));
+                hdc e4 = hdc.e(2, ue6.M0(2131742765, null));
                 e4.r = true;
                 arrayList.add(e4);
-                arrayList.add(hdc.D(ue6.M0(2131742831, null)));
+                arrayList.add(hdc.D(ue6.M0(2131742828, null)));
             }
-            hdc e22 = hdc.e(4, ue6.M0(2131742781, null));
+            hdc e22 = hdc.e(4, ue6.M0(2131742778, null));
             e22.s = true;
             arrayList.add(e22);
             list = D.K;
@@ -279,7 +279,7 @@ public final class syc extends sec implements kr7 {
 
     @Override // sec
     public final CharSequence a0() {
-        return ue6.M0(2131742720, null);
+        return ue6.M0(2131742717, null);
     }
 
     @Override // sec
@@ -329,10 +329,10 @@ public final class syc extends sec implements kr7 {
             return;
         }
         Activity parentActivity = getParentActivity();
-        String M0 = ue6.M0(2131742779, null);
-        String M02 = ue6.M0(2131742780, null);
+        String M0 = ue6.M0(2131742776, null);
+        String M02 = ue6.M0(2131742777, null);
         boolean z = r11.a;
-        hd f0 = ij.f0(parentActivity, M0, M02, null, ue6.M0(2131742782, null), new nyc(this, b2), getResourceProvider(), false);
+        hd f0 = ij.f0(parentActivity, M0, M02, null, ue6.M0(2131742779, null), new nyc(this, b2), getResourceProvider(), false);
         TextView textView = (TextView) f0.c(-1);
         if (textView != null) {
             cub.X(textView, etb.q7, f0.j1);
@@ -372,9 +372,9 @@ public final class syc extends sec implements kr7 {
             boolean z = r11.a;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-        alertDialog$Builder.a.S = ue6.M0(2131742651, null);
-        alertDialog$Builder.j(ue6.M0(2131742792, null), new y88((Object) this, (Object) bool, (Object) D, (byte) 22));
-        alertDialog$Builder.g(ue6.M0(2131742732, null), new u1a(this, bool, (byte) 24));
+        alertDialog$Builder.a.S = ue6.M0(2131742648, null);
+        alertDialog$Builder.j(ue6.M0(2131742789, null), new y88((Object) this, (Object) bool, (Object) D, (byte) 22));
+        alertDialog$Builder.g(ue6.M0(2131742729, null), new u1a(this, bool, (byte) 24));
         alertDialog$Builder.o();
     }
 

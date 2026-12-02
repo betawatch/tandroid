@@ -16,7 +16,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ig implements vhc {
     public final /* synthetic */ byte a = 0;
@@ -142,7 +142,7 @@ public final /* synthetic */ class ig implements vhc {
                         TLRPC.User X1 = fg7.s1(xzaVar.a).X1(l);
                         TLRPC.UserFull Y1 = fg7.s1(xzaVar.a).Y1(l.longValue());
                         if (Y1 != null && (disallowedGiftsSettings = Y1.disallowed_stargifts) != null && disallowedGiftsSettings.disallow_unique_stargifts) {
-                            m00.v(ue6.a0(null, null, 2131743387, bh3.s(l.longValue())), new p31(pz4VarArr[0].c, xzaVar.H0), R.raw.error, 36);
+                            m00.v(ue6.a0(null, null, 2131743384, bh3.s(l.longValue())), new p31(pz4VarArr[0].c, xzaVar.H0), R.raw.error, 36);
                             break;
                         } else if (Y1 == null && X1 != null) {
                             TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
@@ -203,9 +203,9 @@ public final /* synthetic */ class ig implements vhc {
                         linearLayout2.setOrientation(0);
                         linearLayout2.setGravity(16);
                         int i13 = etb.r5;
-                        xzaVar.W0(linearLayout2, R.drawable.msg_settings, 14, i13, ue6.M0(2131745213, null), true);
-                        xzaVar.W0(linearLayout2, R.drawable.mini_gram_14, 15, etb.Fi, ue6.M0(2131742835, null), true);
-                        xzaVar.W0(linearLayout2, R.drawable.menu_gift, 14, i13, ue6.M0(2131742811, null), false);
+                        xzaVar.W0(linearLayout2, R.drawable.msg_settings, 14, i13, ue6.M0(2131745210, null), true);
+                        xzaVar.W0(linearLayout2, R.drawable.mini_gram_14, 15, etb.Fi, ue6.M0(2131742832, null), true);
+                        xzaVar.W0(linearLayout2, R.drawable.menu_gift, 14, i13, ue6.M0(2131742808, null), false);
                         linearLayout.addView(linearLayout2, vxe.t(-2, -2, 1, 0, 7, 0, 3));
                         xzaVar.r3 = true;
                         vh2 vh2Var = new vh2(1, xzaVar.H0, xzaVar.getContext());
@@ -302,7 +302,7 @@ public final /* synthetic */ class ig implements vhc {
                     hdVar3.S = M03;
                     hdVar3.U = ue6.G(Math.max(1, i3), "Gift2ExportTONUnlocksAlertText", new Object[0]);
                 }
-                m00.u(null, 2131747548, alertDialog$Builder2, null);
+                m00.u(null, 2131747545, alertDialog$Builder2, null);
                 break;
         }
     }

@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class r39 extends FrameLayout {
     public final TextView a;
@@ -33,7 +33,7 @@ public final class r39 extends FrameLayout {
         textView2.setTypeface(gl.o());
         textView2.setGravity(17);
         textView2.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
-        textView2.setText(ue6.M0(2131743521, null));
+        textView2.setText(ue6.M0(2131743518, null));
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(620756991);
         gradientDrawable.setCornerRadius(gl.M(13.0f));

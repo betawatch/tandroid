@@ -24,7 +24,7 @@ import org.webrtc.StatsObserver;
 import org.webrtc.VideoSource;
 import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wp6 implements aq6, lx, ru2, s27, ed, rf7, jb9, xe3, nz2, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeRunnable, heb {
     public final /* synthetic */ byte a;
@@ -285,7 +285,7 @@ public final /* synthetic */ class wp6 implements aq6, lx, ru2, s27, ed, rf7, jb
                 iArr[2] = 0;
                 iArr[1] = 0;
                 iArr[0] = 0;
-                ((EditTextBoldCursor) obj).setText(ue6.M0(2131747211, null));
+                ((EditTextBoldCursor) obj).setText(ue6.M0(2131747208, null));
                 break;
             case 15:
                 ((l58) obj2).u1((TLRPC.TL_auth_passwordRecovery) obj);

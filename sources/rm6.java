@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class rm6 extends FrameLayout implements xsb {
     public TLRPC.FileLocation E;
@@ -246,11 +246,11 @@ public final class rm6 extends FrameLayout implements xsb {
                                 eraVar2.l(ue6.G(chat.participants_count, "Subscribers", new Object[0]), false);
                             }
                         } else if (chat.has_geo) {
-                            eraVar2.l(ue6.M0(2131748388, null), false);
+                            eraVar2.l(ue6.M0(2131748385, null), false);
                         } else if (ae2.t0(chat)) {
-                            eraVar2.l(ue6.M0(2131748384, null), false);
+                            eraVar2.l(ue6.M0(2131748381, null), false);
                         } else {
-                            eraVar2.l(ue6.M0(2131748387, null), false);
+                            eraVar2.l(ue6.M0(2131748384, null), false);
                         }
                     }
                     this.E = fileLocation3;
@@ -320,7 +320,7 @@ public final class rm6 extends FrameLayout implements xsb {
                     int i5 = this.N;
                     if (j == dgc.h(i5).e() || (((userStatus = user.status) != null && userStatus.expires > ConnectionsManager.getInstance(i5).getCurrentTime()) || fg7.s1(i5).a0.containsKey(Long.valueOf(user.id)))) {
                         eraVar2.setTextColor(this.J);
-                        eraVar2.l(ue6.M0(2131747543, null), false);
+                        eraVar2.l(ue6.M0(2131747540, null), false);
                     } else {
                         eraVar2.setTextColor(this.I);
                         eraVar2.l(ue6.d0(i5, user, null, null), false);

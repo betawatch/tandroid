@@ -8,7 +8,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class jk3 implements xq5 {
     public final /* synthetic */ yk3 a;
@@ -62,11 +62,11 @@ public final class jk3 implements xq5 {
         Activity parentActivity2 = yk3Var.getParentActivity();
         atbVar2 = ((e) yk3Var).resourceProvider;
         f31 f31Var = new f31(atbVar2, parentActivity2, true);
-        f31Var.e(ue6.M0(2131743205, null));
+        f31Var.e(ue6.M0(2131743202, null));
         f31Var.b = new ie3(this, (byte) 8);
         y21Var.setButton(f31Var);
         y21Var.getButton().setVisibility(8);
-        hnVar.c(ue6.M0(z2 ? 2131742340 : 2131742342, null), true, true);
+        hnVar.c(ue6.M0(z2 ? 2131742337 : 2131742339, null), true, true);
         h31 b = p31.b0(yk3Var).b(y21Var, -1);
         yk3Var.k4 = b;
         b.s = false;

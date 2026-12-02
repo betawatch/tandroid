@@ -28,7 +28,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class cg1 implements sc2 {
     public final /* synthetic */ hg1 a;
@@ -110,7 +110,7 @@ public final class cg1 implements sc2 {
             if (characterStyle instanceof kdc) {
                 ((kdc) characterStyle).a();
                 if (gl.D3()) {
-                    Toast.makeText(kg1Var.getParentActivity(), ue6.M0(2131743837, null), 0).show();
+                    Toast.makeText(kg1Var.getParentActivity(), ue6.M0(2131743834, null), 0).show();
                     return;
                 }
                 return;
@@ -158,7 +158,7 @@ public final class cg1 implements sc2 {
                 yx0 i6 = zo8.i(kg1Var.getParentActivity(), false, 1, null);
                 i6.O = url2;
                 i6.P = false;
-                CharSequence[] charSequenceArr = {ue6.M0(2131747534, null), ue6.M0(2131751724, null)};
+                CharSequence[] charSequenceArr = {ue6.M0(2131747531, null), ue6.M0(2131751724, null)};
                 nh nhVar = new nh((Object) this, (Object) url2, (byte) 2);
                 i6.L = charSequenceArr;
                 i6.K = nhVar;
@@ -172,11 +172,11 @@ public final class cg1 implements sc2 {
                     return;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(kg1Var.getParentActivity());
-                String M02 = ue6.M0(2131747496, null);
+                String M02 = ue6.M0(2131747493, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M02;
-                hdVar.U = ue6.a0(null, null, 2131747499, url3);
-                alertDialog$Builder.j(ue6.M0(2131747534, null), new t01((Object) kg1Var, (Object) url3, (byte) 6));
+                hdVar.U = ue6.a0(null, null, 2131747496, url3);
+                alertDialog$Builder.j(ue6.M0(2131747531, null), new t01((Object) kg1Var, (Object) url3, (byte) 6));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 kg1Var.showDialog(hdVar);
                 return;

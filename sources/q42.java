@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class q42 extends x12 {
     public final w34 J;
@@ -72,7 +72,7 @@ public final class q42 extends x12 {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        setHeaderTitle(ue6.M0(this.N ? 2131745370 : 2131745376, null));
+        setHeaderTitle(ue6.M0(this.N ? 2131745367 : 2131745373, null));
         this.L.g1(0, 0);
     }
 

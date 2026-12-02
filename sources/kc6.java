@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class kc6 extends ReplacementSpan {
     public final /* synthetic */ byte a;
@@ -19,12 +19,12 @@ public final class kc6 extends ReplacementSpan {
             case 1:
                 this.b = new RectF();
                 this.c = new Paint(1);
-                this.d = new upb(ue6.M0(2131748571, null), 9.0f, gl.o());
+                this.d = new upb(ue6.M0(2131748568, null), 9.0f, gl.o());
                 break;
             default:
                 this.b = new RectF();
                 this.c = new Paint(1);
-                this.d = new upb(ue6.M0(2131748571, null), 8.0f, gl.o());
+                this.d = new upb(ue6.M0(2131748568, null), 8.0f, gl.o());
                 break;
         }
     }
@@ -78,7 +78,7 @@ public final class kc6 extends ReplacementSpan {
     public kc6(atb atbVar) {
         this.a = (byte) 2;
         this.b = atbVar;
-        this.d = new upb(ue6.M0(2131744884, null), 12.0f, gl.o());
+        this.d = new upb(ue6.M0(2131744881, null), 12.0f, gl.o());
         this.c = new Paint(1);
     }
 }

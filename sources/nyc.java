@@ -2,7 +2,7 @@
 
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class nyc implements vhc {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final /* synthetic */ class nyc implements vhc {
             case 1:
                 String str = (String) obj;
                 if (str == null) {
-                    h31 I = p31.b0(sycVar).I(R.raw.contact_check, ue6.M0(2131742829, null), ue6.M0(2131742827, null));
+                    h31 I = p31.b0(sycVar).I(R.raw.contact_check, ue6.M0(2131742826, null), ue6.M0(2131742824, null));
                     I.j = 5000;
                     I.j();
                     sycVar.a.g3.O(true);

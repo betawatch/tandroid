@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public abstract class r11 {
     public static boolean a = true;
@@ -24,7 +24,7 @@ public abstract class r11 {
 
     static {
         b = Build.VERSION.SDK_INT <= 29;
-        c = "13.4.2";
+        c = "13.4.3";
         d = (byte) 4;
         e = "014b35b6184100b085b0d0572f9b5103";
         f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";

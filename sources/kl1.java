@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kl1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -119,21 +119,21 @@ public final /* synthetic */ class kl1 implements Runnable {
                                             frameLayout.addView(linearLayout, vxe.c(-2.0f, -1));
                                             linearLayout.addView(new jxc(or7.E1, context, false), vxe.t(or7.E1, or7.E1, 1, 0, 0, 0, -8));
                                             TextView textView = new TextView(context);
-                                            textView.setText(ue6.M0(2131742756, null));
+                                            textView.setText(ue6.M0(2131742753, null));
                                             cub.X(textView, etb.j5, atbVar);
                                             textView.setTextSize(1, 17.0f);
                                             textView.setTypeface(gl.o1("fonts/rmedium.ttf"));
                                             textView.setGravity(17);
                                             TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 1, 0, 0, 0, 6), context);
                                             double d = fg7.s1(i2).l4.k.i;
-                                            m.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? ue6.M0(2131742755, null) : ue6.a0(null, null, 2131742754, c.w(1000000000L, false), String.format(ue6.D0().y, "%.2f", Double.valueOf(d))));
+                                            m.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? ue6.M0(2131742752, null) : ue6.a0(null, null, 2131742751, c.w(1000000000L, false), String.format(ue6.D0().y, "%.2f", Double.valueOf(d))));
                                             cub.X(m, etb.r5, atbVar);
                                             m.setTextSize(1, 14.0f);
                                             m.setGravity(17);
                                             m.setLineSpacing(gl.M(1.0f), 1.0f);
                                             linearLayout.addView(m, vxe.t(-1, -2, 1, 0, 0, 0, 24));
                                             wvc wvcVar = new wvc(context, atbVar);
-                                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742753, null));
+                                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742750, null));
                                             zn2 zn2Var = new zn2(R.drawable.mini_attach, 2);
                                             zn2Var.c(gl.M(14.0f));
                                             int indexOf = spannableStringBuilder.toString().indexOf("📎");
@@ -141,7 +141,7 @@ public final /* synthetic */ class kl1 implements Runnable {
                                             int indexOf2 = spannableStringBuilder.toString().indexOf("→");
                                             spannableStringBuilder.setSpan(new zn2(R.drawable.wallet_intro_arrow, 2), indexOf2, indexOf2 + 1, 33);
                                             wvcVar.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
-                                            wvcVar.a(R.drawable.wallet_intro_telegram, ue6.M0(2131742643, null), spannableStringBuilder);
+                                            wvcVar.a(R.drawable.wallet_intro_telegram, ue6.M0(2131742640, null), spannableStringBuilder);
                                             ImageView imageView = wvcVar.b;
                                             int i4 = etb.n6;
                                             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
@@ -149,11 +149,11 @@ public final /* synthetic */ class kl1 implements Runnable {
                                             linearLayout.addView(wvcVar, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
                                             wvc wvcVar2 = new wvc(context, atbVar);
                                             wvcVar2.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
-                                            wvcVar2.a(R.drawable.wallet_intro_trade, ue6.M0(2131742550, null), ue6.M0(2131742751, null));
+                                            wvcVar2.a(R.drawable.wallet_intro_trade, ue6.M0(2131742547, null), ue6.M0(2131742748, null));
                                             cub.s(wvcVar2.b, i4, atbVar, mode);
                                             linearLayout.addView(wvcVar2, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
                                             wvc wvcVar3 = new wvc(context, atbVar);
-                                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131742752, null));
+                                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131742749, null));
                                             zn2 zn2Var2 = new zn2(R.drawable.wallet_intro_chats, 2);
                                             int indexOf3 = spannableStringBuilder2.toString().indexOf("💬");
                                             spannableStringBuilder2.setSpan(zn2Var2, indexOf3, indexOf3 + 2, 33);
@@ -166,11 +166,11 @@ public final /* synthetic */ class kl1 implements Runnable {
                                                 indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→", i5);
                                             }
                                             wvcVar3.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
-                                            wvcVar3.a(R.drawable.wallet_intro_store, ue6.M0(2131742570, null), spannableStringBuilder2);
+                                            wvcVar3.a(R.drawable.wallet_intro_store, ue6.M0(2131742567, null), spannableStringBuilder2);
                                             cub.s(wvcVar3.b, etb.n6, atbVar, PorterDuff.Mode.SRC_IN);
                                             linearLayout.addView(wvcVar3, vxe.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
                                             o51 i6 = psb.i(24, atbVar, context, true);
-                                            i6.setText(ue6.M0(2131742741, null));
+                                            i6.setText(ue6.M0(2131742738, null));
                                             linearLayout.addView(i6, vxe.t(-1, 48, 1, 0, 0, 0, 0));
                                             g4f.b(i6, 0.02f, 1.1f);
                                             h.N = frameLayout;

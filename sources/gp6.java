@@ -33,7 +33,7 @@ import org.webrtc.MediaSource;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gp6 implements y94, vl4, bdb, a17, ru2, s27, p27, NativeLifecycleLock.NativeDisposer, kb9, gj, fm7, xn6, thc, nq5, l0a, ed, fec, wc1, bx4 {
     public final /* synthetic */ byte a;
@@ -114,10 +114,10 @@ public final /* synthetic */ class gp6 implements y94, vl4, bdb, a17, ru2, s27, 
                     ArrayList arrayList3 = new ArrayList();
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ia7Var.getResourceProvider(), ia7Var.getParentActivity());
                     if (z77Var.w4()) {
-                        arrayList.add(ue6.M0(D ? 2131747503 : 2131747528, null));
+                        arrayList.add(ue6.M0(D ? 2131747500 : 2131747525, null));
                         arrayList3.add(Integer.valueOf(D ? R.drawable.msg_openprofile : R.drawable.msg_channel));
                     } else {
-                        m00.s(null, 2131743192, arrayList, R.drawable.msg_msgbubble3, arrayList3);
+                        m00.s(null, 2131743189, arrayList, R.drawable.msg_msgbubble3, arrayList3);
                     }
                     arrayList2.add(0);
                     CharSequence[] charSequenceArr = (CharSequence[]) arrayList.toArray(new CharSequence[arrayList2.size()]);

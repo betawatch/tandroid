@@ -38,7 +38,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class rl9 extends e implements kr7 {
     public v2c A0;
@@ -174,25 +174,25 @@ public final class rl9 extends e implements kr7 {
             return ue6.M0(2131748833, null);
         }
         if (i == 16) {
-            return ue6.M0(2131743534, null);
+            return ue6.M0(2131743531, null);
         }
         if (i == 8) {
-            return ue6.M0(2131744080, null);
+            return ue6.M0(2131744077, null);
         }
         if (i == 256) {
-            return ue6.M0(2131744909, null);
+            return ue6.M0(2131744906, null);
         }
         if (i == 4) {
-            return ue6.M0(2131748096, null);
+            return ue6.M0(2131748093, null);
         }
         if (i == 65536) {
             return ue6.M0(2131749049, null);
         }
         if (i == 16384) {
-            return ue6.M0(2131744068, null);
+            return ue6.M0(2131744065, null);
         }
         if (i == 32768) {
-            return ue6.M0(2131743970, null);
+            return ue6.M0(2131743967, null);
         }
         return null;
     }
@@ -778,7 +778,7 @@ public final class rl9 extends e implements kr7 {
         cub.R(this.W, etb.f0(getThemedColor(i3), 1, -1), null, cub.M(i3), getResourceProvider());
         cub.s(this.W, i4, getResourceProvider(), mode);
         g4f.a(this.W);
-        this.W.setContentDescription(ue6.M0(2131743532, null));
+        this.W.setContentDescription(ue6.M0(2131743529, null));
         this.W.setOnClickListener(new zk9(this, (byte) 3));
         this.V.addView(this.W, vxe.r(41, 41, 16));
         ImageView imageView6 = new ImageView(context);
@@ -788,7 +788,7 @@ public final class rl9 extends e implements kr7 {
         cub.R(this.X, etb.f0(getThemedColor(i3), 1, -1), null, cub.M(i3), getResourceProvider());
         cub.s(this.X, i4, getResourceProvider(), mode);
         g4f.a(this.X);
-        this.X.setContentDescription(ue6.M0(2131746059, null));
+        this.X.setContentDescription(ue6.M0(2131746056, null));
         this.X.setOnClickListener(new zk9(this, b2));
         this.V.addView(this.X, vxe.r(41, 41, 16));
         FrameLayout frameLayout2 = new FrameLayout(context);
@@ -914,13 +914,13 @@ public final class rl9 extends e implements kr7 {
         a0(context, R.drawable.iv_super, 32768, true);
         nl9 nl9Var = new nl9(R.drawable.iv_quote, getResourceProvider(), context);
         this.v0 = nl9Var;
-        nl9Var.setContentDescription(ue6.M0(2131746157, null));
+        nl9Var.setContentDescription(ue6.M0(2131746154, null));
         this.v0.setOnClickListener(new zk9(this, (byte) 12));
         LinearLayout linearLayout5 = this.j0;
         linearLayout5.addView(this.v0, vxe.t(38, 38, 16, linearLayout5.getChildCount() > 0 ? 2 : 0, 0, 0, 0));
         nl9 nl9Var2 = new nl9(R.drawable.iv_button, getResourceProvider(), context);
         this.s0 = nl9Var2;
-        nl9Var2.setContentDescription(ue6.M0(2131745728, null));
+        nl9Var2.setContentDescription(ue6.M0(2131745725, null));
         this.s0.setOnClickListener(new zk9(this, (byte) 13));
         LinearLayout linearLayout6 = this.j0;
         linearLayout6.addView(this.s0, vxe.t(38, 38, 16, linearLayout6.getChildCount() > 0 ? 2 : 0, 0, 0, 0));
@@ -970,7 +970,7 @@ public final class rl9 extends e implements kr7 {
         ij3Var.setBackground(new ql9(etb.b0(gl.M(22.0f), getThemedColor(etb.Pe))));
         g4f.a(this.z0);
         this.b0.addView(this.z0, vxe.q(44, 44, 0.0f, 5, 8, 0, 0, 0));
-        this.z0.setContentDescription(ue6.M0(2131745358, null));
+        this.z0.setContentDescription(ue6.M0(2131745355, null));
         this.z0.setOnClickListener(new zk9(this, b));
         this.z0.setOnLongClickListener(new xs(this, (byte) 13));
         ij3 ij3Var2 = this.z0;
@@ -1810,13 +1810,13 @@ public final class rl9 extends e implements kr7 {
                 hx5 K = hx5.K(this, this.z0);
                 boolean D = rgc.D(this.K.i());
                 if (this.K.M4()) {
-                    K.b(R.drawable.msg_calendar2, ue6.M0(D ? 2131745232 : 2131745577, null), new ht((Object) this, a, (byte) 28), false);
+                    K.b(R.drawable.msg_calendar2, ue6.M0(D ? 2131745229 : 2131745574, null), new ht((Object) this, a, (byte) 28), false);
                     if (!D && a > 0) {
-                        K.b(R.drawable.msg_online, ue6.M0(2131745304, null), new al9(this, b), false);
+                        K.b(R.drawable.msg_online, ue6.M0(2131745301, null), new al9(this, b), false);
                     }
                 }
                 if (!D) {
-                    K.b(R.drawable.input_notify_off, ue6.M0(2131745301, null), new al9(this, (byte) 6), false);
+                    K.b(R.drawable.input_notify_off, ue6.M0(2131745298, null), new al9(this, (byte) 6), false);
                 }
                 K.b0();
                 this.P0.q(K);

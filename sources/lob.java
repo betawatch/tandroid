@@ -22,7 +22,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class lob extends TableLayout implements xsb {
     public final atb a;
@@ -137,7 +137,7 @@ public final class lob extends TableLayout implements xsb {
 
     public final void h(int i, String str) {
         long j = i * 1000;
-        g(str, ue6.a0(null, null, 2131742331, ue6.D0().r0().format(new Date(j)), ue6.D0().o0().format(new Date(j))), null, null);
+        g(str, ue6.a0(null, null, 2131742328, ue6.D0().r0().format(new Date(j)), ue6.D0().o0().format(new Date(j))), null, null);
     }
 
     public final TableRow i(String str, CharSequence charSequence, Runnable runnable, String str2, xuc xucVar) {
@@ -253,7 +253,7 @@ public final class lob extends TableLayout implements xsb {
         qc0 qc0Var = new qc0(24.0f, i, k51Var);
         ImageReceiver imageReceiver = qc0Var.b;
         if (j == 2666000) {
-            str4 = ue6.M0(2131744596, null);
+            str4 = ue6.M0(2131744593, null);
             co2 a = h4b.a(44, "anonymous");
             int M = gl.M(16.0f);
             int M2 = gl.M(16.0f);
@@ -263,7 +263,7 @@ public final class lob extends TableLayout implements xsb {
             z2 = false;
             z3 = false;
         } else if (rgc.C(j)) {
-            str4 = ue6.M0(2131744572, null);
+            str4 = ue6.M0(2131744569, null);
             co2 a2 = h4b.a(44, "fragment");
             int M3 = gl.M(16.0f);
             int M4 = gl.M(16.0f);
@@ -393,7 +393,7 @@ public final class lob extends TableLayout implements xsb {
         qc0 qc0Var = new qc0(24.0f, i, r96Var);
         ImageReceiver imageReceiver = qc0Var.b;
         if (j == 2666000) {
-            str2 = ue6.M0(2131744596, null);
+            str2 = ue6.M0(2131744593, null);
             co2 a = h4b.a(44, "anonymous");
             int M = gl.M(16.0f);
             int M2 = gl.M(16.0f);
@@ -403,7 +403,7 @@ public final class lob extends TableLayout implements xsb {
             z = false;
         } else {
             if (rgc.C(j)) {
-                str2 = ue6.M0(2131744572, null);
+                str2 = ue6.M0(2131744569, null);
                 co2 a2 = h4b.a(44, "fragment");
                 int M3 = gl.M(16.0f);
                 int M4 = gl.M(16.0f);

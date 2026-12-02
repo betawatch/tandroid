@@ -8,7 +8,7 @@ import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b96 implements Runnable {
     public final /* synthetic */ byte a;
@@ -55,7 +55,7 @@ public final /* synthetic */ class b96 implements Runnable {
                 TLRPC.UserFull userFull = profileActivity.w2;
                 if (userFull != null) {
                     gl.g(z77.h0(userFull.note, false));
-                    p31.b0(profileActivity).i(ue6.M0(2131743837, null)).j();
+                    p31.b0(profileActivity).i(ue6.M0(2131743834, null)).j();
                     break;
                 }
                 break;

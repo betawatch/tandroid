@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class fy4 extends tb9 {
     public final atb c;
@@ -156,7 +156,7 @@ public abstract class fy4 extends tb9 {
                     return;
                 } else {
                     Date date = new Date(this.f.used_date * 1000);
-                    mqbVar.setText(ue6.a0("BoostingUsedLinkDate", null, 2131753157, ue6.a0("formatDateAtTime", null, 2131742331, ue6.D0().B0().format(date), ue6.D0().o0().format(date))));
+                    mqbVar.setText(ue6.a0("BoostingUsedLinkDate", null, 2131753157, ue6.a0("formatDateAtTime", null, 2131742328, ue6.D0().B0().format(date), ue6.D0().o0().format(date))));
                     return;
                 }
             }
@@ -180,7 +180,7 @@ public abstract class fy4 extends tb9 {
         TextView textView2 = lnbVar2.b;
         atb atbVar = lnbVar2.n;
         Date date2 = new Date(tL_payments_checkedGiftCode4.date * 1000);
-        lnbVar2.e.setText(ue6.a0("formatDateAtTime", null, 2131742331, ue6.D0().B0().format(date2), ue6.D0().o0().format(date2)));
+        lnbVar2.e.setText(ue6.a0("formatDateAtTime", null, 2131742328, ue6.D0().B0().format(date2), ue6.D0().o0().format(date2)));
         TextView textView3 = lnbVar2.d;
         cub.X(textView3, tL_payments_checkedGiftCode4.via_giveaway ? etb.m5 : etb.j5, atbVar);
         TLRPC.Chat M0 = fg7.s1(dgc.t0).M0(Long.valueOf(-bh3.n(tL_payments_checkedGiftCode4.from_id)));

@@ -14,7 +14,7 @@ import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class qr4 extends FrameLayout {
     public final RectF a;
@@ -116,10 +116,10 @@ public final class qr4 extends FrameLayout {
                         p31 b0 = p31.b0(eVar);
                         if (fragmentContextView.i0) {
                             i = R.raw.silent_unmute;
-                            i2 = 2131748526;
+                            i2 = 2131748523;
                         } else {
                             i = R.raw.silent_mute;
-                            i2 = 2131748527;
+                            i2 = 2131748524;
                         }
                         et2.u(null, i2, b0, i, 36);
                     }

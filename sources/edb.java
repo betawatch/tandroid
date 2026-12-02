@@ -11,7 +11,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class edb extends FrameLayout implements xsb {
     public final Paint a;
@@ -33,7 +33,7 @@ public final class edb extends FrameLayout implements xsb {
         setWillNotDraw(false);
         TextView textView = new TextView(context);
         this.c = textView;
-        et2.q(14.0f, 1, 2131744312, textView, null);
+        et2.q(14.0f, 1, 2131744309, textView, null);
         textView.setTextColor(-1);
         addView(textView, vxe.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
@@ -49,7 +49,7 @@ public final class edb extends FrameLayout implements xsb {
         int M = gl.M(16.0f);
         textView3.setBackground(etb.i0(M, M, M, M, 536870911, 956301311, 956301311));
         textView3.setTypeface(gl.o());
-        nf4.v(14.0f, 2131743588, 1, textView3, null);
+        nf4.v(14.0f, 2131743585, 1, textView3, null);
         textView3.setTextColor(-1);
         textView3.setGravity(17);
         addView(textView3, vxe.d(-2, 32.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));

@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class ii9 extends e implements y94 {
     public static final ArrayList c0 = new ArrayList();
@@ -302,10 +302,10 @@ public class ii9 extends e implements y94 {
                         zh9 zh9Var3 = ii9Var.e;
                         if (ii9Var.Y) {
                             hx5 K = hx5.K(ii9Var, ii9Var.H);
-                            K.b(R.drawable.menu_sort_value, ue6.M0(2131745856, null), new wg9(ii9Var, (byte) 1), false);
+                            K.b(R.drawable.menu_sort_value, ue6.M0(2131745853, null), new wg9(ii9Var, (byte) 1), false);
                             final byte b5 = 2;
-                            K.b(R.drawable.menu_sort_date, ue6.M0(2131745860, null), new wg9(ii9Var, (byte) 2), false);
-                            K.b(R.drawable.menu_sort_number, ue6.M0(2131745858, null), new wg9(ii9Var, (byte) 3), false);
+                            K.b(R.drawable.menu_sort_date, ue6.M0(2131745857, null), new wg9(ii9Var, (byte) 2), false);
+                            K.b(R.drawable.menu_sort_number, ue6.M0(2131745855, null), new wg9(ii9Var, (byte) 3), false);
                             boolean h = zh9Var3.h();
                             int i3 = (zh9Var3.f() ? 1 : 0) + (zh9Var3.g() ? 1 : 0) + (h ? 1 : 0);
                             if (i3 > 1) {
@@ -484,7 +484,7 @@ public class ii9 extends e implements y94 {
         imageView.setImageResource(R.drawable.outline_header_search);
         cub.s(imageView, i, this.resourceProvider, PorterDuff.Mode.SRC_IN);
         frameLayout3.addView(imageView, vxe.c(40.0f, 40));
-        frameLayout3.setContentDescription(ue6.M0(2131745554, null));
+        frameLayout3.setContentDescription(ue6.M0(2131745551, null));
         final byte b3 = 2;
         frameLayout3.setOnClickListener(new View.OnClickListener(this) { // from class: zg9
             public final /* synthetic */ ii9 b;
@@ -589,10 +589,10 @@ public class ii9 extends e implements y94 {
                         zh9 zh9Var3 = ii9Var.e;
                         if (ii9Var.Y) {
                             hx5 K = hx5.K(ii9Var, ii9Var.H);
-                            K.b(R.drawable.menu_sort_value, ue6.M0(2131745856, null), new wg9(ii9Var, (byte) 1), false);
+                            K.b(R.drawable.menu_sort_value, ue6.M0(2131745853, null), new wg9(ii9Var, (byte) 1), false);
                             final byte b5 = 2;
-                            K.b(R.drawable.menu_sort_date, ue6.M0(2131745860, null), new wg9(ii9Var, (byte) 2), false);
-                            K.b(R.drawable.menu_sort_number, ue6.M0(2131745858, null), new wg9(ii9Var, (byte) 3), false);
+                            K.b(R.drawable.menu_sort_date, ue6.M0(2131745857, null), new wg9(ii9Var, (byte) 2), false);
+                            K.b(R.drawable.menu_sort_number, ue6.M0(2131745855, null), new wg9(ii9Var, (byte) 3), false);
                             boolean h = zh9Var3.h();
                             int i3 = (zh9Var3.f() ? 1 : 0) + (zh9Var3.g() ? 1 : 0) + (h ? 1 : 0);
                             if (i3 > 1) {
@@ -876,7 +876,7 @@ public class ii9 extends e implements y94 {
                 hx5Var.k();
             }
             if (!zh9Var.k.isEmpty()) {
-                hx5Var.b(R.drawable.msg_select, ue6.M0(2131745388, null), new dh9(this, vecVarArr, hx5Var, b), false);
+                hx5Var.b(R.drawable.msg_select, ue6.M0(2131745385, null), new dh9(this, vecVarArr, hx5Var, b), false);
             }
             hx5Var.q(l44Var);
             q0(this.I, hx5Var);
@@ -928,7 +928,7 @@ public class ii9 extends e implements y94 {
                 hx5Var.k();
             }
             if (!zh9Var.l.isEmpty()) {
-                hx5Var.b(R.drawable.msg_select, ue6.M0(2131745388, null), new dh9(this, vecVarArr, hx5Var, objArr == true ? 1 : 0), false);
+                hx5Var.b(R.drawable.msg_select, ue6.M0(2131745385, null), new dh9(this, vecVarArr, hx5Var, objArr == true ? 1 : 0), false);
             }
             hx5Var.q(l44Var);
             q0(this.M, hx5Var);
@@ -987,7 +987,7 @@ public class ii9 extends e implements y94 {
                 hx5Var.k();
             }
             if (!zh9Var.m.isEmpty()) {
-                hx5Var.b(R.drawable.msg_select, ue6.M0(2131745388, null), new dh9(this, vecVarArr, hx5Var, (byte) 2), false);
+                hx5Var.b(R.drawable.msg_select, ue6.M0(2131745385, null), new dh9(this, vecVarArr, hx5Var, (byte) 2), false);
             }
             hx5Var.q(l44Var);
             q0(this.N, hx5Var);

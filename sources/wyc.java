@@ -11,7 +11,7 @@ import android.view.animation.LinearInterpolator;
 import java.util.Arrays;
 import java.util.Random;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class wyc extends View {
     public ValueAnimator E;
@@ -51,7 +51,7 @@ public final class wyc extends View {
         this.h = f2;
         this.r = (fontMetrics.bottom - f) + f2;
         setImportantForAccessibility(1);
-        setContentDescription(ue6.M0(2131748525, null));
+        setContentDescription(ue6.M0(2131748522, null));
     }
 
     public final float a() {
@@ -81,7 +81,7 @@ public final class wyc extends View {
             String str2 = this.w;
             this.y = str2 != null;
             if (str2 == null) {
-                str2 = ue6.M0(2131748525, null);
+                str2 = ue6.M0(2131748522, null);
             }
             setContentDescription(str2);
             requestLayout();

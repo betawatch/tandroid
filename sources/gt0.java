@@ -18,7 +18,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gt0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -211,7 +211,7 @@ public final /* synthetic */ class gt0 implements Runnable {
                         }
                     }
                 };
-                h31 V = new p31(ya8Var.T0, ya8Var.r0).V(Arrays.asList(tLObject3), !z6 ? gl.T2(ue6.a0(null, null, 2131744405, pw2.m(10, str3, null))) : gl.T2(ue6.a0(null, null, 2131744406, pw2.m(10, str3, null))), null, t07Var);
+                h31 V = new p31(ya8Var.T0, ya8Var.r0).V(Arrays.asList(tLObject3), !z6 ? gl.T2(ue6.a0(null, null, 2131744402, pw2.m(10, str3, null))) : gl.T2(ue6.a0(null, null, 2131744403, pw2.m(10, str3, null))), null, t07Var);
                 V.a = 2;
                 V.k(true);
                 return;
@@ -276,9 +276,9 @@ public final /* synthetic */ class gt0 implements Runnable {
                     e Q = LaunchActivity.Q();
                     if (z10 && Q != null) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, Q.getContext());
-                        alertDialog$Builder.a.S = ue6.M0(2131748572, null);
-                        alertDialog$Builder.a.U = ue6.M0(2131748573, null);
-                        m00.u(null, 2131747548, alertDialog$Builder, null);
+                        alertDialog$Builder.a.S = ue6.M0(2131748569, null);
+                        alertDialog$Builder.a.U = ue6.M0(2131748570, null);
+                        m00.u(null, 2131747545, alertDialog$Builder, null);
                     }
                     vhcVar2.a(Boolean.FALSE);
                     return;

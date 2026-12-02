@@ -24,7 +24,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class n6a implements Runnable {
     public final /* synthetic */ byte a;
@@ -266,7 +266,7 @@ public final /* synthetic */ class n6a implements Runnable {
                                 nm9.p(textView4, (ue6.a0 ? i : 3) | 48, null, 2131751255);
                                 linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                                 final byte b7 = 3;
-                                alertDialog$Builder2.g(ue6.M0(2131747548, null), new ed() { // from class: o6a
+                                alertDialog$Builder2.g(ue6.M0(2131747545, null), new ed() { // from class: o6a
                                     @Override // ed
                                     public final void r(hd hdVar2, int i22) {
                                         byte b52 = b7;
@@ -496,7 +496,7 @@ public final /* synthetic */ class n6a implements Runnable {
                     fg7.s1(xzaVar2.a).c4(tL_users_userFull.chats, false);
                     TLRPC.UserFull userFull = tL_users_userFull.full_user;
                     if (userFull != null && (disallowedGiftsSettings = userFull.disallowed_stargifts) != null && disallowedGiftsSettings.disallow_unique_stargifts) {
-                        m00.v(ue6.a0(null, null, 2131743387, bh3.s(l.longValue())), new p31(pz4VarArr[0].c, xzaVar2.H0), R.raw.error, 36);
+                        m00.v(ue6.a0(null, null, 2131743384, bh3.s(l.longValue())), new p31(pz4VarArr[0].c, xzaVar2.H0), R.raw.error, 36);
                         break;
                     } else {
                         sr9Var.run();

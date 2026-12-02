@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class un1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -132,7 +132,7 @@ public final /* synthetic */ class un1 implements Runnable {
                 break;
             case 21:
                 ov1Var.M5(true);
-                et2.u(null, 2131743615, p31.b0(ov1Var), R.raw.chats_infotip, 36);
+                et2.u(null, 2131743612, p31.b0(ov1Var), R.raw.chats_infotip, 36);
                 break;
             case 22:
                 ov1Var.D0.N.clear();

@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class dy7 extends e implements kr7 {
     public vec a;
@@ -232,7 +232,7 @@ public final class dy7 extends e implements kr7 {
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.simpleActionBar.setTitle(ue6.M0(2131752737, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 14));
-        this.b = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.b = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         a0(false);
         FrameLayout frameLayout = new FrameLayout(context);
         vec vecVar = new vec(this, new ew4((Object) this, (byte) 24), new gp6(this, (byte) 23), null);
@@ -323,7 +323,7 @@ public final class dy7 extends e implements kr7 {
             if (tLObject instanceof TLRPC.TL_boolFalse) {
                 if (getParentActivity() != null) {
                     this.b.b(false);
-                    psb.y(null, 2131743524, p31.b0(this), null);
+                    psb.y(null, 2131743521, p31.b0(this), null);
                     return;
                 }
                 return;

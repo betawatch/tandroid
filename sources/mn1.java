@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mn1 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -44,7 +44,7 @@ public final /* synthetic */ class mn1 implements RequestDelegate {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var2.Da, ov1Var2.getParentActivity());
                                     alertDialog$Builder.a.S = ue6.M0(R.string.AppName, null);
                                     alertDialog$Builder.a.U = ue6.M0(2131751228, null);
-                                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                     ov1Var2.showDialog(alertDialog$Builder.a);
                                     as1 as1Var = ov1Var2.a0;
                                     if (as1Var != null) {
@@ -100,7 +100,7 @@ public final /* synthetic */ class mn1 implements RequestDelegate {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var2.Da, ov1Var2.getParentActivity());
                                     alertDialog$Builder.a.S = ue6.M0(R.string.AppName, null);
                                     alertDialog$Builder.a.U = ue6.M0(2131751228, null);
-                                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                     ov1Var2.showDialog(alertDialog$Builder.a);
                                     as1 as1Var = ov1Var2.a0;
                                     if (as1Var != null) {
@@ -164,7 +164,7 @@ public final /* synthetic */ class mn1 implements RequestDelegate {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var2.Da, ov1Var2.getParentActivity());
                                     alertDialog$Builder.a.S = ue6.M0(R.string.AppName, null);
                                     alertDialog$Builder.a.U = ue6.M0(2131751228, null);
-                                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                     ov1Var2.showDialog(alertDialog$Builder.a);
                                     as1 as1Var = ov1Var2.a0;
                                     if (as1Var != null) {
@@ -222,7 +222,7 @@ public final /* synthetic */ class mn1 implements RequestDelegate {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var2.Da, ov1Var2.getParentActivity());
                                     alertDialog$Builder.a.S = ue6.M0(R.string.AppName, null);
                                     alertDialog$Builder.a.U = ue6.M0(2131751228, null);
-                                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                     ov1Var2.showDialog(alertDialog$Builder.a);
                                     as1 as1Var = ov1Var2.a0;
                                     if (as1Var != null) {

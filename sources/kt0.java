@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class kt0 extends tnc {
     public final lt0[] a = new lt0[3];
@@ -38,7 +38,7 @@ public final class kt0 extends tnc {
 
     @Override // tnc
     public final CharSequence g(int i) {
-        return ue6.M0(i == 1 ? 2131744566 : i == 2 ? 2131744565 : 2131744567, null);
+        return ue6.M0(i == 1 ? 2131744563 : i == 2 ? 2131744562 : 2131744564, null);
     }
 
     @Override // tnc

@@ -7,7 +7,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class n0a implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,7 +26,7 @@ public final /* synthetic */ class n0a implements Runnable {
             case 0:
                 wg5 wg5Var = (wg5) obj;
                 wg5Var.dismiss();
-                y01.u(wg5Var.getContext(), ue6.M0(2131746335, null));
+                y01.u(wg5Var.getContext(), ue6.M0(2131746332, null));
                 break;
             case 1:
                 v0a v0aVar = (v0a) obj;

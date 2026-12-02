@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class v48 extends d6 {
     public final /* synthetic */ l58 a;
@@ -56,14 +56,14 @@ public final class v48 extends d6 {
         if (i == 1) {
             if (l58Var.getParentActivity() != null) {
                 t96 t96Var = new t96(l58Var.getParentActivity(), null);
-                String M0 = ue6.M0(2131747276, null);
+                String M0 = ue6.M0(2131747273, null);
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
                 int indexOf = M0.indexOf(42);
                 int lastIndexOf = M0.lastIndexOf(42);
                 if (indexOf != -1 && lastIndexOf != -1) {
                     spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
                     spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-                    spannableStringBuilder.setSpan(new ui(this, ue6.M0(2131747274, null), (byte) 2), indexOf, lastIndexOf - 1, 33);
+                    spannableStringBuilder.setSpan(new ui(this, ue6.M0(2131747271, null), (byte) 2), indexOf, lastIndexOf - 1, 33);
                 }
                 t96Var.setText(spannableStringBuilder);
                 t96Var.setTextSize(1, 16.0f);
@@ -74,7 +74,7 @@ public final class v48 extends d6 {
                 cub.X(t96Var, etb.j5, null);
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(l58Var.getParentActivity());
                 alertDialog$Builder.n(t96Var);
-                String M02 = ue6.M0(2131747275, null);
+                String M02 = ue6.M0(2131747272, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M02;
                 alertDialog$Builder.g(ue6.M0(2131751998, null), null);
@@ -224,7 +224,7 @@ public final class v48 extends d6 {
             boolean z2 = false;
             while (i5 < zArr.length) {
                 if (zArr[i5]) {
-                    l58Var.Z[i5].setErrorText(ue6.M0(2131747166, null));
+                    l58Var.Z[i5].setErrorText(ue6.M0(2131747163, null));
                     if (!z2) {
                         String S0 = zArr[c4] ? ue6.D0().S0(l58Var.b0[c4].getText().toString(), r15, r15) : l58Var.Z[c4].getText().toString();
                         String S02 = zArr[r15] ? ue6.D0().S0(l58Var.b0[r15].getText().toString(), r15, r15) : l58Var.Z[r15].getText().toString();
@@ -243,7 +243,7 @@ public final class v48 extends d6 {
                             objArr[r15] = S02;
                             objArr[c5] = S03;
                             c2 = c4;
-                            String a0 = ue6.a0("PassportNameCheckAlert", null, 2131747220, objArr);
+                            String a0 = ue6.a0("PassportNameCheckAlert", null, 2131747217, objArr);
                             hd hdVar = alertDialog$Builder.a;
                             hdVar.U = a0;
                             hdVar.S = ue6.M0(R.string.AppName, null);

@@ -4,7 +4,7 @@ import android.text.SpannableStringBuilder;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cj1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -54,10 +54,10 @@ public final /* synthetic */ class cj1 implements Runnable {
                 lj1Var.setEnabled(wj1Var.N0 > 0 || wj1Var.B0 > currentTime);
                 if (currentTime >= wj1Var.B0) {
                     lj1Var.g(null, true);
-                    lj1Var.i(m4b.Z0(false, wj1Var.M0 ? ue6.M0(2131748114, null) : ue6.H(' ', "MonetizationStarsWithdraw", (int) wj1Var.N0), wj1Var.H0), true, true);
+                    lj1Var.i(m4b.Z0(false, wj1Var.M0 ? ue6.M0(2131748111, null) : ue6.H(' ', "MonetizationStarsWithdraw", (int) wj1Var.N0), wj1Var.H0), true, true);
                     break;
                 } else {
-                    lj1Var.i(ue6.M0(2131748113, null), true, true);
+                    lj1Var.i(ue6.M0(2131748110, null), true, true);
                     if (wj1Var.e1 == null) {
                         wj1Var.e1 = new SpannableStringBuilder("l");
                         zn2 zn2Var = new zn2(R.drawable.mini_switch_lock, 0);

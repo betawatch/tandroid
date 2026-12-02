@@ -31,7 +31,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class yv4 extends FrameLayout implements kr7 {
     public static final hr6 m0 = new hr6();
@@ -293,7 +293,7 @@ public abstract class yv4 extends FrameLayout implements kr7 {
         a8bVar.d.setTextSize(1, 16.0f);
         cub.X(a8bVar.d, etb.y6, d73Var);
         a8bVar.d.setTypeface(null);
-        a8bVar.d.setText(ue6.M0(2131745478, null));
+        a8bVar.d.setText(ue6.M0(2131745475, null));
         this.w = new s06(this, false, new dl3(this, (byte) 10));
         frameLayout.addView(a8bVar, vxe.e(-1, -1, or7.D1));
         ub9Var.setEmptyView(a8bVar);
@@ -302,7 +302,7 @@ public abstract class yv4 extends FrameLayout implements kr7 {
         a.I = new nm0(this);
         this.H = a;
         a.setVisibility(8);
-        a.setSearchFieldHint(ue6.M0(2131745479, null));
+        a.setSearchFieldHint(ue6.M0(2131745476, null));
         final byte b5 = 1;
         ub9Var.setOnItemClickListener(new ib9(this) { // from class: nv4
             public final /* synthetic */ yv4 b;
@@ -456,7 +456,7 @@ public abstract class yv4 extends FrameLayout implements kr7 {
             zn2Var.r = f3;
             zn2Var.s = M;
             spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131744426, null));
+            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131744423, null));
             o51Var2.i(spannableStringBuilder, false, true);
             linearLayout.addView(o51Var2, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 48));
             o51Var2.setOnClickListener(new View.OnClickListener(this) { // from class: lv4
@@ -572,7 +572,7 @@ public abstract class yv4 extends FrameLayout implements kr7 {
         hr6 hr6Var4 = m0;
         TextView textView2 = this.E;
         if (hr6Var3 == hr6Var4) {
-            textView2.setText(ue6.M0(2131744323, null));
+            textView2.setText(ue6.M0(2131744320, null));
         } else {
             textView2.setText(hr6Var3.c);
         }
@@ -734,7 +734,7 @@ public abstract class yv4 extends FrameLayout implements kr7 {
         if (hr6Var2 == hr6Var3) {
             textView.setText(ue6.M0(2131752195, null));
         } else if (hr6Var2 == m0) {
-            textView.setText(ue6.M0(2131744323, null));
+            textView.setText(ue6.M0(2131744320, null));
         } else {
             textView.setText(hr6Var2.c);
         }

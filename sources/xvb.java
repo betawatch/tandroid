@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class xvb extends LinearLayout {
     public final pbb E;
@@ -69,7 +69,7 @@ public class xvb extends LinearLayout {
         if (i4 == 3) {
             boolean z = j < 0;
             TLRPC.TL_message tL_message = new TLRPC.TL_message();
-            tL_message.message = ue6.M0(z ? 2131752399 : 2131743396, null);
+            tL_message.message = ue6.M0(z ? 2131752399 : 2131743393, null);
             TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
             tL_message.reply_to = tL_messageReplyHeader;
             tL_messageReplyHeader.flags |= 1;
@@ -97,7 +97,7 @@ public class xvb extends LinearLayout {
                 message3.peer_id = new TLRPC.TL_peerChannel();
                 tL_message.replyMessage.peer_id.channel_id = j2;
             }
-            tL_message.replyMessage.message = ue6.M0(z ? 2131752396 : 2131743393, null);
+            tL_message.replyMessage.message = ue6.M0(z ? 2131752396 : 2131743390, null);
             TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
             tL_message.media = tL_messageMediaWebPage;
             tL_messageMediaWebPage.webpage = new TLRPC.TL_webPage();
@@ -107,10 +107,10 @@ public class xvb extends LinearLayout {
             webPage.site_name = ue6.M0(R.string.AppName, null);
             TLRPC.WebPage webPage2 = tL_message.media.webpage;
             webPage2.flags |= 4;
-            webPage2.title = ue6.M0(z ? 2131752397 : 2131743394, null);
+            webPage2.title = ue6.M0(z ? 2131752397 : 2131743391, null);
             TLRPC.WebPage webPage3 = tL_message.media.webpage;
             webPage3.flags |= 8;
-            webPage3.description = ue6.M0(z ? 2131752398 : 2131743395, null);
+            webPage3.description = ue6.M0(z ? 2131752398 : 2131743392, null);
             tL_message.date = currentTimeMillis - 3540;
             tL_message.dialog_id = 1L;
             tL_message.flags = or7.h4;
@@ -168,7 +168,7 @@ public class xvb extends LinearLayout {
                 M0 = ue6.M0(2131750557, null);
                 tL_message3.message = M0;
             } else {
-                M0 = ue6.M0(2131748000, null);
+                M0 = ue6.M0(2131747997, null);
                 tL_message3.message = M0;
             }
             int indexOf = M0.indexOf("👋");
@@ -198,7 +198,7 @@ public class xvb extends LinearLayout {
                 sb = ue6.M0(2131750559, null);
                 tL_message4.message = sb;
             } else {
-                String M02 = ue6.M0(2131748002, null);
+                String M02 = ue6.M0(2131747999, null);
                 StringBuilder sb2 = new StringBuilder(M02);
                 int indexOf2 = M02.indexOf(42);
                 int lastIndexOf = M02.lastIndexOf(42);
@@ -243,7 +243,7 @@ public class xvb extends LinearLayout {
             if (i4 == 0) {
                 tL_message5.message = ue6.M0(2131750560, null);
             } else {
-                tL_message5.message = ue6.M0(2131748003, null);
+                tL_message5.message = ue6.M0(2131748000, null);
             }
             tL_message5.date = i6;
             tL_message5.dialog_id = 1L;
@@ -265,7 +265,7 @@ public class xvb extends LinearLayout {
                 str = null;
             } else {
                 str = null;
-                z77Var6.D0 = ue6.M0(2131748001, null);
+                z77Var6.D0 = ue6.M0(2131747998, null);
             }
             z77Var6.T = 1L;
             z77Var6.S1 = false;

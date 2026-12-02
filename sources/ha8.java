@@ -17,7 +17,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ha8 extends icb {
     public final /* synthetic */ ohb x0;
@@ -75,7 +75,7 @@ public final class ha8 extends icb {
             }
             if (characterStyle instanceof kdc) {
                 ((kdc) characterStyle).a();
-                new p31(ya8Var.S0, this.y0).i(ue6.M0(2131743837, null)).j();
+                new p31(ya8Var.S0, this.y0).i(ue6.M0(2131743834, null)).j();
                 return;
             } else {
                 if (characterStyle instanceof ClickableSpan) {
@@ -140,7 +140,7 @@ public final class ha8 extends icb {
         yx0Var.Q = true;
         ya8 ya8Var = this.z0;
         xa8 xa8Var = ya8Var.E1;
-        CharSequence[] charSequenceArr = (xa8Var == null || xa8Var.a()) ? new CharSequence[]{ue6.M0(2131747534, null), ue6.M0(2131751724, null)} : new CharSequence[]{ue6.M0(2131747534, null)};
+        CharSequence[] charSequenceArr = (xa8Var == null || xa8Var.a()) ? new CharSequence[]{ue6.M0(2131747531, null), ue6.M0(2131751724, null)} : new CharSequence[]{ue6.M0(2131747531, null)};
         DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() { // from class: fa8
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
@@ -175,7 +175,7 @@ public final class ha8 extends icb {
             I.i = (byte) 3;
             I.d0(-gl.M(8.0f), 0.0f);
             final byte b2 = 0;
-            I.l(R.drawable.msg_saved, ue6.M0(2131744369, null), new Runnable(this) { // from class: ea8
+            I.l(R.drawable.msg_saved, ue6.M0(2131744366, null), new Runnable(this) { // from class: ea8
                 public final /* synthetic */ ha8 b;
 
                 {
@@ -196,7 +196,7 @@ public final class ha8 extends icb {
                             long e = dgc.h(ya8Var2.s2).e();
                             xa8 xa8Var = ya8Var2.E1;
                             B.q0(mca.f(tL_document, null, null, e, null, null, null, null, null, null, false, 0, 0, 0, xa8Var != null ? xa8Var.a : null, null, false));
-                            new p31(ya8Var2.S0, d73Var2).Q(R.raw.saved_messages, 36, gl.O2(ue6.M0(2131744368, null), -1, 2, new jc((byte) 15), null)).k(true);
+                            new p31(ya8Var2.S0, d73Var2).Q(R.raw.saved_messages, 36, gl.O2(ue6.M0(2131744365, null), -1, 2, new jc((byte) 15), null)).k(true);
                             break;
                         default:
                             ya8 ya8Var3 = ha8Var.z0;
@@ -212,12 +212,12 @@ public final class ha8 extends icb {
                                 ag7Var.e();
                             }
                             ConnectionsManager.getInstance(ya8Var3.s2).sendRequest(tL_account_saveMusic, null);
-                            new p31(ya8Var3.S0, d73Var2).Q(R.raw.ic_save_to_music, 36, ue6.M0(2131744370, null)).k(true);
+                            new p31(ya8Var3.S0, d73Var2).Q(R.raw.ic_save_to_music, 36, ue6.M0(2131744367, null)).k(true);
                             break;
                     }
                 }
             }, document instanceof TLRPC.TL_document);
-            I.b(R.drawable.msg_tone_add, ue6.M0(2131744371, null), new Runnable(this) { // from class: ea8
+            I.b(R.drawable.msg_tone_add, ue6.M0(2131744368, null), new Runnable(this) { // from class: ea8
                 public final /* synthetic */ ha8 b;
 
                 {
@@ -238,7 +238,7 @@ public final class ha8 extends icb {
                             long e = dgc.h(ya8Var2.s2).e();
                             xa8 xa8Var = ya8Var2.E1;
                             B.q0(mca.f(tL_document, null, null, e, null, null, null, null, null, null, false, 0, 0, 0, xa8Var != null ? xa8Var.a : null, null, false));
-                            new p31(ya8Var2.S0, d73Var2).Q(R.raw.saved_messages, 36, gl.O2(ue6.M0(2131744368, null), -1, 2, new jc((byte) 15), null)).k(true);
+                            new p31(ya8Var2.S0, d73Var2).Q(R.raw.saved_messages, 36, gl.O2(ue6.M0(2131744365, null), -1, 2, new jc((byte) 15), null)).k(true);
                             break;
                         default:
                             ya8 ya8Var3 = ha8Var.z0;
@@ -254,7 +254,7 @@ public final class ha8 extends icb {
                                 ag7Var.e();
                             }
                             ConnectionsManager.getInstance(ya8Var3.s2).sendRequest(tL_account_saveMusic, null);
-                            new p31(ya8Var3.S0, d73Var2).Q(R.raw.ic_save_to_music, 36, ue6.M0(2131744370, null)).k(true);
+                            new p31(ya8Var3.S0, d73Var2).Q(R.raw.ic_save_to_music, 36, ue6.M0(2131744367, null)).k(true);
                             break;
                     }
                 }
@@ -276,7 +276,7 @@ public final class ha8 extends icb {
             return;
         }
         if (dcbVar.b == null || dcbVar.c == null) {
-            h31 Q = new p31(ya8Var.S0, d73Var).Q(R.raw.error, 36, ue6.M0(2131744308, null));
+            h31 Q = new p31(ya8Var.S0, d73Var).Q(R.raw.error, 36, ue6.M0(2131744305, null));
             Q.a = 3;
             Q.k(true);
         } else {

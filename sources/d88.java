@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class d88 extends tb9 {
     public final /* synthetic */ Context c;
@@ -101,7 +101,7 @@ public final class d88 extends tb9 {
                 if (i != k88Var.S) {
                     if (i != k88Var.a0) {
                         if (i == k88Var.h0) {
-                            nqbVar.setText(ue6.M0(2131743385, null));
+                            nqbVar.setText(ue6.M0(2131743382, null));
                             break;
                         }
                     } else {
@@ -111,9 +111,9 @@ public final class d88 extends tb9 {
                     }
                 } else {
                     if (z) {
-                        M0 = ue6.M0(r88Var.a ? 2131752400 : 2131743397, null);
+                        M0 = ue6.M0(r88Var.a ? 2131752400 : 2131743394, null);
                     } else {
-                        M0 = ue6.M0(r88Var.a ? 2131752284 : 2131743379, null);
+                        M0 = ue6.M0(r88Var.a ? 2131752284 : 2131743376, null);
                     }
                     nqbVar.setText(gl.E2(gl.O2(M0, -1, 0, new b88(this, z ? 1 : 0), null), true));
                     break;
@@ -128,14 +128,14 @@ public final class d88 extends tb9 {
                 cub.h(etb.d6, r88Var.getResourceProvider(), xpbVar);
                 xpbVar.updateColors();
                 if (i == k88Var.W) {
-                    xpbVar.k(ue6.M0(r88Var.a ? 2131752286 : 2131743382, null), false);
+                    xpbVar.k(ue6.M0(r88Var.a ? 2131752286 : 2131743379, null), false);
                     break;
                 }
                 break;
             case 7:
                 li5 li5Var = (li5) view;
                 if (i == k88Var.b0) {
-                    li5Var.c(ue6.M0(2131743386, null), false);
+                    li5Var.c(ue6.M0(2131743383, null), false);
                 }
                 cub.h(etb.d6, r88Var.getResourceProvider(), li5Var);
                 break;

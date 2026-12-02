@@ -17,7 +17,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr7 {
     public int E;
@@ -69,7 +69,7 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonDrawable(new qd0(false));
-        this.simpleActionBar.setTitle(ue6.M0(2131746318, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131746315, null));
         wn5 wn5Var = this.parentLayout;
         if (wn5Var != null && ((ActionBarLayout) wn5Var).T0) {
             this.simpleActionBar.setOccupyStatusBar(false);
@@ -91,7 +91,7 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr
         this.b.setOnItemClickListener(new aj4(this, (byte) 27));
         this.b.setOnItemLongClickListener(new w19(this));
         rqa A = this.simpleActionBar.A();
-        A.b(1, R.drawable.msg_share, null, null, gl.M(54.0f), null).setContentDescription(ue6.M0(2131744493, null));
+        A.b(1, R.drawable.msg_share, null, null, gl.M(54.0f), null).setContentDescription(ue6.M0(2131744490, null));
         A.b(0, R.drawable.msg_delete, null, null, gl.M(54.0f), null).setContentDescription(ue6.M0(2131751555, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new y28(this, context, (byte) 1));
         return this.fragmentView;

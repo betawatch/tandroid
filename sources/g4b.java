@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class g4b extends gdc {
     public static final /* synthetic */ int b = 0;
@@ -75,11 +75,11 @@ public final class g4b extends gdc {
         textView.setTextSize(1, h4bVar.y ? 13.0f : 14.0f);
         textView.setText(ue6.Q(starsTransaction.date));
         if (starsTransaction.refund) {
-            textView.setText(TextUtils.concat(textView.getText(), " — ", ue6.M0(2131744677, null)));
+            textView.setText(TextUtils.concat(textView.getText(), " — ", ue6.M0(2131744674, null)));
         } else if (starsTransaction.failed) {
-            textView.setText(TextUtils.concat(textView.getText(), " — ", ue6.M0(2131744757, null)));
+            textView.setText(TextUtils.concat(textView.getText(), " — ", ue6.M0(2131744754, null)));
         } else if (starsTransaction.pending) {
-            textView.setText(TextUtils.concat(textView.getText(), " — ", ue6.M0(2131744700, null)));
+            textView.setText(TextUtils.concat(textView.getText(), " — ", ue6.M0(2131744697, null)));
         }
         ne0Var2.setTranslationX(0.0f);
         ne0Var2.setTranslationY(0.0f);
@@ -97,7 +97,7 @@ public final class g4b extends gdc {
             if (!starsTransaction.posts_search) {
                 if (n != 0) {
                     if (rgc.C(n)) {
-                        str = ue6.M0(2131744572, null);
+                        str = ue6.M0(2131744569, null);
                         ne0Var2.setImageDrawable(h4b.a(44, "fragment"));
                         z3 = false;
                     } else if (n >= 0) {
@@ -127,9 +127,9 @@ public final class g4b extends gdc {
                             boolean negative = starsTransaction.amount.negative();
                             boolean z11 = starsTransaction.refund;
                             if (negative) {
-                                spannableStringBuilder.append((CharSequence) ue6.M0(z11 ? 2131744860 : 2131744865, null));
+                                spannableStringBuilder.append((CharSequence) ue6.M0(z11 ? 2131744857 : 2131744862, null));
                             } else {
-                                spannableStringBuilder.append((CharSequence) ue6.M0(z11 ? 2131744864 : 2131744861, null));
+                                spannableStringBuilder.append((CharSequence) ue6.M0(z11 ? 2131744861 : 2131744858, null));
                             }
                             t96Var.setText(spannableStringBuilder);
                         } else if (starsTransaction.stargift_resale) {
@@ -138,9 +138,9 @@ public final class g4b extends gdc {
                             boolean negative2 = starsTransaction.amount.negative();
                             boolean z12 = starsTransaction.refund;
                             if (negative2) {
-                                spannableStringBuilder2.append((CharSequence) ue6.M0(z12 ? 2131744860 : 2131744863, null));
+                                spannableStringBuilder2.append((CharSequence) ue6.M0(z12 ? 2131744857 : 2131744860, null));
                             } else {
-                                spannableStringBuilder2.append((CharSequence) ue6.M0(z12 ? 2131744862 : 2131744861, null));
+                                spannableStringBuilder2.append((CharSequence) ue6.M0(z12 ? 2131744859 : 2131744858, null));
                             }
                             t96Var.setText(spannableStringBuilder2);
                         } else if (starsTransaction.stargift_prepaid_upgrade) {
@@ -149,7 +149,7 @@ public final class g4b extends gdc {
                             boolean z13 = starsTransaction.stargift instanceof TL_stars.TL_starGiftUnique;
                             boolean z14 = starsTransaction.refund;
                             if (z13) {
-                                t96Var.setText(ue6.M0(z14 ? 2131744858 : 2131744859, null));
+                                t96Var.setText(ue6.M0(z14 ? 2131744855 : 2131744856, null));
                             } else {
                                 boolean z15 = starsTransaction.stargift_auction_bid;
                                 if (z14) {
@@ -176,7 +176,7 @@ public final class g4b extends gdc {
                         int i6 = starsTransaction.subscription_period;
                         if (i6 == 2592000) {
                             t96Var.setVisibility(0);
-                            t96Var.setText(ue6.M0(2131744577, null));
+                            t96Var.setText(ue6.M0(2131744574, null));
                         } else {
                             String str3 = i6 == 300 ? "5 minutes" : "Minute";
                             t96Var.setVisibility(0);
@@ -186,7 +186,7 @@ public final class g4b extends gdc {
                     } else if (starsTransaction.phonegroup_message) {
                         textView3.setText(str);
                         t96Var.setVisibility(z3 ? 8 : 0);
-                        t96Var.setText(ue6.M0(starsTransaction.reaction ? 2131744591 : 2131744592, null));
+                        t96Var.setText(ue6.M0(starsTransaction.reaction ? 2131744588 : 2131744589, null));
                     } else if (starsTransaction.paid_message) {
                         textView3.setText(str);
                         t96Var.setVisibility(z3 ? 8 : 0);
@@ -194,23 +194,23 @@ public final class g4b extends gdc {
                     } else if (starsTransaction.premium_gift) {
                         textView3.setText(str);
                         t96Var.setVisibility(z3 ? 8 : 0);
-                        t96Var.setText(ue6.M0(2131744582, null));
+                        t96Var.setText(ue6.M0(2131744579, null));
                     } else if (z8) {
                         textView3.setText(str);
                         t96Var.setVisibility(z3 ? 8 : 0);
-                        t96Var.setText(ue6.a0(null, null, 2131744808, bc.J0(starsTransaction.starref_commission_permille)));
+                        t96Var.setText(ue6.a0(null, null, 2131744805, bc.J0(starsTransaction.starref_commission_permille)));
                     } else if (starsTransaction.gift) {
                         textView3.setText(str);
                         t96Var.setVisibility(z3 ? 8 : 0);
-                        t96Var.setText(ue6.M0(2131744749, null));
+                        t96Var.setText(ue6.M0(2131744746, null));
                     } else if ((starsTransaction.flags & TLObject.FLAG_13) != 0) {
                         textView3.setText(str);
                         t96Var.setVisibility(z3 ? 8 : 0);
-                        t96Var.setText(ue6.M0(2131744740, null));
+                        t96Var.setText(ue6.M0(2131744737, null));
                     } else if (starsTransaction.reaction) {
                         textView3.setText(str);
                         t96Var.setVisibility(z3 ? 8 : 0);
-                        t96Var.setText(ue6.M0(2131744678, null));
+                        t96Var.setText(ue6.M0(2131744675, null));
                     } else if (starsTransaction.extended_media.isEmpty()) {
                         z2 = z7;
                         if (starsTransaction.photo != null) {
@@ -234,9 +234,9 @@ public final class g4b extends gdc {
                         if (z6) {
                             textView3.setText(str);
                             t96Var.setVisibility(0);
-                            t96Var.setText(ue6.M0(2131744851, null));
+                            t96Var.setText(ue6.M0(2131744848, null));
                         } else {
-                            textView3.setText(ue6.M0(2131744851, null));
+                            textView3.setText(ue6.M0(2131744848, null));
                             t96Var.setVisibility(z3 ? 8 : 0);
                             t96Var.setText(str);
                         }
@@ -283,43 +283,43 @@ public final class g4b extends gdc {
                 } else {
                     z2 = z7;
                     if (starsTransaction.floodskip) {
-                        textView3.setText(ue6.M0(2131744606, null));
+                        textView3.setText(ue6.M0(2131744603, null));
                         t96Var.setText(ue6.H(',', "StarsTransactionFloodskipMessages", starsTransaction.floodskip_number));
                         ne0Var2.setImageDrawable(h4b.a(44, "api"));
                     } else {
                         TL_stars.StarsTransactionPeer starsTransactionPeer = starsTransaction.peer;
                         if (starsTransactionPeer instanceof TL_stars.TL_starsTransactionPeerAppStore) {
-                            textView3.setText(ue6.M0(2131744593, null));
+                            textView3.setText(ue6.M0(2131744590, null));
                             ne0Var2.setImageDrawable(h4b.a(44, "ios"));
                         } else if (starsTransactionPeer instanceof TL_stars.TL_starsTransactionPeerPlayMarket) {
-                            textView3.setText(ue6.M0(2131744593, null));
+                            textView3.setText(ue6.M0(2131744590, null));
                             ne0Var2.setImageDrawable(h4b.a(44, "android"));
                         } else if (starsTransactionPeer instanceof TL_stars.TL_starsTransactionPeerFragment) {
                             if (starsTransaction.gift) {
-                                textView3.setText(ue6.M0(2131744749, null));
-                                t96Var.setText(ue6.M0(z2 ? 2131744575 : 2131744572, null));
+                                textView3.setText(ue6.M0(2131744746, null));
+                                t96Var.setText(ue6.M0(z2 ? 2131744572 : 2131744569, null));
                                 t96Var.setVisibility(0);
                             } else {
                                 if (!z6) {
                                     boolean z17 = starsTransaction.refund;
                                     TL_stars.StarsAmount starsAmount = starsTransaction.amount;
                                     if (!z17 ? !starsAmount.negative() : !starsAmount.positive()) {
-                                        i = 2131744598;
+                                        i = 2131744595;
                                         textView3.setText(ue6.M0(i, null));
                                     }
                                 }
-                                i = 2131744568;
+                                i = 2131744565;
                                 textView3.setText(ue6.M0(i, null));
                             }
                             ne0Var2.setImageDrawable(h4b.a(44, "fragment"));
                         } else if (starsTransactionPeer instanceof TL_stars.TL_starsTransactionPeerPremiumBot) {
-                            textView3.setText(ue6.M0(2131744608, null));
+                            textView3.setText(ue6.M0(2131744605, null));
                             ne0Var2.setImageDrawable(h4b.a(44, "premiumbot"));
                         } else if (starsTransactionPeer instanceof TL_stars.TL_starsTransactionPeerUnsupported) {
-                            textView3.setText(ue6.M0(2131744570, null));
+                            textView3.setText(ue6.M0(2131744567, null));
                             ne0Var2.setImageDrawable(h4b.a(44, "?"));
                         } else if (starsTransactionPeer instanceof TL_stars.TL_starsTransactionPeerAds) {
-                            textView3.setText(ue6.M0(2131744609, null));
+                            textView3.setText(ue6.M0(2131744606, null));
                             ne0Var2.setImageDrawable(h4b.a(44, "ads"));
                         } else {
                             textView3.setText("");
@@ -348,7 +348,7 @@ public final class g4b extends gdc {
                 h4bVar.setWillNotDraw(!z5);
             }
             ne0Var2.setImageDrawable(h4b.a(44, "search"));
-            textView3.setText(ue6.M0(2131744583, null));
+            textView3.setText(ue6.M0(2131744580, null));
             t96Var.setVisibility(8);
         }
         z2 = z7;

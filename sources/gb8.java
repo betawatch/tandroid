@@ -14,7 +14,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class gb8 extends yx0 {
     public final TextView h1;
@@ -73,14 +73,14 @@ public final class gb8 extends yx0 {
         textView.setGravity(1);
         cub.X(textView, etb.G6, null);
         TextView textView2 = new TextView(context);
-        textView2.setText(ue6.M0(z ? 2131748656 : 2131748657, null));
+        textView2.setText(ue6.M0(z ? 2131748653 : 2131748654, null));
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
         cub.X(textView2, etb.j5, null);
         textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
         TextView textView3 = new TextView(context);
         this.h1 = textView3;
-        textView3.setText(ue6.M0(2131748441, null));
+        textView3.setText(ue6.M0(2131748438, null));
         textView3.setGravity(17);
         textView3.setEllipsize(TextUtils.TruncateAt.END);
         textView3.setSingleLine(true);

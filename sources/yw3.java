@@ -15,7 +15,7 @@ import java.util.Map;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public abstract class yw3 {
     public static final HashMap a = new HashMap();
@@ -29,7 +29,7 @@ public abstract class yw3 {
     public static final ArrayList i;
     public static final HashMap j;
     public static boolean k;
-    public static final on3 l;
+    public static final nn3 l;
     public static float m;
     public static boolean n;
     public static final String[] o;
@@ -42,7 +42,7 @@ public abstract class yw3 {
         h = new HashMap();
         i = new ArrayList();
         j = new HashMap();
-        l = new on3((byte) 6);
+        l = new nn3((byte) 6);
         n = true;
         o = new String[]{"😂", "😘", "❤", "😍", "😊", "😁", "👍", "☺", "😔", "😄", "😭", "💋", "😒", "😳", "😜", "🙈", "😉", "😃", "😢", "😝", "😱", "😡", "😏", "😞", "😅", "😚", "🙊", "😌", "😀", "😋", "😆", "👌", "😐", "😕"};
         b = gl.M(20.0f);
@@ -227,9 +227,9 @@ public abstract class yw3 {
                     }
                     if (bitmap != null) {
                         yw3.f[b3][s2] = bitmap;
-                        on3 on3Var = yw3.l;
-                        gl.r(on3Var);
-                        gl.d3(on3Var);
+                        nn3 nn3Var = yw3.l;
+                        gl.r(nn3Var);
+                        gl.d3(nn3Var);
                     }
                     yw3.g[b3][s2] = false;
                 }

@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     public int E;
@@ -327,11 +327,11 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131745826, null);
+            String M0 = ue6.M0(2131745823, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131745827, null);
-            alertDialog$Builder.j(ue6.M0(2131745835, null), new ed(this) { // from class: i83
+            hdVar.U = ue6.M0(2131745824, null);
+            alertDialog$Builder.j(ue6.M0(2131745832, null), new ed(this) { // from class: i83
                 public final /* synthetic */ DataSettingsActivity b;
 
                 {
@@ -379,8 +379,8 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
                     }
                 }
                 Activity parentActivity = getParentActivity();
-                String[] strArr = {ue6.M0(2131743440, null), ue6.M0(2131743438, null), ue6.M0(2131743439, null), ue6.M0(2131743441, null)};
-                String M02 = ue6.M0(2131742871, null);
+                String[] strArr = {ue6.M0(2131743437, null), ue6.M0(2131743435, null), ue6.M0(2131743436, null), ue6.M0(2131743438, null)};
+                String M02 = ue6.M0(2131742868, null);
                 j83 j83Var = new j83(this, e1, i);
                 Pattern pattern = ij.a;
                 LinearLayout l = nf4.l(parentActivity, 1);
@@ -408,8 +408,8 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
             }
             i5 = 0;
             Activity parentActivity2 = getParentActivity();
-            String[] strArr2 = {ue6.M0(2131743440, null), ue6.M0(2131743438, null), ue6.M0(2131743439, null), ue6.M0(2131743441, null)};
-            String M022 = ue6.M0(2131742871, null);
+            String[] strArr2 = {ue6.M0(2131743437, null), ue6.M0(2131743435, null), ue6.M0(2131743436, null), ue6.M0(2131743438, null)};
+            String M022 = ue6.M0(2131742868, null);
             j83 j83Var2 = new j83(this, e1, i);
             Pattern pattern2 = ij.a;
             LinearLayout l2 = nf4.l(parentActivity2, 1);
@@ -527,7 +527,7 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
             return;
         }
         ?? alertDialog$Builder4 = new AlertDialog$Builder(getParentActivity());
-        String M04 = ue6.M0(2131744467, null);
+        String M04 = ue6.M0(2131744464, null);
         hd hdVar4 = alertDialog$Builder4.a;
         hdVar4.S = M04;
         LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
@@ -570,12 +570,12 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
                         if (contains) {
                             Object[] objArr = new Object[i16];
                             objArr[0] = gl.j0(file.getFreeSpace(), false, false);
-                            a0 = ue6.a0(r112, r112, 2131744465, objArr);
+                            a0 = ue6.a0(r112, r112, 2131744462, objArr);
                             r11 = r112;
                         } else {
                             Object[] objArr2 = new Object[i16];
                             objArr2[0] = gl.j0(file.getFreeSpace(), false, false);
-                            a0 = ue6.a0(r112, r112, 2131744466, objArr2);
+                            a0 = ue6.a0(r112, r112, 2131744463, objArr2);
                             r11 = r112;
                         }
                     } else {
@@ -584,9 +584,9 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
                         objArr3[0] = gl.j0(file.getFreeSpace(), false, false);
                         objArr3[i16] = absolutePath3;
                         r11 = 0;
-                        a0 = ue6.a0(null, null, 2131744464, objArr3);
+                        a0 = ue6.a0(null, null, 2131744461, objArr3);
                     }
-                    e26Var.b.setText(ue6.M0(contains ? 2131748934 : 2131745558, r11));
+                    e26Var.b.setText(ue6.M0(contains ? 2131748934 : 2131745555, r11));
                     e26Var.c.setText(a0);
                     RadioButton radioButton = e26Var.a;
                     radioButton.a(false, false);

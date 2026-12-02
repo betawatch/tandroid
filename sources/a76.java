@@ -34,7 +34,7 @@ import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.PasskeysActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a76 implements Runnable {
     public final /* synthetic */ byte a;
@@ -718,7 +718,7 @@ public final /* synthetic */ class a76 implements Runnable {
                 if (i28 >= 0 && i28 < arrayList13.size()) {
                     ((yt7) arrayList13.get(i28)).f = M0;
                 }
-                ((vrb) view).c(ue6.M0(2131743259, "Vibrate"), M0, true, true);
+                ((vrb) view).c(ue6.M0(2131743256, "Vibrate"), M0, true, true);
                 return;
             case 15:
                 boolean[] zArr = (boolean[]) this.c;
@@ -765,8 +765,8 @@ public final /* synthetic */ class a76 implements Runnable {
                 String str5 = (String) this.e;
                 int i31 = this.b;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(passkeysActivity.getParentActivity());
-                alertDialog$Builder.a.S = ue6.M0(2131747362, null);
-                alertDialog$Builder.a.U = ue6.M0(2131747363, null);
+                alertDialog$Builder.a.S = ue6.M0(2131747359, null);
+                alertDialog$Builder.a.U = ue6.M0(2131747360, null);
                 alertDialog$Builder.j(ue6.M0(2131751555, null), new zm((Object) passkeysActivity, (Object) passkey, (Object) str5, i31, (byte) 6));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.c(-1);

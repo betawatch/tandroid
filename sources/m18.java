@@ -53,7 +53,7 @@ import org.telegram.ui.BubbleActivity;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class m18 extends xra implements xz7, m54, tz7, vra, rgb {
     public boolean A0;
@@ -357,7 +357,7 @@ public abstract class m18 extends xra implements xz7, m54, tz7, vra, rgb {
         textView.setTextColor(-1);
         textView.setTypeface(gl.o());
         textView.setTextSize(1, 16.0f);
-        textView.setText(ue6.M0(2131746984, null));
+        textView.setText(ue6.M0(2131746981, null));
         linearLayout.addView(nf4.k(context, R.drawable.photo_zoomout), vxe.t(24, 24, 16, 0, 0, 8, 0));
         linearLayout.addView(textView, vxe.r(-2, -2, 16));
         linearLayout.setAlpha(0.0f);
@@ -367,7 +367,7 @@ public abstract class m18 extends xra implements xz7, m54, tz7, vra, rgb {
         this.e1 = textView2;
         textView2.setBackground(etb.f0(822083583, 7, -1));
         textView2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
-        textView2.setText(ue6.M0(2131746996, null));
+        textView2.setText(ue6.M0(2131746993, null));
         textView2.setGravity(16);
         textView2.setTextColor(-1);
         textView2.setTypeface(gl.o());
@@ -935,7 +935,7 @@ public abstract class m18 extends xra implements xz7, m54, tz7, vra, rgb {
         this.J0.addView(this.M0, vxe.d(-1, 40.0f, 80, 52.0f, 0.0f, 52.0f, 0.0f));
         TextView textView = new TextView(context);
         this.X0 = textView;
-        textView.setText(ue6.M0(2131746994, null).toUpperCase());
+        textView.setText(ue6.M0(2131746991, null).toUpperCase());
         TextView textView2 = this.X0;
         int i = etb.i6;
         un5 un5Var = this.w1;
@@ -985,7 +985,7 @@ public abstract class m18 extends xra implements xz7, m54, tz7, vra, rgb {
         this.M0.addView(this.X0, vxe.l(1.0f, 0, -2));
         TextView textView3 = new TextView(context);
         this.Y0 = textView3;
-        textView3.setText(ue6.M0(2131746993, null).toUpperCase());
+        textView3.setText(ue6.M0(2131746990, null).toUpperCase());
         cub.R(this.Y0, etb.f0(etb.v0(i, un5Var), 7, -1), null, cub.M(i), un5Var);
         this.Y0.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
         this.Y0.setOnClickListener(new View.OnClickListener(this) { // from class: i08
@@ -1031,7 +1031,7 @@ public abstract class m18 extends xra implements xz7, m54, tz7, vra, rgb {
         this.M0.addView(this.Y0, vxe.l(1.0f, 0, -2));
         TextView textView4 = new TextView(context);
         this.Z0 = textView4;
-        textView4.setText(ue6.M0(2131746992, null).toUpperCase());
+        textView4.setText(ue6.M0(2131746989, null).toUpperCase());
         cub.R(this.Z0, etb.f0(etb.v0(i, un5Var), 7, -1), null, cub.M(i), un5Var);
         this.Z0.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
         this.Z0.setTextColor(-1);
@@ -1827,7 +1827,7 @@ public abstract class m18 extends xra implements xz7, m54, tz7, vra, rgb {
                 tdbVar.e2 = true;
                 tdbVar.f2 = false;
             }
-            String M0 = ue6.M0(2131744285, null);
+            String M0 = ue6.M0(2131744282, null);
             o51 o51Var = tdbVar.S1;
             o51Var.i(M0, false, true);
             o84 o84Var = tdbVar.O1;

@@ -17,7 +17,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class qyb extends Dialog {
     public float E;
@@ -93,8 +93,8 @@ public final class qyb extends Dialog {
         nybVar2.addView(nybVar3, vxe.e(-1, -1, or7.D1));
         z87 z87Var = new z87(activity, atbVar);
         this.h = z87Var;
-        z87Var.a(0, ue6.M0(2131743712, null));
-        z87Var.a(1, ue6.M0(2131743713, null));
+        z87Var.a(0, ue6.M0(2131743709, null));
+        z87Var.a(1, ue6.M0(2131743710, null));
         nybVar2.addView(z87Var, vxe.e(-1, 66, 80));
         z87Var.setOnTabClick(new lm9(vr1Var, (byte) 21));
         ul0 c = wl0Var.c(z87Var, null, false);
@@ -107,7 +107,7 @@ public final class qyb extends Dialog {
         this.f = textView;
         textView.setTextSize(1, 13.0f);
         textView.setTextColor(z87Var.getColor());
-        textView.setText(ue6.M0(2131743714, null));
+        textView.setText(ue6.M0(2131743711, null));
         textView.setGravity(17);
         nybVar2.addView(textView, vxe.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 66.0f));
         jc9 jc9Var = new jc9(this, (byte) 19);

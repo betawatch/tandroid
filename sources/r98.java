@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class r98 implements mz1 {
     public final /* synthetic */ ya8 a;
@@ -41,7 +41,7 @@ public final class r98 implements mz1 {
             TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-ya8Var.r1));
             str = M0 != null ? M0.title : "";
         }
-        ya8Var.M2.setText(gl.T2(ue6.a0(null, null, ya8Var.R1.d1 ? 2131743239 : 2131743162, str)));
+        ya8Var.M2.setText(gl.T2(ue6.a0(null, null, ya8Var.R1.d1 ? 2131743236 : 2131743159, str)));
         ya8Var.M2.c(ya8Var.R1.getAudioVideoButtonContainer());
     }
 

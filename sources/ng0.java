@@ -35,7 +35,7 @@ import org.telegram.ui.BubbleActivity;
 import org.telegram.ui.Components.Switch;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ng0 implements f15, ed, y94, v66, thc, phc, kb9, vv7, r4d, m38, kl0, jb9, wpa, vpa, yra, jhb, xa9, CameraView.CameraViewDelegate, vc1 {
     public final /* synthetic */ byte a;
@@ -142,7 +142,7 @@ public final /* synthetic */ class ng0 implements f15, ed, y94, v66, thc, phc, k
         if (num.intValue() != -1) {
             return Boolean.FALSE;
         }
-        new ur0(blaVar.a, ue6.M0(2131746410, null), new wf2(blaVar, (byte) 8)).show();
+        new ur0(blaVar.a, ue6.M0(2131746407, null), new wf2(blaVar, (byte) 8)).show();
         return Boolean.TRUE;
     }
 
@@ -161,7 +161,7 @@ public final /* synthetic */ class ng0 implements f15, ed, y94, v66, thc, phc, k
                 return;
             }
             if (((o61) arrayList.get(i)).a == 4) {
-                hd hdVar = ij.L(p61Var.getParentActivity(), ue6.M0(2131747630, null), ue6.M0(2131747631, null), ue6.M0(2131751555, null), new gs0(p61Var, (byte) 13), null).a;
+                hd hdVar = ij.L(p61Var.getParentActivity(), ue6.M0(2131747627, null), ue6.M0(2131747628, null), ue6.M0(2131751555, null), new gs0(p61Var, (byte) 13), null).a;
                 hdVar.show();
                 hdVar.h();
                 return;

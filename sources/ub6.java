@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ub6 extends e {
     public FrameLayout a;
@@ -76,21 +76,21 @@ public final class ub6 extends e {
         arrayList.addAll(arrayList2);
         arrayList2.clear();
         arrayList2.add(new ob6(1, 0, 0, 0, null));
-        arrayList2.add(new ob6(2, 0, 0, 0, mb6.c() <= 0 ? ue6.M0(2131748617, null) : mb6.c() >= 100 ? ue6.M0(2131748616, null) : ue6.a0(null, null, 2131748618, String.format("%d%%", Integer.valueOf(mb6.c())))));
-        arrayList2.add(new ob6(0, 0, 0, 0, ue6.M0(2131748594, null)));
-        arrayList2.add(ob6.c(R.drawable.msg2_sticker, 3, ue6.M0(2131748596, null)));
+        arrayList2.add(new ob6(2, 0, 0, 0, mb6.c() <= 0 ? ue6.M0(2131748614, null) : mb6.c() >= 100 ? ue6.M0(2131748613, null) : ue6.a0(null, null, 2131748615, String.format("%d%%", Integer.valueOf(mb6.c())))));
+        arrayList2.add(new ob6(0, 0, 0, 0, ue6.M0(2131748591, null)));
+        arrayList2.add(ob6.c(R.drawable.msg2_sticker, 3, ue6.M0(2131748593, null)));
         boolean[] zArr = this.n;
         if (zArr[0]) {
-            arrayList2.add(ob6.b(1, ue6.M0(2131748608, null)));
-            arrayList2.add(ob6.b(2, ue6.M0(2131748610, null)));
+            arrayList2.add(ob6.b(1, ue6.M0(2131748605, null)));
+            arrayList2.add(ob6.b(2, ue6.M0(2131748607, null)));
         }
-        arrayList2.add(ob6.c(R.drawable.msg2_smile_status, 28700, ue6.M0(2131748601, null)));
+        arrayList2.add(ob6.c(R.drawable.msg2_smile_status, 28700, ue6.M0(2131748598, null)));
         if (zArr[1]) {
-            arrayList2.add(ob6.b(16388, ue6.M0(2131748608, null)));
-            arrayList2.add(ob6.b(8200, ue6.M0(2131748607, null)));
-            arrayList2.add(ob6.b(4112, ue6.M0(2131748610, null)));
+            arrayList2.add(ob6.b(16388, ue6.M0(2131748605, null)));
+            arrayList2.add(ob6.b(8200, ue6.M0(2131748604, null)));
+            arrayList2.add(ob6.b(4112, ue6.M0(2131748607, null)));
         }
-        arrayList2.add(ob6.c(R.drawable.msg2_ask_question, this.f, ue6.M0(2131748602, null)));
+        arrayList2.add(ob6.c(R.drawable.msg2_ask_question, this.f, ue6.M0(2131748599, null)));
         if (zArr[2]) {
             arrayList2.add(ob6.b(32, ue6.N0("LiteOptionsBackground")));
             if (!gl.P1()) {
@@ -114,12 +114,12 @@ public final class ub6 extends e {
                 arrayList2.add(ob6.b(65536, ue6.N0("LiteOptionsThanos")));
             }
         }
-        arrayList2.add(ob6.c(R.drawable.msg2_call_earpiece, 512, ue6.M0(2131748603, null)));
-        arrayList2.add(ob6.c(R.drawable.msg2_videocall, 1024, ue6.M0(2131748606, null)));
-        arrayList2.add(ob6.c(R.drawable.msg2_gif, 2048, ue6.M0(2131748609, null)));
-        arrayList2.add(ob6.c(R.drawable.photo_star, 131072, ue6.M0(2131748599, null)));
+        arrayList2.add(ob6.c(R.drawable.msg2_call_earpiece, 512, ue6.M0(2131748600, null)));
+        arrayList2.add(ob6.c(R.drawable.msg2_videocall, 1024, ue6.M0(2131748603, null)));
+        arrayList2.add(ob6.c(R.drawable.msg2_gif, 2048, ue6.M0(2131748606, null)));
+        arrayList2.add(ob6.c(R.drawable.photo_star, 131072, ue6.M0(2131748596, null)));
         arrayList2.add(new ob6(2, 0, 0, 0, ""));
-        arrayList2.add(new ob6(5, 0, 0, 1, ue6.M0(2131748592, null)));
+        arrayList2.add(new ob6(5, 0, 0, 1, ue6.M0(2131748589, null)));
         arrayList2.add(new ob6(2, 0, 0, 0, ue6.N0("LiteSmoothTransitionsInfo")));
         this.d.E(arrayList, arrayList2);
     }
@@ -129,7 +129,7 @@ public final class ub6 extends e {
         byte b = 1;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ue6.M0(2131746785, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131746782, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 3));
         wn5 wn5Var = this.parentLayout;
         if (wn5Var != null && ((ActionBarLayout) wn5Var).U0) {

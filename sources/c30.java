@@ -37,7 +37,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProxyListActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class c30 extends tb9 {
     public final /* synthetic */ byte c;
@@ -51,8 +51,8 @@ public final class c30 extends tb9 {
         this.e = arrayList;
         int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
         og3 og3Var = new og3();
-        og3Var.a = ue6.M0(2131743814, null);
-        og3Var.b = ue6.M0(2131743806, null);
+        og3Var.a = ue6.M0(2131743811, null);
+        og3Var.b = ue6.M0(2131743803, null);
         og3Var.c = (byte) 0;
         og3Var.d = (byte) 0;
         og3Var.e = true;
@@ -64,8 +64,8 @@ public final class c30 extends tb9 {
         og3Var.k = 2;
         arrayList.add(og3Var);
         og3 og3Var2 = new og3();
-        og3Var2.a = ue6.M0(2131743813, null);
-        og3Var2.b = ue6.M0(2131743805, null);
+        og3Var2.a = ue6.M0(2131743810, null);
+        og3Var2.b = ue6.M0(2131743802, null);
         og3Var2.c = (byte) 1;
         og3Var2.d = (byte) 2;
         og3Var2.e = false;
@@ -77,8 +77,8 @@ public final class c30 extends tb9 {
         og3Var2.k = -1;
         arrayList.add(og3Var2);
         og3 og3Var3 = new og3();
-        og3Var3.a = ue6.M0(2131743812, null);
-        og3Var3.b = ue6.M0(2131743804, null);
+        og3Var3.a = ue6.M0(2131743809, null);
+        og3Var3.b = ue6.M0(2131743801, null);
         og3Var3.c = (byte) 2;
         og3Var3.d = (byte) 3;
         og3Var3.e = false;
@@ -90,8 +90,8 @@ public final class c30 extends tb9 {
         og3Var3.k = -1;
         arrayList.add(og3Var3);
         og3 og3Var4 = new og3();
-        og3Var4.a = ue6.M0(2131743811, null);
-        og3Var4.b = ue6.M0(2131743803, null);
+        og3Var4.a = ue6.M0(2131743808, null);
+        og3Var4.b = ue6.M0(2131743800, null);
         og3Var4.c = (byte) 3;
         og3Var4.d = (byte) 0;
         og3Var4.e = false;
@@ -103,8 +103,8 @@ public final class c30 extends tb9 {
         og3Var4.k = -1;
         arrayList.add(og3Var4);
         og3 og3Var5 = new og3();
-        og3Var5.a = ue6.M0(2131743810, null);
-        og3Var5.b = ue6.M0(2131743802, null);
+        og3Var5.a = ue6.M0(2131743807, null);
+        og3Var5.b = ue6.M0(2131743799, null);
         og3Var5.c = (byte) 4;
         og3Var5.d = (byte) 0;
         og3Var5.e = false;
@@ -116,8 +116,8 @@ public final class c30 extends tb9 {
         og3Var5.k = 2;
         arrayList.add(og3Var5);
         og3 og3Var6 = new og3();
-        og3Var6.a = ue6.M0(2131743809, null);
-        og3Var6.b = ue6.M0(2131743801, null);
+        og3Var6.a = ue6.M0(2131743806, null);
+        og3Var6.b = ue6.M0(2131743798, null);
         og3Var6.c = (byte) 5;
         og3Var6.d = (byte) 0;
         og3Var6.e = false;
@@ -129,8 +129,8 @@ public final class c30 extends tb9 {
         og3Var6.k = -1;
         arrayList.add(og3Var6);
         og3 og3Var7 = new og3();
-        og3Var7.a = ue6.M0(2131743808, null);
-        og3Var7.b = ue6.M0(2131743800, null);
+        og3Var7.a = ue6.M0(2131743805, null);
+        og3Var7.b = ue6.M0(2131743797, null);
         og3Var7.c = (byte) 6;
         og3Var7.d = (byte) 0;
         og3Var7.e = false;
@@ -142,8 +142,8 @@ public final class c30 extends tb9 {
         og3Var7.k = -1;
         arrayList.add(og3Var7);
         og3 og3Var8 = new og3();
-        og3Var8.a = ue6.M0(2131743807, null);
-        og3Var8.b = ue6.M0(2131743799, null);
+        og3Var8.a = ue6.M0(2131743804, null);
+        og3Var8.b = ue6.M0(2131743796, null);
         og3Var8.c = (byte) 0;
         og3Var8.d = (byte) 0;
         og3Var8.e = false;
@@ -205,7 +205,7 @@ public final class c30 extends tb9 {
             li5 li5Var = (li5) zc9Var.a;
             NotificationsSettingsActivity notificationsSettingsActivity = (NotificationsSettingsActivity) this.e;
             if (i == notificationsSettingsActivity.y) {
-                li5Var.setText(ue6.M0(2131747626, "NotificationsForChats"));
+                li5Var.setText(ue6.M0(2131747623, "NotificationsForChats"));
                 return;
             }
             if (i == notificationsSettingsActivity.F) {
@@ -217,22 +217,22 @@ public final class c30 extends tb9 {
                 return;
             }
             if (i == notificationsSettingsActivity.N) {
-                li5Var.setText(ue6.M0(2131747608, "NotificationsOther"));
+                li5Var.setText(ue6.M0(2131747605, "NotificationsOther"));
                 return;
             }
             if (i == notificationsSettingsActivity.T) {
-                li5Var.setText(ue6.M0(2131745835, "Reset"));
+                li5Var.setText(ue6.M0(2131745832, "Reset"));
                 return;
             }
             if (i == notificationsSettingsActivity.H) {
-                li5Var.setText(ue6.M0(2131742921, "VoipNotificationSettings"));
+                li5Var.setText(ue6.M0(2131742918, "VoipNotificationSettings"));
                 return;
             } else if (i == notificationsSettingsActivity.O) {
                 li5Var.setText(ue6.M0(2131753718, "BadgeNumber"));
                 return;
             } else {
                 if (i == notificationsSettingsActivity.r) {
-                    li5Var.setText(ue6.M0(2131745054, "ShowNotificationsFor"));
+                    li5Var.setText(ue6.M0(2131745051, "ShowNotificationsFor"));
                     return;
                 }
                 return;
@@ -269,7 +269,7 @@ public final class c30 extends tb9 {
             }
             i8 = ((NotificationsSettingsActivity) this.e).pinnedMessageRow;
             if (i == i8) {
-                bqbVar.f(ue6.M0(2131746945, "PinnedMessages"), sharedPreferences.getBoolean("PinnedMessages", true), false);
+                bqbVar.f(ue6.M0(2131746942, "PinnedMessages"), sharedPreferences.getBoolean("PinnedMessages", true), false);
                 return;
             }
             NotificationsSettingsActivity notificationsSettingsActivity2 = (NotificationsSettingsActivity) this.e;
@@ -278,11 +278,11 @@ public final class c30 extends tb9 {
                 return;
             }
             if (i == notificationsSettingsActivity2.w) {
-                bqbVar.g(ue6.M0(2131747593, "NotificationsService"), ue6.M0(2131747590, "NotificationsServiceInfo"), sharedPreferences.getBoolean("pushService", ((NotificationsSettingsActivity) this.e).getMessagesController().l4.H3.f), true, true);
+                bqbVar.g(ue6.M0(2131747590, "NotificationsService"), ue6.M0(2131747587, "NotificationsServiceInfo"), sharedPreferences.getBoolean("pushService", ((NotificationsSettingsActivity) this.e).getMessagesController().l4.H3.f), true, true);
                 return;
             }
             if (i == notificationsSettingsActivity2.x) {
-                bqbVar.g(ue6.M0(2131747592, "NotificationsServiceConnection"), ue6.M0(2131747591, "NotificationsServiceConnectionInfo"), sharedPreferences.getBoolean("pushConnection", ((NotificationsSettingsActivity) this.e).getMessagesController().l4.I3.f), true, true);
+                bqbVar.g(ue6.M0(2131747589, "NotificationsServiceConnection"), ue6.M0(2131747588, "NotificationsServiceConnectionInfo"), sharedPreferences.getBoolean("pushConnection", ((NotificationsSettingsActivity) this.e).getMessagesController().l4.I3.f), true, true);
                 return;
             }
             i9 = notificationsSettingsActivity2.badgeNumberShowRow;
@@ -307,7 +307,7 @@ public final class c30 extends tb9 {
             }
             NotificationsSettingsActivity notificationsSettingsActivity3 = (NotificationsSettingsActivity) this.e;
             if (i == notificationsSettingsActivity3.I) {
-                bqbVar.f(ue6.M0(2131743259, "Vibrate"), sharedPreferences.getBoolean("EnableCallVibrate", true), true);
+                bqbVar.f(ue6.M0(2131743256, "Vibrate"), sharedPreferences.getBoolean("EnableCallVibrate", true), true);
                 return;
             }
             i13 = notificationsSettingsActivity3.accountsAllRow;
@@ -322,7 +322,7 @@ public final class c30 extends tb9 {
             iqbVar.setMultilineDetail(true);
             i14 = ((NotificationsSettingsActivity) this.e).resetNotificationsRow;
             if (i == i14) {
-                iqbVar.a(ue6.M0(2131745829, "ResetAllNotifications"), ue6.M0(2131743531, "UndoAllCustom"), false);
+                iqbVar.a(ue6.M0(2131745826, "ResetAllNotifications"), ue6.M0(2131743528, "UndoAllCustom"), false);
                 return;
             }
             return;
@@ -332,7 +332,7 @@ public final class c30 extends tb9 {
                 if (i31 == 6) {
                     nqb nqbVar = (nqb) zc9Var.a;
                     if (i == ((NotificationsSettingsActivity) this.e).s) {
-                        nqbVar.setText(ue6.M0(2131745053, "ShowNotificationsForInfo"));
+                        nqbVar.setText(ue6.M0(2131745050, "ShowNotificationsForInfo"));
                         return;
                     }
                     return;
@@ -346,16 +346,16 @@ public final class c30 extends tb9 {
             if (i == notificationsSettingsActivity4.J) {
                 String string = sharedPreferences2.getString("CallsRingtone", ue6.M0(2131751556, "DefaultRingtone"));
                 if (string.equals("NoSound")) {
-                    string = ue6.M0(2131747872, "NoSound");
+                    string = ue6.M0(2131747869, "NoSound");
                 }
-                vrbVar.c(ue6.M0(2131742883, "VoipSettingsRingtone"), string, ((NotificationsSettingsActivity) this.e).X, false);
+                vrbVar.c(ue6.M0(2131742880, "VoipSettingsRingtone"), string, ((NotificationsSettingsActivity) this.e).X, false);
                 ((NotificationsSettingsActivity) this.e).X = false;
                 return;
             }
             if (i != notificationsSettingsActivity4.I) {
                 if (i == notificationsSettingsActivity4.R) {
                     int i32 = sharedPreferences2.getInt("repeat_messages", 60);
-                    vrbVar.c(ue6.M0(2131745992, "RepeatNotifications"), i32 == 0 ? ue6.M0(2131745991, "RepeatNotificationsNever") : i32 < 60 ? ue6.G(i32, "Minutes", new Object[0]) : ue6.G(i32 / 60, "Hours", new Object[0]), ((NotificationsSettingsActivity) this.e).Y, false);
+                    vrbVar.c(ue6.M0(2131745989, "RepeatNotifications"), i32 == 0 ? ue6.M0(2131745988, "RepeatNotificationsNever") : i32 < 60 ? ue6.G(i32, "Minutes", new Object[0]) : ue6.G(i32 / 60, "Hours", new Object[0]), ((NotificationsSettingsActivity) this.e).Y, false);
                     ((NotificationsSettingsActivity) this.e).Y = false;
                     return;
                 }
@@ -363,15 +363,15 @@ public final class c30 extends tb9 {
             }
             int i33 = sharedPreferences2.getInt("vibrate_calls", 0);
             if (i33 == 0) {
-                vrbVar.c(ue6.M0(2131743259, "Vibrate"), ue6.M0(2131743258, "VibrationDefault"), ((NotificationsSettingsActivity) this.e).W, true);
+                vrbVar.c(ue6.M0(2131743256, "Vibrate"), ue6.M0(2131743255, "VibrationDefault"), ((NotificationsSettingsActivity) this.e).W, true);
             } else if (i33 == 1) {
-                vrbVar.c(ue6.M0(2131743259, "Vibrate"), ue6.M0(2131745084, "Short"), ((NotificationsSettingsActivity) this.e).W, true);
+                vrbVar.c(ue6.M0(2131743256, "Vibrate"), ue6.M0(2131745081, "Short"), ((NotificationsSettingsActivity) this.e).W, true);
             } else if (i33 == 2) {
-                vrbVar.c(ue6.M0(2131743259, "Vibrate"), ue6.M0(2131743257, "VibrationDisabled"), ((NotificationsSettingsActivity) this.e).W, true);
+                vrbVar.c(ue6.M0(2131743256, "Vibrate"), ue6.M0(2131743254, "VibrationDisabled"), ((NotificationsSettingsActivity) this.e).W, true);
             } else if (i33 == 3) {
-                vrbVar.c(ue6.M0(2131743259, "Vibrate"), ue6.M0(2131748469, "Long"), ((NotificationsSettingsActivity) this.e).W, true);
+                vrbVar.c(ue6.M0(2131743256, "Vibrate"), ue6.M0(2131748466, "Long"), ((NotificationsSettingsActivity) this.e).W, true);
             } else if (i33 == 4) {
-                vrbVar.c(ue6.M0(2131743259, "Vibrate"), ue6.M0(2131747538, "OnlyIfSilent"), ((NotificationsSettingsActivity) this.e).W, true);
+                vrbVar.c(ue6.M0(2131743256, "Vibrate"), ue6.M0(2131747535, "OnlyIfSilent"), ((NotificationsSettingsActivity) this.e).W, true);
             }
             ((NotificationsSettingsActivity) this.e).W = false;
             return;
@@ -383,7 +383,7 @@ public final class c30 extends tb9 {
         int currentTime = ConnectionsManager.getInstance(i16).getCurrentTime();
         i17 = ((NotificationsSettingsActivity) this.e).privateRow;
         if (i == i17) {
-            M0 = ue6.M0(2131747595, null);
+            M0 = ue6.M0(2131747592, null);
             arrayList = ((NotificationsSettingsActivity) this.e).d;
             i21 = sharedPreferences3.getInt("EnableAll2", 0);
             i22 = R.drawable.msg_openprofile;
@@ -393,7 +393,7 @@ public final class c30 extends tb9 {
                 i19 = ((NotificationsSettingsActivity) this.e).storiesRow;
                 int i34 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 if (i == i19) {
-                    M0 = ue6.M0(2131747649, null);
+                    M0 = ue6.M0(2131747646, null);
                     NotificationsSettingsActivity notificationsSettingsActivity5 = (NotificationsSettingsActivity) this.e;
                     ArrayList arrayList3 = notificationsSettingsActivity5.h;
                     ArrayList arrayList4 = notificationsSettingsActivity5.n;
@@ -407,13 +407,13 @@ public final class c30 extends tb9 {
                 } else {
                     i20 = ((NotificationsSettingsActivity) this.e).reactionsRow;
                     if (i == i20) {
-                        M0 = ue6.M0(2131747653, null);
+                        M0 = ue6.M0(2131747650, null);
                         i21 = (sharedPreferences3.getBoolean("EnableReactionsMessages", true) || sharedPreferences3.getBoolean("EnableReactionsStories", true)) ? 0 : Integer.MAX_VALUE;
                         arrayList = null;
                         i23 = R.drawable.msg_reactions;
                         arrayList2 = null;
                     } else {
-                        M0 = ue6.M0(2131747638, null);
+                        M0 = ue6.M0(2131747635, null);
                         arrayList = ((NotificationsSettingsActivity) this.e).f;
                         i21 = sharedPreferences3.getInt("EnableChannel2", 0);
                         i22 = R.drawable.msg_channel;
@@ -434,13 +434,13 @@ public final class c30 extends tb9 {
                     if (arrayList != null && !arrayList.isEmpty()) {
                         i24 = i21 < currentTime ? 1 : i26;
                         if (i24 != 0) {
-                            sb.append(ue6.M0(2131747609, "NotificationsOn"));
+                            sb.append(ue6.M0(2131747606, "NotificationsOn"));
                         } else if (i21 - 31536000 >= currentTime) {
-                            sb.append(ue6.M0(2131747611, "NotificationsOff"));
+                            sb.append(ue6.M0(2131747608, "NotificationsOff"));
                         } else {
                             Object[] objArr = new Object[1];
                             objArr[i26] = ue6.e1(i21);
-                            sb.append(ue6.a0("NotificationsOffUntil", null, 2131747610, objArr));
+                            sb.append(ue6.a0("NotificationsOffUntil", null, 2131747607, objArr));
                         }
                         if (sb.length() != 0) {
                             sb.append(", ");
@@ -452,12 +452,12 @@ public final class c30 extends tb9 {
                         }
                         sb.append(ue6.G(size, "Exception", new Object[i26]));
                     } else if (arrayList2 == null || arrayList2.isEmpty()) {
-                        sb.append(ue6.M0(2131743904, "TapToChange"));
+                        sb.append(ue6.M0(2131743901, "TapToChange"));
                     } else {
                         if (i21 > 0) {
-                            sb.append(ue6.M0(2131747611, "NotificationsOff"));
+                            sb.append(ue6.M0(2131747608, "NotificationsOff"));
                         } else {
-                            sb.append(ue6.M0(2131747609, "NotificationsOn"));
+                            sb.append(ue6.M0(2131747606, "NotificationsOn"));
                         }
                         if (!arrayList2.isEmpty() && !sharedPreferences3.contains("EnableAllStories")) {
                             sb.append(", ");
@@ -466,24 +466,24 @@ public final class c30 extends tb9 {
                     }
                     z = i24;
                 } else if (i21 > 0) {
-                    sb.append(ue6.M0(2131747611, "NotificationsOff"));
+                    sb.append(ue6.M0(2131747608, "NotificationsOff"));
                     z = i26;
                 } else {
                     if (sharedPreferences3.getBoolean("EnableReactionsMessages", true)) {
-                        sb.append(ue6.M0(2131747652, null));
+                        sb.append(ue6.M0(2131747649, null));
                     }
                     if (sharedPreferences3.getBoolean("EnableReactionsStories", true)) {
                         if (sb.length() > 0) {
                             sb.append(", ");
                         }
-                        sb.append(ue6.M0(2131747651, null));
+                        sb.append(ue6.M0(2131747648, null));
                     }
                     z = 1;
                 }
                 i29 = ((NotificationsSettingsActivity) this.e).reactionsRow;
                 at7Var.b(charSequence, sb, i23, z, i25, false, i == i29, false);
             }
-            M0 = ue6.M0(2131747624, null);
+            M0 = ue6.M0(2131747621, null);
             arrayList = ((NotificationsSettingsActivity) this.e).e;
             i21 = sharedPreferences3.getInt("EnableGroup2", 0);
             i22 = R.drawable.msg_groups;
@@ -528,23 +528,23 @@ public final class c30 extends tb9 {
             bqb bqbVar = (bqb) view;
             i2 = passcodeActivity.fingerprintRow;
             if (i == i2) {
-                bqbVar.f(ue6.M0(2131743518, null), wja.C, false);
+                bqbVar.f(ue6.M0(2131743515, null), wja.C, false);
                 return;
             }
             if (i == passcodeActivity.O) {
-                bqbVar.f(ue6.M0(2131745559, null), wja.z, false);
+                bqbVar.f(ue6.M0(2131745556, null), wja.z, false);
                 return;
             }
             if (i != passcodeActivity.L) {
                 if (i == passcodeActivity.K) {
-                    String M0 = ue6.M0(2131742806, null);
+                    String M0 = ue6.M0(2131742803, null);
                     i3 = ((e) passcodeActivity).currentAccount;
                     bqbVar.f(M0, c.D(i3).V(), false);
                     return;
                 }
                 return;
             }
-            String M02 = ue6.M0(2131742807, null);
+            String M02 = ue6.M0(2131742804, null);
             i4 = ((e) passcodeActivity).currentAccount;
             if (c.D(i4).e()) {
                 i5 = ((e) passcodeActivity).currentAccount;
@@ -602,11 +602,11 @@ public final class c30 extends tb9 {
             li5 li5Var = (li5) view;
             li5Var.setHeight(46);
             if (i == passcodeActivity.N) {
-                li5Var.setText(ue6.M0(2131745561, null));
+                li5Var.setText(ue6.M0(2131745558, null));
                 return;
             } else {
                 if (i == passcodeActivity.J) {
-                    li5Var.setText(ue6.M0(2131742719, null));
+                    li5Var.setText(ue6.M0(2131742716, null));
                     return;
                 }
                 return;
@@ -614,17 +614,17 @@ public final class c30 extends tb9 {
         }
         nqb nqbVar = (nqb) view;
         if (i == passcodeActivity.H) {
-            nqbVar.setText(ue6.M0(2131747372, null));
+            nqbVar.setText(ue6.M0(2131747369, null));
             nqbVar.setBackground(null);
             nqbVar.getTextView().setGravity(1);
         } else if (i == passcodeActivity.I) {
             nqbVar.setText(ue6.M0(2131753782, null));
             nqbVar.getTextView().setGravity(ue6.a0 ? 5 : 3);
         } else if (i == passcodeActivity.M) {
-            nqbVar.setText(ue6.M0(2131742718, null));
+            nqbVar.setText(ue6.M0(2131742715, null));
             nqbVar.getTextView().setGravity(ue6.a0 ? 5 : 3);
         } else if (i == passcodeActivity.P) {
-            nqbVar.setText(ue6.M0(2131745560, null));
+            nqbVar.setText(ue6.M0(2131745557, null));
             nqbVar.getTextView().setGravity(ue6.a0 ? 5 : 3);
         }
     }
@@ -638,11 +638,11 @@ public final class c30 extends tb9 {
                 vc8 vc8Var = (vc8) view;
                 vc8Var.setTag(Integer.valueOf(i));
                 if (i == md8Var.E) {
-                    vc8Var.a(md8Var.O, ue6.M0(2131743757, null));
+                    vc8Var.a(md8Var.O, ue6.M0(2131743754, null));
                     return;
                 } else {
                     if (i == md8Var.F) {
-                        vc8Var.a(md8Var.P, ue6.M0(2131743758, null));
+                        vc8Var.a(md8Var.P, ue6.M0(2131743755, null));
                         return;
                     }
                     return;
@@ -669,19 +669,19 @@ public final class c30 extends tb9 {
             return;
         }
         if (i == md8Var.f) {
-            xc8Var.a(ue6.M0(2131742497, null), -100, md8Var.K);
+            xc8Var.a(ue6.M0(2131742494, null), -100, md8Var.K);
             return;
         }
         if (i == md8Var.e) {
-            xc8Var.a(ue6.M0(2131745665, null), -100, md8Var.L);
+            xc8Var.a(ue6.M0(2131745662, null), -100, md8Var.L);
             return;
         }
         if (i == md8Var.w) {
-            xc8Var.a(ue6.M0(2131743166, null), 0, md8Var.S);
+            xc8Var.a(ue6.M0(2131743163, null), 0, md8Var.S);
             return;
         }
         if (i == md8Var.s) {
-            xc8Var.a(ue6.M0(2131745183, null), -100, md8Var.R);
+            xc8Var.a(ue6.M0(2131745180, null), -100, md8Var.R);
             return;
         }
         if (i == md8Var.x) {
@@ -689,11 +689,11 @@ public final class c30 extends tb9 {
             return;
         }
         if (i == md8Var.y) {
-            xc8Var.a(ue6.M0(2131745085, null), 0, md8Var.V);
+            xc8Var.a(ue6.M0(2131745082, null), 0, md8Var.V);
         } else if (i == md8Var.h) {
             xc8Var.a(ue6.M0(2131750803, null), 0, md8Var.M);
         } else if (i == md8Var.n) {
-            xc8Var.a(ue6.M0(2131745011, null), 0, md8Var.N);
+            xc8Var.a(ue6.M0(2131745008, null), 0, md8Var.N);
         }
     }
 
@@ -835,7 +835,7 @@ public final class c30 extends tb9 {
             case 2:
                 li5 li5Var = (li5) view;
                 if (i == proxyListActivity.h) {
-                    li5Var.setText(ue6.M0(2131746322, null));
+                    li5Var.setText(ue6.M0(2131746319, null));
                     break;
                 }
                 break;
@@ -843,17 +843,17 @@ public final class c30 extends tb9 {
                 bqb bqbVar = (bqb) view;
                 i3 = proxyListActivity.useProxyRow;
                 if (i == i3) {
-                    bqbVar.f(ue6.M0(2131743428, null), proxyListActivity.d, proxyListActivity.w != -1);
+                    bqbVar.f(ue6.M0(2131743425, null), proxyListActivity.d, proxyListActivity.w != -1);
                     break;
                 } else if (i == proxyListActivity.w) {
-                    bqbVar.f(ue6.M0(2131743430, null), wja.W0, true);
+                    bqbVar.f(ue6.M0(2131743427, null), wja.W0, true);
                     break;
                 }
                 break;
             case 4:
                 nqb nqbVar = (nqb) view;
                 if (i == proxyListActivity.y) {
-                    nqbVar.setText(ue6.M0(2131746320, null));
+                    nqbVar.setText(ue6.M0(2131746317, null));
                     break;
                 }
                 break;
@@ -873,7 +873,7 @@ public final class c30 extends tb9 {
                     ArrayList arrayList3 = new ArrayList(b29.d);
                     String[] strArr = new String[arrayList3.size()];
                     for (int i5 = 0; i5 < arrayList3.size(); i5++) {
-                        strArr[i5] = ue6.a0(null, null, 2131746319, arrayList3.get(i5));
+                        strArr[i5] = ue6.a0(null, null, 2131746316, arrayList3.get(i5));
                     }
                     zraVar.setCallback(new af8((byte) 10));
                     zraVar.b(wja.X0, null, strArr);
@@ -893,7 +893,7 @@ public final class c30 extends tb9 {
             if (i2 != 1 || (textView = epaVar.k1) == null) {
                 return;
             }
-            textView.setText(ue6.a0("SharingLiveLocationTitle", null, 2131745110, ue6.G(og6.g(), "Chats", new Object[0])));
+            textView.setText(ue6.a0("SharingLiveLocationTitle", null, 2131745107, ue6.G(og6.g(), "Chats", new Object[0])));
         }
     }
 
@@ -1675,24 +1675,24 @@ public final class c30 extends tb9 {
                                         nm8 nm8Var = (nm8) view2;
                                         nm8Var.setDivider(false);
                                         if (i == b82Var.N0) {
-                                            nm8Var.a(ue6.M0(2131746841, null), ue6.M0(2131746840, null), oo5.c, R.drawable.filled_poll_view_24, !b82Var.m0);
+                                            nm8Var.a(ue6.M0(2131746838, null), ue6.M0(2131746837, null), oo5.c, R.drawable.filled_poll_view_24, !b82Var.m0);
                                         } else {
                                             if (i == b82Var.R0) {
-                                                nm8Var.a(ue6.M0(2131746866, null), ue6.M0(2131746865, null), oo5.f, R.drawable.filled_poll_multiple_24, b82Var.n0);
+                                                nm8Var.a(ue6.M0(2131746863, null), ue6.M0(2131746862, null), oo5.f, R.drawable.filled_poll_multiple_24, b82Var.n0);
                                             } else if (i == b82Var.P0) {
-                                                nm8Var.a(ue6.M0(2131746864, null), ue6.M0(2131746863, null), oo5.w, R.drawable.filled_poll_revote_24, b82Var.g0);
+                                                nm8Var.a(ue6.M0(2131746861, null), ue6.M0(2131746860, null), oo5.w, R.drawable.filled_poll_revote_24, b82Var.g0);
                                             } else if (i == b82Var.O0) {
-                                                nm8Var.a(ue6.M0(2131746868, null), ue6.M0(2131746867, null), oo5.s, R.drawable.filled_poll_add_24, b82Var.i0);
+                                                nm8Var.a(ue6.M0(2131746865, null), ue6.M0(2131746864, null), oo5.s, R.drawable.filled_poll_add_24, b82Var.i0);
                                             } else if (i == b82Var.Q0) {
-                                                nm8Var.a(ue6.M0(2131746839, null), ue6.M0(2131746838, null), oo5.h, R.drawable.filled_poll_shuffle_24, b82Var.h0);
+                                                nm8Var.a(ue6.M0(2131746836, null), ue6.M0(2131746835, null), oo5.h, R.drawable.filled_poll_shuffle_24, b82Var.h0);
                                             } else if (i == b82Var.S0) {
-                                                nm8Var.a(ue6.M0(2131746843, null), ue6.M0(2131746842, null), oo5.n, R.drawable.filled_poll_correct_24, b82Var.o0);
+                                                nm8Var.a(ue6.M0(2131746840, null), ue6.M0(2131746839, null), oo5.n, R.drawable.filled_poll_correct_24, b82Var.o0);
                                             } else if (i == iicVar2.b) {
-                                                nm8Var.a(ue6.M0(2131746854, null), ue6.M0(2131746853, null), oo5.e, R.drawable.filled_location, iicVar2.a);
+                                                nm8Var.a(ue6.M0(2131746851, null), ue6.M0(2131746850, null), oo5.e, R.drawable.filled_location, iicVar2.a);
                                             } else if (i == iicVar.b) {
-                                                nm8Var.a(ue6.M0(2131746846, null), ue6.M0(2131746845, null), oo5.d, R.drawable.msg_folders_groups, iicVar.a);
+                                                nm8Var.a(ue6.M0(2131746843, null), ue6.M0(2131746842, null), oo5.d, R.drawable.msg_folders_groups, iicVar.a);
                                             } else if (i == b82Var.T0) {
-                                                nm8Var.a(ue6.M0(2131746852, null), ue6.M0(2131746851, null), oo5.r, R.drawable.filled_poll_deadline_24, (b82Var.j0 == 0 && b82Var.k0 == 0) ? false : true);
+                                                nm8Var.a(ue6.M0(2131746849, null), ue6.M0(2131746848, null), oo5.r, R.drawable.filled_poll_deadline_24, (b82Var.j0 == 0 && b82Var.k0 == 0) ? false : true);
                                                 nm8Var = nm8Var;
                                                 nm8Var.setDivider((b82Var.j0 == 0 && b82Var.k0 == 0) ? false : true);
                                             }
@@ -1720,10 +1720,10 @@ public final class c30 extends tb9 {
                             } else {
                                 xpb xpbVar2 = (xpb) view2;
                                 if (i == b82Var.X0) {
-                                    String M04 = ue6.M0(2131746862, null);
+                                    String M04 = ue6.M0(2131746859, null);
                                     ArrayList arrayList = b82Var.b1;
                                     if (arrayList.isEmpty()) {
-                                        G = ue6.M0(2131745529, null);
+                                        G = ue6.M0(2131745526, null);
                                         z = false;
                                     } else if (arrayList.size() == 1) {
                                         z = false;
@@ -1747,7 +1747,7 @@ public final class c30 extends tb9 {
                                     drawable2.setColorFilter(new PorterDuffColorFilter(etb.v0(etb.k7, atbVar), mode));
                                     b82Var.A1 = drawable;
                                     b82Var.B1 = drawable2;
-                                    xpbVar2.p(ue6.M0(z9 ? 2131743711 : 2131754464, null), new co2(drawable, drawable2), false);
+                                    xpbVar2.p(ue6.M0(z9 ? 2131743708 : 2131754464, null), new co2(drawable, drawable2), false);
                                     xpbVar2.x = 20;
                                     xpbVar2.s = 58;
                                     break;
@@ -1767,13 +1767,13 @@ public final class c30 extends tb9 {
                             } else {
                                 int i38 = b82Var.V - b82Var.b0;
                                 if (i38 <= 0) {
-                                    nqbVar.setText(ue6.M0(z9 ? 2131743751 : 2131754462, null));
+                                    nqbVar.setText(ue6.M0(z9 ? 2131743748 : 2131754462, null));
                                     break;
                                 } else if (z9) {
                                     nqbVar.setText(ue6.H(',', "TodoNewTaskInfo", i38));
                                     break;
                                 } else if (i == b82Var.W0) {
-                                    nqbVar.setText(ue6.M0(2131746855, null));
+                                    nqbVar.setText(ue6.M0(2131746852, null));
                                     break;
                                 } else {
                                     nqbVar.setText(ue6.a0(null, null, 2131754463, ue6.G(i38, "Option", new Object[0])));
@@ -1784,15 +1784,15 @@ public final class c30 extends tb9 {
                     } else {
                         bqb bqbVar = (bqb) view2;
                         if (i == b82Var.K0) {
-                            bqbVar.f(ue6.M0(2131743736, null), b82Var.r0, b82Var.L0 != -1);
+                            bqbVar.f(ue6.M0(2131743733, null), b82Var.r0, b82Var.L0 != -1);
                             bqbVar.e(null, true);
                             break;
                         } else if (i == b82Var.L0) {
-                            bqbVar.f(ue6.M0(2131743735, null), b82Var.s0, false);
+                            bqbVar.f(ue6.M0(2131743732, null), b82Var.s0, false);
                             bqbVar.e(null, true);
                             break;
                         } else if (i == b82Var.V0) {
-                            bqbVar.f(ue6.M0(2131746856, null), b82Var.l0, false);
+                            bqbVar.f(ue6.M0(2131746853, null), b82Var.l0, false);
                             bqbVar.e(null, true);
                             break;
                         }
@@ -1801,7 +1801,7 @@ public final class c30 extends tb9 {
                     li5 li5Var = (li5) view2;
                     if (i == b82Var.x0) {
                         li5Var.getTextView().setGravity(19);
-                        li5Var.setText(ue6.M0(z9 ? 2131743697 : 2131746882, null));
+                        li5Var.setText(ue6.M0(z9 ? 2131743694 : 2131746879, null));
                         break;
                     } else if (i == b82Var.A0) {
                         li5Var.getTextView().setGravity(19);
@@ -1811,14 +1811,14 @@ public final class c30 extends tb9 {
                         li5Var.getTextView().setGravity((ue6.a0 ? 5 : 3) | 16);
                         if (i == b82Var.E0) {
                             if (z8) {
-                                li5Var.setText(ue6.M0(2131746164, null));
+                                li5Var.setText(ue6.M0(2131746161, null));
                                 break;
                             } else {
-                                li5Var.setText(ue6.M0(z9 ? 2131743715 : 2131754231, null));
+                                li5Var.setText(ue6.M0(z9 ? 2131743712 : 2131754231, null));
                                 break;
                             }
                         } else if (i == b82Var.I0) {
-                            li5Var.setText(ue6.M0(2131745213, null));
+                            li5Var.setText(ue6.M0(2131745210, null));
                             break;
                         }
                     }
@@ -1988,14 +1988,14 @@ public final class c30 extends tb9 {
                         if (i == i16) {
                             vrbVar2.setIcon(0);
                             int i43 = fg7.e1().getInt("VoipDataSaving", gqc.c());
-                            vrbVar2.c(ue6.M0(2131742871, null), i43 != 0 ? i43 != 1 ? i43 != 2 ? i43 != 3 ? null : ue6.M0(2131743438, null) : ue6.M0(2131743441, null) : ue6.M0(2131743439, null) : ue6.M0(2131743440, null), dataSettingsActivity.V, true);
+                            vrbVar2.c(ue6.M0(2131742868, null), i43 != 0 ? i43 != 1 ? i43 != 2 ? i43 != 3 ? null : ue6.M0(2131743435, null) : ue6.M0(2131743438, null) : ue6.M0(2131743436, null) : ue6.M0(2131743437, null), dataSettingsActivity.V, true);
                             dataSettingsActivity.V = false;
                             break;
                         } else {
                             i17 = dataSettingsActivity.proxyRow;
                             if (i == i17) {
                                 vrbVar2.setIcon(0);
-                                vrbVar2.b(ue6.M0(2131746318, null), false);
+                                vrbVar2.b(ue6.M0(2131746315, null), false);
                                 break;
                             } else {
                                 i18 = dataSettingsActivity.resetDownloadRow;
@@ -2003,13 +2003,13 @@ public final class c30 extends tb9 {
                                     vrbVar2.setIcon(0);
                                     vrbVar2.setCanDisable(true);
                                     cub.X(vrbVar2.getTextView(), etb.p7, null);
-                                    vrbVar2.b(ue6.M0(2131745828, null), false);
+                                    vrbVar2.b(ue6.M0(2131745825, null), false);
                                     break;
                                 } else {
                                     i19 = dataSettingsActivity.clearDraftsRow;
                                     if (i == i19) {
                                         vrbVar2.setIcon(0);
-                                        vrbVar2.b(ue6.M0(2131746560, null), false);
+                                        vrbVar2.b(ue6.M0(2131746557, null), false);
                                         break;
                                     }
                                 }
@@ -2028,16 +2028,16 @@ public final class c30 extends tb9 {
                             li5Var3.setText(ue6.M0(2131752569, null));
                             break;
                         } else if (i == dataSettingsActivity.P) {
-                            li5Var3.setText(ue6.M0(2131746328, null));
+                            li5Var3.setText(ue6.M0(2131746325, null));
                             break;
                         } else if (i == dataSettingsActivity.y) {
-                            li5Var3.setText(ue6.M0(2131744081, null));
+                            li5Var3.setText(ue6.M0(2131744078, null));
                             break;
                         } else if (i == dataSettingsActivity.J) {
                             li5Var3.setText(ue6.M0(2131753749, null));
                             break;
                         } else if (i == dataSettingsActivity.S) {
-                            li5Var3.setText(ue6.M0(2131745636, null));
+                            li5Var3.setText(ue6.M0(2131745633, null));
                             break;
                         }
                         break;
@@ -2077,7 +2077,7 @@ public final class c30 extends tb9 {
                         at7 at7Var2 = (at7) view4;
                         i20 = dataSettingsActivity.saveToGalleryPeerRow;
                         if (i == i20) {
-                            M03 = ue6.M0(2131745637, null);
+                            M03 = ue6.M0(2131745634, null);
                             ey9 ey9Var = c4f.a;
                             i32 = ((e) dataSettingsActivity).currentAccount;
                             c = ey9Var.c(i32);
@@ -2085,7 +2085,7 @@ public final class c30 extends tb9 {
                         } else {
                             i21 = dataSettingsActivity.saveToGalleryGroupsRow;
                             if (i == i21) {
-                                M03 = ue6.M0(2131745644, null);
+                                M03 = ue6.M0(2131745641, null);
                                 ey9 ey9Var2 = c4f.b;
                                 i31 = ((e) dataSettingsActivity).currentAccount;
                                 c = ey9Var2.c(i31);
@@ -2093,7 +2093,7 @@ public final class c30 extends tb9 {
                             } else {
                                 i22 = dataSettingsActivity.saveToGalleryChannelsRow;
                                 if (i == i22) {
-                                    M03 = ue6.M0(2131745646, null);
+                                    M03 = ue6.M0(2131745643, null);
                                     ey9 ey9Var3 = c4f.c;
                                     i30 = ((e) dataSettingsActivity).currentAccount;
                                     c = ey9Var3.c(i30);
@@ -2137,7 +2137,7 @@ public final class c30 extends tb9 {
                                                 z15 = z15;
                                             } else {
                                                 if (!o2.g || i45 == 0) {
-                                                    sb2.append(ue6.M0(2131747918, null));
+                                                    sb2.append(ue6.M0(2131747915, null));
                                                 } else {
                                                     if (z13) {
                                                         sb2.append(ue6.M0(2131753801, null));
@@ -2172,19 +2172,19 @@ public final class c30 extends tb9 {
                                     break;
                                 } else {
                                     if (i == dataSettingsActivity.e) {
-                                        M02 = ue6.M0(2131742432, null);
+                                        M02 = ue6.M0(2131742429, null);
                                         i28 = ((e) dataSettingsActivity).currentAccount;
                                         z4 = sr3.q(i28).N.g;
                                         i29 = ((e) dataSettingsActivity).currentAccount;
                                         o2 = sr3.q(i29).n();
                                     } else if (i == dataSettingsActivity.h) {
-                                        M02 = ue6.M0(2131742434, null);
+                                        M02 = ue6.M0(2131742431, null);
                                         i26 = ((e) dataSettingsActivity).currentAccount;
                                         z4 = sr3.q(i26).O.g;
                                         i27 = ((e) dataSettingsActivity).currentAccount;
                                         o2 = sr3.q(i27).p();
                                     } else {
-                                        M02 = ue6.M0(2131742433, null);
+                                        M02 = ue6.M0(2131742430, null);
                                         i23 = ((e) dataSettingsActivity).currentAccount;
                                         boolean z17 = sr3.q(i23).P.g;
                                         i24 = ((e) dataSettingsActivity).currentAccount;
@@ -2224,12 +2224,12 @@ public final class c30 extends tb9 {
                         xpb xpbVar3 = (xpb) view4;
                         if (i == dataSettingsActivity.s) {
                             if (dataSettingsActivity.X) {
-                                xpbVar3.r(ue6.M0(2131744463, null), "", false, R.drawable.msg_filled_storageusage, -11565578, -13276952, false);
+                                xpbVar3.r(ue6.M0(2131744460, null), "", false, R.drawable.msg_filled_storageusage, -11565578, -13276952, false);
                                 xpbVar = xpbVar3;
                                 xpbVar.h(45, true, dataSettingsActivity.W);
                             } else {
                                 xpbVar = xpbVar3;
-                                String M07 = ue6.M0(2131744463, null);
+                                String M07 = ue6.M0(2131744460, null);
                                 long j2 = dataSettingsActivity.Y;
                                 xpbVar.r(M07, j2 <= 0 ? "" : gl.j0(j2, false, false), true, R.drawable.msg_filled_storageusage, -11565578, -13276952, false);
                                 xpbVar.h(45, false, dataSettingsActivity.W);
@@ -2240,7 +2240,7 @@ public final class c30 extends tb9 {
                             if (i == dataSettingsActivity.w) {
                                 i33 = ((e) dataSettingsActivity).currentAccount;
                                 a7b c4 = a7b.c(i33);
-                                xpbVar.r(ue6.M0(2131748044, null), gl.j0(c4.e(2, 6) + c4.e(1, 6) + c4.e(0, 6) + c4.d(2, 6) + c4.d(1, 6) + c4.d(0, 6), false, false), true, R.drawable.msg_filled_datausage, -11154873, -14175180, false);
+                                xpbVar.r(ue6.M0(2131748041, null), gl.j0(c4.e(2, 6) + c4.e(1, 6) + c4.e(0, 6) + c4.d(2, 6) + c4.d(1, 6) + c4.d(0, 6), false, false), true, R.drawable.msg_filled_datausage, -11154873, -14175180, false);
                             } else {
                                 if (i == dataSettingsActivity.n) {
                                     String absolutePath = ((File) dataSettingsActivity.c.get(0)).getAbsolutePath();
@@ -2257,7 +2257,7 @@ public final class c30 extends tb9 {
                                             }
                                         }
                                     }
-                                    xpbVar.r(ue6.M0(2131744467, null), ue6.M0((absolutePath == null || absolutePath.contains("/storage/emulated/")) ? 2131748934 : 2131745558, null), true, R.drawable.msg_filled_sdcard, -1007845, -1996271, false);
+                                    xpbVar.r(ue6.M0(2131744464, null), ue6.M0((absolutePath == null || absolutePath.contains("/storage/emulated/")) ? 2131748934 : 2131745555, null), true, R.drawable.msg_filled_sdcard, -1007845, -1996271, false);
                                 }
                                 xpbVar = xpbVar;
                             }
@@ -2372,7 +2372,7 @@ public final class c30 extends tb9 {
                             if (i52 == 4) {
                                 nqb nqbVar4 = (nqb) view6;
                                 if (i == al6Var.s) {
-                                    nqbVar4.setText(ue6.M0(2131748488, null));
+                                    nqbVar4.setText(ue6.M0(2131748485, null));
                                     break;
                                 }
                             }
@@ -2380,7 +2380,7 @@ public final class c30 extends tb9 {
                             vrb vrbVar3 = (vrb) view6;
                             if (i == al6Var.r) {
                                 cub.X(vrbVar3.getTextView(), etb.p7, null);
-                                vrbVar3.b(ue6.M0(2131748487, null), false);
+                                vrbVar3.b(ue6.M0(2131748484, null), false);
                                 break;
                             }
                         }
@@ -2390,7 +2390,7 @@ public final class c30 extends tb9 {
                             iqbVar.b(R.drawable.msg_contact_add, ue6.M0(2131754461, null), ue6.M0(2131754460, null), true);
                             break;
                         } else if (i == al6Var.d) {
-                            iqbVar.b(R.drawable.msg_permissions, ue6.M0(2131745239, null), ue6.M0(2131745238, null), true);
+                            iqbVar.b(R.drawable.msg_permissions, ue6.M0(2131745236, null), ue6.M0(2131745235, null), true);
                             break;
                         } else if (i == al6Var.e) {
                             iqbVar.b(R.drawable.msg_clearcache, ue6.M0(2131752055, null), ue6.M0(2131752051, null), true);
@@ -3067,7 +3067,7 @@ public final class c30 extends tb9 {
                             pm8Var2.setTag(1);
                             pm8Var2.a.a(b82Var.n0, false);
                             int i3 = b2 - b82Var.F0;
-                            pm8Var2.o(b82Var.W[i3], ue6.M0(z ? 2131743698 : 2131747491, null), true);
+                            pm8Var2.o(b82Var.W[i3], ue6.M0(z ? 2131743695 : 2131747488, null), true);
                             pm8Var2.setTag(null);
                             if (b82Var.w0 == b2) {
                                 EditTextBoldCursor textView = pm8Var2.getTextView();
@@ -3085,7 +3085,7 @@ public final class c30 extends tb9 {
                         pm8 pm8Var3 = (pm8) view;
                         pm8Var3.setTag(1);
                         CharSequence charSequence2 = b82Var.d0;
-                        pm8Var3.o(charSequence2 != null ? charSequence2 : "", ue6.M0(2131746166, null), false);
+                        pm8Var3.o(charSequence2 != null ? charSequence2 : "", ue6.M0(2131746163, null), false);
                         pm8Var3.setTag(null);
                         pm8Var3.e.a(yl8Var.b(-2), false);
                         b82Var.w0(zc9Var.b(), view);
@@ -3095,7 +3095,7 @@ public final class c30 extends tb9 {
                     pm8 pm8Var4 = (pm8) view;
                     pm8Var4.setTag(1);
                     CharSequence charSequence3 = b82Var.c0;
-                    pm8Var4.o(charSequence3 != null ? charSequence3 : "", ue6.M0(z ? 2131743696 : 2131746165, null), true);
+                    pm8Var4.o(charSequence3 != null ? charSequence3 : "", ue6.M0(z ? 2131743693 : 2131746162, null), true);
                     pm8Var4.setTag(null);
                     b82Var.w0(zc9Var.b(), view);
                     break;

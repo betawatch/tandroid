@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class tn2 extends FrameLayout {
     public final TextView a;
@@ -56,11 +56,11 @@ public final class tn2 extends FrameLayout {
         this.b.c = i;
         TextView textView = this.a;
         if (i == 0) {
-            textView.setText(ue6.M0(2131747381, null).toUpperCase());
+            textView.setText(ue6.M0(2131747378, null).toUpperCase());
         } else if (i == 1) {
-            textView.setText(ue6.M0(2131747383, null).toUpperCase());
+            textView.setText(ue6.M0(2131747380, null).toUpperCase());
         } else if (i == 2) {
-            textView.setText(ue6.M0(2131747384, null).toUpperCase());
+            textView.setText(ue6.M0(2131747381, null).toUpperCase());
         }
         b();
     }

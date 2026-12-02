@@ -68,7 +68,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class MediaController implements AudioManager.OnAudioFocusChangeListener, kr7, SensorEventListener {
     public static final ConcurrentHashMap W1 = new ConcurrentHashMap();
@@ -452,7 +452,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         boolean[] zArr2 = new boolean[1];
         try {
             hd hdVar2 = new hd(2, null, context);
-            hdVar2.m(ue6.M0(2131748525, null));
+            hdVar2.m(ue6.M0(2131748522, null));
             hdVar2.setCanceledOnTouchOutside(false);
             hdVar2.setCancelable(true);
             hdVar2.setOnCancelListener(new oo1(zArr, (byte) 3));
@@ -488,7 +488,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                         if (i != 0) {
                             try {
                                 hd hdVar2 = new hd(2, null, context);
-                                hdVar2.m(ue6.M0(2131748525, null));
+                                hdVar2.m(ue6.M0(2131748522, null));
                                 hdVar2.setCanceledOnTouchOutside(false);
                                 hdVar2.setCancelable(true);
                                 hdVar2.setOnCancelListener(new oo1(zArr, (byte) 2));
@@ -590,7 +590,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         or7.f(i).a(nr6Var, or7.Z1);
         hd hdVar = new hd(2, PhotoViewer.r0().V0() ? new d73() : null, context);
         nr6Var.b = hdVar;
-        hdVar.m(ue6.M0(2131748525, null));
+        hdVar.m(ue6.M0(2131748522, null));
         hdVar.setCancelable(true);
         hdVar.I = true;
         hdVar.setOnCancelListener(new os0(nr6Var, (byte) 13));

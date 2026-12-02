@@ -15,7 +15,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class wq8 extends ViewGroup {
     public final Paint E;
@@ -113,13 +113,13 @@ public class wq8 extends ViewGroup {
         int i = tL_premiumSubscriptionOption.months;
         TextView textView = this.b;
         if (i == 1) {
-            textView.setText(ue6.M0(2131746643, null));
+            textView.setText(ue6.M0(2131746640, null));
         } else if (i == 6) {
-            textView.setText(ue6.M0(2131746642, null));
+            textView.setText(ue6.M0(2131746639, null));
         } else if (i != 12) {
             textView.setText((i <= 12 || i % 12 != 0) ? ue6.G(i, "Months", new Object[0]) : ue6.G(i / 12, "PremiumTierAnnualYears", new Object[0]));
         } else {
-            textView.setText(ue6.M0(2131746647, null));
+            textView.setText(ue6.M0(2131746644, null));
         }
         if (!r11.b()) {
             if (ni0.h().j()) {
@@ -151,11 +151,11 @@ public class wq8 extends ViewGroup {
                     e = ni0.f(lq8Var.b(), 6, lq8Var.e, false);
                 }
                 textView4.setText(e);
-                textView5.setText(ue6.a0(null, null, 2131746591, lq8Var.f()));
-                textView2.setText(ue6.a0(null, null, 2131746592, lq8Var.e()));
+                textView5.setText(ue6.a0(null, null, 2131746588, lq8Var.f()));
+                textView2.setText(ue6.a0(null, null, 2131746589, lq8Var.e()));
                 if (tL_premiumSubscriptionOption.current) {
                     textView5.setVisibility(0);
-                    textView5.setText(ue6.M0(2131742372, null));
+                    textView5.setText(ue6.M0(2131742369, null));
                 }
             } else {
                 textView3.setText(ue6.a0(null, null, 2131749445, 10));
@@ -163,8 +163,8 @@ public class wq8 extends ViewGroup {
                 textView4.setVisibility(0);
                 textView5.setVisibility(0);
                 textView4.setText("USD00.00");
-                textView5.setText(ue6.a0(null, null, 2131746591, 1000));
-                textView2.setText(ue6.a0(null, null, 2131746592, 100));
+                textView5.setText(ue6.a0(null, null, 2131746588, 1000));
+                textView2.setText(ue6.a0(null, null, 2131746589, 100));
             }
             requestLayout();
         }

@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class by3 extends FrameLayout implements xsb {
     public final atb a;
@@ -65,7 +65,7 @@ public final class by3 extends FrameLayout implements xsb {
         l7Var.setLines(1);
         l7Var.setSingleLine(true);
         l7Var.setImeOptions(268435459);
-        l7Var.setHint(ue6.M0(2131745554, null));
+        l7Var.setHint(ue6.M0(2131745551, null));
         int i3 = etb.Di;
         cub.l(l7Var, 30, i3, atbVar);
         cub.l(l7Var, 36, i3, atbVar);

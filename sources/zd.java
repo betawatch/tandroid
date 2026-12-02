@@ -24,7 +24,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.SaveToGallerySettingsActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zd implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -109,8 +109,8 @@ public final /* synthetic */ class zd implements View.OnClickListener {
                 atb atbVar = (atb) obj;
                 hx5 I = hx5.I(c52Var, atbVar, c52Var.O);
                 I.b0 = true;
-                I.b(R.drawable.msg_addbot, ue6.M0(2131742778, null), new li7((Object) c52Var, i3, (Object) atbVar, (byte) 15), false);
-                I.b(R.drawable.menu_comments, ue6.M0(2131742846, null), new r42(c52Var, b3), false);
+                I.b(R.drawable.msg_addbot, ue6.M0(2131742775, null), new li7((Object) c52Var, i3, (Object) atbVar, (byte) 15), false);
+                I.b(R.drawable.menu_comments, ue6.M0(2131742843, null), new r42(c52Var, b3), false);
                 I.s = (short) 0;
                 I.d0(0.0f, -gl.M(48.0f));
                 I.c0();
@@ -141,11 +141,11 @@ public final /* synthetic */ class zd implements View.OnClickListener {
                     break;
                 } else {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(sf3Var.getContext());
-                    String M0 = ue6.M0(2131743364, null);
+                    String M0 = ue6.M0(2131743361, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = ue6.M0(2131743363, null);
-                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                    hdVar.U = ue6.M0(2131743360, null);
+                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                     hdVar.show();
                     break;
                 }

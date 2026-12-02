@@ -21,7 +21,7 @@ import java.util.TreeMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class scb {
     public static un3 A;
@@ -695,7 +695,7 @@ public final class scb {
                                         final lcb lcbVar = new lcb(scbVar2, i8, mcbVar, j20, j21, j19);
                                         sn3[] sn3VarArr = DictationAsr.a;
                                         final boolean[] zArr = {false};
-                                        DictationAsr.l0((sn3) un3Var.b, true, new tn3() { // from class: nn3
+                                        DictationAsr.l0((sn3) un3Var.b, true, new tn3() { // from class: mn3
                                             @Override // tn3
                                             public final void a(boolean z2) {
                                                 boolean[] zArr2 = zArr;
@@ -796,7 +796,7 @@ public final class scb {
                                 final lcb lcbVar = new lcb(scbVar2, i8, mcbVar, j20, j21, j19);
                                 sn3[] sn3VarArr = DictationAsr.a;
                                 final boolean[] zArr = {false};
-                                DictationAsr.l0((sn3) un3Var.b, true, new tn3() { // from class: nn3
+                                DictationAsr.l0((sn3) un3Var.b, true, new tn3() { // from class: mn3
                                     @Override // tn3
                                     public final void a(boolean z2) {
                                         boolean[] zArr2 = zArr;

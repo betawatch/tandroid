@@ -11,7 +11,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class f0 extends zy0 implements kr7 {
     public final TL_aicompose.AiComposeTone O1;
@@ -133,7 +133,7 @@ public final class f0 extends zy0 implements kr7 {
             }
             int M = gl.M((int) (Math.random() * 50.0d));
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131748525, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131748522, null));
             de6 de6Var = new de6(null, M, 0, null);
             de6Var.f = gl.M(6.0f);
             de6Var.h = 0.5f;

@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class wa2 extends e implements kr7 {
     public LinearLayout E;
@@ -139,7 +139,7 @@ public final class wa2 extends e implements kr7 {
         this.l0 = false;
         if (str != null) {
             if (str.startsWith("_") || str.endsWith("_")) {
-                this.h.setText(ue6.M0(2131748655, null));
+                this.h.setText(ue6.M0(2131748652, null));
                 this.h.setTextColorByKey(etb.p7);
                 return;
             }
@@ -149,15 +149,15 @@ public final class wa2 extends e implements kr7 {
                     boolean z = this.b0;
                     qa2 qa2Var = this.h;
                     if (z) {
-                        qa2Var.setText(ue6.M0(2131748651, null));
+                        qa2Var.setText(ue6.M0(2131748648, null));
                     } else {
-                        qa2Var.setText(ue6.M0(2131748650, null));
+                        qa2Var.setText(ue6.M0(2131748647, null));
                     }
                     this.h.setTextColorByKey(etb.p7);
                     return;
                 }
                 if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
-                    this.h.setText(ue6.M0(2131748655, null));
+                    this.h.setText(ue6.M0(2131748652, null));
                     this.h.setTextColorByKey(etb.p7);
                     return;
                 }
@@ -167,9 +167,9 @@ public final class wa2 extends e implements kr7 {
             boolean z2 = this.b0;
             qa2 qa2Var2 = this.h;
             if (z2) {
-                qa2Var2.setText(ue6.M0(2131748653, null));
+                qa2Var2.setText(ue6.M0(2131748650, null));
             } else {
-                qa2Var2.setText(ue6.M0(2131748652, null));
+                qa2Var2.setText(ue6.M0(2131748649, null));
             }
             this.h.setTextColorByKey(etb.p7);
             return;
@@ -177,11 +177,11 @@ public final class wa2 extends e implements kr7 {
         int length = str.length();
         qa2 qa2Var3 = this.h;
         if (length > 32) {
-            qa2Var3.setText(ue6.M0(2131748654, null));
+            qa2Var3.setText(ue6.M0(2131748651, null));
             this.h.setTextColorByKey(etb.p7);
             return;
         }
-        qa2Var3.setText(ue6.M0(2131748668, null));
+        qa2Var3.setText(ue6.M0(2131748665, null));
         this.h.setTextColorByKey(etb.F6);
         this.j0 = str;
         sy1 sy1Var2 = new sy1(this, str, (byte) 26);
@@ -195,7 +195,7 @@ public final class wa2 extends e implements kr7 {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.simpleActionBar.setActionBarMenuOnItemClick(new na2(this, context));
-        this.r = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.r = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         this.n = new u1(context, (byte) 9);
         this.a = new oa2(this, context, this.n, this.resourceProvider);
         FrameLayout frameLayout = new FrameLayout(context);
@@ -208,7 +208,7 @@ public final class wa2 extends e implements kr7 {
         this.n.setOrientation(1);
         boolean z = this.o0;
         if (z) {
-            this.simpleActionBar.setTitle(ue6.M0(2131743575, null));
+            this.simpleActionBar.setTitle(ue6.M0(2131743572, null));
         } else {
             boolean z2 = this.b0;
             lqa lqaVar = this.simpleActionBar;
@@ -238,7 +238,7 @@ public final class wa2 extends e implements kr7 {
         if (this.b0) {
             z69Var.b(ue6.M0(2131752291, null), ue6.M0(2131752290, null), false, this.W);
         } else {
-            z69Var.b(ue6.M0(2131748387, null), ue6.M0(2131748386, null), false, this.W);
+            z69Var.b(ue6.M0(2131748384, null), ue6.M0(2131748383, null), false, this.W);
         }
         this.s.addView(this.x, vxe.o(-1, -2));
         this.x.setOnClickListener(new ma2(this, b));
@@ -247,7 +247,7 @@ public final class wa2 extends e implements kr7 {
         if (this.b0) {
             z69Var2.b(ue6.M0(2131752280, null), ue6.M0(2131752277, null), false, !this.W);
         } else {
-            z69Var2.b(ue6.M0(2131748384, null), ue6.M0(2131748383, null), false, !this.W);
+            z69Var2.b(ue6.M0(2131748381, null), ue6.M0(2131748380, null), false, !this.W);
         }
         this.s.addView(this.w, vxe.o(-1, -2));
         this.w.setOnClickListener(new ma2(this, (byte) 2));
@@ -342,7 +342,7 @@ public final class wa2 extends e implements kr7 {
         this.L.setVisibility((this.W || this.O.isEmpty()) ? 8 : 0);
         xpb xpbVar = new xpb(context);
         this.I = xpbVar;
-        xpbVar.o(R.drawable.msg_link2, ue6.M0(2131748441, null), false);
+        xpbVar.o(R.drawable.msg_link2, ue6.M0(2131748438, null), false);
         this.I.setOnClickListener(new ma2(this, (byte) 3));
         this.n.addView(this.I, vxe.o(-1, -2));
         nqb nqbVar2 = new nqb(12, this.resourceProvider, context);
@@ -370,18 +370,18 @@ public final class wa2 extends e implements kr7 {
         li5 li5Var4 = new li5(context, 23);
         this.S = li5Var4;
         li5Var4.setHeight(46);
-        this.S.setText(ue6.M0(2131745581, null));
+        this.S.setText(ue6.M0(2131745578, null));
         this.R.addView(this.S, vxe.o(-1, -2));
         bqb bqbVar = new bqb(context);
         this.T = bqbVar;
-        bqbVar.f(ue6.M0(2131745779, null), this.c0, false);
+        bqbVar.f(ue6.M0(2131745776, null), this.c0, false);
         this.T.setOnClickListener(new ma2(this, (byte) 4));
         this.R.addView(this.T, vxe.o(-1, -2));
         this.U = new nqb(12, this.resourceProvider, context);
         if (!this.b0 || ae2.n0(this.Y)) {
-            this.U.setText(ue6.M0(2131745777, null));
+            this.U.setText(ue6.M0(2131745774, null));
         } else {
-            this.U.setText(ue6.M0(2131745778, null));
+            this.U.setText(ue6.M0(2131745775, null));
         }
         this.R.addView(this.U, vxe.o(-1, -2));
         String K = ae2.K(this.Y, true);
@@ -751,7 +751,7 @@ public final class wa2 extends e implements kr7 {
                 nqbVar2.setText(ue6.M0(z3 ? 2131752289 : 2131752224, null));
                 this.e.setText(this.W ? ue6.M0(2131752367, null) : ue6.M0(2131752349, null));
             } else {
-                nqbVar2.setText(ue6.M0(z3 ? 2131748385 : 2131748382, null));
+                nqbVar2.setText(ue6.M0(z3 ? 2131748382 : 2131748379, null));
                 this.e.setText(this.W ? ue6.M0(2131752367, null) : ue6.M0(2131752349, null));
             }
             this.F.setVisibility(this.W ? 8 : 0);
@@ -767,7 +767,7 @@ public final class wa2 extends e implements kr7 {
             qa2 qa2Var = this.h;
             qa2Var.setVisibility((this.W || qa2Var.a.length() == 0) ? 8 : 0);
             TLRPC.ChatFull N0 = getMessagesController().N0(this.a0);
-            this.J.setText(ue6.M0((N0 != null && N0.paid_media_allowed && ae2.V(getMessagesController().M0(Long.valueOf(this.a0)))) ? 2131748439 : 2131748440, null));
+            this.J.setText(ue6.M0((N0 != null && N0.paid_media_allowed && ae2.V(getMessagesController().M0(Long.valueOf(this.a0)))) ? 2131748436 : 2131748437, null));
         } else {
             this.d.setText(ue6.M0(2131752506, null));
             nqb nqbVar3 = this.d;

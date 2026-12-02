@@ -29,7 +29,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class iuc {
     public float A;
@@ -890,7 +890,7 @@ public final class iuc {
             this.J.e(true, 0.0f);
             rl1Var.invalidate();
         }
-        String M0 = z5 ? ue6.M0(2131742541, null) : z ? ue6.M0(2131742539, null) : ue6.M0(2131742540, null);
+        String M0 = z5 ? ue6.M0(2131742538, null) : z ? ue6.M0(2131742536, null) : ue6.M0(2131742537, null);
         fuc fucVar = this.I;
         if (z6) {
             fucVar.h(10, M0, true);

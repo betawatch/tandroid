@@ -41,7 +41,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener {
     public String A1;
@@ -191,7 +191,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         ry7Var2.setBackground(null);
         this.j1.getEditText().setInputType(49152);
         this.j1.getEditText().setImeOptions(5);
-        this.j1.setHint(ue6.M0(2131748778, null));
+        this.j1.setHint(ue6.M0(2131748775, null));
         if (this.A1 != null) {
             this.j1.getEditText().setText(this.A1);
             this.A1 = null;
@@ -256,7 +256,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         sy7 sy7Var = new sy7(context2, null);
         this.o1 = sy7Var;
         sy7Var.addView(linearLayout2, vxe.d(-1, -2.0f, 16, 4.0f, 8.0f, 16.0f, 8.0f));
-        this.o1.setText(ue6.M0(2131747007, null));
+        this.o1.setText(ue6.M0(2131747004, null));
         this.h1.addView(this.o1, vxe.k(0.0f, 12.0f, 0.0f, 6.0f, -1, 58));
         t96 t96Var = new t96(context2, null);
         this.p1 = t96Var;
@@ -297,7 +297,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                                             ep7Var.y0();
                                             break;
                                         } else {
-                                            k1f.c(R.raw.permission_request_contacts, 2131747024, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
+                                            k1f.c(R.raw.permission_request_contacts, 2131747021, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
                                             break;
                                         }
                                     } else {
@@ -366,7 +366,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         this.D1.setGravity(19);
         this.D1.setImeOptions(268435461);
         this.D1.setBackground(null);
-        this.D1.setContentDescription(ue6.M0(2131748486, null));
+        this.D1.setContentDescription(ue6.M0(2131748483, null));
         linearLayout2.addView(this.D1, vxe.k(-9.0f, 0.0f, 0.0f, 0.0f, 55, 36));
         this.D1.addTextChangedListener(new uk6(this, (byte) 2));
         final byte b5 = 3;
@@ -439,7 +439,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         this.F1.setGravity(19);
         this.F1.setImeOptions(268435461);
         this.F1.setBackground(null);
-        this.F1.setContentDescription(ue6.M0(2131747007, null));
+        this.F1.setContentDescription(ue6.M0(2131747004, null));
         linearLayout2.addView(this.F1, vxe.o(-1, 36));
         this.F1.addTextChangedListener(new cl2(this, (byte) 2));
         this.F1.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: zo7
@@ -545,7 +545,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                                             ep7Var.y0();
                                             break;
                                         } else {
-                                            k1f.c(R.raw.permission_request_contacts, 2131747024, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
+                                            k1f.c(R.raw.permission_request_contacts, 2131747021, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
                                             break;
                                         }
                                     } else {
@@ -633,7 +633,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                                             ep7Var.y0();
                                             break;
                                         } else {
-                                            k1f.c(R.raw.permission_request_contacts, 2131747024, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
+                                            k1f.c(R.raw.permission_request_contacts, 2131747021, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
                                             break;
                                         }
                                     } else {
@@ -680,7 +680,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         ry7Var3.setBackground(null);
         this.n1.getEditText().setInputType(49152);
         this.n1.getEditText().setImeOptions(5);
-        this.n1.setHint(ue6.M0(2131746367, null));
+        this.n1.setHint(ue6.M0(2131746364, null));
         this.k1.addView(this.n1, vxe.d(-1, 58.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
         this.n1.getEditText().setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: zo7
             public final /* synthetic */ ep7 b;
@@ -886,7 +886,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                                             ep7Var.y0();
                                             break;
                                         } else {
-                                            k1f.c(R.raw.permission_request_contacts, 2131747024, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
+                                            k1f.c(R.raw.permission_request_contacts, 2131747021, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
                                             break;
                                         }
                                     } else {
@@ -930,7 +930,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         cub.X(this.P1, etb.G6, null);
         cub.h(etb.k6, null, this.E1);
         this.N = scrollView;
-        this.O = ue6.M0(2131748022, null);
+        this.O = ue6.M0(2131748019, null);
         this.P = true;
     }
 

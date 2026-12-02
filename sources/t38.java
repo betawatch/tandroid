@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class t38 extends gdc {
     public static final /* synthetic */ int b = 0;
@@ -47,16 +47,16 @@ public final class t38 extends gdc {
         boolean isEmpty = TextUtils.isEmpty(passkey.name);
         TextView textView = u38Var.h;
         if (isEmpty) {
-            textView.setText(ue6.M0(2131747345, null));
+            textView.setText(ue6.M0(2131747342, null));
         } else {
             textView.setText(passkey.name);
         }
         int i2 = passkey.last_usage_date;
         TextView textView2 = u38Var.n;
         if (i2 != 0) {
-            textView2.setText(ue6.a0(null, null, 2131747351, ue6.x(i2, false)));
+            textView2.setText(ue6.a0(null, null, 2131747348, ue6.x(i2, false)));
         } else {
-            textView2.setText(ue6.a0(null, null, 2131747364, ue6.x(passkey.date, false)));
+            textView2.setText(ue6.a0(null, null, 2131747361, ue6.x(passkey.date, false)));
         }
         u38Var.r.setOnClickListener(onClickListener);
         u38Var.s = z;

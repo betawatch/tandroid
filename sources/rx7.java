@@ -9,7 +9,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class rx7 {
     public final byte a;
@@ -119,7 +119,7 @@ public final class rx7 {
         if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
             TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = (TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction;
             long j4 = wallettransaction.amount;
-            return new rx7(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : walletonchaingiftactionoffercreate.amount), walletonchaingiftactionoffercreate.price, walletonchaingiftactionoffercreate.service_fee, 0L, walletonchaingiftactionoffercreate.expires_at, walletonchaingiftactionoffercreate.counterparty_address, 2131742661);
+            return new rx7(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : walletonchaingiftactionoffercreate.amount), walletonchaingiftactionoffercreate.price, walletonchaingiftactionoffercreate.service_fee, 0L, walletonchaingiftactionoffercreate.expires_at, walletonchaingiftactionoffercreate.counterparty_address, 2131742658);
         }
         if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
             TL_wallet.walletOnchainGiftActionOfferAccept walletonchaingiftactionofferaccept = (TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction;
@@ -149,7 +149,7 @@ public final class rx7 {
 
     public static rx7 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
         long j4 = wallettransaction.amount;
-        return new rx7(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742661);
+        return new rx7(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742658);
     }
 
     public static SpannableStringBuilder f(int i, long j) {
@@ -165,28 +165,28 @@ public final class rx7 {
                 if (j2 == 0) {
                     j2 = Math.abs(j);
                 }
-                return f(2131742701, j2);
+                return f(2131742698, j2);
             case 1:
                 if (j != 0) {
                     j2 = Math.abs(j);
                 }
-                return f(2131742690, j2);
+                return f(2131742687, j2);
             case 2:
-                return f(2131742700, Math.abs(j));
+                return f(2131742697, Math.abs(j));
             case 3:
-                return j2 != 0 ? f(2131742694, j2) : ue6.M0(2131742695, null);
+                return j2 != 0 ? f(2131742691, j2) : ue6.M0(2131742692, null);
             case 4:
-                return ue6.M0(2131742693, null);
+                return ue6.M0(2131742690, null);
             case 5:
-                return ue6.M0(2131742696, null);
+                return ue6.M0(2131742693, null);
             case 6:
-                return ue6.M0(2131742699, null);
+                return ue6.M0(2131742696, null);
             case 7:
-                return ue6.M0(2131742698, null);
+                return ue6.M0(2131742695, null);
             case 8:
-                return ue6.M0(2131742697, null);
+                return ue6.M0(2131742694, null);
             case 9:
-                return f(2131742692, j2);
+                return f(2131742689, j2);
             default:
                 return "";
         }
@@ -195,25 +195,25 @@ public final class rx7 {
     public final String e() {
         switch (this.a) {
             case 0:
-                return ue6.M0(2131742687, null);
-            case 1:
                 return ue6.M0(2131742684, null);
+            case 1:
+                return ue6.M0(2131742681, null);
             case 2:
-                return ue6.M0(2131742689, null);
-            case 3:
                 return ue6.M0(2131742686, null);
+            case 3:
+                return ue6.M0(2131742683, null);
             case 4:
-                return ue6.M0(2131742685, null);
+                return ue6.M0(2131742682, null);
             case 5:
-                return ue6.M0(2131742696, null);
+                return ue6.M0(2131742693, null);
             case 6:
-                return ue6.M0(2131742699, null);
+                return ue6.M0(2131742696, null);
             case 7:
-                return ue6.M0(2131742698, null);
+                return ue6.M0(2131742695, null);
             case 8:
-                return ue6.M0(2131742697, null);
+                return ue6.M0(2131742694, null);
             case 9:
-                return ue6.M0(2131742688, null);
+                return ue6.M0(2131742685, null);
             default:
                 return "";
         }

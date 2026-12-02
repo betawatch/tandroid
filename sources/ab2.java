@@ -21,7 +21,7 @@ import java.util.Locale;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class ab2 extends LinearLayout implements xsb {
     public static final /* synthetic */ int M = 0;
@@ -81,8 +81,8 @@ public abstract class ab2 extends LinearLayout implements xsb {
         g4f.a(this.n);
         e();
         updateColors();
-        String M0 = ue6.M0(2131747914, null);
-        String M02 = ue6.M0(2131747912, null);
+        String M0 = ue6.M0(2131747911, null);
+        String M02 = ue6.M0(2131747909, null);
         textView.setText(M0);
         textView2.setText(M02);
         textView2.setMaxWidth(kj5.a(textView2.getText(), textView2.getPaint()));
@@ -207,11 +207,11 @@ public abstract class ab2 extends LinearLayout implements xsb {
     public final void c(CharSequence charSequence, CharSequence charSequence2) {
         this.I = true;
         if (TextUtils.isEmpty(charSequence == null ? null : charSequence.toString().trim())) {
-            charSequence = ue6.M0(2131747914, null);
+            charSequence = ue6.M0(2131747911, null);
         }
         this.b.setText(charSequence);
         if (TextUtils.isEmpty(charSequence2 == null ? null : charSequence2.toString().trim())) {
-            charSequence2 = ue6.M0(2131747912, null);
+            charSequence2 = ue6.M0(2131747909, null);
         }
         TextView textView = this.c;
         textView.setText(charSequence2);

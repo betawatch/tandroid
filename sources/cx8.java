@@ -12,7 +12,7 @@ import java.util.Locale;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class cx8 extends mz8 {
     public final Drawable R;
@@ -33,7 +33,7 @@ public final class cx8 extends mz8 {
         this.b0 = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
         this.R = m00.e(context, R.drawable.profile_balance_gram);
         this.S = m00.e(context, R.drawable.profile_balance_gram_color);
-        this.T = new upb(ue6.M0(2131744802, null).concat(":"), 11.0f, null);
+        this.T = new upb(ue6.M0(2131744799, null).concat(":"), 11.0f, null);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
@@ -80,7 +80,7 @@ public final class cx8 extends mz8 {
     public void setBalance(long j) {
         String format = this.b0.format(new BigDecimal(c.t(j, false)));
         this.U = new upb(format, 11.0f, gl.o());
-        setContentDescription(ue6.M0(2131744802, null) + ": " + format);
+        setContentDescription(ue6.M0(2131744799, null) + ": " + format);
         invalidate();
     }
 

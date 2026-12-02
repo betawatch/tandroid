@@ -12,7 +12,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class nm0 extends n7 {
     public final /* synthetic */ byte a;
@@ -119,7 +119,7 @@ public final class nm0 extends n7 {
                     vaVar2.g3.O(true);
                     nj5Var.a.f3.g1(0, 0);
                 }
-                nj5Var.y.d.setText(ue6.M0(TextUtils.isEmpty(nj5Var.r) ? 2131742466 : 2131742465, null));
+                nj5Var.y.d.setText(ue6.M0(TextUtils.isEmpty(nj5Var.r) ? 2131742463 : 2131742462, null));
                 break;
         }
     }
@@ -248,7 +248,7 @@ public final class nm0 extends n7 {
                     tb5 tb5Var = (tb5) this.b;
                     gl.r(tb5Var);
                     gl.e3(tb5Var, 500L);
-                    nj5Var.y.d.setText(ue6.M0(TextUtils.isEmpty(obj4) ? 2131742466 : 2131742465, null));
+                    nj5Var.y.d.setText(ue6.M0(TextUtils.isEmpty(obj4) ? 2131742463 : 2131742462, null));
                 }
                 va vaVar2 = nj5Var.a;
                 if (vaVar2 != null) {
@@ -277,7 +277,7 @@ public final class nm0 extends n7 {
                         ConnectionsManager.getInstance(i2).cancelRequest(ud8Var.y, true);
                         ud8Var.y = 0;
                     }
-                    ud8Var.O.d.setText(ue6.M0(2131747890, null));
+                    ud8Var.O.d.setText(ue6.M0(2131747887, null));
                     ud8Var.O.e(false, true);
                     ud8Var.o0();
                     break;

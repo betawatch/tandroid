@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class w48 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -41,7 +41,7 @@ public final class w48 implements TextWatcher {
                     fj5 fj5Var = (fj5) l58Var.Z[2];
                     if (h.length() == 0) {
                         fj5Var.setHintText((String) null);
-                        fj5Var.setHint(ue6.M0(2131747089, null));
+                        fj5Var.setHint(ue6.M0(2131747086, null));
                         l58Var.Z[0].setText(ue6.M0(2131752091, null));
                     } else {
                         int i = 4;
@@ -76,8 +76,8 @@ public final class w48 implements TextWatcher {
                         String str3 = (String) hashMap.get(h);
                         if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
                             fj5Var.setHintText((String) null);
-                            fj5Var.setHint(ue6.M0(2131747089, null));
-                            l58Var.Z[0].setText(ue6.M0(2131742407, null));
+                            fj5Var.setHint(ue6.M0(2131747086, null));
+                            l58Var.Z[0].setText(ue6.M0(2131742404, null));
                         } else {
                             l58Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
                             String str4 = (String) l58Var.Y0.get(h);

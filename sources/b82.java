@@ -30,7 +30,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class b82 extends x12 implements xsb, vra, kr7 {
     public static final q53 E1 = cc2.V;
@@ -544,7 +544,7 @@ public final class b82 extends x12 implements xsb, vra, kr7 {
                                 if (t72Var != null) {
                                     t72Var.f();
                                 }
-                                String M0 = ue6.M0(2131746872, null);
+                                String M0 = ue6.M0(2131746869, null);
                                 lj5 lj5Var = this.P;
                                 lj5Var.setText(M0);
                                 lj5Var.c(pm8Var.getCheckBox());
@@ -809,11 +809,11 @@ public final class b82 extends x12 implements xsb, vra, kr7 {
         } catch (Exception unused) {
         }
         if (this.J) {
-            setHeaderTitle(ue6.M0(2131743697, null));
+            setHeaderTitle(ue6.M0(2131743694, null));
         } else if (this.q0) {
-            setHeaderTitle(ue6.M0(2131748010, null));
+            setHeaderTitle(ue6.M0(2131748007, null));
         } else {
-            setHeaderTitle(ue6.M0(2131748011, null));
+            setHeaderTitle(ue6.M0(2131748008, null));
         }
         j22Var.F(true);
         this.N.g1(0, 0);
@@ -955,7 +955,7 @@ public final class b82 extends x12 implements xsb, vra, kr7 {
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             hdVar.U = ue6.M0(z2 ? 2131752541 : 2131752547, null);
-            alertDialog$Builder.j(ue6.M0(2131747297, null), new ed(this) { // from class: d72
+            alertDialog$Builder.j(ue6.M0(2131747294, null), new ed(this) { // from class: d72
                 public final /* synthetic */ b82 b;
 
                 {
@@ -1166,11 +1166,11 @@ public final class b82 extends x12 implements xsb, vra, kr7 {
 
     public final void i0(xpb xpbVar, boolean z) {
         if (this.k0 != 0) {
-            xpbVar.q(ue6.M0(2131746847, null), ue6.Q(this.k0), z, false);
+            xpbVar.q(ue6.M0(2131746844, null), ue6.Q(this.k0), z, false);
         } else if (this.j0 != 0) {
-            xpbVar.q(ue6.M0(2131746849, null), ue6.G(this.j0 / 3600, "Hours", new Object[0]), z, false);
+            xpbVar.q(ue6.M0(2131746846, null), ue6.G(this.j0 / 3600, "Hours", new Object[0]), z, false);
         } else {
-            xpbVar.q(ue6.M0(2131746847, null), null, z, false);
+            xpbVar.q(ue6.M0(2131746844, null), null, z, false);
         }
     }
 
@@ -1782,7 +1782,7 @@ public final class b82 extends x12 implements xsb, vra, kr7 {
                     if (t72Var != null) {
                         t72Var.f();
                     }
-                    String M0 = ue6.M0(2131746899, null);
+                    String M0 = ue6.M0(2131746896, null);
                     lj5 lj5Var = this.P;
                     lj5Var.setText(M0);
                     lj5Var.c(pm8Var.getCheckBox());
@@ -1803,7 +1803,7 @@ public final class b82 extends x12 implements xsb, vra, kr7 {
         hx5 I = hx5.I(this, null, new View(getContext()));
         I.s = (short) 0;
         I.t = false;
-        I.b(R.drawable.msg_replace, ue6.M0(2131745988, null), new f72(this, i, (byte) 1), false);
+        I.b(R.drawable.msg_replace, ue6.M0(2131745985, null), new f72(this, i, (byte) 1), false);
         I.b(R.drawable.msg_delete, ue6.M0(2131751555, null), new f72(this, i, (byte) 2), true);
         gz9 gz9Var = new gz9(getContext(), this.c);
         I.p = new rm1(gz9Var, (byte) 1);

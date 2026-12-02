@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class v2d extends FrameLayout {
     public final o2d A0;
@@ -212,23 +212,23 @@ public abstract class v2d extends FrameLayout {
                             }
                             int i4 = vtVar2.h0;
                             if (i4 == 0) {
-                                I.b(R.drawable.msg_openin, ue6.M0(2131747513, null), (Runnable) l22Var.a(3), false);
-                                I.b(R.drawable.msg_search, ue6.M0(2131745554, null), (Runnable) l22Var.a(1), false);
-                                I.l(R.drawable.msg_share, ue6.M0(2131745177, null), (Runnable) l22Var.a(2), !vtVar2.r0);
-                                I.b(R.drawable.msg_settings_old, ue6.M0(2131745213, null), (Runnable) l22Var.a(4), false);
+                                I.b(R.drawable.msg_openin, ue6.M0(2131747510, null), (Runnable) l22Var.a(3), false);
+                                I.b(R.drawable.msg_search, ue6.M0(2131745551, null), (Runnable) l22Var.a(1), false);
+                                I.l(R.drawable.msg_share, ue6.M0(2131745174, null), (Runnable) l22Var.a(2), !vtVar2.r0);
+                                I.b(R.drawable.msg_settings_old, ue6.M0(2131745210, null), (Runnable) l22Var.a(4), false);
                             } else if (i4 == 1) {
                                 if (!vtVar2.q0) {
-                                    I.b(R.drawable.msg_openin, ue6.M0(2131747513, null), (Runnable) l22Var.a(3), false);
+                                    I.b(R.drawable.msg_openin, ue6.M0(2131747510, null), (Runnable) l22Var.a(3), false);
                                     I.k();
                                 }
                                 if (vtVar2.p0) {
-                                    I.b(R.drawable.msg_arrow_forward, ue6.M0(2131742469, null), (Runnable) l22Var.a(9), false);
+                                    I.b(R.drawable.msg_arrow_forward, ue6.M0(2131742466, null), (Runnable) l22Var.a(9), false);
                                 }
                                 i3d instantViewLoader = vtVar2.getInstantViewLoader();
                                 byte b3 = 7;
                                 if (instantViewLoader != null && (((!instantViewLoader.g || !instantViewLoader.i) && instantViewLoader.h == null && instantViewLoader.j == null && !instantViewLoader.c) || instantViewLoader.b() != null)) {
                                     byte b4 = 10;
-                                    I.b(R.drawable.menu_instant_view, ue6.M0(2131747505, null), (Runnable) l22Var.a(10), false);
+                                    I.b(R.drawable.menu_instant_view, ue6.M0(2131747502, null), (Runnable) l22Var.a(10), false);
                                     a8 B = I.B();
                                     B.setEnabled(instantViewLoader.b() != null);
                                     B.setAlpha(B.isEnabled() ? 1.0f : 0.5f);
@@ -236,16 +236,16 @@ public abstract class v2d extends FrameLayout {
                                     instantViewLoader.m.add(vycVar);
                                     I.p = new vyc(instantViewLoader, vycVar, b4);
                                 }
-                                I.b(R.drawable.msg_reset, ue6.M0(2131746057, null), (Runnable) l22Var.a(5), false);
-                                I.b(R.drawable.msg_search, ue6.M0(2131745554, null), (Runnable) l22Var.a(1), false);
-                                I.b(R.drawable.msg_saved, ue6.M0(2131742490, null), (Runnable) l22Var.a(6), false);
-                                I.b(R.drawable.msg_share, ue6.M0(2131745177, null), (Runnable) l22Var.a(2), false);
+                                I.b(R.drawable.msg_reset, ue6.M0(2131746054, null), (Runnable) l22Var.a(5), false);
+                                I.b(R.drawable.msg_search, ue6.M0(2131745551, null), (Runnable) l22Var.a(1), false);
+                                I.b(R.drawable.msg_saved, ue6.M0(2131742487, null), (Runnable) l22Var.a(6), false);
+                                I.b(R.drawable.msg_share, ue6.M0(2131745174, null), (Runnable) l22Var.a(2), false);
                                 I.k();
                                 if (!yzd.a(null).isEmpty()) {
-                                    I.b(R.drawable.menu_views_recent, ue6.M0(2131742468, null), (Runnable) l22Var.a(8), false);
+                                    I.b(R.drawable.menu_views_recent, ue6.M0(2131742465, null), (Runnable) l22Var.a(8), false);
                                 }
-                                I.b(R.drawable.menu_browser_bookmarks, ue6.M0(2131742487, null), (Runnable) l22Var.a(7), false);
-                                I.b(R.drawable.msg_settings_old, ue6.M0(2131745213, null), (Runnable) l22Var.a(4), false);
+                                I.b(R.drawable.menu_browser_bookmarks, ue6.M0(2131742484, null), (Runnable) l22Var.a(7), false);
+                                I.b(R.drawable.msg_settings_old, ue6.M0(2131745210, null), (Runnable) l22Var.a(4), false);
                             }
                             I.p = new oxa(vtVar2);
                             I.c0();
@@ -269,7 +269,7 @@ public abstract class v2d extends FrameLayout {
         jt0Var.setAlpha(0.0f);
         jt0Var.setTextSize(1, 18.0f);
         jt0Var.setSingleLine(true);
-        jt0Var.setHint(ue6.M0(2131745554, null));
+        jt0Var.setHint(ue6.M0(2131745551, null));
         jt0Var.setBackgroundResource(0);
         jt0Var.setCursorWidth(1.5f);
         jt0Var.setGravity(or7.w1);
@@ -399,23 +399,23 @@ public abstract class v2d extends FrameLayout {
                             }
                             int i4 = vtVar2.h0;
                             if (i4 == 0) {
-                                I.b(R.drawable.msg_openin, ue6.M0(2131747513, null), (Runnable) l22Var.a(3), false);
-                                I.b(R.drawable.msg_search, ue6.M0(2131745554, null), (Runnable) l22Var.a(1), false);
-                                I.l(R.drawable.msg_share, ue6.M0(2131745177, null), (Runnable) l22Var.a(2), !vtVar2.r0);
-                                I.b(R.drawable.msg_settings_old, ue6.M0(2131745213, null), (Runnable) l22Var.a(4), false);
+                                I.b(R.drawable.msg_openin, ue6.M0(2131747510, null), (Runnable) l22Var.a(3), false);
+                                I.b(R.drawable.msg_search, ue6.M0(2131745551, null), (Runnable) l22Var.a(1), false);
+                                I.l(R.drawable.msg_share, ue6.M0(2131745174, null), (Runnable) l22Var.a(2), !vtVar2.r0);
+                                I.b(R.drawable.msg_settings_old, ue6.M0(2131745210, null), (Runnable) l22Var.a(4), false);
                             } else if (i4 == 1) {
                                 if (!vtVar2.q0) {
-                                    I.b(R.drawable.msg_openin, ue6.M0(2131747513, null), (Runnable) l22Var.a(3), false);
+                                    I.b(R.drawable.msg_openin, ue6.M0(2131747510, null), (Runnable) l22Var.a(3), false);
                                     I.k();
                                 }
                                 if (vtVar2.p0) {
-                                    I.b(R.drawable.msg_arrow_forward, ue6.M0(2131742469, null), (Runnable) l22Var.a(9), false);
+                                    I.b(R.drawable.msg_arrow_forward, ue6.M0(2131742466, null), (Runnable) l22Var.a(9), false);
                                 }
                                 i3d instantViewLoader = vtVar2.getInstantViewLoader();
                                 byte b3 = 7;
                                 if (instantViewLoader != null && (((!instantViewLoader.g || !instantViewLoader.i) && instantViewLoader.h == null && instantViewLoader.j == null && !instantViewLoader.c) || instantViewLoader.b() != null)) {
                                     byte b4 = 10;
-                                    I.b(R.drawable.menu_instant_view, ue6.M0(2131747505, null), (Runnable) l22Var.a(10), false);
+                                    I.b(R.drawable.menu_instant_view, ue6.M0(2131747502, null), (Runnable) l22Var.a(10), false);
                                     a8 B = I.B();
                                     B.setEnabled(instantViewLoader.b() != null);
                                     B.setAlpha(B.isEnabled() ? 1.0f : 0.5f);
@@ -423,16 +423,16 @@ public abstract class v2d extends FrameLayout {
                                     instantViewLoader.m.add(vycVar);
                                     I.p = new vyc(instantViewLoader, vycVar, b4);
                                 }
-                                I.b(R.drawable.msg_reset, ue6.M0(2131746057, null), (Runnable) l22Var.a(5), false);
-                                I.b(R.drawable.msg_search, ue6.M0(2131745554, null), (Runnable) l22Var.a(1), false);
-                                I.b(R.drawable.msg_saved, ue6.M0(2131742490, null), (Runnable) l22Var.a(6), false);
-                                I.b(R.drawable.msg_share, ue6.M0(2131745177, null), (Runnable) l22Var.a(2), false);
+                                I.b(R.drawable.msg_reset, ue6.M0(2131746054, null), (Runnable) l22Var.a(5), false);
+                                I.b(R.drawable.msg_search, ue6.M0(2131745551, null), (Runnable) l22Var.a(1), false);
+                                I.b(R.drawable.msg_saved, ue6.M0(2131742487, null), (Runnable) l22Var.a(6), false);
+                                I.b(R.drawable.msg_share, ue6.M0(2131745174, null), (Runnable) l22Var.a(2), false);
                                 I.k();
                                 if (!yzd.a(null).isEmpty()) {
-                                    I.b(R.drawable.menu_views_recent, ue6.M0(2131742468, null), (Runnable) l22Var.a(8), false);
+                                    I.b(R.drawable.menu_views_recent, ue6.M0(2131742465, null), (Runnable) l22Var.a(8), false);
                                 }
-                                I.b(R.drawable.menu_browser_bookmarks, ue6.M0(2131742487, null), (Runnable) l22Var.a(7), false);
-                                I.b(R.drawable.msg_settings_old, ue6.M0(2131745213, null), (Runnable) l22Var.a(4), false);
+                                I.b(R.drawable.menu_browser_bookmarks, ue6.M0(2131742484, null), (Runnable) l22Var.a(7), false);
+                                I.b(R.drawable.msg_settings_old, ue6.M0(2131745210, null), (Runnable) l22Var.a(4), false);
                             }
                             I.p = new oxa(vtVar2);
                             I.c0();

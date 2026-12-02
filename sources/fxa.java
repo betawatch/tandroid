@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fxa implements vhc {
     public final /* synthetic */ xza a;
@@ -44,12 +44,12 @@ public final /* synthetic */ class fxa implements vhc {
         if (A < max) {
             x01Var.b();
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, xzaVar.H0, xzaVar.getContext());
-            String M0 = ue6.M0(2131742706, null);
+            String M0 = ue6.M0(2131742703, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.V(null, null, 2131742705, c.r(max, false));
-            alertDialog$Builder.g(ue6.M0(2131742704, null), null);
-            alertDialog$Builder.j(ue6.M0(2131742552, null), new xwa(xzaVar, b));
+            hdVar.U = ue6.V(null, null, 2131742702, c.r(max, false));
+            alertDialog$Builder.g(ue6.M0(2131742701, null), null);
+            alertDialog$Builder.j(ue6.M0(2131742549, null), new xwa(xzaVar, b));
             alertDialog$Builder.o();
             return;
         }

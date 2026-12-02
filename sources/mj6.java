@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class mj6 extends csa {
     public GoogleSignInAccount E;
@@ -79,7 +79,7 @@ public final class mj6 extends csa {
                 addView(t96Var, vxe.t(-2, -2, 1, 32, 8, 32, 0));
                 sy7 sy7Var = new sy7(context, null);
                 this.a = sy7Var;
-                sy7Var.setText(ue6.M0(xk6Var.G != 3 ? 2131742355 : 2131742371, null));
+                sy7Var.setText(ue6.M0(xk6Var.G != 3 ? 2131742352 : 2131742368, null));
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
                 this.b = editTextBoldCursor;
                 editTextBoldCursor.setCursorSize(gl.M(20.0f));
@@ -107,7 +107,7 @@ public final class mj6 extends csa {
                 drawable.setBounds(0, gl.M(9.0f), gl.M(18.0f), gl.M(27.0f));
                 spannableStringBuilder.setSpan(new ImageSpan(drawable, 0), 0, 1, 33);
                 spannableStringBuilder.setSpan(new jz2((byte) 3), 1, 2, 33);
-                spannableStringBuilder.append((CharSequence) ue6.M0(2131745039, null));
+                spannableStringBuilder.append((CharSequence) ue6.M0(2131745036, null));
                 textView2.setText(spannableStringBuilder);
                 yk6 yk6Var = new yk6(context);
                 this.f = yk6Var;
@@ -140,7 +140,7 @@ public final class mj6 extends csa {
         addView(t96Var2, vxe.t(-2, -2, 1, 32, 8, 32, 0));
         sy7 sy7Var2 = new sy7(context, null);
         this.a = sy7Var2;
-        sy7Var2.setText(ue6.M0(xk6Var.G != 3 ? 2131742355 : 2131742371, null));
+        sy7Var2.setText(ue6.M0(xk6Var.G != 3 ? 2131742352 : 2131742368, null));
         EditTextBoldCursor editTextBoldCursor2 = new EditTextBoldCursor(context);
         this.b = editTextBoldCursor2;
         editTextBoldCursor2.setCursorSize(gl.M(20.0f));
@@ -168,7 +168,7 @@ public final class mj6 extends csa {
         drawable2.setBounds(0, gl.M(9.0f), gl.M(18.0f), gl.M(27.0f));
         spannableStringBuilder2.setSpan(new ImageSpan(drawable2, 0), 0, 1, 33);
         spannableStringBuilder2.setSpan(new jz2((byte) 3), 1, 2, 33);
-        spannableStringBuilder2.append((CharSequence) ue6.M0(2131745039, null));
+        spannableStringBuilder2.append((CharSequence) ue6.M0(2131745036, null));
         textView22.setText(spannableStringBuilder2);
         yk6 yk6Var2 = new yk6(context);
         this.f = yk6Var2;

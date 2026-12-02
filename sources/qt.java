@@ -31,7 +31,7 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.o;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qt implements Runnable {
     public final /* synthetic */ byte a;
@@ -298,7 +298,7 @@ public final /* synthetic */ class qt implements Runnable {
                     String y = D.y();
                     byte[] E = D.E();
                     if (y == null || E == null || D.b == null) {
-                        p31.c0(ue6.M0(2131742507, null));
+                        p31.c0(ue6.M0(2131742504, null));
                         i85Var.a();
                         break;
                     } else {
@@ -355,7 +355,7 @@ public final /* synthetic */ class qt implements Runnable {
                     zd4.d(sb.toString());
                     e Q = LaunchActivity.Q();
                     if (Q != null) {
-                        psb.y(null, 2131747855, p31.b0(Q), null);
+                        psb.y(null, 2131747852, p31.b0(Q), null);
                         break;
                     }
                 }
@@ -385,10 +385,10 @@ public final /* synthetic */ class qt implements Runnable {
                     ArrayList arrayList5 = launchActivity4.e0;
                     if (equalsIgnoreCase) {
                         b0 = p31.b0((e) m00.g(1, arrayList5));
-                        i = 2131747112;
+                        i = 2131747109;
                     } else {
                         b0 = p31.b0((e) m00.g(1, arrayList5));
-                        i = 2131747113;
+                        i = 2131747110;
                     }
                     psb.y(null, i, b0, null);
                 } else if (!launchActivity4.isFinishing()) {
@@ -444,7 +444,7 @@ public final /* synthetic */ class qt implements Runnable {
                         hdVar3.S = M0;
                         if (!tL_error4.text.startsWith("FLOOD_WAIT")) {
                         }
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         launchActivity.F0(alertDialog$Builder);
                     } else if (launchActivity5.p0 != null) {
                         TLRPC.ChatInvite chatInvite = (TLRPC.ChatInvite) tLObject7;
@@ -505,7 +505,7 @@ public final /* synthetic */ class qt implements Runnable {
                         } else {
                             hdVar32.U = ue6.M0(2131748821, null);
                         }
-                        alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder2.j(ue6.M0(2131747545, null), null);
                         launchActivity.F0(alertDialog$Builder2);
                     }
                     try {
@@ -531,7 +531,7 @@ public final /* synthetic */ class qt implements Runnable {
                 int i7 = ri0Var.a;
                 if (i7 != 0) {
                     fk6Var.e = "BILLING_".concat(ni0.i(i7));
-                    new p31(xk6Var.a0, null).H(R.raw.error, ue6.a0(null, null, 2131743523, ni0.i(ri0Var.a)));
+                    new p31(xk6Var.a0, null).H(R.raw.error, ue6.a0(null, null, 2131743520, ni0.i(ri0Var.a)));
                     break;
                 } else if (list != null && !list.isEmpty()) {
                     pt8 pt8Var = (pt8) list.get(0);
@@ -559,7 +559,7 @@ public final /* synthetic */ class qt implements Runnable {
                     break;
                 } else {
                     fk6Var.e = "PRODUCT_NOT_FOUND";
-                    new p31(xk6Var.a0, null).H(R.raw.error, ue6.a0(null, null, 2131743523, "PRODUCT_NOT_FOUND"));
+                    new p31(xk6Var.a0, null).H(R.raw.error, ue6.a0(null, null, 2131743520, "PRODUCT_NOT_FOUND"));
                     break;
                 }
             case 14:
@@ -618,7 +618,7 @@ public final /* synthetic */ class qt implements Runnable {
                     K.Z(profileActivity.a.Z0(view, false));
                     K.w = false;
                     K.b(R.drawable.msg_copy, ue6.M0(2131751724, null), new j95((Object) profileActivity, (Object) str17, i3, (byte) 27), false);
-                    K.l(R.drawable.msg_translate, ue6.M0(2131743601, null), new r17(profileActivity, strArr, str18, str17, (byte) 28), zArr3[0]);
+                    K.l(R.drawable.msg_translate, ue6.M0(2131743598, null), new r17(profileActivity, strArr, str18, str17, (byte) 28), zArr3[0]);
                     K.c0();
                     break;
                 }

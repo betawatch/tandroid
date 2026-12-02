@@ -44,7 +44,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class vi7 extends bg0 {
     public static volatile vi7[] p0 = new vi7[4];
@@ -6405,8 +6405,8 @@ public final class vi7 extends bg0 {
             if (TextUtils.isEmpty(lowerCase)) {
                 return;
             }
-            String lowerCase2 = ue6.L0(2131745619).toLowerCase();
-            String lowerCase3 = ue6.L0(2131745983).toLowerCase();
+            String lowerCase2 = ue6.L0(2131745616).toLowerCase();
+            String lowerCase3 = ue6.L0(2131745980).toLowerCase();
             String str9 = "replies";
             String R0 = ue6.D0().R0(lowerCase);
             if (!lowerCase.equals(R0)) {
@@ -6509,7 +6509,7 @@ public final class vi7 extends bg0 {
                     if (X1 != null) {
                         tm3 tm3Var2 = new tm3();
                         tm3Var2.b = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        tm3Var2.c = ue6.L0(2131745983);
+                        tm3Var2.c = ue6.L0(2131745980);
                         tm3Var2.a = X1;
                         fl6Var6.k(X1.id, tm3Var2);
                         i4++;

@@ -28,7 +28,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
     public boolean E;
@@ -162,7 +162,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
                     if (b3 == 1) {
                         r7 a = x.a(0, R.drawable.ic_ab_other);
                         this.R = a;
-                        a8Var = a.e(1, R.drawable.msg_permissions, ue6.M0(2131747370, null));
+                        a8Var = a.e(1, R.drawable.msg_permissions, ue6.M0(2131747367, null));
                     } else {
                         a8Var = null;
                     }
@@ -228,7 +228,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
                         this.r = textView4;
                         textView4.setTextSize(1, 14.0f);
                         cub.X(this.r, etb.D6, null);
-                        this.r.setText(ue6.M0(2131747369, null));
+                        this.r.setText(ue6.M0(2131747366, null));
                         this.r.setPadding(0, gl.M(12.0f), 0, gl.M(12.0f));
                         gl.U3(this.r, false, 1.0f, true, false);
                         frameLayout2.addView(this.r, vxe.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
@@ -309,7 +309,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
                         b8cVar.setProgress(0.0f);
                         b8cVar.setColor(etb.w0(null, etb.O9, false));
                         b8cVar.setDrawBackground(false);
-                        this.x.setContentDescription(ue6.M0(2131747971, null));
+                        this.x.setContentDescription(ue6.M0(2131747968, null));
                         this.x.addView(b8cVar, vxe.e(56, 56, 17));
                         xr4 xr4Var2 = this.x;
                         xr4Var2.a(xr4Var2);
@@ -349,7 +349,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
                 this.r = textView42;
                 textView42.setTextSize(1, 14.0f);
                 cub.X(this.r, etb.D6, null);
-                this.r.setText(ue6.M0(2131747369, null));
+                this.r.setText(ue6.M0(2131747366, null));
                 this.r.setPadding(0, gl.M(12.0f), 0, gl.M(12.0f));
                 gl.U3(this.r, false, 1.0f, true, false);
                 frameLayout2.addView(this.r, vxe.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
@@ -419,7 +419,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
                 b8cVar2.setProgress(0.0f);
                 b8cVar2.setColor(etb.w0(null, etb.O9, false));
                 b8cVar2.setDrawBackground(false);
-                this.x.setContentDescription(ue6.M0(2131747971, null));
+                this.x.setContentDescription(ue6.M0(2131747968, null));
                 this.x.addView(b8cVar2, vxe.e(56, 56, 17));
                 xr4 xr4Var22 = this.x;
                 xr4Var22.a(xr4Var22);
@@ -427,7 +427,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
             }
         } else {
             setHasOwnBackground(true);
-            this.simpleActionBar.setTitle(ue6.M0(2131747374, null));
+            this.simpleActionBar.setTitle(ue6.M0(2131747371, null));
             frameLayout2.setTag(Integer.valueOf(etb.a7));
             ub9 ub9Var = new ub9(context, null);
             this.c = ub9Var;
@@ -700,7 +700,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
                 if (wja.z) {
                     return;
                 }
-                ij.r0(this, null, ue6.M0(2131745562, null), null);
+                ij.r0(this, null, ue6.M0(2131745559, null), null);
                 return;
             }
             if (i == this.K) {
@@ -805,7 +805,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
         if (b == 2 || b == 3) {
             long j = wja.s;
             if (j > 0) {
-                Toast.makeText(getParentActivity(), ue6.a0("TooManyTries", null, 2131743680, ue6.G(Math.max(1, (int) Math.ceil(j / 1000.0d)), "Seconds", new Object[0])), 0).show();
+                Toast.makeText(getParentActivity(), ue6.a0("TooManyTries", null, 2131743677, ue6.G(Math.max(1, (int) Math.ceil(j / 1000.0d)), "Seconds", new Object[0])), 0).show();
                 for (rl2 rl2Var3 : this.n.f) {
                     rl2Var3.setText("");
                 }
@@ -860,7 +860,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
             r7Var.setVisibility(8);
         }
         this.d.setText(ue6.M0(2131751772, null));
-        this.e.setText(gl.T2(ue6.M0(2131747373, null)));
+        this.e.setText(gl.T2(ue6.M0(2131747370, null)));
         this.G = q0() ? this.n.getCode() : this.h.getText().toString();
         this.h.setText("");
         this.h.setInputType(524417);
@@ -917,7 +917,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
         if (b == 2) {
             charSequence = ue6.M0(2131751068, null);
         } else if (b == 3) {
-            charSequence = ue6.M0(2131742834, null);
+            charSequence = ue6.M0(2131742831, null);
         } else if (this.F) {
             charSequence = this.e.getCurrentView().getText().toString();
         } else {
@@ -928,7 +928,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
         if (b == 2) {
             this.e.a(ue6.M0(2131751068, null), z, false);
         } else if (b == 3) {
-            this.e.setText(ue6.M0(2131742834, null));
+            this.e.setText(ue6.M0(2131742831, null));
         } else if (!this.F) {
             this.e.a(ue6.M0(this.E ? 2131751663 : 2131751664, null), z, false);
         }

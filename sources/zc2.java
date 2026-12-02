@@ -5,7 +5,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class zc2 {
     public final yc2 a;
@@ -60,15 +60,15 @@ public final class zc2 {
                 }
                 if (this.d) {
                     this.f |= 1;
-                    this.g.add(yc2.w0(5, ue6.M0(2131743198, "ViewContact"), D, O));
+                    this.g.add(yc2.w0(5, ue6.M0(2131743195, "ViewContact"), D, O));
                 }
                 if (this.c) {
                     this.f |= 2;
-                    this.g.add(yc2.w0(30, ue6.M0(2131745135, "SharedContactMessage"), D, O));
+                    this.g.add(yc2.w0(30, ue6.M0(2131745132, "SharedContactMessage"), D, O));
                 }
                 if (this.e) {
                     this.f |= 4;
-                    this.g.add(yc2.w0(31, ue6.M0(2131745136, "SharedContactAdd"), D, O));
+                    this.g.add(yc2.w0(31, ue6.M0(2131745133, "SharedContactAdd"), D, O));
                 }
             }
         }

@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class sa8 extends f9 {
     public boolean c;
@@ -183,7 +183,7 @@ public final class sa8 extends f9 {
                 int b3 = actionBarPopupWindow$ActionBarPopupWindowLayout2.b(hx5Var.G);
                 a8 a8Var = new a8(0, d73Var, ya8Var.getContext(), false, false);
                 ya8Var.u3 = a8Var;
-                a8Var.j(ue6.M0(2131744452, null), R.drawable.menu_album_add, null);
+                a8Var.j(ue6.M0(2131744449, null), R.drawable.menu_album_add, null);
                 a8 a8Var2 = ya8Var.u3;
                 a8Var2.Q = new ma8(actionBarPopupWindow$ActionBarPopupWindowLayout2, b3, (byte) 1);
                 a8Var2.setOnClickListener(new na8(this, (byte) 15));
@@ -200,7 +200,7 @@ public final class sa8 extends f9 {
                 xeb xebVar = isEmpty ? new xeb(3, i6, new ArrayList()) : new xeb(i6, storyItem.privacy);
                 actionBarPopupWindow$ActionBarPopupWindowLayout3 = actionBarPopupWindow$ActionBarPopupWindowLayout2;
                 d73Var2 = d73Var;
-                a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout3, R.drawable.msg_view_file, ue6.M0(2131742426, null), false, d73Var2);
+                a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout3, R.drawable.msg_view_file, ue6.M0(2131742423, null), false, d73Var2);
                 c.setSubtext(xebVar.toString());
                 c.setOnClickListener(new zy4(this, xebVar, storyItem, b4));
                 c.setItemHeight(56);
@@ -229,7 +229,7 @@ public final class sa8 extends f9 {
                 d73Var3 = d73Var2;
             } else {
                 d73Var3 = d73Var2;
-                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.menu_cover_stories, ue6.M0(2131744318, null), false, d73Var2).setOnClickListener(new mh(this, this.r, storyItem, ohbVar, this.s, (byte) 13));
+                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.menu_cover_stories, ue6.M0(2131744315, null), false, d73Var2).setOnClickListener(new mh(this, this.r, storyItem, ohbVar, this.s, (byte) 13));
             }
             if ((ya8Var.s1 || (ya8Var.t1 && fg7.s1(ya8Var.s2).O1().g(storyItem.dialogId))) && !xa8Var.f) {
                 boolean z6 = storyItem.pinned;
@@ -239,12 +239,12 @@ public final class sa8 extends f9 {
                         str = null;
                         i = 2131754122;
                     } else {
-                        i = 2131745627;
+                        i = 2131745624;
                         str = null;
                     }
                     M0 = ue6.M0(i, str);
                 } else {
-                    M0 = ue6.M0(!z6 ? 2131745628 : 2131746029, null);
+                    M0 = ue6.M0(!z6 ? 2131745625 : 2131746026, null);
                 }
                 d73 d73Var14 = d73Var3;
                 a8 c3 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, !z6 ? R.drawable.msg_save_story : R.drawable.menu_unsave_story, M0, false, d73Var14);
@@ -264,11 +264,11 @@ public final class sa8 extends f9 {
                 d73Var5 = d73Var4;
             } else {
                 if (xa8Var.e) {
-                    i3 = 2131745626;
+                    i3 = 2131745623;
                     str3 = null;
                 } else {
                     str3 = null;
-                    i3 = 2131745657;
+                    i3 = 2131745654;
                 }
                 actionBarPopupWindow$ActionBarPopupWindowLayout5 = actionBarPopupWindow$ActionBarPopupWindowLayout4;
                 d73Var5 = d73Var4;
@@ -291,11 +291,11 @@ public final class sa8 extends f9 {
                     boolean z8 = cd6Var3 != null && cd6Var3.r();
                     if (z8) {
                         str2 = null;
-                        M02 = ue6.M0(2131743494, null);
+                        M02 = ue6.M0(2131743491, null);
                         i2 = R.drawable.msg_voice_unmuted;
                     } else {
                         str2 = null;
-                        M02 = ue6.M0(2131748060, null);
+                        M02 = ue6.M0(2131748057, null);
                         i2 = R.drawable.msg_voice_muted;
                     }
                     r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, i2, M02, false, d73Var5).setOnClickListener(new v6((byte) 6, sa8Var, z8));
@@ -304,7 +304,7 @@ public final class sa8 extends f9 {
             }
             if (xa8Var.f) {
                 final byte b5 = 0;
-                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.menu_video_pip, ue6.M0(2131746939, null), false, d73Var5).setOnClickListener(new View.OnClickListener(sa8Var) { // from class: oa8
+                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.menu_video_pip, ue6.M0(2131746936, null), false, d73Var5).setOnClickListener(new View.OnClickListener(sa8Var) { // from class: oa8
                     public final /* synthetic */ sa8 b;
 
                     {
@@ -336,10 +336,10 @@ public final class sa8 extends f9 {
                 });
             }
             if (xa8Var.f && (ya8Var.r1 == dgc.h(ya8Var.s2).e() || ae2.w(14, fg7.s1(ya8Var.s2).M0(Long.valueOf(-ya8Var.r1))) || ((cd6Var = ohbVar.B0) != null && xa8Var.i(cd6Var.j()) && (groupCall = ohbVar.B0.s) != null && groupCall.creator))) {
-                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_settings_old, ue6.M0(2131748536, null), false, d73Var5).setOnClickListener(new pa8(sa8Var, d73Var5, ohbVar, (byte) 0));
+                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_settings_old, ue6.M0(2131748533, null), false, d73Var5).setOnClickListener(new pa8(sa8Var, d73Var5, ohbVar, (byte) 0));
             }
             if (xa8Var.f) {
-                a8 c4 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_remove, ue6.M0(2131748566, null), false, d73Var5);
+                a8 c4 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_remove, ue6.M0(2131748563, null), false, d73Var5);
                 int i7 = etb.q7;
                 c4.h(0.12f, i7);
                 c4.d(d73Var5.i(i7), d73Var5.i(i7));
@@ -533,7 +533,7 @@ public final class sa8 extends f9 {
                 if (d0) {
                     chat2 = M03;
                     j = 0;
-                    a8 c6 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_mute, ue6.M0(2131747580, null), false, d73Var11);
+                    a8 c6 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_mute, ue6.M0(2131747577, null), false, d73Var11);
                     final byte b6 = 0;
                     user2 = user;
                     z = false;
@@ -558,7 +558,7 @@ public final class sa8 extends f9 {
                                     ya8 ya8Var2 = sa8Var2.x;
                                     fg7.s1(ya8Var2.s2).X3.edit().putBoolean("stories_" + str7, false).apply();
                                     pt7.n(ya8Var2.s2).c0(ya8Var2.r1, 0L, true);
-                                    h31 V = new p31(ya8Var2.S0, d73Var16).V(Arrays.asList(tLObject2), gl.T2(ue6.a0("NotificationsStoryMutedHint", null, 2131747579, str6)), null, null);
+                                    h31 V = new p31(ya8Var2.S0, d73Var16).V(Arrays.asList(tLObject2), gl.T2(ue6.a0("NotificationsStoryMutedHint", null, 2131747576, str6)), null, null);
                                     V.a = 2;
                                     V.j();
                                     sa8 sa8Var3 = ya8Var2.j1;
@@ -571,7 +571,7 @@ public final class sa8 extends f9 {
                                     ya8 ya8Var3 = sa8Var2.x;
                                     fg7.s1(ya8Var3.s2).X3.edit().putBoolean("stories_" + str7, true).apply();
                                     pt7.n(ya8Var3.s2).c0(ya8Var3.r1, 0L, true);
-                                    h31 V2 = new p31(ya8Var3.S0, d73Var16).V(Arrays.asList(tLObject2), gl.T2(ue6.a0("NotificationsStoryUnmutedHint", null, 2131747576, str6)), null, null);
+                                    h31 V2 = new p31(ya8Var3.S0, d73Var16).V(Arrays.asList(tLObject2), gl.T2(ue6.a0("NotificationsStoryUnmutedHint", null, 2131747573, str6)), null, null);
                                     V2.a = 2;
                                     V2.j();
                                     sa8 sa8Var4 = ya8Var3.j1;
@@ -592,7 +592,7 @@ public final class sa8 extends f9 {
                     final TLRPC.Chat chat4 = chat;
                     z = false;
                     user2 = user;
-                    a8 c7 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_unmute, ue6.M0(2131747577, null), false, d73Var11);
+                    a8 c7 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_unmute, ue6.M0(2131747574, null), false, d73Var11);
                     final byte b7 = 1;
                     View.OnClickListener onClickListener2 = new View.OnClickListener(this) { // from class: qa8
                         public final /* synthetic */ sa8 b;
@@ -614,7 +614,7 @@ public final class sa8 extends f9 {
                                     ya8 ya8Var2 = sa8Var2.x;
                                     fg7.s1(ya8Var2.s2).X3.edit().putBoolean("stories_" + str7, false).apply();
                                     pt7.n(ya8Var2.s2).c0(ya8Var2.r1, 0L, true);
-                                    h31 V = new p31(ya8Var2.S0, d73Var16).V(Arrays.asList(tLObject2), gl.T2(ue6.a0("NotificationsStoryMutedHint", null, 2131747579, str6)), null, null);
+                                    h31 V = new p31(ya8Var2.S0, d73Var16).V(Arrays.asList(tLObject2), gl.T2(ue6.a0("NotificationsStoryMutedHint", null, 2131747576, str6)), null, null);
                                     V.a = 2;
                                     V.j();
                                     sa8 sa8Var3 = ya8Var2.j1;
@@ -627,7 +627,7 @@ public final class sa8 extends f9 {
                                     ya8 ya8Var3 = sa8Var2.x;
                                     fg7.s1(ya8Var3.s2).X3.edit().putBoolean("stories_" + str7, true).apply();
                                     pt7.n(ya8Var3.s2).c0(ya8Var3.r1, 0L, true);
-                                    h31 V2 = new p31(ya8Var3.S0, d73Var16).V(Arrays.asList(tLObject2), gl.T2(ue6.a0("NotificationsStoryUnmutedHint", null, 2131747576, str6)), null, null);
+                                    h31 V2 = new p31(ya8Var3.S0, d73Var16).V(Arrays.asList(tLObject2), gl.T2(ue6.a0("NotificationsStoryUnmutedHint", null, 2131747573, str6)), null, null);
                                     V2.a = 2;
                                     V2.j();
                                     sa8 sa8Var4 = ya8Var3.j1;
@@ -659,13 +659,13 @@ public final class sa8 extends f9 {
                 }
                 if (z11) {
                     sa8Var = this;
-                    r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_delete, ue6.M0(2131744395, null), false, d73Var8).setOnClickListener(new na8(sa8Var, (byte) 3));
+                    r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_delete, ue6.M0(2131744392, null), false, d73Var8).setOnClickListener(new na8(sa8Var, (byte) 3));
                 } else {
                     sa8Var = this;
                     if (z2) {
                         if (z3) {
                             b2 = 5;
-                            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_unarchive, ue6.M0(2131743559, null), false, d73Var8).setOnClickListener(new na8(sa8Var, b2));
+                            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_unarchive, ue6.M0(2131743556, null), false, d73Var8).setOnClickListener(new na8(sa8Var, b2));
                         } else {
                             r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_archive, ue6.M0(2131754138, null), false, d73Var8).setOnClickListener(new na8(sa8Var, (byte) 4));
                         }
@@ -676,7 +676,7 @@ public final class sa8 extends f9 {
             if (xa8Var2.f) {
                 d73Var9 = d73Var8;
                 final byte b8 = 1;
-                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.menu_video_pip, ue6.M0(2131746939, null), false, d73Var8).setOnClickListener(new View.OnClickListener(sa8Var) { // from class: oa8
+                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.menu_video_pip, ue6.M0(2131746936, null), false, d73Var8).setOnClickListener(new View.OnClickListener(sa8Var) { // from class: oa8
                     public final /* synthetic */ sa8 b;
 
                     {
@@ -713,11 +713,11 @@ public final class sa8 extends f9 {
                 i4 = R.drawable.msg_gallery_locked2;
             } else {
                 boolean z12 = fg7.s1(ya8Var.s2).R3;
-                int i18 = 2131744153;
+                int i18 = 2131744150;
                 if (dgc.h(ya8Var.s2).p()) {
                     if (z12) {
                         i5 = R.drawable.menu_quality_sd;
-                        i18 = 2131744156;
+                        i18 = 2131744153;
                     } else {
                         i5 = R.drawable.menu_quality_hd;
                     }
@@ -737,7 +737,7 @@ public final class sa8 extends f9 {
                     int i19 = -gl.M(2.0f);
                     m98Var.s = M3;
                     m98Var.w = i19;
-                    a8 c8 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.menu_quality_hd, ue6.M0(2131744153, null), false, d73Var10);
+                    a8 c8 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.menu_quality_hd, ue6.M0(2131744150, null), false, d73Var10);
                     c8.setOnClickListener(new f98(ya8Var, (byte) 11));
                     c8.setIcon(m98Var);
                 }
@@ -748,7 +748,7 @@ public final class sa8 extends f9 {
             } else {
                 if (dgc.h(ya8Var.s2).p()) {
                     d73Var5 = d73Var9;
-                    r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_gallery, ue6.M0(2131745647, null), false, d73Var5).setOnClickListener(new na8(sa8Var, (byte) 6));
+                    r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_gallery, ue6.M0(2131745644, null), false, d73Var5).setOnClickListener(new na8(sa8Var, (byte) 6));
                 } else {
                     d73Var5 = d73Var9;
                     if (!fg7.s1(ya8Var.s2).M3()) {
@@ -756,7 +756,7 @@ public final class sa8 extends f9 {
                         drawable2.setColorFilter(new PorterDuffColorFilter(yn2.f(0.5f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
                         m98 m98Var2 = new m98(context3.getDrawable(R.drawable.msg_gallery_locked1), drawable2, (byte) 2);
                         actionBarPopupWindow$ActionBarPopupWindowLayout7 = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                        a8 c9 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout7, R.drawable.msg_gallery, ue6.M0(2131745647, null), false, d73Var5);
+                        a8 c9 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout7, R.drawable.msg_gallery, ue6.M0(2131745644, null), false, d73Var5);
                         c9.setIcon(m98Var2);
                         c9.setOnClickListener(new zy4(sa8Var, c9, ohbVar, (byte) 14));
                     }
@@ -782,10 +782,10 @@ public final class sa8 extends f9 {
                     gacVar.getClass();
                     if (storyItem11 != null && !TextUtils.isEmpty(storyItem11.caption) && !yw3.d(storyItem11.caption) && ((storyItem11.detectedLng == null && storyItem11.translatedText != null && TextUtils.equals(storyItem11.translatedLng, w8c.B0())) || ((str4 = storyItem11.detectedLng) != null && !gacVar.v(str4)))) {
                         actionBarPopupWindow$ActionBarPopupWindowLayout8 = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout8, R.drawable.msg_translate, ue6.M0(2131743601, null), false, d73Var5).setOnClickListener(new na8(sa8Var, (byte) 10));
+                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout8, R.drawable.msg_translate, ue6.M0(2131743598, null), false, d73Var5).setOnClickListener(new na8(sa8Var, (byte) 10));
                         sa8Var.s(actionBarPopupWindow$ActionBarPopupWindowLayout8, xa8Var2.a);
                         if (!ya8Var.S2 && !rgc.C(ya8Var.r1) && !ya8Var.A0()) {
-                            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout8, R.drawable.msg_report, ue6.M0(2131745947, null), false, d73Var5).setOnClickListener(new pa8(sa8Var, ohbVar, d73Var5));
+                            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout8, R.drawable.msg_report, ue6.M0(2131745944, null), false, d73Var5).setOnClickListener(new pa8(sa8Var, ohbVar, d73Var5));
                         }
                         actionBarPopupWindow$ActionBarPopupWindowLayout6 = actionBarPopupWindow$ActionBarPopupWindowLayout;
                         xa8Var = xa8Var2;
@@ -795,7 +795,7 @@ public final class sa8 extends f9 {
             actionBarPopupWindow$ActionBarPopupWindowLayout8 = actionBarPopupWindow$ActionBarPopupWindowLayout;
             sa8Var.s(actionBarPopupWindow$ActionBarPopupWindowLayout8, xa8Var2.a);
             if (!ya8Var.S2) {
-                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout8, R.drawable.msg_report, ue6.M0(2131745947, null), false, d73Var5).setOnClickListener(new pa8(sa8Var, ohbVar, d73Var5));
+                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout8, R.drawable.msg_report, ue6.M0(2131745944, null), false, d73Var5).setOnClickListener(new pa8(sa8Var, ohbVar, d73Var5));
             }
             actionBarPopupWindow$ActionBarPopupWindowLayout6 = actionBarPopupWindow$ActionBarPopupWindowLayout;
             xa8Var = xa8Var2;
@@ -888,7 +888,7 @@ public final class sa8 extends f9 {
         layoutParams2.height = gl.M(8.0f);
         b6Var2.setLayoutParams(layoutParams2);
         final byte b2 = 3;
-        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_speed_0_2, ue6.M0(2131744910, null), false, null);
+        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_speed_0_2, ue6.M0(2131744907, null), false, null);
         c2.d(-328966, -328966);
         c2.setOnClickListener(new View.OnClickListener() { // from class: hi2
             @Override // android.view.View.OnClickListener
@@ -916,7 +916,7 @@ public final class sa8 extends f9 {
         });
         c2.setSelectorColor(268435455);
         a8VarArr[0] = c2;
-        a8 c3 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_speed_slow, ue6.M0(2131744913, null), false, null);
+        a8 c3 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_speed_slow, ue6.M0(2131744910, null), false, null);
         c3.d(-328966, -328966);
         final byte b3 = 1;
         c3.setOnClickListener(new View.OnClickListener() { // from class: hi2
@@ -945,7 +945,7 @@ public final class sa8 extends f9 {
         });
         c3.setSelectorColor(268435455);
         a8VarArr[1] = c3;
-        a8 c4 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_speed_normal, ue6.M0(2131744914, null), false, null);
+        a8 c4 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_speed_normal, ue6.M0(2131744911, null), false, null);
         c4.d(-328966, -328966);
         final byte b4 = 2;
         c4.setOnClickListener(new View.OnClickListener() { // from class: hi2
@@ -974,7 +974,7 @@ public final class sa8 extends f9 {
         });
         c4.setSelectorColor(268435455);
         a8VarArr[2] = c4;
-        a8 c5 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_speed_fast, ue6.M0(2131744917, null), false, null);
+        a8 c5 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_speed_fast, ue6.M0(2131744914, null), false, null);
         c5.d(-328966, -328966);
         c5.setOnClickListener(new View.OnClickListener() { // from class: hi2
             @Override // android.view.View.OnClickListener
@@ -1002,7 +1002,7 @@ public final class sa8 extends f9 {
         });
         c5.setSelectorColor(268435455);
         a8VarArr[3] = c5;
-        a8 c6 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_speed_superfast, ue6.M0(2131744911, null), false, null);
+        a8 c6 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_speed_superfast, ue6.M0(2131744908, null), false, null);
         c6.d(-328966, -328966);
         final byte b5 = 4;
         c6.setOnClickListener(new View.OnClickListener() { // from class: hi2
@@ -1037,7 +1037,7 @@ public final class sa8 extends f9 {
         d73 d73Var = this.d;
         a8 a8Var = new a8(0, d73Var, context2, false, false);
         ya8Var.t3 = a8Var;
-        a8Var.j(ue6.M0(2131744918, null), R.drawable.msg_speed, null);
+        a8Var.j(ue6.M0(2131744915, null), R.drawable.msg_speed, null);
         ya8Var.g1(true);
         ya8Var.t3.setMinimumWidth(gl.M(196.0f));
         ya8Var.t3.setRightIcon(R.drawable.msg_arrowright);
@@ -1074,6 +1074,6 @@ public final class sa8 extends f9 {
         if (N0 == null || !N0.can_view_stats) {
             return;
         }
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_stats, ue6.M0(2131743184, null), false, this.d).setOnClickListener(new bg((Object) this, (Object) storyItem, (Object) this.e, (Object) M0, (byte) 13));
+        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_stats, ue6.M0(2131743181, null), false, this.d).setOnClickListener(new bg((Object) this, (Object) storyItem, (Object) this.e, (Object) M0, (byte) 13));
     }
 }

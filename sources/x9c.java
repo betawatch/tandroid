@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x9c implements vhc {
     public final /* synthetic */ byte a;
@@ -142,7 +142,7 @@ public final /* synthetic */ class x9c implements vhc {
                     fg7Var.L4.add(Long.valueOf(j));
                     fg7Var.S4(true);
                     if (S != null) {
-                        p31.b0(S).P(R.raw.chats_infotip, gl.E2(gl.O2(ue6.M0(2131745292, null), -1, 2, new nw1(S, (byte) 4), null), true)).k(true);
+                        p31.b0(S).P(R.raw.chats_infotip, gl.E2(gl.O2(ue6.M0(2131745289, null), -1, 2, new nw1(S, (byte) 4), null), true)).k(true);
                     }
                     zArr[0] = true;
                     yyVar.run();

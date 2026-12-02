@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class myc extends e {
     public byte a;
@@ -108,11 +108,11 @@ public final class myc extends e {
         this.d.setLoading(false);
         if ("WRONG_CONTRACT".equalsIgnoreCase(str2) || "INVALID_PHRASE".equalsIgnoreCase(str2)) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = ue6.M0(2131742723, null);
+            String M0 = ue6.M0(2131742720, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131742722, null);
-            m00.u(null, 2131742703, alertDialog$Builder, null);
+            hdVar.U = ue6.M0(2131742719, null);
+            m00.u(null, 2131742700, alertDialog$Builder, null);
             return;
         }
         if (str2 != null) {
@@ -186,9 +186,9 @@ public final class myc extends e {
                         this.d.setLoading(false);
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
                         hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = ue6.M0(2131742723, null);
-                        hdVar.U = ue6.M0(2131742722, null);
-                        alertDialog$Builder.j(ue6.M0(2131742703, null), null);
+                        hdVar.S = ue6.M0(2131742720, null);
+                        hdVar.U = ue6.M0(2131742719, null);
+                        alertDialog$Builder.j(ue6.M0(2131742700, null), null);
                         alertDialog$Builder.o();
                     } else if (Arrays.equals(bArr, this.s)) {
                         c D = c.D(this.currentAccount);
@@ -223,10 +223,10 @@ public final class myc extends e {
                         this.d.setLoading(false);
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
                         hd hdVar2 = alertDialog$Builder2.a;
-                        hdVar2.S = ue6.M0(2131742505, null);
-                        hdVar2.U = ue6.M0(2131742504, null);
+                        hdVar2.S = ue6.M0(2131742502, null);
+                        hdVar2.U = ue6.M0(2131742501, null);
                         alertDialog$Builder2.n(frameLayout);
-                        alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder2.j(ue6.M0(2131747545, null), null);
                         alertDialog$Builder2.o();
                     }
                 } else {
@@ -325,7 +325,7 @@ public final class myc extends e {
         textView.setTypeface(gl.o());
         textView.setGravity(1);
         cub.X(textView, i, this.resourceProvider);
-        textView.setText(ue6.M0(this.s != null ? 2131742645 : 2131742735, null));
+        textView.setText(ue6.M0(this.s != null ? 2131742642 : 2131742732, null));
         linearLayout.addView(textView, vxe.t(-1, -2, 1, 32, 0, 32, 10));
         t96 t96Var = new t96(context, null);
         this.h = t96Var;
@@ -336,9 +336,9 @@ public final class myc extends e {
         byte[] bArr = this.s;
         t96 t96Var2 = this.h;
         if (bArr != null) {
-            t96Var2.setText(gl.O2(ue6.M0(2131742766, null), -1, 0, new kyc(this, b), null));
+            t96Var2.setText(gl.O2(ue6.M0(2131742763, null), -1, 0, new kyc(this, b), null));
         } else {
-            t96Var2.setText(ue6.V(null, null, 2131742731, 12));
+            t96Var2.setText(ue6.V(null, null, 2131742728, 12));
         }
         linearLayout.addView(this.h, vxe.t(-1, -2, 1, 32, 0, 32, 8));
         yvc yvcVar = new yvc(context, new CharSequence[]{ue6.G(12, "WalletPhraseWords", new Object[0]), ue6.G(24, "WalletPhraseWords", new Object[0])}, new lm9(this, (byte) 28), this.resourceProvider);
@@ -357,7 +357,7 @@ public final class myc extends e {
         o51 o51Var = new o51(this.resourceProvider, context, true);
         this.d = o51Var;
         o51Var.f();
-        this.d.setText(ue6.M0(2131742734, null));
+        this.d.setText(ue6.M0(2131742731, null));
         this.d.setEnabled(false);
         this.d.setOnClickListener(new View.OnClickListener(this) { // from class: jyc
             public final /* synthetic */ myc b;

@@ -47,7 +47,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class hq7 extends e implements km6, kr7, c7d {
     public static final cc4 k0 = new cc4(null, 0, null);
@@ -427,7 +427,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
                     L3.H = new za4(arrayList6, this.d, vl7Var);
                     arrayList.add(L3);
                 } else if (this.r) {
-                    arrayList.add(hdc.e(-2, ue6.M0(2131745769, null)));
+                    arrayList.add(hdc.e(-2, ue6.M0(2131745766, null)));
                 }
             }
             arrayList4 = arrayList2;
@@ -708,7 +708,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
                     } else {
                         hx5Var = K;
                     }
-                    hx5Var.b(R.drawable.msg_share, ue6.M0(2131745177, null), new qp7(hq7Var, i, z77Var, arrayList2, (byte) 0), false);
+                    hx5Var.b(R.drawable.msg_share, ue6.M0(2131745174, null), new qp7(hq7Var, i, z77Var, arrayList2, (byte) 0), false);
                     int M = gl.M(16.0f) + gl.M(48.0f) + (z2 ? gl.M(72.0f) : 0);
                     int[] iArr = new int[2];
                     hq7Var.fragmentView.getLocationInWindow(iArr);
@@ -799,7 +799,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
                             } else {
                                 b = 1;
                             }
-                            String M0 = ue6.M0(2131745177, null);
+                            String M0 = ue6.M0(2131745174, null);
                             qp7 qp7Var = new qp7(hq7Var, i, z77Var, arrayList2, (byte) 1);
                             a8 a8Var = new a8(0, hq7Var.resourceProvider, hq7Var.getParentActivity(), !z2, true);
                             a8Var.j(M0, R.drawable.msg_share, null);
@@ -1528,10 +1528,10 @@ public final class hq7 extends e implements km6, kr7, c7d {
         lk3Var.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
         lk3Var.setPivotX(0.0f);
         lk3Var.setPivotY(0.0f);
-        String M0 = ue6.M0(2131745554, null);
+        String M0 = ue6.M0(2131745551, null);
         l7 l7Var = lk3Var.r;
         l7Var.setHint(M0);
-        l7Var.setContentDescription(ue6.M0(2131745554, null));
+        l7Var.setContentDescription(ue6.M0(2131745551, null));
         ul0 c = getBaseSimpleGlass().c.c(lk3Var, null, false);
         c.q(izd.n(this.resourceProvider));
         lk3Var.setupBlurredBackground(c);
@@ -1551,7 +1551,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
         vp7Var.setBlurredBackground(c2);
         vp7Var.setPadding(0, gl.M(7.0f), 0, gl.M(7.0f));
         vp7Var.setDelegate(new li4((Object) this, (byte) 19));
-        vp7Var.a(0, 0, ue6.M0(2131747984, null));
+        vp7Var.a(0, 0, ue6.M0(2131747981, null));
         vp7Var.a(1, 1, ue6.M0(2131754355, null));
         vp7Var.G.setItemAnimator(null);
         vp7Var.J.f();
@@ -1574,7 +1574,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
         o51Var.setUseWrapContent(true);
         this.I.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
         this.I.setRoundRadius(19);
-        this.I.i(ue6.M0(2131747973, null), false, true);
+        this.I.i(ue6.M0(2131747970, null), false, true);
         this.I.setShowZero(true);
         this.I.setStateListAnimator(null);
         this.H.addView(this.I, vxe.e(-2, -1, 17));
@@ -1937,10 +1937,10 @@ public final class hq7 extends e implements km6, kr7, c7d {
     public final void j1(int i, z77 z77Var, boolean z) {
         c1(s0(i, z77Var, z ? "feed.likePost" : "feed.dislikePost", null));
         if (z) {
-            et2.u(null, 2131747982, p31.b0(this), R.raw.news_thumb_up, 36);
+            et2.u(null, 2131747979, p31.b0(this), R.raw.news_thumb_up, 36);
         } else {
             gl.e3(new ah7(this, this.b[i], z77Var, (byte) 11), 420L);
-            et2.u(null, 2131747975, p31.b0(this), R.raw.news_thumb_down, 36);
+            et2.u(null, 2131747972, p31.b0(this), R.raw.news_thumb_down, 36);
         }
     }
 
@@ -2093,12 +2093,12 @@ public final class hq7 extends e implements km6, kr7, c7d {
                 if (str4 != null) {
                     M.b(R.drawable.msg_info, str4, new sp7(this, ad, b3), false);
                 }
-                L.b(R.drawable.msg_channel, ue6.M0(2131744895, null), new m10(L, M, (byte) 6), false);
+                L.b(R.drawable.msg_channel, ue6.M0(2131744892, null), new m10(L, M, (byte) 6), false);
                 L.k();
                 L.b(R.drawable.msg_copy, ue6.M0(2131751724, null), new sp7(this, ad, (byte) 2), false);
                 L.b(R.drawable.msg_info, ue6.M0(2131754939, null), new kp7(this, b2), false);
                 if (tL_sponsoredMessage.can_report) {
-                    L.b(R.drawable.msg_block2, ue6.M0(2131745947, null), new Runnable(this) { // from class: rp7
+                    L.b(R.drawable.msg_block2, ue6.M0(2131745944, null), new Runnable(this) { // from class: rp7
                         public final /* synthetic */ hq7 b;
 
                         {
@@ -2178,7 +2178,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
 
     public final void n0(String str) {
         if (gl.g(str)) {
-            p31.b0(this).i(ue6.M0(2131743837, null)).j();
+            p31.b0(this).i(ue6.M0(2131743834, null)).j();
         }
     }
 
@@ -2255,13 +2255,13 @@ public final class hq7 extends e implements km6, kr7, c7d {
         linearLayout.addView(ne0Var, vxe.r(or7.N1, or7.N1, 1));
         nv6.d0(this.currentAccount).f2(ne0Var, "UtyaDuck", "😎", "130_130");
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(i == 1 ? 2131747990 : i == 2 ? 2131747991 : 2131747992, null));
+        textView.setText(ue6.M0(i == 1 ? 2131747987 : i == 2 ? 2131747988 : 2131747989, null));
         textView.setTextSize(20.0f);
         textView.setTypeface(gl.o());
         cub.X(textView, etb.G6, getResourceProvider());
         textView.setGravity(17);
         TextView m = zo8.m(linearLayout, textView, vxe.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2), context);
-        m.setText(ue6.M0(i == 1 ? 2131747993 : i == 2 ? 2131747994 : 2131747995, null));
+        m.setText(ue6.M0(i == 1 ? 2131747990 : i == 2 ? 2131747991 : 2131747992, null));
         m.setTextSize(14.0f);
         cub.X(m, etb.y6, getResourceProvider());
         m.setGravity(17);
@@ -2444,13 +2444,13 @@ public final class hq7 extends e implements km6, kr7, c7d {
         w69Var.f(R.raw.utyan_empty, or7.N1, or7.N1, null);
         w69Var.d();
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(2131745518, null));
+        textView.setText(ue6.M0(2131745515, null));
         textView.setTextSize(20.0f);
         textView.setTypeface(gl.o());
         cub.X(textView, etb.G6, getResourceProvider());
         textView.setGravity(17);
         TextView textView2 = new TextView(context);
-        textView2.setText(ue6.M0(2131745525, null));
+        textView2.setText(ue6.M0(2131745522, null));
         textView2.setTextSize(14.0f);
         cub.X(textView2, etb.y6, getResourceProvider());
         textView2.setGravity(17);
@@ -2507,7 +2507,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
             o51 o51Var = this.I;
             HashSet hashSet = this.d;
             o51Var.c(hashSet.size(), z);
-            this.H.setContentDescription(ue6.M0(2131747973, null) + ", " + hashSet.size());
+            this.H.setContentDescription(ue6.M0(2131747970, null) + ", " + hashSet.size());
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.H.getLayoutParams();
             layoutParams.bottomMargin = gl.M(72.0f) + this.G;
             this.H.setLayoutParams(layoutParams);
@@ -2558,7 +2558,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
         textView.setTypeface(gl.o());
         textView.setSingleLine(true);
         textView.setTextColor(themedColor);
-        textView.setText(ue6.M0(2131747978, null));
+        textView.setText(ue6.M0(2131747975, null));
         linearLayout.addView(textView, vxe.t(-2, -2, 16, 5, 0, 0, 0));
         bw8Var.addView(linearLayout, vxe.e(-2, -1, 17));
         bw8Var.setOnClickListener(new w0(this, i, (byte) 13));
@@ -2576,7 +2576,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
     public final void r1(boolean z) {
         sqa sqaVar = this.L;
         if (sqaVar != null) {
-            sqaVar.setContentDescription(ue6.M0(this.T ? 2131747988 : 2131747985, null));
+            sqaVar.setContentDescription(ue6.M0(this.T ? 2131747985 : 2131747982, null));
             w69 iconView = this.L.getIconView();
             if (iconView == null) {
                 return;
@@ -2654,11 +2654,11 @@ public final class hq7 extends e implements km6, kr7, c7d {
                         }
                     }
                     if (i2 > 0) {
-                        str = ue6.M0(2131747978, null);
+                        str = ue6.M0(2131747975, null);
                     }
                 }
             } else if (eq7Var.D) {
-                str = ue6.M0(2131747978, null);
+                str = ue6.M0(2131747975, null);
             } else if (eq7Var.g != null && (u0 = u0(1)) > 0) {
                 int i4 = 0;
                 for (int i5 = 0; i5 < u0; i5++) {
@@ -2683,7 +2683,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
                     }
                 }
                 if (i4 > 0) {
-                    str = ue6.a0(null, null, 2131747977, Integer.valueOf(i4));
+                    str = ue6.a0(null, null, 2131747974, Integer.valueOf(i4));
                 }
             }
             z2 = str != null;
@@ -2762,7 +2762,7 @@ public final class hq7 extends e implements km6, kr7, c7d {
             imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
             linearLayout2.addView(imageView, vxe.r(30, 30, 1));
             TextView textView = new TextView(getParentActivity());
-            textView.setText(ue6.M0(z ? 2131747983 : 2131747976, null));
+            textView.setText(ue6.M0(z ? 2131747980 : 2131747973, null));
             textView.setTextSize(12.0f);
             textView.setTextColor(themedColor2);
             textView.setSingleLine(true);

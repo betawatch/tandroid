@@ -59,7 +59,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.RLottieNative;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class z49 extends View {
     public static int[] D9;
@@ -664,7 +664,7 @@ public final class z49 extends View {
         this.H1 = new RectF();
         this.K1 = -1;
         this.W1 = new Paint(1);
-        this.X1 = ue6.M0(2131746187, null);
+        this.X1 = ue6.M0(2131746184, null);
         this.a2 = new Paint(1);
         this.c2 = 1;
         this.e2 = new HashMap();
@@ -923,8 +923,8 @@ public final class z49 extends View {
         TextPaint textPaint2 = new TextPaint(or7.M1);
         this.f8 = textPaint2;
         textPaint2.setXfermode(new PorterDuffXfermode(mode2));
-        this.j8 = ue6.M0(2131746209, null);
-        this.k8 = ue6.M0(2131746219, null);
+        this.j8 = ue6.M0(2131746206, null);
+        this.k8 = ue6.M0(2131746216, null);
         int[] iArr = xd0.b;
         this.s8 = new LinearGradient[iArr.length];
         this.t8 = new int[iArr.length];
@@ -3024,7 +3024,7 @@ public final class z49 extends View {
             long max4 = j > 0 ? Math.max(0L, (j - (currentTimeMillis2 / 1000)) - 1) : -1L;
             if (max4 != z49Var.P2) {
                 z49Var.P2 = max4;
-                z49Var.Q2 = max4 >= 0 ? ue6.a0(null, null, 2131746208, String.format(Locale.US, "%d:%02d", Long.valueOf(max4 / 60), Long.valueOf(max4 % 60))) : ue6.M0(2131746215, null);
+                z49Var.Q2 = max4 >= 0 ? ue6.a0(null, null, 2131746205, String.format(Locale.US, "%d:%02d", Long.valueOf(max4 / 60), Long.valueOf(max4 % 60))) : ue6.M0(2131746212, null);
             }
             String str = z49Var.Q2;
             textPaint.setTextSize(gl.M(11.0f));
@@ -4130,7 +4130,7 @@ public final class z49 extends View {
         if (this.a) {
             if (i == 2) {
                 if (!dgc.h(this.b).p()) {
-                    d1(0, ue6.M0(2131746191, null), ue6.M0(2131746190, null));
+                    d1(0, ue6.M0(2131746188, null), ue6.M0(2131746187, null));
                     i0();
                     return;
                 } else if (this.i1 != i || this.g1 < 0.5f) {
@@ -5043,8 +5043,8 @@ public final class z49 extends View {
         TextPaint textPaint = this.D1;
         textPaint.setSubpixelText(true);
         textPaint.setLinearText(false);
-        String[] strArr = {ue6.M0(2131746202, null), ue6.M0(this.y0 ? 2131746206 : 2131746204, null), ue6.M0(2131746201, null)};
-        String[] strArr2 = {null, ue6.M0(this.y0 ? 2131746205 : 2131746203, null), null};
+        String[] strArr = {ue6.M0(2131746199, null), ue6.M0(this.y0 ? 2131746203 : 2131746201, null), ue6.M0(2131746198, null)};
+        String[] strArr2 = {null, ue6.M0(this.y0 ? 2131746202 : 2131746200, null), null};
         int i3 = 0;
         float f24 = M4;
         while (i3 < 3) {
@@ -5684,7 +5684,7 @@ public final class z49 extends View {
                                 z49Var.i8 = z9;
                                 textPaint2.setTextSize(gl.M(14.0f));
                                 Paint.FontMetrics fontMetrics2 = textPaint2.getFontMetrics();
-                                z49Var.g8 = new StaticLayout(ue6.M0(!z10 ? 2131746218 : 2131746210, null), textPaint2, width2, Layout.Alignment.ALIGN_CENTER, 1.0f, gl.M(18.5f) - (fontMetrics2.descent - fontMetrics2.ascent), false);
+                                z49Var.g8 = new StaticLayout(ue6.M0(!z10 ? 2131746215 : 2131746207, null), textPaint2, width2, Layout.Alignment.ALIGN_CENTER, 1.0f, gl.M(18.5f) - (fontMetrics2.descent - fontMetrics2.ascent), false);
                             }
                             float z11 = pp1.z(gl.M(300.0f), ((((fontMetrics.descent - fontMetrics.ascent) + (gl.M(22.0f) + M8)) + gl.M(7.0f)) + z49Var.g8.getHeight()) + (z49Var.x1 > 0 ? gl.M(20.0f) + gl.M(36.0f) : 0), 2.0f, f51) - gl.M(8.0f);
                             TLRPC.Document document2 = z49Var.q8;
@@ -5863,7 +5863,7 @@ public final class z49 extends View {
                                 TextPaint textPaint6 = z49Var.D1;
                                 textPaint6.setColor(-1275068417);
                                 textPaint6.setTextSize(gl.M(14.0f));
-                                String M0 = ue6.M0(!z49Var.y1 ? 2131746212 : z49Var.x1 < 0 ? 2131746218 : 2131746211, null);
+                                String M0 = ue6.M0(!z49Var.y1 ? 2131746209 : z49Var.x1 < 0 ? 2131746215 : 2131746208, null);
                                 canvas2.drawText(M0, (f27 - textPaint6.measureText(M0)) / 2.0f, M6 + gl.M(40.0f), textPaint6);
                             }
                         }
@@ -7036,7 +7036,7 @@ public final class z49 extends View {
     }
 
     public final String a0() {
-        String M0 = ue6.M0(2131746196, null);
+        String M0 = ue6.M0(2131746193, null);
         if (!M0.equals(this.w2)) {
             this.w2 = M0;
             Matcher matcher = Pattern.compile("\\d+").matcher(M0);
@@ -7864,7 +7864,7 @@ public final class z49 extends View {
             }
             z49Var2.H0 = f16;
             if (z49Var2.x0 && !z49Var2.B0 && currentTimeMillis >= z49Var2.A0) {
-                z49Var2.U0(ue6.M0(2131746197, null));
+                z49Var2.U0(ue6.M0(2131746194, null));
             }
         }
         z49Var2.t1(true);
@@ -8596,13 +8596,13 @@ public final class z49 extends View {
                                     if (this.x0) {
                                         d1(R.drawable.msg_recent, a0(), null);
                                     } else {
-                                        d1(R.drawable.msg_retry, ue6.M0(2131746194, null), null);
+                                        d1(R.drawable.msg_retry, ue6.M0(2131746191, null), null);
                                     }
                                     i0();
                                     return true;
                                 }
                                 if (i7 != 1) {
-                                    U0(ue6.M0(2131746195, null));
+                                    U0(ue6.M0(2131746192, null));
                                     return true;
                                 }
                                 boolean z6 = this.x0;
@@ -8615,7 +8615,7 @@ public final class z49 extends View {
                                 }
                                 this.C2 = -1;
                                 t1(true);
-                                d1(R.drawable.msg_recent, this.x0 ? a0() : ue6.M0(2131746193, null), null);
+                                d1(R.drawable.msg_recent, this.x0 ? a0() : ue6.M0(2131746190, null), null);
                                 if (ru8Var != null) {
                                     ru8Var.x2(this.x0 ? 1 : 2);
                                     return true;
@@ -8972,7 +8972,7 @@ public final class z49 extends View {
 
     public void setFeeStars(long j) {
         this.L0 = j > 0;
-        String a0 = j > 0 ? ue6.a0(null, null, 2131746198, ue6.E(j, ',')) : "";
+        String a0 = j > 0 ? ue6.a0(null, null, 2131746195, ue6.E(j, ',')) : "";
         int indexOf = a0.indexOf(9733);
         this.J0 = indexOf >= 0 ? a0.substring(0, indexOf) : "";
         if (indexOf >= 0) {
@@ -9148,9 +9148,9 @@ public final class z49 extends View {
                     return;
                 }
                 this.C2 = ceil;
-                str = ue6.M0(2131746207, null) + " · " + ue6.a0(null, null, 2131746208, String.format(Locale.US, "%d:%02d", Integer.valueOf(ceil / 60), Integer.valueOf(ceil % 60)));
+                str = ue6.M0(2131746204, null) + " · " + ue6.a0(null, null, 2131746205, String.format(Locale.US, "%d:%02d", Integer.valueOf(ceil / 60), Integer.valueOf(ceil % 60)));
             } else {
-                str = ue6.M0(2131746207, null) + " · " + ue6.M0(2131746200, null);
+                str = ue6.M0(2131746204, null) + " · " + ue6.M0(2131746197, null);
                 this.C2 = -1;
             }
             if (str.equals(this.B2)) {

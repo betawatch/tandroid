@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class uz8 extends tf0 implements kr7, xsb {
     public final h51 A0;
@@ -796,7 +796,7 @@ public final class uz8 extends tf0 implements kr7, xsb {
         }
         if (this.y != null) {
             if (this.y0 == null) {
-                SpannableStringBuilder append = new SpannableStringBuilder(ue6.M0(2131745553, null)).append((CharSequence) " i");
+                SpannableStringBuilder append = new SpannableStringBuilder(ue6.M0(2131745550, null)).append((CharSequence) " i");
                 zn2 zn2Var = new zn2(R.drawable.ic_ab_other, 0);
                 zn2Var.I = 0.55f;
                 zn2Var.J = 0.55f;
@@ -827,8 +827,8 @@ public final class uz8 extends tf0 implements kr7, xsb {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(gl.V(M02.title));
                     spannableStringBuilder.append((CharSequence) " ");
                     int length = spannableStringBuilder.length();
-                    spannableStringBuilder.append((CharSequence) ue6.M0(2131748093, null));
-                    spannableStringBuilder.setSpan(new kh4(ue6.M0(2131748093, null), etb.y6, atbVar), length, spannableStringBuilder.length(), 33);
+                    spannableStringBuilder.append((CharSequence) ue6.M0(2131748090, null));
+                    spannableStringBuilder.setSpan(new kh4(ue6.M0(2131748090, null), etb.y6, atbVar), length, spannableStringBuilder.length(), 33);
                     charSequence4 = spannableStringBuilder;
                 } else if (charSequence3 == null) {
                     charSequence4 = gl.D2(gl.B2(this.F.title));
@@ -974,7 +974,7 @@ public final class uz8 extends tf0 implements kr7, xsb {
                 if (user5 == null) {
                     charSequence = null;
                 } else if (fg7.K2(user5)) {
-                    charSequence = ue6.M0(2131743968, null);
+                    charSequence = ue6.M0(2131743965, null);
                 } else {
                     TLRPC.User user6 = this.E;
                     if (user6.bot) {
@@ -983,9 +983,9 @@ public final class uz8 extends tf0 implements kr7, xsb {
                     } else {
                         long j = user6.id;
                         if (j == 489000) {
-                            charSequence = ue6.M0(2131743261, null);
+                            charSequence = ue6.M0(2131743258, null);
                         } else if (rgc.C(j)) {
-                            charSequence = ue6.M0(2131745279, null);
+                            charSequence = ue6.M0(2131745276, null);
                         } else {
                             boolean[] zArr = this.k0;
                             if (zArr == null) {
@@ -1000,7 +1000,7 @@ public final class uz8 extends tf0 implements kr7, xsb {
                             TLRPC.User user7 = this.E;
                             if (user7 != null && (user7.id == dgc.h(i2).e() || ((userStatus = this.E.status) != null && userStatus.expires > ConnectionsManager.getInstance(i2).getCurrentTime()))) {
                                 textPaint5 = etb.O0;
-                                charSequence = ue6.M0(2131747543, null);
+                                charSequence = ue6.M0(2131747540, null);
                             }
                         }
                     }
@@ -1021,7 +1021,7 @@ public final class uz8 extends tf0 implements kr7, xsb {
                     charSequence = i9 != 0 ? ue6.H(',', "Subscribers", i9) : !ae2.t0(chat4) ? ue6.M0(2131752291, null).toLowerCase() : ue6.M0(2131752280, null).toLowerCase();
                 } else {
                     int i10 = chat4.participants_count;
-                    charSequence = i10 != 0 ? ue6.H(',', "Members", i10) : chat4.has_geo ? ue6.M0(2131748388, null) : ae2.p0(chat4) ? ue6.M0(2131748094, null) : !ae2.t0(this.F) ? ue6.M0(2131748387, null).toLowerCase() : ue6.M0(2131748384, null).toLowerCase();
+                    charSequence = i10 != 0 ? ue6.H(',', "Members", i10) : chat4.has_geo ? ue6.M0(2131748385, null) : ae2.p0(chat4) ? ue6.M0(2131748091, null) : !ae2.t0(this.F) ? ue6.M0(2131748384, null).toLowerCase() : ue6.M0(2131748381, null).toLowerCase();
                 }
             }
             this.Q = gl.M(19.0f);

@@ -27,7 +27,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class eh2 extends e implements kr7 {
     public int A0;
@@ -951,16 +951,16 @@ public final class eh2 extends e implements kr7 {
             if (i2 == 3) {
                 sqaVar.setSearchFieldHint(ue6.M0(2131752265, "ChannelSearchException"));
             } else {
-                sqaVar.setSearchFieldHint(ue6.M0(2131745554, "Search"));
+                sqaVar.setSearchFieldHint(ue6.M0(2131745551, "Search"));
             }
             if (!ae2.T(this.n) && !this.n.creator) {
                 this.f.setVisibility(8);
             }
             if (i2 == 3) {
-                this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+                this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
             }
         } else if (i2 == 1 && ae2.V(this.n) && ae2.N(this.n)) {
-            this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+            this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         }
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
@@ -983,8 +983,8 @@ public final class eh2 extends e implements kr7 {
         this.D1.setVisibility(8);
         a8b a8bVar = new a8b(context, frameLayout2, 1, null);
         this.b = a8bVar;
-        a8bVar.d.setText(ue6.M0(2131747888, null));
-        this.b.e.setText(ue6.M0(2131745525, null));
+        a8bVar.d.setText(ue6.M0(2131747885, null));
+        this.b.e.setText(ue6.M0(2131745522, null));
         this.b.setVisibility(8);
         this.b.setAnimateLayoutChange(true);
         this.b.e(true, false);
@@ -1112,7 +1112,7 @@ public final class eh2 extends e implements kr7 {
             }
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ue6.M0(2131743371, "UserRestrictionsApplyChanges");
+                String M0 = ue6.M0(2131743368, "UserRestrictionsApplyChanges");
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 if (this.s) {
@@ -1121,7 +1121,7 @@ public final class eh2 extends e implements kr7 {
                     hdVar.U = ue6.M0(2131749147, "GroupSettingsChangedAlert");
                 }
                 alertDialog$Builder.j(ue6.M0(2131754201, "ApplyTheme"), new hg2(this, b));
-                alertDialog$Builder.g(ue6.M0(2131747297, "PassportDiscard"), new hg2(this, (byte) 2));
+                alertDialog$Builder.g(ue6.M0(2131747294, "PassportDiscard"), new hg2(this, (byte) 2));
                 showDialog(hdVar);
             }
             return false;
@@ -1375,7 +1375,7 @@ public final class eh2 extends e implements kr7 {
                                 str4 = null;
                             } else {
                                 str4 = null;
-                                i4 = 2131745265;
+                                i4 = 2131745262;
                             }
                             K2.l(R.drawable.msg_admins, ue6.M0(i4, str4), new od2(keVar, (byte) 3), z13);
                             K2.l(R.drawable.msg_permissions, ue6.M0(2131752513, "ChangePermissions"), new po1(this, tLObject, X1, keVar, (byte) 10), z14);
@@ -1797,7 +1797,7 @@ public final class eh2 extends e implements kr7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox.setIcon(i5);
-                                                                et2.u("UnknownError", 2131743524, p31.b0(eh2Var4), R.raw.error, 36);
+                                                                et2.u("UnknownError", 2131743521, p31.b0(eh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1810,7 +1810,7 @@ public final class eh2 extends e implements kr7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox2.setIcon(i5);
-                                                                et2.u("UnknownError", 2131743524, p31.b0(eh2Var4), R.raw.error, 36);
+                                                                et2.u("UnknownError", 2131743521, p31.b0(eh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1850,7 +1850,7 @@ public final class eh2 extends e implements kr7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox.setIcon(i5);
-                                                                et2.u("UnknownError", 2131743524, p31.b0(eh2Var4), R.raw.error, 36);
+                                                                et2.u("UnknownError", 2131743521, p31.b0(eh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1863,7 +1863,7 @@ public final class eh2 extends e implements kr7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox2.setIcon(i5);
-                                                                et2.u("UnknownError", 2131743524, p31.b0(eh2Var4), R.raw.error, 36);
+                                                                et2.u("UnknownError", 2131743521, p31.b0(eh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1945,7 +1945,7 @@ public final class eh2 extends e implements kr7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox2.setIcon(i5);
-                                                                et2.u("UnknownError", 2131743524, p31.b0(eh2Var4), R.raw.error, 36);
+                                                                et2.u("UnknownError", 2131743521, p31.b0(eh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1958,7 +1958,7 @@ public final class eh2 extends e implements kr7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox22.setIcon(i5);
-                                                                et2.u("UnknownError", 2131743524, p31.b0(eh2Var4), R.raw.error, 36);
+                                                                et2.u("UnknownError", 2131743521, p31.b0(eh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1998,7 +1998,7 @@ public final class eh2 extends e implements kr7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox2.setIcon(i5);
-                                                                et2.u("UnknownError", 2131743524, p31.b0(eh2Var4), R.raw.error, 36);
+                                                                et2.u("UnknownError", 2131743521, p31.b0(eh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -2011,7 +2011,7 @@ public final class eh2 extends e implements kr7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox22.setIcon(i5);
-                                                                et2.u("UnknownError", 2131743524, p31.b0(eh2Var4), R.raw.error, 36);
+                                                                et2.u("UnknownError", 2131743521, p31.b0(eh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -2200,7 +2200,7 @@ public final class eh2 extends e implements kr7 {
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
                     hdVar.U = ue6.a0("AdminWillBeRemoved", null, 2131754343, rgc.r(X1));
-                    alertDialog$Builder.j(ue6.M0(2131747548, "OK"), new cz1(this, X1, tLObject2, tL_chatAdminRights, tL_chatBannedRights, str, z));
+                    alertDialog$Builder.j(ue6.M0(2131747545, "OK"), new cz1(this, X1, tLObject2, tL_chatAdminRights, tL_chatBannedRights, str, z));
                     alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
                     showDialog(hdVar);
                     return;

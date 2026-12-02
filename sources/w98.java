@@ -5,7 +5,7 @@ import android.view.View;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class w98 extends jja {
     public final /* synthetic */ ya8 Q2;
@@ -30,17 +30,17 @@ public final class w98 extends jja {
             if (fl6Var.m() == 1) {
                 long j = fl6Var.j(0);
                 if (j == dgc.h(this.a).n) {
-                    h31 G = p31Var.G(R.raw.saved_messages, 5000, gl.T2(ue6.a0(null, null, 2131744107, new Object[0])));
+                    h31 G = p31Var.G(R.raw.saved_messages, 5000, gl.T2(ue6.a0(null, null, 2131744104, new Object[0])));
                     G.s = false;
                     G.j();
                 } else {
                     int i2 = this.a;
                     if (j < 0) {
-                        h31 G2 = p31Var.G(R.raw.forward, 5000, gl.T2(ue6.a0(null, null, 2131744120, tL_forumTopic != null ? tL_forumTopic.title : fg7.s1(i2).M0(Long.valueOf(-j)).title)));
+                        h31 G2 = p31Var.G(R.raw.forward, 5000, gl.T2(ue6.a0(null, null, 2131744117, tL_forumTopic != null ? tL_forumTopic.title : fg7.s1(i2).M0(Long.valueOf(-j)).title)));
                         G2.s = false;
                         G2.j();
                     } else {
-                        h31 G3 = p31Var.G(R.raw.forward, 5000, gl.T2(ue6.a0(null, null, 2131744120, fg7.s1(i2).X1(Long.valueOf(j)).first_name)));
+                        h31 G3 = p31Var.G(R.raw.forward, 5000, gl.T2(ue6.a0(null, null, 2131744117, fg7.s1(i2).X1(Long.valueOf(j)).first_name)));
                         G3.s = false;
                         G3.j();
                     }

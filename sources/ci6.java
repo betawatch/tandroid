@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ci6 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -57,16 +57,16 @@ public final /* synthetic */ class ci6 implements RequestDelegate {
                                                     break;
                                                 } else {
                                                     xk6Var.J1(0, true, null, true);
-                                                    xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, "CodeExpired"));
+                                                    xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, "CodeExpired"));
                                                     break;
                                                 }
                                             } else {
                                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ki6Var2.getContext());
-                                                String M0 = ue6.M0(2131748475, null);
+                                                String M0 = ue6.M0(2131748472, null);
                                                 hd hdVar = alertDialog$Builder.a;
                                                 hdVar.S = M0;
-                                                hdVar.U = gl.T2(ue6.a0(null, null, 2131748476, ue6.a(pb8.f().e("+" + ki6Var2.M))));
-                                                m00.u(null, 2131747548, alertDialog$Builder, null);
+                                                hdVar.U = gl.T2(ue6.a0(null, null, 2131748473, ue6.a(pb8.f().e("+" + ki6Var2.M))));
+                                                m00.u(null, 2131747545, alertDialog$Builder, null);
                                                 break;
                                             }
                                         }
@@ -86,7 +86,7 @@ public final /* synthetic */ class ci6 implements RequestDelegate {
                                             break;
                                         } else {
                                             xk6Var2.J1(0, true, null, true);
-                                            xk6Var2.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, "CodeExpired"));
+                                            xk6Var2.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, "CodeExpired"));
                                             break;
                                         }
                                     }
@@ -137,16 +137,16 @@ public final /* synthetic */ class ci6 implements RequestDelegate {
                                                     break;
                                                 } else {
                                                     xk6Var.J1(0, true, null, true);
-                                                    xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, "CodeExpired"));
+                                                    xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, "CodeExpired"));
                                                     break;
                                                 }
                                             } else {
                                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ki6Var22.getContext());
-                                                String M0 = ue6.M0(2131748475, null);
+                                                String M0 = ue6.M0(2131748472, null);
                                                 hd hdVar = alertDialog$Builder.a;
                                                 hdVar.S = M0;
-                                                hdVar.U = gl.T2(ue6.a0(null, null, 2131748476, ue6.a(pb8.f().e("+" + ki6Var22.M))));
-                                                m00.u(null, 2131747548, alertDialog$Builder, null);
+                                                hdVar.U = gl.T2(ue6.a0(null, null, 2131748473, ue6.a(pb8.f().e("+" + ki6Var22.M))));
+                                                m00.u(null, 2131747545, alertDialog$Builder, null);
                                                 break;
                                             }
                                         }
@@ -166,7 +166,7 @@ public final /* synthetic */ class ci6 implements RequestDelegate {
                                             break;
                                         } else {
                                             xk6Var2.J1(0, true, null, true);
-                                            xk6Var2.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, "CodeExpired"));
+                                            xk6Var2.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, "CodeExpired"));
                                             break;
                                         }
                                     }

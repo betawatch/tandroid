@@ -19,7 +19,7 @@ import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class st1 implements ol1 {
     public final /* synthetic */ xt1 a;
@@ -53,11 +53,11 @@ public final class st1 implements ol1 {
         z77 messageObject = rl1Var.getMessageObject();
         if (messageObject != null && messageObject.D == 22 && !rl1Var.getMessageObject().O3() && rl1Var.getMessageObject().X4() && rl1Var.getMessageObject().S2()) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var.getResourceProvider(), ov1Var.getParentActivity());
-            String M0 = ue6.M0(2131746001, null);
+            String M0 = ue6.M0(2131745998, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131746002, null);
-            alertDialog$Builder.j(ue6.M0(2131746038, null), new fe1((Object) this, (byte) 12));
+            hdVar.U = ue6.M0(2131745999, null);
+            alertDialog$Builder.j(ue6.M0(2131746035, null), new fe1((Object) this, (byte) 12));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             ov1Var.showDialog(hdVar);
             TextView textView = (TextView) hdVar.c(-1);
@@ -237,7 +237,7 @@ public final class st1 implements ol1 {
                 if (videoSize != null) {
                     PhotoViewer.r0().k1(videoSize.location, iq5.j(videoSize, messageObject.k.action.photo), ov1Var.fb);
                     if (rl1Var.getMessageObject().D == 21) {
-                        PhotoViewer.r0().X1(ue6.M0(2131744015, null));
+                        PhotoViewer.r0().X1(ue6.M0(2131744012, null));
                         return;
                     }
                     return;
@@ -248,7 +248,7 @@ public final class st1 implements ol1 {
                 }
                 PhotoViewer.r0().k1(x.location, iq5.i(x, messageObject.k.action.photo), ov1Var.fb);
                 if (rl1Var.getMessageObject().D == 21) {
-                    PhotoViewer.r0().X1(ue6.M0(2131744018, null));
+                    PhotoViewer.r0().X1(ue6.M0(2131744015, null));
                     return;
                 }
                 return;
@@ -289,9 +289,9 @@ public final class st1 implements ol1 {
             arrayList3.add(rr6Var);
             PhotoViewer.r0().o1(arrayList3, 0, 1, false, new rt1(this, messageObject, rr6Var), null);
             if (rr6Var.b) {
-                PhotoViewer.r0().X1(ue6.M0(2131744015, null));
+                PhotoViewer.r0().X1(ue6.M0(2131744012, null));
             } else {
-                PhotoViewer.r0().X1(ue6.M0(2131744018, null));
+                PhotoViewer.r0().X1(ue6.M0(2131744015, null));
             }
             wq5 wq5Var = new wq5(1, ov1Var.getUserConfig().f());
             wq5Var.e = videoSize != null;

@@ -9,7 +9,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class cv3 implements ActionMode.Callback {
     public final /* synthetic */ byte a;
@@ -119,8 +119,8 @@ public final class cv3 implements ActionMode.Callback {
                 return ((ActionMode.Callback) this.b).onCreateActionMode(actionMode, menu);
             default:
                 menu.add(0, android.R.id.copy, 0, android.R.string.copy);
-                menu.add(0, R.id.menu_quote, 1, ue6.M0(2131746157, null));
-                menu.add(0, 3, 2, ue6.M0(2131743601, null));
+                menu.add(0, R.id.menu_quote, 1, ue6.M0(2131746154, null));
+                menu.add(0, 3, 2, ue6.M0(2131743598, null));
                 menu.add(0, android.R.id.cut, 3, android.R.string.cut);
                 menu.add(0, android.R.id.paste, 4, android.R.string.paste);
                 menu.add(0, android.R.id.selectAll, 5, android.R.string.selectAll);

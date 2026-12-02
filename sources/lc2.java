@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class lc2 {
     public final yc2 a;
@@ -85,7 +85,7 @@ public final class lc2 {
                     }
                     hp0Var2.c(false);
                     if (yc2Var.Q5.r1) {
-                        Toast.makeText(yc2Var.getContext(), ue6.M0(2131748276, null), 1).show();
+                        Toast.makeText(yc2Var.getContext(), ue6.M0(2131748273, null), 1).show();
                     } else {
                         sc2 sc2Var = yc2Var.fb;
                         if (sc2Var != null && !hp0Var2.m) {
@@ -412,7 +412,7 @@ public final class lc2 {
                                 charSequence = rq0Var.d();
                             } else {
                                 i8 = D;
-                                charSequence = ue6.M0(2131747099, null);
+                                charSequence = ue6.M0(2131747096, null);
                             }
                             if ((rq0Var instanceof tq0) || ((tq0) rq0Var).a != 4) {
                                 hashMap5 = hashMap9;

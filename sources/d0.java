@@ -7,7 +7,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class d0 implements ohc {
     public final /* synthetic */ byte a;
@@ -59,7 +59,7 @@ public final /* synthetic */ class d0 implements ohc {
                     if (z) {
                         long f = dwcVar.getMessagesController().l4.x0.f();
                         if (f > 0) {
-                            arrayList.add(hdc.D(ue6.V(null, null, 2131742738, c.w(f, false))));
+                            arrayList.add(hdc.D(ue6.V(null, null, 2131742735, c.w(f, false))));
                             break;
                         }
                     }
@@ -94,7 +94,7 @@ public final /* synthetic */ class d0 implements ohc {
                         if (arrayList.isEmpty() && !dwcVar.q0.isEmpty()) {
                             m55 m55Var2 = dwcVar.M0;
                             if (!m55Var2.i && m55Var2.g) {
-                                arrayList.add(hdc.s(ue6.M0(2131747888, null)));
+                                arrayList.add(hdc.s(ue6.M0(2131747885, null)));
                             }
                         }
                         m55 m55Var3 = dwcVar.M0;
@@ -108,7 +108,7 @@ public final /* synthetic */ class d0 implements ohc {
                             }
                             break;
                         } else if (m55Var3.m != null) {
-                            arrayList.add(hdc.e(-10001, ue6.M0(2131745769, null)));
+                            arrayList.add(hdc.e(-10001, ue6.M0(2131745766, null)));
                             break;
                         }
                     }

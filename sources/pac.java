@@ -10,7 +10,7 @@ import android.view.View;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class pac extends View {
     public final t69 a;
@@ -50,13 +50,13 @@ public final class pac extends View {
         gnVar.w(gl.M(14.0f));
         gnVar.u(-1);
         gnVar.s(gl.O(1.33f), gl.M(1.0f), TLObject.FLAG_30);
-        gnVar.t(ue6.M0(2131743590, null), true, true);
+        gnVar.t(ue6.M0(2131743587, null), true, true);
         gnVar.b = 17;
     }
 
     public final void a(boolean z, boolean z2) {
         this.e.c(z);
-        this.b.t(ue6.M0((z || z2) ? 2131743589 : 2131743590, null), true, true);
+        this.b.t(ue6.M0((z || z2) ? 2131743586 : 2131743587, null), true, true);
         boolean z3 = z && !z2;
         this.f = z3;
         t69 t69Var = this.a;

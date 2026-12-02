@@ -37,7 +37,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class et implements vhc {
     public final /* synthetic */ byte a;
@@ -309,19 +309,19 @@ public final /* synthetic */ class et implements vhc {
                 } else if (contentsettings != null && contentsettings.sensitive_can_change) {
                     vh2 vh2Var = new vh2(1, yu1Var.a.getResourceProvider(), yu1Var.a.getParentActivity());
                     vh2Var.setBackground(etb.L0(false));
-                    vh2Var.e(ue6.M0(2131748228, null), "", zArr2[0], false, false);
+                    vh2Var.e(ue6.M0(2131748225, null), "", zArr2[0], false, false);
                     vh2Var.setPadding(ue6.a0 ? gl.M(16.0f) : gl.M(8.0f), 0, ue6.a0 ? gl.M(8.0f) : gl.M(16.0f), 0);
                     frameLayout.addView(vh2Var, vxe.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                     vh2Var.setOnClickListener(new ce(zArr2, b3));
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yu1Var.a.getResourceProvider(), yu1Var.a.getParentActivity());
-                alertDialog$Builder.a.S = ue6.M0(2131748219, null);
-                alertDialog$Builder.a.U = ue6.M0(z3 ? 2131748221 : 2131748222, null);
+                alertDialog$Builder.a.S = ue6.M0(2131748216, null);
+                alertDialog$Builder.a.U = ue6.M0(z3 ? 2131748218 : 2131748219, null);
                 alertDialog$Builder.n(frameLayout);
                 alertDialog$Builder.a.H = (byte) 9;
-                alertDialog$Builder.g(ue6.M0(z3 ? 2131748220 : 2131752562, null), null);
+                alertDialog$Builder.g(ue6.M0(z3 ? 2131748217 : 2131752562, null), null);
                 if (!z3) {
-                    alertDialog$Builder.j(ue6.M0(2131748227, null), new rf(yu1Var, yc2Var, zArr2, z2, contentsettings));
+                    alertDialog$Builder.j(ue6.M0(2131748224, null), new rf(yu1Var, yc2Var, zArr2, z2, contentsettings));
                 }
                 yu1Var.a.showDialog(alertDialog$Builder.a);
                 break;
@@ -364,9 +364,9 @@ public final /* synthetic */ class et implements vhc {
                                 o21Var.a.setImageDrawable(yw3.f("🎲"));
                             }
                         }
-                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131744883, null));
+                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131744880, null));
                         spannableStringBuilder2.append((CharSequence) m4b.K0(j));
-                        spannableStringBuilder2.append((CharSequence) "  ").append((CharSequence) l51.b(ue6.M0(2131744881, null), new vba((Object) ov1Var3, (Object) y0Var, (byte) 16), ov1Var3.getResourceProvider(), null));
+                        spannableStringBuilder2.append((CharSequence) "  ").append((CharSequence) l51.b(ue6.M0(2131744878, null), new vba((Object) ov1Var3, (Object) y0Var, (byte) 16), ov1Var3.getResourceProvider(), null));
                         gl.C2(o21Var.b);
                         k51 k51Var = new k51(ov1Var3.getContext());
                         o21Var.b = k51Var;
@@ -382,7 +382,7 @@ public final /* synthetic */ class et implements vhc {
                         o21Var.b.setSingleLine(false);
                         o21Var.b.setMaxLines(2);
                         f31 f31Var = new f31(ov1Var3.getResourceProvider(), ov1Var3.getContext(), true);
-                        f31Var.e(ue6.M0(2131744882, null));
+                        f31Var.e(ue6.M0(2131744879, null));
                         f31Var.b = new ova(y0Var, j, b2);
                         o21Var.setButton(f31Var);
                         p31.b0(ov1Var3).b(o21Var, 2750).j();
@@ -572,7 +572,7 @@ public final /* synthetic */ class et implements vhc {
                 userArr[0] = X1;
                 if (X1 == null) {
                     i96Var.c();
-                    psb.y(null, 2131747855, i96.d(), null);
+                    psb.y(null, 2131747852, i96.d(), null);
                     break;
                 } else {
                     e95Var.run();

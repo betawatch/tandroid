@@ -40,7 +40,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 import org.telegram.ui.v;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jt7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -299,7 +299,7 @@ public final /* synthetic */ class jt7 implements Runnable {
                     }
                     z = false;
                 } else {
-                    et2.u(null, 2131743524, new p31(da8Var, d73Var), R.raw.error, 36);
+                    et2.u(null, 2131743521, new p31(da8Var, d73Var), R.raw.error, 36);
                     z = false;
                 }
                 ya8Var.c1(z);
@@ -454,7 +454,7 @@ public final /* synthetic */ class jt7 implements Runnable {
                 TLRPC.TL_error tL_error5 = (TLRPC.TL_error) this.f;
                 PrivacyControlActivity privacyControlActivity2 = fs8Var.d;
                 if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                    h31 Q = p31.b0(privacyControlActivity2).Q(R.raw.contact_check, 36, ue6.M0(2131746575, null));
+                    h31 Q = p31.b0(privacyControlActivity2).Q(R.raw.contact_check, 36, ue6.M0(2131746572, null));
                     Q.j = 5000;
                     Q.j();
                     break;
@@ -474,14 +474,14 @@ public final /* synthetic */ class jt7 implements Runnable {
                             Activity parentActivity = privacyControlActivity2.getParentActivity();
                             atbVar = ((e) privacyControlActivity2).resourceProvider;
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, parentActivity);
-                            alertDialog$Builder.a.S = ue6.M0(2131746571, null);
-                            alertDialog$Builder.a.U = ue6.M0(2131746572, null);
-                            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                            alertDialog$Builder.a.S = ue6.M0(2131746568, null);
+                            alertDialog$Builder.a.U = ue6.M0(2131746569, null);
+                            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                             privacyControlActivity2.showDialog(alertDialog$Builder.a);
                             break;
                         }
                     } else {
-                        et2.u(null, 2131743524, p31.b0(privacyControlActivity2), R.raw.error, 36);
+                        et2.u(null, 2131743521, p31.b0(privacyControlActivity2), R.raw.error, 36);
                         break;
                     }
                 }
@@ -500,7 +500,7 @@ public final /* synthetic */ class jt7 implements Runnable {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
                     alertDialog$Builder2.a.S = ue6.M0(R.string.AppName, null);
                     alertDialog$Builder2.a.U = ue6.a0(null, null, 2131754343, pw2.m(0, user.first_name, user.last_name));
-                    alertDialog$Builder2.j(ue6.M0(2131747548, null), new s38(vt8Var, (byte) 18));
+                    alertDialog$Builder2.j(ue6.M0(2131747545, null), new s38(vt8Var, (byte) 18));
                     alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                     profileActivity.showDialog(alertDialog$Builder2.a);
                     break;
@@ -570,7 +570,7 @@ public final /* synthetic */ class jt7 implements Runnable {
                     if (!yw8Var.x && (eVar instanceof ProfileActivity)) {
                         try {
                             ((ProfileActivity) eVar).P.b.getImageReceiver().w0(false);
-                            ((ProfileActivity) eVar).P.d.setText(ue6.M0(2131745194, null));
+                            ((ProfileActivity) eVar).P.d.setText(ue6.M0(2131745191, null));
                         } catch (Exception e3) {
                             zd4.g(e3, true);
                         }

@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class je2 extends FrameLayout implements xsb {
     public final atb a;
@@ -40,7 +40,7 @@ public final class je2 extends FrameLayout implements xsb {
         era eraVar3 = new era(context);
         this.e = eraVar3;
         eraVar3.setTextSize(14);
-        eraVar3.l(ue6.M0(2131743915, null), false);
+        eraVar3.l(ue6.M0(2131743912, null), false);
         eraVar3.setAlpha(0.0f);
         addView(eraVar3, vxe.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
         ie2 ie2Var = new ie2(this, context, new mua());

@@ -15,7 +15,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class sb6 extends FrameLayout implements xsb {
     public final /* synthetic */ ub6 E;
@@ -73,7 +73,7 @@ public final class sb6 extends FrameLayout implements xsb {
         int i2 = etb.y6;
         textView2.setTextColor(etb.w0(null, i2, false));
         textView2.setGravity(3);
-        textView2.setText(ue6.M0(2131748620, null));
+        textView2.setText(ue6.M0(2131748617, null));
         frameLayout.addView(textView2, vxe.e(-2, -2, 19));
         th2 th2Var2 = new th2(this, context);
         this.e = th2Var2;
@@ -95,7 +95,7 @@ public final class sb6 extends FrameLayout implements xsb {
         textView3.setTextSize(1, 13.0f);
         textView3.setTextColor(etb.w0(null, i2, false));
         textView3.setGravity(5);
-        textView3.setText(ue6.M0(2131748619, null));
+        textView3.setText(ue6.M0(2131748616, null));
         frameLayout.addView(textView3, vxe.e(-2, -2, 21));
         addView(frameLayout, vxe.d(-1, -2.0f, 55, 21.0f, 52.0f, 21.0f, 0.0f));
         this.n = new qb6(this, 0 == true ? 1 : 0);
@@ -109,15 +109,15 @@ public final class sb6 extends FrameLayout implements xsb {
         final byte b = 0;
         final byte b2 = 1;
         if (c <= 0) {
-            th2Var.c(ue6.M0(2131748622, null), !ue6.a0, true);
+            th2Var.c(ue6.M0(2131748619, null), !ue6.a0, true);
         } else if (c >= 100) {
-            th2Var.c(ue6.M0(2131748621, null), !ue6.a0, true);
+            th2Var.c(ue6.M0(2131748618, null), !ue6.a0, true);
         } else {
             float f = c;
             this.a.a(true, f / 100.0f);
-            th2Var.c(gl.H2(ue6.M0(2131748613, null), TextUtils.concat(String.format("%d%% ", Integer.valueOf(Math.round(f))), this.b), "%s"), !ue6.a0, true);
+            th2Var.c(gl.H2(ue6.M0(2131748610, null), TextUtils.concat(String.format("%d%% ", Integer.valueOf(Math.round(f))), this.b), "%s"), !ue6.a0, true);
         }
-        String upperCase = ue6.M0(mb6.f() ? 2131748619 : 2131748620, null).toUpperCase();
+        String upperCase = ue6.M0(mb6.f() ? 2131748616 : 2131748617, null).toUpperCase();
         th2 th2Var2 = this.c;
         th2Var2.setText(upperCase);
         boolean z = c > 0 && c < 100;

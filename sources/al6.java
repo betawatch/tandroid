@@ -14,7 +14,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class al6 extends e {
     public c30 a;
@@ -116,9 +116,9 @@ public final class al6 extends e {
             j = 0;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.a.S = ue6.M0(2131748489, null);
+        alertDialog$Builder.a.S = ue6.M0(2131748486, null);
         alertDialog$Builder.a.U = gl.T2(j > 0 ? ue6.a0(null, null, 2131754066, c.w(j, false)) : ue6.M0(2131754067, null));
-        alertDialog$Builder.j(ue6.M0(2131748489, null), new zk6(this));
+        alertDialog$Builder.j(ue6.M0(2131748486, null), new zk6(this));
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         alertDialog$Builder.c(-1);
         alertDialog$Builder.o();
@@ -151,7 +151,7 @@ public final class al6 extends e {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ue6.M0(2131748487, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131748484, null));
         wn5 wn5Var = this.parentLayout;
         if (wn5Var != null && ((ActionBarLayout) wn5Var).T0) {
             this.simpleActionBar.setOccupyStatusBar(false);

@@ -34,7 +34,7 @@ import org.telegram.ui.Components.a;
 import org.telegram.ui.Components.d;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ho3 implements hp3 {
     public static final q53 J0 = new q53(0.3d, 0.0d, 0.2d, 1.0d);
@@ -239,7 +239,7 @@ public final class ho3 implements hp3 {
         for (int i2 = 0; i2 < length; i2++) {
             numArr[i2] = Integer.valueOf(i2);
         }
-        Arrays.sort(numArr, new in3(fArr, (byte) 1));
+        Arrays.sort(numArr, new qn3(fArr, (byte) 1));
         int min = Math.min(5, length);
         String[] strArr2 = new String[min + 1];
         strArr2[0] = m00.k(new StringBuilder("tinylid: "), i < 1000 ? pp1.n(i, " ms") : String.format(Locale.US, "%.1f s", Float.valueOf(i / 1000.0f)), " of speech");
@@ -676,15 +676,15 @@ public final class ho3 implements hp3 {
     }
 
     public final void Q(boolean z) {
-        String concat = !DictationAsr.L(new long[2]) ? null : " ".concat(ue6.a0(null, null, 2131744972, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))));
+        String concat = !DictationAsr.L(new long[2]) ? null : " ".concat(ue6.a0(null, null, 2131744969, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))));
         if (z || !TextUtils.equals(concat, this.m0)) {
             this.m0 = concat;
             d dVar = this.f;
             if (concat == null) {
-                dVar.d(ue6.M0(2131744957, null));
+                dVar.d(ue6.M0(2131744954, null));
                 return;
             }
-            String M0 = ue6.M0(2131744971, null);
+            String M0 = ue6.M0(2131744968, null);
             ChatActivityEnterView chatActivityEnterView = dVar.a;
             chatActivityEnterView.W1("", true);
             iy1 iy1Var = chatActivityEnterView.F0;
@@ -755,7 +755,7 @@ public final class ho3 implements hp3 {
             this.Q = 0.0f;
             gl.e3(this.u0, 460L);
             this.w.setStopMode(false);
-            this.w.e(ue6.M0(2131744969, null), false);
+            this.w.e(ue6.M0(2131744966, null), false);
             iy1 iy1Var2 = dVar.a.F0;
             iy1Var2.setSelection(iy1Var2.length());
             if (!this.p0) {
@@ -803,7 +803,7 @@ public final class ho3 implements hp3 {
             J(4);
             this.b = 0L;
             this.W = SystemClock.uptimeMillis();
-            this.w.e(gn3Var.d ? ue6.M0(2131744968, null) : ue6.a0(null, null, 2131744981, gn3Var.a()), true);
+            this.w.e(gn3Var.d ? ue6.M0(2131744965, null) : ue6.a0(null, null, 2131744978, gn3Var.a()), true);
             this.F.a();
             this.F.f(true);
             this.x.f();

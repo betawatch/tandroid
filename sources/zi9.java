@@ -22,7 +22,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class zi9 extends e implements kr7 {
     public static boolean s;
@@ -322,14 +322,14 @@ public final class zi9 extends e implements kr7 {
         sqa a = this.simpleActionBar.F().a(0, R.drawable.outline_header_search);
         a.N();
         a.E0 = new b20(this, (byte) 21);
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         this.a = new p26(this, context, false, (byte) 1);
         this.c = new p26(this, context, 1 == true ? 1 : 0, 1 == true ? 1 : 0);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         j44 j44Var = new j44(context, null);
         this.d = j44Var;
-        j44Var.setText(ue6.M0(2131747888, null));
+        j44Var.setText(ue6.M0(2131747885, null));
         this.d.c();
         this.d.setShowAtCenter(true);
         ub9 ub9Var = new ub9(context, null);

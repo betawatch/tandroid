@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class n61 extends ka {
     public final /* synthetic */ p61 d;
@@ -43,7 +43,7 @@ public final class n61 extends ka {
             String str = null;
             if (b2 instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) b2;
-                str = user.self ? ue6.M0(2131745619, null) : pw2.m(0, user.first_name, user.last_name);
+                str = user.self ? ue6.M0(2131745616, null) : pw2.m(0, user.first_name, user.last_name);
             } else if (b2 instanceof TLRPC.Chat) {
                 str = ((TLRPC.Chat) b2).title;
             }
@@ -65,7 +65,7 @@ public final class n61 extends ka {
                 view = new pha(viewGroup.getContext(), (nm9) null);
             } else if (i == 4) {
                 xpb xpbVar = new xpb(viewGroup.getContext());
-                xpbVar.k(ue6.M0(2131747632, null), false);
+                xpbVar.k(ue6.M0(2131747629, null), false);
                 xpbVar.g(-1, etb.p7);
                 cub.h(etb.d6, null, xpbVar);
                 view = xpbVar;
@@ -73,7 +73,7 @@ public final class n61 extends ka {
             return rw6.h(view2, view2, -1, -2);
         }
         xpb xpbVar2 = new xpb(viewGroup.getContext());
-        xpbVar2.o(R.drawable.msg_contact_add, ue6.M0(2131747640, null), true);
+        xpbVar2.o(R.drawable.msg_contact_add, ue6.M0(2131747637, null), true);
         xpbVar2.g(etb.v6, etb.u6);
         cub.h(etb.d6, null, xpbVar2);
         view = xpbVar2;

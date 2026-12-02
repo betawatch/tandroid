@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.PollVotesAlert$UserCell;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class se implements Runnable {
     public final /* synthetic */ byte a;
@@ -476,7 +476,7 @@ public final /* synthetic */ class se implements Runnable {
                     TLRPC.ChatInvite chatInvite = (TLRPC.ChatInvite) tLObject6;
                     TL_stars.TL_starsSubscriptionPricing tL_starsSubscriptionPricing = chatInvite.subscription_pricing;
                     if (tL_starsSubscriptionPricing == null) {
-                        new p31(yx0VarArr[0].E, atbVar2).t(ue6.M0(2131743524, null), null).k(false);
+                        new p31(yx0VarArr[0].E, atbVar2).t(ue6.M0(2131743521, null), null).k(false);
                         break;
                     } else {
                         final long j = tL_starsSubscriptionPricing.amount;
@@ -493,7 +493,7 @@ public final /* synthetic */ class se implements Runnable {
                         break;
                     }
                 } else {
-                    new p31(yx0VarArr[0].E, atbVar2).t(ue6.M0(2131748659, null), null).k(false);
+                    new p31(yx0VarArr[0].E, atbVar2).t(ue6.M0(2131748656, null), null).k(false);
                     break;
                 }
             default:

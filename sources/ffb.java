@@ -13,7 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ffb implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -121,9 +121,9 @@ public final /* synthetic */ class ffb implements View.OnClickListener {
                     if (vgbVar.h0 == -1) {
                         kj5 kj5Var = vgbVar.l1;
                         if (ddbVar2.Y) {
-                            M0 = ue6.M0((!isEmpty || z3) ? 2131744236 : 2131744104, null);
+                            M0 = ue6.M0((!isEmpty || z3) ? 2131744233 : 2131744101, null);
                         } else {
-                            M0 = ue6.M0((!isEmpty || z3) ? 2131744235 : 2131744103, null);
+                            M0 = ue6.M0((!isEmpty || z3) ? 2131744232 : 2131744100, null);
                         }
                         boolean z4 = vgbVar.l1.W;
                         if (kj5Var.getMeasuredWidth() < 0) {

@@ -13,7 +13,7 @@ import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class op4 extends zy0 {
     public static final /* synthetic */ int w2 = 0;
@@ -190,7 +190,7 @@ public final class op4 extends zy0 {
             }
         }
         X0(true);
-        lp4Var.a(ue6.M0(z ? 2131745388 : 2131751414, null), new kd7((Object) this, (Object) lp4Var, z, (byte) 20));
+        lp4Var.a(ue6.M0(z ? 2131745385 : 2131751414, null), new kd7((Object) this, (Object) lp4Var, z, (byte) 20));
         T0(true);
         while (true) {
             ub9 ub9Var = this.j1;
@@ -349,7 +349,7 @@ public final class op4 extends zy0 {
             } else {
                 ArrayList arrayList = this.X1;
                 if (arrayList == null || arrayList.isEmpty()) {
-                    this.c2.b(ue6.M0(2131747548, null), z);
+                    this.c2.b(ue6.M0(2131747545, null), z);
                 } else {
                     if (chatlist_chatlistinvite instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
                         this.c2.b(ue6.V(null, null, 2131750627, z77.A5(yw3.m(this.T1, this.c2.b.a.getFontMetricsInt(), false, null, 0), this.U1, this.c2.b.a.getFontMetricsInt(), false)), z);
@@ -409,7 +409,7 @@ public final class op4 extends zy0 {
             this.p2.a("", null);
         } else {
             boolean z = this.Z1.size() >= arrayList2.size() - arrayList.size();
-            this.p2.a(ue6.M0(z ? 2131751414 : 2131745388, null), new cgc((byte) 20, this, z));
+            this.p2.a(ue6.M0(z ? 2131751414 : 2131745385, null), new cgc((byte) 20, this, z));
         }
     }
 

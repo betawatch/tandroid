@@ -31,7 +31,7 @@ import org.telegram.ui.f0;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nh implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -225,7 +225,7 @@ public final /* synthetic */ class nh implements DialogInterface.OnClickListener
                     try {
                         ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", flVar.c(false)));
                         if (gl.D3()) {
-                            Toast.makeText(bc8Var.o1.getParentActivity(), ue6.M0(2131743837, null), 0).show();
+                            Toast.makeText(bc8Var.o1.getParentActivity(), ue6.M0(2131743834, null), 0).show();
                             return;
                         }
                         return;
@@ -265,7 +265,7 @@ public final /* synthetic */ class nh implements DialogInterface.OnClickListener
             case 11:
                 dea deaVar = (dea) this.b;
                 ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.c));
-                new p31(deaVar.c, null).i(ue6.M0(2131743837, null)).j();
+                new p31(deaVar.c, null).i(ue6.M0(2131743834, null)).j();
                 return;
             case 12:
                 vha vhaVar = (vha) this.c;
@@ -470,7 +470,7 @@ public final /* synthetic */ class nh implements DialogInterface.OnClickListener
                         } else {
                             intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(file));
                         }
-                        themeActivity.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745177, "ShareFile")), 500);
+                        themeActivity.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745174, "ShareFile")), 500);
                         return;
                     } catch (Exception e6) {
                         zd4.g(e6, true);

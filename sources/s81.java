@@ -13,7 +13,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class s81 extends GestureDetector.SimpleOnGestureListener {
     public final /* synthetic */ Context a;
@@ -136,7 +136,7 @@ public final class s81 extends GestureDetector.SimpleOnGestureListener {
         actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
         if (x81Var.e0) {
             a8 a8Var2 = new a8(x81Var.getParentActivity(), false, false);
-            a8Var2.j(ue6.M0(2131745368, null), R.drawable.msg_select, null);
+            a8Var2.j(ue6.M0(2131745365, null), R.drawable.msg_select, null);
             a8Var2.setMinimumWidth(or7.p2);
             a8Var2.setOnClickListener(new View.OnClickListener(this) { // from class: q81
                 public final /* synthetic */ s81 b;

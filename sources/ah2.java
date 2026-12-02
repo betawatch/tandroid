@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ah2 extends tb9 {
     public final Context c;
@@ -325,7 +325,7 @@ public final class ah2 extends tb9 {
                             } else {
                                 z6 = true;
                                 charSequence2 = null;
-                                charSequence3 = ue6.a0(null, null, 2131743377, rgc.r(X12));
+                                charSequence3 = ue6.a0(null, null, 2131743374, rgc.r(X12));
                             }
                             rm6Var.c(M0, charSequence2, charSequence3, i != i4 + (-1) ? z6 : false);
                             break;
@@ -335,13 +335,13 @@ public final class ah2 extends tb9 {
                             StringBuilder sb = new StringBuilder();
                             boolean z11 = tL_chatBannedRights.view_messages;
                             if (z11 && eh2Var.E.view_messages != z11) {
-                                sb.append(ue6.M0(2131743350, "UserRestrictionsNoRead"));
+                                sb.append(ue6.M0(2131743347, "UserRestrictionsNoRead"));
                             }
                             if (tL_chatBannedRights.send_messages && eh2Var.E.send_plain != tL_chatBannedRights.send_plain) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ue6.M0(2131743340, "UserRestrictionsNoSendText"));
+                                sb.append(ue6.M0(2131743337, "UserRestrictionsNoSendText"));
                             }
                             boolean z12 = tL_chatBannedRights.send_media;
                             if (!z12 || eh2Var.E.send_media == z12) {
@@ -350,104 +350,104 @@ public final class ah2 extends tb9 {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ue6.M0(2131743345, "UserRestrictionsNoSendPhotos"));
+                                    sb.append(ue6.M0(2131743342, "UserRestrictionsNoSendPhotos"));
                                 }
                                 boolean z14 = tL_chatBannedRights.send_videos;
                                 if (z14 && eh2Var.E.send_videos != z14) {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ue6.M0(2131743339, "UserRestrictionsNoSendVideos"));
+                                    sb.append(ue6.M0(2131743336, "UserRestrictionsNoSendVideos"));
                                 }
                                 boolean z15 = tL_chatBannedRights.send_audios;
                                 if (z15 && eh2Var.E.send_audios != z15) {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ue6.M0(2131743346, "UserRestrictionsNoSendMusic"));
+                                    sb.append(ue6.M0(2131743343, "UserRestrictionsNoSendMusic"));
                                 }
                                 boolean z16 = tL_chatBannedRights.send_docs;
                                 if (z16 && eh2Var.E.send_docs != z16) {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ue6.M0(2131743348, "UserRestrictionsNoSendDocs"));
+                                    sb.append(ue6.M0(2131743345, "UserRestrictionsNoSendDocs"));
                                 }
                                 boolean z17 = tL_chatBannedRights.send_voices;
                                 if (z17 && eh2Var.E.send_voices != z17) {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ue6.M0(2131743338, "UserRestrictionsNoSendVoice"));
+                                    sb.append(ue6.M0(2131743335, "UserRestrictionsNoSendVoice"));
                                 }
                                 boolean z18 = tL_chatBannedRights.send_roundvideos;
                                 if (z18 && eh2Var.E.send_roundvideos != z18) {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ue6.M0(2131743342, "UserRestrictionsNoSendRound"));
+                                    sb.append(ue6.M0(2131743339, "UserRestrictionsNoSendRound"));
                                 }
                             } else {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ue6.M0(2131743347, "UserRestrictionsNoSendMedia"));
+                                sb.append(ue6.M0(2131743344, "UserRestrictionsNoSendMedia"));
                             }
                             boolean z19 = tL_chatBannedRights.send_stickers;
                             if (z19 && eh2Var.E.send_stickers != z19) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ue6.M0(2131743341, "UserRestrictionsNoSendStickers"));
+                                sb.append(ue6.M0(2131743338, "UserRestrictionsNoSendStickers"));
                             }
                             boolean z20 = tL_chatBannedRights.send_polls;
                             if (z20 && eh2Var.E.send_polls != z20) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ue6.M0(2131743344, "UserRestrictionsNoSendPolls"));
+                                sb.append(ue6.M0(2131743341, "UserRestrictionsNoSendPolls"));
                             }
                             boolean z21 = tL_chatBannedRights.embed_links;
                             if (z21 && !tL_chatBannedRights.send_plain && eh2Var.E.embed_links != z21) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ue6.M0(2131743353, "UserRestrictionsNoEmbedLinks"));
+                                sb.append(ue6.M0(2131743350, "UserRestrictionsNoEmbedLinks"));
                             }
                             boolean z22 = tL_chatBannedRights.invite_users;
                             if (z22 && eh2Var.E.invite_users != z22) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ue6.M0(2131743352, "UserRestrictionsNoInviteUsers"));
+                                sb.append(ue6.M0(2131743349, "UserRestrictionsNoInviteUsers"));
                             }
                             boolean z23 = tL_chatBannedRights.pin_messages;
                             if (z23 && eh2Var.E.pin_messages != z23) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ue6.M0(2131743351, null));
+                                sb.append(ue6.M0(2131743348, null));
                             }
                             boolean z24 = tL_chatBannedRights.edit_rank;
                             if (z24 && eh2Var.E.edit_rank != z24) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ue6.M0(2131743354, null));
+                                sb.append(ue6.M0(2131743351, null));
                             }
                             boolean z25 = tL_chatBannedRights.send_reactions;
                             if (z25 && eh2Var.E.send_reactions != z25) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ue6.M0(2131743343, null));
+                                sb.append(ue6.M0(2131743340, null));
                             }
                             boolean z26 = tL_chatBannedRights.change_info;
                             if (z26 && eh2Var.E.change_info != z26) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ue6.M0(2131743355, null));
+                                sb.append(ue6.M0(2131743352, null));
                             }
                             if (sb.length() != 0) {
                                 sb.replace(0, 1, sb.substring(0, 1).toUpperCase());
@@ -505,10 +505,10 @@ public final class ah2 extends tb9 {
                         } else {
                             int n0 = eh2.n0(eh2Var.p1);
                             if (eh2Var.r != null && n0 != 0) {
-                                nqbVar.setText(ue6.a0(null, null, 2131745025, n0 < 60 ? ue6.G(n0, "Seconds", new Object[0]) : n0 < 3600 ? ue6.G(n0 / 60, "Minutes", new Object[0]) : ue6.G((n0 / 60) / 60, "Hours", new Object[0])));
+                                nqbVar.setText(ue6.a0(null, null, 2131745022, n0 < 60 ? ue6.G(n0, "Seconds", new Object[0]) : n0 < 3600 ? ue6.G(n0 / 60, "Minutes", new Object[0]) : ue6.G((n0 / 60) / 60, "Hours", new Object[0])));
                                 break;
                             } else {
-                                nqbVar.setText(ue6.M0(2131745026, null));
+                                nqbVar.setText(ue6.M0(2131745023, null));
                                 break;
                             }
                         }
@@ -529,7 +529,7 @@ public final class ah2 extends tb9 {
                                 nqbVar.setText("");
                                 break;
                             } else if (!eh2Var.s) {
-                                nqbVar.setText(ue6.M0(2131748391, "MegaAdminsInfo"));
+                                nqbVar.setText(ue6.M0(2131748388, "MegaAdminsInfo"));
                                 break;
                             } else {
                                 nqbVar.setText(ue6.M0(2131752482, "ChannelAdminsInfo"));
@@ -537,14 +537,14 @@ public final class ah2 extends tb9 {
                             }
                         } else if (!eh2Var.s) {
                             if (!eh2Var.w) {
-                                nqbVar.setText(ue6.M0(2131747957, null));
+                                nqbVar.setText(ue6.M0(2131747954, null));
                                 break;
                             } else {
-                                nqbVar.setText(ue6.M0(2131747958, null));
+                                nqbVar.setText(ue6.M0(2131747955, null));
                                 break;
                             }
                         } else {
-                            nqbVar.setText(ue6.M0(2131747959, null));
+                            nqbVar.setText(ue6.M0(2131747956, null));
                             break;
                         }
                     }
@@ -625,7 +625,7 @@ public final class ah2 extends tb9 {
                                 break;
                             }
                         } else {
-                            li5Var.setText(ue6.M0(2131745028, null));
+                            li5Var.setText(ue6.M0(2131745025, null));
                             break;
                         }
                     } else {
@@ -665,32 +665,32 @@ public final class ah2 extends tb9 {
                 boolean z27 = aqbVar.getTag() != null && ((Integer) aqbVar.getTag()).intValue() == i;
                 aqbVar.setTag(Integer.valueOf(i));
                 if (i == eh2Var.g0) {
-                    aqbVar.d(ue6.M0(eh2Var.w ? 2131751924 : 2131743361, null), (eh2Var.E.change_info || ae2.t0(eh2Var.n)) ? false : true, eh2Var.l0 != -1, z27);
+                    aqbVar.d(ue6.M0(eh2Var.w ? 2131751924 : 2131743358, null), (eh2Var.E.change_info || ae2.t0(eh2Var.n)) ? false : true, eh2Var.l0 != -1, z27);
                 } else if (i == eh2Var.m0) {
                     aqbVar.d(ue6.M0(2131751923, null), !eh2Var.E.manage_linked_peers, false, z27);
                 } else if (i == eh2Var.h0) {
-                    aqbVar.d(ue6.M0(2131743356, "UserRestrictionsInviteUsers"), !eh2Var.E.invite_users, true, z27);
+                    aqbVar.d(ue6.M0(2131743353, "UserRestrictionsInviteUsers"), !eh2Var.E.invite_users, true, z27);
                 } else if (i == eh2Var.i0) {
-                    aqbVar.d(ue6.M0(2131743337, null), (eh2Var.E.pin_messages || ae2.t0(eh2Var.n)) ? false : true, true, z27);
+                    aqbVar.d(ue6.M0(2131743334, null), (eh2Var.E.pin_messages || ae2.t0(eh2Var.n)) ? false : true, true, z27);
                 } else if (i == eh2Var.j0) {
-                    aqbVar.d(ue6.M0(2131743358, null), !eh2Var.E.edit_rank, true, z27);
+                    aqbVar.d(ue6.M0(2131743355, null), !eh2Var.E.edit_rank, true, z27);
                 } else if (i == eh2Var.T) {
-                    aqbVar.d(ue6.M0(2131743330, "UserRestrictionsSendText"), !eh2Var.E.send_plain, true, z27);
+                    aqbVar.d(ue6.M0(2131743327, "UserRestrictionsSendText"), !eh2Var.E.send_plain, true, z27);
                 } else if (i == eh2Var.Q0) {
                     aqbVar.d(ue6.M0(2131749155, null), eh2Var.r1, false, z27);
                     aqbVar.getCheckBox().setDrawIconType(0);
                     aqbVar.getCheckBox().d(etb.M6, etb.N6, i15, i15);
                 } else if (i == eh2Var.U) {
                     int o0 = eh2.o0(eh2Var.E);
-                    aqbVar.d(ue6.M0(2131743335, "UserRestrictionsSendMedia"), o0 > 0, true, z27);
+                    aqbVar.d(ue6.M0(2131743332, "UserRestrictionsSendMedia"), o0 > 0, true, z27);
                     Locale locale = Locale.US;
                     aqbVar.a(new vu4(this, aqbVar, r12, b), pp1.n(o0, "/10"), !eh2Var.l1);
                 } else if (i == eh2Var.e0) {
-                    aqbVar.d(ue6.M0(2131743331, "UserRestrictionsSendStickers"), !eh2Var.E.send_stickers, true, z27);
+                    aqbVar.d(ue6.M0(2131743328, "UserRestrictionsSendStickers"), !eh2Var.E.send_stickers, true, z27);
                 } else if (i == eh2Var.f0) {
-                    aqbVar.d(ue6.M0(2131743357, "UserRestrictionsEmbedLinks"), !eh2Var.E.embed_links, true, z27);
+                    aqbVar.d(ue6.M0(2131743354, "UserRestrictionsEmbedLinks"), !eh2Var.E.embed_links, true, z27);
                 } else if (i == eh2Var.d0) {
-                    aqbVar.d(ue6.M0(2131743333, "UserRestrictionsSendPollsShort"), !eh2Var.E.send_polls, true, false);
+                    aqbVar.d(ue6.M0(2131743330, "UserRestrictionsSendPollsShort"), !eh2Var.E.send_polls, true, false);
                 } else if (i == eh2Var.l0) {
                     aqbVar.d(ue6.M0(2131751657, "CreateTopicsPermission"), !eh2Var.E.manage_topics, false, z27);
                 }
@@ -807,45 +807,45 @@ public final class ah2 extends tb9 {
                                                         vh2Var.setPad(1);
                                                         break;
                                                     } else {
-                                                        vh2Var.e(ue6.M0(2131745320, "SendMediaPolls"), "", !eh2Var.E.send_polls, true, z28);
+                                                        vh2Var.e(ue6.M0(2131745317, "SendMediaPolls"), "", !eh2Var.E.send_polls, true, z28);
                                                         break;
                                                     }
                                                 } else {
-                                                    vh2Var.e(ue6.M0(2131743332, null), "", !eh2Var.E.send_reactions, false, z28);
+                                                    vh2Var.e(ue6.M0(2131743329, null), "", !eh2Var.E.send_reactions, false, z28);
                                                     break;
                                                 }
                                             } else {
-                                                String M07 = ue6.M0(2131745328, "SendMediaEmbededLinks");
+                                                String M07 = ue6.M0(2131745325, "SendMediaEmbededLinks");
                                                 TLRPC.TL_chatBannedRights tL_chatBannedRights4 = eh2Var.E;
                                                 vh2Var.e(M07, "", (tL_chatBannedRights4.embed_links || tL_chatBannedRights4.send_plain) ? false : true, true, z28);
                                                 break;
                                             }
                                         } else {
-                                            vh2Var.e(ue6.M0(2131745324, "SendMediaPermissionRound"), "", !eh2Var.E.send_roundvideos, true, z28);
+                                            vh2Var.e(ue6.M0(2131745321, "SendMediaPermissionRound"), "", !eh2Var.E.send_roundvideos, true, z28);
                                             break;
                                         }
                                     } else {
-                                        vh2Var.e(ue6.M0(2131745321, "SendMediaPermissionVoice"), "", !eh2Var.E.send_voices, true, z28);
+                                        vh2Var.e(ue6.M0(2131745318, "SendMediaPermissionVoice"), "", !eh2Var.E.send_voices, true, z28);
                                         break;
                                     }
                                 } else {
-                                    vh2Var.e(ue6.M0(2131745327, "SendMediaPermissionFiles"), "", !eh2Var.E.send_docs, true, z28);
+                                    vh2Var.e(ue6.M0(2131745324, "SendMediaPermissionFiles"), "", !eh2Var.E.send_docs, true, z28);
                                     break;
                                 }
                             } else {
-                                vh2Var.e(ue6.M0(2131745326, "SendMediaPermissionMusic"), "", !eh2Var.E.send_audios, true, z28);
+                                vh2Var.e(ue6.M0(2131745323, "SendMediaPermissionMusic"), "", !eh2Var.E.send_audios, true, z28);
                                 break;
                             }
                         } else {
-                            vh2Var.e(ue6.M0(2131745323, "SendMediaPermissionStickersGifs"), "", !eh2Var.E.send_stickers, true, z28);
+                            vh2Var.e(ue6.M0(2131745320, "SendMediaPermissionStickersGifs"), "", !eh2Var.E.send_stickers, true, z28);
                             break;
                         }
                     } else {
-                        vh2Var.e(ue6.M0(2131745322, "SendMediaPermissionVideos"), "", !eh2Var.E.send_videos, true, z28);
+                        vh2Var.e(ue6.M0(2131745319, "SendMediaPermissionVideos"), "", !eh2Var.E.send_videos, true, z28);
                         break;
                     }
                 } else {
-                    vh2Var.e(ue6.M0(2131745325, "SendMediaPermissionPhotos"), "", !eh2Var.E.send_photos, true, z28);
+                    vh2Var.e(ue6.M0(2131745322, "SendMediaPermissionPhotos"), "", !eh2Var.E.send_photos, true, z28);
                     break;
                 }
                 break;
@@ -914,16 +914,16 @@ public final class ah2 extends tb9 {
                 nqb nqbVar = new nqb(context);
                 if (!eh2Var.s) {
                     if (!eh2Var.w) {
-                        nqbVar.setText(ue6.M0(2131747957, null));
+                        nqbVar.setText(ue6.M0(2131747954, null));
                         view = nqbVar;
                         break;
                     } else {
-                        nqbVar.setText(ue6.M0(2131747958, null));
+                        nqbVar.setText(ue6.M0(2131747955, null));
                         view = nqbVar;
                         break;
                     }
                 } else {
-                    nqbVar.setText(ue6.M0(2131747959, null));
+                    nqbVar.setText(ue6.M0(2131747956, null));
                     view = nqbVar;
                     break;
                 }
@@ -949,7 +949,7 @@ public final class ah2 extends tb9 {
             case 9:
             default:
                 zra zraVar = new zra(context, null);
-                zraVar.b(eh2Var.p1, null, ue6.M0(2131745023, "SlowmodeOff"), ue6.a0(null, null, 2131745022, 5), ue6.a0(null, null, 2131745022, 10), ue6.a0(null, null, 2131745022, 30), ue6.a0(null, null, 2131745024, 1), ue6.a0(null, null, 2131745024, 5), ue6.a0(null, null, 2131745024, 15), ue6.a0(null, null, 2131745027, 1));
+                zraVar.b(eh2Var.p1, null, ue6.M0(2131745020, "SlowmodeOff"), ue6.a0(null, null, 2131745019, 5), ue6.a0(null, null, 2131745019, 10), ue6.a0(null, null, 2131745019, 30), ue6.a0(null, null, 2131745021, 1), ue6.a0(null, null, 2131745021, 5), ue6.a0(null, null, 2131745021, 15), ue6.a0(null, null, 2131745024, 1));
                 zraVar.setCallback(new zg2(this, b));
                 view = zraVar;
                 break;

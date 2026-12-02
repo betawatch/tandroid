@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public class MediaStream {
     private static final String TAG = "MediaStream";
@@ -14,7 +14,7 @@ public class MediaStream {
     public final List<VideoTrack> videoTracks = new ArrayList();
     public final List<VideoTrack> preservedVideoTracks = new ArrayList();
 
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     interface Natives {
         boolean addAudioTrackToNativeStream(long j, long j2);
 

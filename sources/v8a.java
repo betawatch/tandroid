@@ -20,7 +20,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class v8a extends FrameLayout implements xsb, kr7 {
     public static final /* synthetic */ int c0 = 0;
@@ -113,7 +113,7 @@ public abstract class v8a extends FrameLayout implements xsb, kr7 {
         frameLayout.addView(textView);
         i8a i8aVar = new i8a(this, getContext(), d73Var);
         this.M = i8aVar;
-        i8aVar.setHint(ue6.M0(2131745554, null));
+        i8aVar.setHint(ue6.M0(2131745551, null));
         frameLayout.addView(i8aVar, vxe.d(-1, -1.0f, 51, 0.0f, 36.0f, 0.0f, 0.0f));
         addView(frameLayout);
     }
@@ -467,7 +467,7 @@ public abstract class v8a extends FrameLayout implements xsb, kr7 {
                                 this.S = false;
                                 this.T = false;
                                 this.U = false;
-                                textView.setText(ue6.M0(this.F.f ? 2131746104 : 2131743179, null));
+                                textView.setText(ue6.M0(this.F.f ? 2131746101 : 2131743176, null));
                                 i8aVar.setVisibility(8);
                                 n8aVar.setVisibility(8);
                                 this.e = (byte) 46;
@@ -475,7 +475,7 @@ public abstract class v8a extends FrameLayout implements xsb, kr7 {
                                 n8aVar.setVisibility(0);
                                 u8a u8aVar7 = this.F;
                                 if (u8aVar7.k) {
-                                    textView.setText(ue6.M0(u8aVar7.f ? 2131746104 : 2131743179, null));
+                                    textView.setText(ue6.M0(u8aVar7.f ? 2131746101 : 2131743176, null));
                                     this.S = false;
                                     this.T = false;
                                     this.U = false;
@@ -486,7 +486,7 @@ public abstract class v8a extends FrameLayout implements xsb, kr7 {
                                             this.S = false;
                                             this.T = false;
                                             this.U = false;
-                                            textView.setText(ue6.M0(u8aVar5.f ? 2131746104 : 2131743179, null));
+                                            textView.setText(ue6.M0(u8aVar5.f ? 2131746101 : 2131743176, null));
                                         }
                                     }
                                     u8aVar5 = this.F;
@@ -496,7 +496,7 @@ public abstract class v8a extends FrameLayout implements xsb, kr7 {
                                     boolean z2 = r11.a;
                                     this.T = i5 >= 5;
                                     this.U = (storyItem.dialogId < j || storyViews4.views_count < 20 || storyItem.contacts || storyItem.close_friends || storyItem.selected_contacts) ? false : true;
-                                    textView.setText(ue6.M0(u8aVar5.f ? 2131746104 : 2131743179, null));
+                                    textView.setText(ue6.M0(u8aVar5.f ? 2131746101 : 2131743176, null));
                                 }
                                 i8aVar.setVisibility(this.S ? 0 : 8);
                                 this.e = this.S ? (byte) 96 : (byte) 46;
@@ -506,7 +506,7 @@ public abstract class v8a extends FrameLayout implements xsb, kr7 {
                     this.S = false;
                     this.T = false;
                     this.U = false;
-                    textView.setText(ue6.M0(this.F.f ? 2131746104 : 2131743179, null));
+                    textView.setText(ue6.M0(this.F.f ? 2131746101 : 2131743176, null));
                     i8aVar.setVisibility(8);
                     n8aVar.setVisibility(8);
                     this.e = (byte) 46;
@@ -547,13 +547,13 @@ public abstract class v8a extends FrameLayout implements xsb, kr7 {
             this.S = false;
             this.T = false;
             this.U = false;
-            textView.setText(ue6.M0(this.F.f ? 2131746104 : 2131743179, null));
+            textView.setText(ue6.M0(this.F.f ? 2131746101 : 2131743176, null));
             i8aVar.setVisibility(8);
             n8aVar.setVisibility(8);
             this.e = (byte) 46;
         } else {
             this.e = (byte) 46;
-            textView.setText(ue6.M0(2131743445, null));
+            textView.setText(ue6.M0(2131743442, null));
             i8aVar.setVisibility(8);
             n8aVar.setVisibility(8);
         }

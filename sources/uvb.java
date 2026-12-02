@@ -59,7 +59,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class uvb extends e implements qr3, kr7 {
     public FrameLayout A0;
@@ -1037,12 +1037,12 @@ public class uvb extends e implements qr3, kr7 {
                 return false;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131745662, null);
+            String M0 = ue6.M0(2131745659, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131745663, null);
-            alertDialog$Builder.j(ue6.M0(2131745664, null), new kub(this, (byte) 3));
-            alertDialog$Builder.g(ue6.M0(2131747297, null), new kub(this, (byte) 4));
+            hdVar.U = ue6.M0(2131745660, null);
+            alertDialog$Builder.j(ue6.M0(2131745661, null), new kub(this, (byte) 3));
+            alertDialog$Builder.g(ue6.M0(2131747294, null), new kub(this, (byte) 4));
             showDialog(hdVar);
             return false;
         }
@@ -1661,10 +1661,10 @@ public class uvb extends e implements qr3, kr7 {
             if (this.O1 && wja.R < 3) {
                 gl.e3(new iub(this, b), 2000L);
             }
-            this.actionBar.x().a(0, R.drawable.outline_header_search).M().K(new gvb()).setSearchFieldHint(ue6.L0(2131745554));
+            this.actionBar.x().a(0, R.drawable.outline_header_search).M().K(new gvb()).setSearchFieldHint(ue6.L0(2131745551));
             this.actionBar.setBackButtonDrawable(new l57());
             this.actionBar.setAddToContainer(false);
-            this.actionBar.setTitle(ue6.L0(2131743815));
+            this.actionBar.setTitle(ue6.L0(2131743812));
             idb idbVar = new idb(b, context, this);
             this.o0 = idbVar;
             cub.h(etb.d6, getResourceProvider(), idbVar);
@@ -1724,7 +1724,7 @@ public class uvb extends e implements qr3, kr7 {
                 long j = this.L1;
                 a aVar = this.u0;
                 if (j != 0) {
-                    aVar.setTitle(ue6.L0(2131742500));
+                    aVar.setTitle(ue6.L0(2131742497));
                 } else {
                     aVar.setTitle(ue6.L0(2131753726));
                 }
@@ -1763,7 +1763,7 @@ public class uvb extends e implements qr3, kr7 {
                 }
             } else if (b2 == 1) {
                 r6 x2 = this.u0.x();
-                this.f = x2.e(4, ue6.L0(2131745664));
+                this.f = x2.e(4, ue6.L0(2131745661));
                 k62 k62Var = new k62(this, context, x2);
                 this.e = k62Var;
                 k62Var.setSubMenuOpenSide(1);
@@ -3020,10 +3020,10 @@ public class uvb extends e implements qr3, kr7 {
         if (this.O1) {
             gl.e3(new iub(this, b), 2000L);
         }
-        this.actionBar.x().a(0, R.drawable.outline_header_search).M().K(new gvb()).setSearchFieldHint(ue6.L0(2131745554));
+        this.actionBar.x().a(0, R.drawable.outline_header_search).M().K(new gvb()).setSearchFieldHint(ue6.L0(2131745551));
         this.actionBar.setBackButtonDrawable(new l57());
         this.actionBar.setAddToContainer(false);
-        this.actionBar.setTitle(ue6.L0(2131743815));
+        this.actionBar.setTitle(ue6.L0(2131743812));
         idb idbVar2 = new idb(b, context, this);
         this.o0 = idbVar2;
         cub.h(etb.d6, getResourceProvider(), idbVar2);
@@ -3197,7 +3197,7 @@ public class uvb extends e implements qr3, kr7 {
             hdVar.S = M0;
             if (!etb.a1() || (etb.a1() && etb.I.j0.d != 0)) {
                 hdVar.U = ue6.M0(2131752522, null);
-                alertDialog$Builder.j(ue6.M0(2131745835, null), new kub(this, (byte) 5));
+                alertDialog$Builder.j(ue6.M0(2131745832, null), new kub(this, (byte) 5));
                 alertDialog$Builder.g(ue6.M0(2131751728, null), new kub(this, (byte) 6));
             } else {
                 hdVar.U = ue6.M0(2131752502, null);
@@ -4292,7 +4292,7 @@ public class uvb extends e implements qr3, kr7 {
         } else {
             sr3.q(i2).a(str, null, this);
             if (b == 2 && this.L1 == 0) {
-                this.u0.setSubtitle(ue6.M0(2131748524, null));
+                this.u0.setSubtitle(ue6.M0(2131748521, null));
             }
             this.z0.invalidate();
         }

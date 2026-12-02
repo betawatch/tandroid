@@ -55,7 +55,7 @@ import org.webrtc.MediaStreamTrack;
 import org.webrtc.RendererCommon;
 import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class vpc implements VoIPService.StateListener, kr7 {
     public static vpc m1;
@@ -334,7 +334,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
         stbVar.setOrientation(0);
         vpcVar3.O.setPadding(0, 0, 0, gl.M(30.0f));
         vpcVar3.O.setClipToPadding(false);
-        vpcVar3.O.setContentDescription(ue6.M0(2131742944, null));
+        vpcVar3.O.setContentDescription(ue6.M0(2131742941, null));
         vpcVar3.O.setOnClickListener(new gpc(vpcVar3, (byte) 3));
         vpcVar3.Q = new t8(activity, rocVar);
         FrameLayout frameLayout = new FrameLayout(activity);
@@ -347,7 +347,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
         f7Var.setOrientation(1);
         TextView textView = new TextView(activity);
         vpcVar3.T = textView;
-        textView.setText(ue6.M0(2131743133, null));
+        textView.setText(ue6.M0(2131743130, null));
         vpcVar3.T.setTextSize(1, 15.0f);
         vpcVar3.T.setTypeface(gl.o());
         vpcVar3.T.setTextColor(-1);
@@ -411,7 +411,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
         ws8Var.setTextColor(-1);
         ws8Var.setGravity(1);
         ws8Var.setPadding(gl.M(12.0f), gl.M(2.0f), gl.M(12.0f), gl.M(2.0f));
-        ws8Var.setText(ue6.M0(2131742859, null));
+        ws8Var.setText(ue6.M0(2131742856, null));
         frameLayout2.addView(ws8Var, vxe.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
         frameLayout2.setVisibility(8);
         mrcVar.addView(frameLayout2, vxe.d(-1, -2.0f, 0, 0.0f, 44.0f, 0.0f, 0.0f));
@@ -421,7 +421,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
         textView3.setTextColor(-1);
         textView3.setGravity(1);
         mrcVar.addView(textView3, vxe.d(-1, -2.0f, 0, 0.0f, 22.0f, 0.0f, 0.0f));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742895, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742892, null));
         SpannableString spannableString = new SpannableString(".");
         spannableString.setSpan(new zoc(new View[]{textView3}), 0, 1, 33);
         spannableStringBuilder.append((CharSequence) spannableString);
@@ -533,7 +533,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
         g4f.a(vpcVar3.I);
         p41 p41Var = new p41((Context) activity, (byte) 5);
         vpcVar3.L = p41Var;
-        p41Var.setContentDescription(ue6.M0(2131742881, null));
+        p41Var.setContentDescription(ue6.M0(2131742878, null));
         vpcVar3.L.setBackground(etb.f0(yn2.o(-1, 76), 1, -1));
         vpcVar3.L.setPadding(gl.M(12.0f), gl.M(12.0f), gl.M(12.0f), gl.M(12.0f));
         qpcVar.addView(vpcVar3.L, vxe.d(56, 56.0f, 53, 0.0f, 56.0f, 0.0f, 0.0f));
@@ -576,7 +576,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
         fscVar.n(10.0f, 6.0f, 10.0f, 6.0f);
         fscVar.r(8.0f);
         vpcVar3.N0 = fscVar;
-        fscVar.u(ue6.M0(2131743897, null));
+        fscVar.u(ue6.M0(2131743894, null));
         qpcVar.addView(vpcVar3.N0, vxe.d(-2, -2.0f, 80, 19.0f, 0.0f, 19.0f, 0.0f));
         fsc fscVar2 = new fsc(activity, 1, rocVar, false);
         fscVar2.q(true);
@@ -588,7 +588,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
         fscVar2.n(10.0f, 6.0f, 10.0f, 6.0f);
         fscVar2.r(8.0f);
         vpcVar3.O0 = fscVar2;
-        fscVar2.u(ue6.M0(2131742944, null));
+        fscVar2.u(ue6.M0(2131742941, null));
         qpcVar.addView(vpcVar3.O0, vxe.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
         vpcVar3.y();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
@@ -991,7 +991,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
             o4Var2.c0 = null;
             o4Var2.V.stop();
         }
-        this.n.c(R.drawable.calls_decline, -1, -1041108, 1.0f, true, ue6.M0(2131743053, null), false, false);
+        this.n.c(R.drawable.calls_decline, -1, -1041108, 1.0f, true, ue6.M0(2131743050, null), false, false);
         this.e.d(5, false, false);
         this.h.d(1, false, false);
         this.f.d(3, true, false);
@@ -1224,9 +1224,9 @@ public final class vpc implements VoIPService.StateListener, kr7 {
         }
         b73 b73Var = new b73(0, null, this.b);
         boolean[] zArr = new boolean[3];
-        b73Var.S = ue6.M0(2131743050, null);
+        b73Var.S = ue6.M0(2131743047, null);
         b73Var.U = charSequence;
-        b73Var.m0 = ue6.M0(2131747548, null);
+        b73Var.m0 = ue6.M0(2131747545, null);
         b73Var.n0 = null;
         b73Var.show();
         for (int i = 0; i < 3; i++) {
@@ -1483,7 +1483,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                 }
                 m(this.f, sharedInstance, false);
                 k(this.h, sharedInstance, z);
-                this.n.c(R.drawable.calls_decline, -1, -1041108, 1.0f, true, ue6.M0(2131743053, null), false, z);
+                this.n.c(R.drawable.calls_decline, -1, -1041108, 1.0f, true, ue6.M0(2131743050, null), false, z);
                 this.n.setOnClickListener(new gpc(this, null == true ? 1 : 0));
             }
             if (this.e.getVisibility() == 0) {
@@ -1808,30 +1808,30 @@ public final class vpc implements VoIPService.StateListener, kr7 {
         TLRPC.User user = this.d;
         int i6 = 2;
         if (i5 == 1 || i5 == 2) {
-            this.G.b(ue6.M0(2131743061, null), true, z14);
+            this.G.b(ue6.M0(2131743058, null), true, z14);
         } else {
             if (i5 != 3) {
                 if (i5 == 4) {
-                    this.G.b(ue6.M0(2131743050, null), false, z14);
+                    this.G.b(ue6.M0(2131743047, null), false, z14);
                     VoIPService sharedInstance2 = VoIPService.getSharedInstance();
                     String lastError = sharedInstance2 != null ? sharedInstance2.getLastError() : Instance.ERROR_UNKNOWN;
                     if (TextUtils.equals(lastError, Instance.ERROR_UNKNOWN)) {
                         gl.e3(new fpc(this, (byte) 2), 1000L);
                     } else if (TextUtils.equals(lastError, Instance.ERROR_INCOMPATIBLE)) {
-                        p(gl.T2(ue6.a0("VoipPeerIncompatible", null, 2131742905, pw2.m(0, user.first_name, user.last_name))));
+                        p(gl.T2(ue6.a0("VoipPeerIncompatible", null, 2131742902, pw2.m(0, user.first_name, user.last_name))));
                     } else if (TextUtils.equals(lastError, Instance.ERROR_PEER_OUTDATED)) {
                         if (this.U0) {
-                            String a0 = ue6.a0("VoipPeerVideoOutdated", null, 2131742903, rgc.k(user, true));
+                            String a0 = ue6.a0("VoipPeerVideoOutdated", null, 2131742900, rgc.k(user, true));
                             boolean[] zArr = new boolean[1];
                             b73 b73Var = new b73(0, null, this.b);
                             boolean[] zArr2 = new boolean[3];
-                            b73Var.S = ue6.M0(2131743050, null);
+                            b73Var.S = ue6.M0(2131743047, null);
                             b73Var.U = gl.T2(a0);
                             String M0 = ue6.M0(2131752562, null);
                             epc epcVar = new epc(this, (byte) 1);
                             b73Var.o0 = M0;
                             b73Var.p0 = epcVar;
-                            String M02 = ue6.M0(2131742902, null);
+                            String M02 = ue6.M0(2131742899, null);
                             u1a u1aVar = new u1a(this, zArr, (byte) 22);
                             b73Var.m0 = M02;
                             b73Var.n0 = u1aVar;
@@ -1844,7 +1844,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                             b73Var.setCanceledOnTouchOutside(true);
                             b73Var.setOnDismissListener(new ff(this, zArr, (byte) 17));
                         } else {
-                            p(gl.T2(ue6.a0("VoipPeerOutdated", null, 2131742904, rgc.k(user, true))));
+                            p(gl.T2(ue6.a0("VoipPeerOutdated", null, 2131742901, rgc.k(user, true))));
                         }
                     } else if (TextUtils.equals(lastError, Instance.ERROR_PRIVACY)) {
                         p(gl.T2(ue6.a0(null, null, 2131752579, pw2.m(0, user.first_name, user.last_name))));
@@ -1854,7 +1854,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                     } else if (TextUtils.equals(lastError, Instance.ERROR_LOCALIZED)) {
                         this.u0.b();
                     } else if (TextUtils.equals(lastError, Instance.ERROR_CONNECTION_SERVICE)) {
-                        p(ue6.M0(2131743052, null));
+                        p(ue6.M0(2131743049, null));
                     } else {
                         gl.e3(new fpc(this, (byte) 1), 1000L);
                     }
@@ -2039,42 +2039,42 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                             break;
                         case 12:
                             if (this.q0 != 12) {
-                                this.G.b(ue6.M0(2131743051, null), true, z14);
+                                this.G.b(ue6.M0(2131743048, null), true, z14);
                                 break;
                             }
                             break;
                         case 13:
-                            this.G.b(ue6.M0(2131742860, null), true, z14);
+                            this.G.b(ue6.M0(2131742857, null), true, z14);
                             break;
                         case 14:
-                            this.G.b(ue6.M0(2131742888, null), true, z14);
+                            this.G.b(ue6.M0(2131742885, null), true, z14);
                             break;
                         case 15:
                             this.f0.setRetryMod(false);
                             if (sharedState != null) {
                                 if (sharedState.isConference()) {
-                                    this.G.b(ue6.M0(2131742940, null), false, z14);
+                                    this.G.b(ue6.M0(2131742937, null), false, z14);
                                     this.f0.setTranslationY(0.0f);
                                 } else if (sharedState.isCallingVideo()) {
-                                    this.G.b(ue6.M0(2131742939, null), false, z14);
+                                    this.G.b(ue6.M0(2131742936, null), false, z14);
                                     this.f0.setTranslationY(-gl.M(60.0f));
                                 }
                                 z = false;
                                 z2 = false;
                                 break;
                             }
-                            this.G.b(ue6.M0(2131742942, null), false, z14);
+                            this.G.b(ue6.M0(2131742939, null), false, z14);
                             this.f0.setTranslationY(0.0f);
                             z = false;
                             z2 = false;
                         case 16:
                             if (this.q0 != 16) {
-                                this.G.b(ue6.M0(2131742887, null), true, z14);
+                                this.G.b(ue6.M0(2131742884, null), true, z14);
                                 break;
                             }
                             break;
                         case 17:
-                            this.G.b(ue6.M0(2131743134, null), false, z14);
+                            this.G.b(ue6.M0(2131743131, null), false, z14);
                             this.f0.setRetryMod(true);
                             this.n0 = false;
                             this.m0 = false;
@@ -2280,14 +2280,14 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                                         if (isMicMute) {
                                             iqcVar2.c("self-muted");
                                         } else {
-                                            iqcVar2.a(R.drawable.calls_mute_mini, ue6.M0(2131742928, null), "self-muted");
+                                            iqcVar2.a(R.drawable.calls_mute_mini, ue6.M0(2131742925, null), "self-muted");
                                         }
                                         if ((!this.n0 || this.m0) && (((i3 = this.p0) == 3 || i3 == 5) && sharedInstance.getCallDuration() > 500)) {
                                             remoteAudioState = sharedInstance.getRemoteAudioState();
                                             iqc iqcVar3 = this.M0;
                                             if (remoteAudioState != 0) {
                                                 i4 = 1;
-                                                iqcVar3.a(R.drawable.calls_mute_mini, ue6.a0("VoipUserMicrophoneIsOff", null, 2131742869, iqcVar3.b(rgc.k(user, true))), "muted");
+                                                iqcVar3.a(R.drawable.calls_mute_mini, ue6.a0("VoipUserMicrophoneIsOff", null, 2131742866, iqcVar3.b(rgc.k(user, true))), "muted");
                                             } else {
                                                 i4 = 1;
                                                 iqcVar3.c("muted");
@@ -2297,7 +2297,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                                             if (remoteVideoState != 0) {
                                                 Object[] objArr = new Object[i4];
                                                 objArr[0] = iqcVar4.b(rgc.k(user, i4));
-                                                iqcVar4.a(R.drawable.calls_camera_mini, ue6.a0("VoipUserCameraIsOff", null, 2131742870, objArr), MediaStreamTrack.VIDEO_TRACK_KIND);
+                                                iqcVar4.a(R.drawable.calls_camera_mini, ue6.a0("VoipUserCameraIsOff", null, 2131742867, objArr), MediaStreamTrack.VIDEO_TRACK_KIND);
                                             } else {
                                                 iqcVar4.c(MediaStreamTrack.VIDEO_TRACK_KIND);
                                             }
@@ -2305,7 +2305,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                                             int remoteAudioState2 = sharedInstance.getRemoteAudioState();
                                             iqc iqcVar5 = this.M0;
                                             if (remoteAudioState2 == 0) {
-                                                iqcVar5.a(R.drawable.calls_mute_mini, ue6.a0("VoipUserMicrophoneIsOff", null, 2131742869, iqcVar5.b(rgc.k(user, true))), "muted");
+                                                iqcVar5.a(R.drawable.calls_mute_mini, ue6.a0("VoipUserMicrophoneIsOff", null, 2131742866, iqcVar5.b(rgc.k(user, true))), "muted");
                                             } else {
                                                 iqcVar5.c("muted");
                                             }
@@ -2596,7 +2596,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
             if (this.p0 == 5) {
                 z = this.s0;
                 if (!z && this.q0 != 5) {
-                    this.G.b(ue6.M0(2131743061, null), true, z14);
+                    this.G.b(ue6.M0(2131743058, null), true, z14);
                 }
                 z13 = false;
                 z2 = false;

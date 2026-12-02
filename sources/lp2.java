@@ -9,7 +9,7 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class lp2 extends e implements y94 {
     public final qm0 a;
@@ -155,8 +155,8 @@ public final class lp2 extends e implements y94 {
         this.c.addView(this.f, vxe.e(-1, -2, 80));
         a8b a8bVar = new a8b(getParentActivity(), null, 16, this.resourceProvider);
         this.r = a8bVar;
-        a8bVar.d.setText(ue6.M0(2131747946, null));
-        this.r.e.setText(ue6.M0(2131747945, null));
+        a8bVar.d.setText(ue6.M0(2131747943, null));
+        this.r.e.setText(ue6.M0(2131747942, null));
         this.r.setAnimateLayoutChange(true);
         this.r.setVisibility(8);
         this.c.addView(this.r, vxe.e(-2, -2, 17));

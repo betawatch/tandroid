@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.CameraEnumerator;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r59 implements Runnable {
     public final /* synthetic */ byte a;
@@ -495,7 +495,7 @@ public final /* synthetic */ class r59 implements Runnable {
                     xzaVar.f1(j3, vhcVar);
                     return;
                 }
-                h31 Q = xzaVar.j().Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, "NO_BALANCE"));
+                h31 Q = xzaVar.j().Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, "NO_BALANCE"));
                 Q.u = true;
                 Q.j();
                 return;
@@ -519,7 +519,7 @@ public final /* synthetic */ class r59 implements Runnable {
                 SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) obj;
                 p31 b0 = p31.b0((ov1) obj3);
                 TLRPC.Document document = ((TL_stars.StarGift) obj2).sticker;
-                String M0 = ue6.M0(2131744756, null);
+                String M0 = ue6.M0(2131744753, null);
                 if (spannableStringBuilder == null) {
                     spannableStringBuilder = gl.T2(ue6.G((int) j3, "StarsGiftCompletedText", new Object[0]));
                 }

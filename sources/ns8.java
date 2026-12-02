@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ns8 extends tb9 {
     public final Context c;
@@ -62,7 +62,7 @@ public final class ns8 extends tb9 {
                 TLRPC.Chat M02 = os8Var.getMessagesController().M0(Long.valueOf(-keyAt));
                 if (M02 != null) {
                     int i3 = M02.participants_count;
-                    rm6Var.c(M02, null, i3 != 0 ? ue6.G(i3, "Members", new Object[0]) : M02.has_geo ? ue6.M0(2131748388, null) : !ae2.t0(M02) ? ue6.M0(2131748387, null) : ue6.M0(2131748384, null), i != os8Var.s - 1);
+                    rm6Var.c(M02, null, i3 != 0 ? ue6.G(i3, "Members", new Object[0]) : M02.has_geo ? ue6.M0(2131748385, null) : !ae2.t0(M02) ? ue6.M0(2131748384, null) : ue6.M0(2131748381, null), i != os8Var.s - 1);
                     return;
                 }
                 return;
@@ -73,7 +73,7 @@ public final class ns8 extends tb9 {
                     M0 = ue6.M0(2131753141, null).substring(0, 1).toUpperCase() + ue6.M0(2131753141, null).substring(1);
                 } else {
                     String str = X1.phone;
-                    M0 = (str == null || str.length() == 0) ? ue6.M0(2131747549, null) : psb.l(new StringBuilder("+"), X1.phone, pb8.f());
+                    M0 = (str == null || str.length() == 0) ? ue6.M0(2131747546, null) : psb.l(new StringBuilder("+"), X1.phone, pb8.f());
                 }
                 rm6Var.c(X1, null, M0, i != os8Var.s - 1);
                 return;
@@ -107,7 +107,7 @@ public final class ns8 extends tb9 {
                 om6Var.b(R.drawable.msg_contact_add, 5, ue6.M0(2131753677, null), false);
                 return;
             } else {
-                ue6.M0(2131746587, null);
+                ue6.M0(2131746584, null);
                 throw null;
             }
         }
@@ -117,7 +117,7 @@ public final class ns8 extends tb9 {
                 if (z) {
                     li5Var.setText(ue6.G(os8Var.getMessagesController().y0, "BlockedUsersCount", new Object[0]));
                 } else {
-                    li5Var.setText(ue6.M0(2131746559, null));
+                    li5Var.setText(ue6.M0(2131746556, null));
                 }
             }
         }
@@ -139,7 +139,7 @@ public final class ns8 extends tb9 {
                 frameLayout = li5Var;
             } else {
                 xpb xpbVar = new xpb(viewGroup.getContext());
-                xpbVar.k(ue6.M0(2131747632, null), false);
+                xpbVar.k(ue6.M0(2131747629, null), false);
                 xpbVar.g(-1, etb.p7);
                 frameLayout = xpbVar;
             }

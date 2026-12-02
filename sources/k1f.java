@@ -9,7 +9,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class k1f {
     public static int a = 1500;
@@ -41,8 +41,8 @@ public abstract class k1f {
                         int i = etb.L5;
                         alertDialog$Builder.l(R.raw.permission_request_camera, 72, etb.w0(null, i, false), null);
                         alertDialog$Builder.m(i, null);
-                        alertDialog$Builder.a.U = gl.T2(ue6.M0(2131747026, null));
-                        alertDialog$Builder.j(ue6.M0(2131747017, null), new ne(activity, (byte) 3));
+                        alertDialog$Builder.a.U = gl.T2(ue6.M0(2131747023, null));
+                        alertDialog$Builder.j(ue6.M0(2131747014, null), new ne(activity, (byte) 3));
                         alertDialog$Builder.g(ue6.M0(2131751729, null), null);
                         alertDialog$Builder.a.show();
                         vhcVar.a(Boolean.FALSE);
@@ -77,7 +77,7 @@ public abstract class k1f {
                 alertDialog$Builder.l(i, 72, etb.w0(null, i3, false), null);
                 alertDialog$Builder.m(i3, null);
                 alertDialog$Builder.a.U = gl.T2(ue6.M0(i2, null));
-                alertDialog$Builder.j(ue6.M0(2131747017, null), new ne(activity, (byte) 2));
+                alertDialog$Builder.j(ue6.M0(2131747014, null), new ne(activity, (byte) 2));
                 alertDialog$Builder.g(ue6.M0(2131751729, null), null);
                 alertDialog$Builder.a.show();
                 vhcVar.a(Boolean.FALSE);

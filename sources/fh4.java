@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class fh4 extends FrameLayout implements xsb {
     public TL_chatlists.TL_exportedChatlistInvite E;
@@ -125,7 +125,7 @@ public abstract class fh4 extends FrameLayout implements xsb {
         if (this.y == null) {
             return;
         }
-        d39 d39Var = new d39(getContext(), ue6.M0(2131748916, null), this.y, ue6.M0(2131746223, null), false);
+        d39 d39Var = new d39(getContext(), ue6.M0(2131748916, null), this.y, ue6.M0(2131746220, null), false);
         d39Var.y0();
         d39Var.show();
     }

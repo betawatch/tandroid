@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class i47 implements v37 {
     public final boolean a;
@@ -81,8 +81,8 @@ public abstract class i47 implements v37 {
             a8b a8bVar = new a8b(eVar.getParentActivity(), null, 16, eVar.getResourceProvider());
             this.n = a8bVar;
             boolean z = this.a;
-            a8bVar.d.setText(ue6.M0(z ? 2131747867 : 2131747916, null));
-            this.n.e.setText(ue6.M0(z ? 2131747866 : 2131747915, null));
+            a8bVar.d.setText(ue6.M0(z ? 2131747864 : 2131747913, null));
+            this.n.e.setText(ue6.M0(z ? 2131747863 : 2131747912, null));
             this.n.setAnimateLayoutChange(true);
             this.n.setVisibility(8);
         }
@@ -113,8 +113,8 @@ public abstract class i47 implements v37 {
             if (this.B) {
                 cub.h(etb.d6, eVar.getResourceProvider(), a8bVar);
             }
-            this.o.d.setText(ue6.M0(2131747888, null));
-            this.o.e.setText(ue6.M0(2131745525, null));
+            this.o.d.setText(ue6.M0(2131747885, null));
+            this.o.e.setText(ue6.M0(2131745522, null));
             this.o.setAnimateLayoutChange(true);
             this.o.setVisibility(8);
         }

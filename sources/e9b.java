@@ -16,7 +16,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class e9b implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -46,7 +46,7 @@ public final /* synthetic */ class e9b implements View.OnClickListener {
                 boolean z = tL_messages_stickerSet == null || !d0.D0(tL_messages_stickerSet.set.id, true);
                 TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = u9bVar.I1;
                 if (tL_messages_stickerSet2 != null && (stickerSet = tL_messages_stickerSet2.set) != null && stickerSet.creator && u9bVar.o1 == null) {
-                    u9bVar.n1.e(3, R.drawable.tabs_reorder, ue6.M0(2131744498, null));
+                    u9bVar.n1.e(3, R.drawable.tabs_reorder, ue6.M0(2131744495, null));
                     u9bVar.n1.e(4, R.drawable.msg_edit, ue6.M0(2131751221, null));
                     if (z) {
                         u9bVar.o1 = u9bVar.n1.e(5, R.drawable.msg_delete, ue6.M0(2131751555, null));
@@ -54,12 +54,12 @@ public final /* synthetic */ class e9b implements View.OnClickListener {
                         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, u9bVar.H0, u9bVar.getContext());
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
                         r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, ue6.M0(2131753741, null), false, u9bVar.H0).setOnClickListener(new e9b(u9bVar, b4));
-                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131744508, null), false, u9bVar.H0);
+                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131744505, null), false, u9bVar.H0);
                         int i = etb.q7;
                         u9bVar.Q(i);
                         c.c(i, i);
                         c.h(0.1f, i);
-                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131744501, null), false, u9bVar.H0).setOnClickListener(new e9b(u9bVar, (byte) 5));
+                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131744498, null), false, u9bVar.H0).setOnClickListener(new e9b(u9bVar, (byte) 5));
                         c.setOnClickListener(new e9b(u9bVar, b3));
                         u9bVar.o1 = u9bVar.n1.i(R.drawable.msg_delete, null, ue6.M0(2131751555, null), actionBarPopupWindow$ActionBarPopupWindowLayout);
                     }
@@ -220,7 +220,7 @@ public final /* synthetic */ class e9b implements View.OnClickListener {
                 String M0 = ue6.M0(2131748985, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                alertDialog$Builder.j(ue6.M0(2131747971, null), new ew9((byte) 27));
+                alertDialog$Builder.j(ue6.M0(2131747968, null), new ew9((byte) 27));
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(1);
                 alertDialog$Builder.n(linearLayout);

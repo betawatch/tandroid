@@ -19,7 +19,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.UsersSelectActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class uk6 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -544,7 +544,7 @@ public final class uk6 implements TextWatcher {
                         break;
                     } else {
                         String str14 = "https://" + cwbVar.getMessagesController().N2 + "/addtheme/" + ((Object) cwbVar.a.getText());
-                        String a0 = ue6.a0("ThemeHelpLink", null, 2131743824, str14);
+                        String a0 = ue6.a0("ThemeHelpLink", null, 2131743821, str14);
                         int indexOf3 = a0.indexOf(str14);
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a0);
                         if (indexOf3 >= 0) {
@@ -631,7 +631,7 @@ public final class uk6 implements TextWatcher {
                     usersSelectActivity.h.L(null);
                     usersSelectActivity.d.setFastScrollVisible(true);
                     usersSelectActivity.d.setVerticalScrollBarEnabled(false);
-                    usersSelectActivity.f.d.setText(ue6.M0(2131747944, null));
+                    usersSelectActivity.f.d.setText(ue6.M0(2131747941, null));
                     break;
                 } else {
                     hhc hhcVar2 = usersSelectActivity.h;
@@ -645,7 +645,7 @@ public final class uk6 implements TextWatcher {
                         }
                         usersSelectActivity.d.setFastScrollVisible(false);
                         usersSelectActivity.d.setVerticalScrollBarEnabled(true);
-                        usersSelectActivity.f.d.setText(ue6.M0(2131747888, null));
+                        usersSelectActivity.f.d.setText(ue6.M0(2131747885, null));
                     }
                     usersSelectActivity.f.e(true, true);
                     usersSelectActivity.h.L(usersSelectActivity.c.getText().toString());

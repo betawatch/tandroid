@@ -29,7 +29,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class l71 extends e implements kr7 {
     public static volatile boolean i0 = false;
@@ -307,41 +307,41 @@ public final class l71 extends e implements kr7 {
         } else {
             ArrayList arrayList3 = new ArrayList();
             if (this.y > 0) {
-                arrayList3.add(h71.b(0, this.y, ue6.M0(2131748509, null), etb.ck));
+                arrayList3.add(h71.b(0, this.y, ue6.M0(2131748506, null), etb.ck));
             }
             if (this.E > 0) {
-                arrayList3.add(h71.b(1, this.E, ue6.M0(2131748505, null), etb.Yj));
+                arrayList3.add(h71.b(1, this.E, ue6.M0(2131748502, null), etb.Yj));
             }
             if (this.r > 0) {
-                arrayList3.add(h71.b(2, this.r, ue6.M0(2131748514, null), etb.Zj));
+                arrayList3.add(h71.b(2, this.r, ue6.M0(2131748511, null), etb.Zj));
             }
             if (this.x > 0) {
-                arrayList3.add(h71.b(3, this.x, ue6.M0(2131748511, null), etb.gk));
+                arrayList3.add(h71.b(3, this.x, ue6.M0(2131748508, null), etb.gk));
             }
             if (this.s > 0) {
-                arrayList3.add(h71.b(4, this.s, ue6.M0(2131748521, null), etb.dk));
+                arrayList3.add(h71.b(4, this.s, ue6.M0(2131748518, null), etb.dk));
             }
             if (this.w > 0) {
-                arrayList3.add(h71.b(5, this.w, ue6.M0(2131748506, null), etb.ak));
+                arrayList3.add(h71.b(5, this.w, ue6.M0(2131748503, null), etb.ak));
             }
             if (this.G > 0) {
-                arrayList3.add(h71.b(6, this.G, ue6.M0(2131748507, null), etb.ek));
+                arrayList3.add(h71.b(6, this.G, ue6.M0(2131748504, null), etb.ek));
             }
             if (this.f > 0) {
-                arrayList3.add(h71.b(7, this.f, ue6.M0(2131748508, null), etb.hk));
+                arrayList3.add(h71.b(7, this.f, ue6.M0(2131748505, null), etb.hk));
             }
             if (this.n > 0) {
-                arrayList3.add(h71.b(8, this.n, ue6.M0(2131748512, null), etb.gk));
+                arrayList3.add(h71.b(8, this.n, ue6.M0(2131748509, null), etb.gk));
             }
             if (this.F > 0) {
-                arrayList3.add(h71.b(9, this.F, ue6.M0(2131748513, null), etb.bk));
+                arrayList3.add(h71.b(9, this.F, ue6.M0(2131748510, null), etb.bk));
             }
             if (arrayList3.isEmpty()) {
                 z2 = false;
                 if (z2) {
                     arrayList2.size();
                     arrayList2.add(new h71(13, (String) null));
-                    String M0 = ue6.M0(2131744461, null);
+                    String M0 = ue6.M0(2131744458, null);
                     h71 h71Var = new h71(1);
                     h71Var.e = M0;
                     arrayList2.add(h71Var);
@@ -356,9 +356,9 @@ public final class l71 extends e implements kr7 {
                 h71Var2.e = M02;
                 arrayList2.add(h71Var2);
                 if (this.I > 0) {
-                    arrayList2.add(new h71(3, ue6.M0(2131748416, null)));
+                    arrayList2.add(new h71(3, ue6.M0(2131748413, null)));
                     arrayList2.add(new h71(14));
-                    String M03 = ue6.M0(2131748415, null);
+                    String M03 = ue6.M0(2131748412, null);
                     h71 h71Var3 = new h71(1);
                     h71Var3.e = M03;
                     arrayList2.add(h71Var3);
@@ -423,7 +423,7 @@ public final class l71 extends e implements kr7 {
                     i2 += this.V[((h71) arrayList3.get(i3)).f];
                 }
                 this.V[10] = i2;
-                arrayList2.add(h71.b(-1, j, ue6.M0(2131748510, null), etb.bk));
+                arrayList2.add(h71.b(-1, j, ue6.M0(2131748507, null), etb.bk));
                 if (!this.M) {
                     arrayList2.addAll(arrayList3.subList(4, arrayList3.size()));
                 }
@@ -483,7 +483,7 @@ public final class l71 extends e implements kr7 {
         this.simpleActionBar.setTitlesAlpha(0.0f);
         byte b = 0;
         this.simpleActionBar.setBackButtonDrawable(new qd0(false));
-        this.simpleActionBar.setTitle(ue6.M0(2131744463, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131744460, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 14));
         this.simpleActionBar.A().b(1, 0, ue6.M0(2131752622, null), null, 0, null).getTextView().setTextColor(etb.w0(null, etb.Fi, false));
         byte b2 = 2;
@@ -1010,13 +1010,13 @@ public final class l71 extends e implements kr7 {
 
     public final void h0(boolean z) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131748517, null);
+        String M0 = ue6.M0(2131748514, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131748519, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131748516, null));
         spannableStringBuilder.append((CharSequence) "\n\n");
-        rw6.t("LocalDatabaseClearText2", null, 2131748518, new Object[]{gl.j0(this.e, false, false)}, spannableStringBuilder);
+        rw6.t("LocalDatabaseClearText2", null, 2131748515, new Object[]{gl.j0(this.e, false, false)}, spannableStringBuilder);
         hdVar.U = spannableStringBuilder;
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         alertDialog$Builder.j(ue6.M0(2131752622, null), new f51((byte) 1, this, z));

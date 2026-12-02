@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.BubbleActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class no6 extends FrameLayout {
     public boolean E;
@@ -102,7 +102,7 @@ public abstract class no6 extends FrameLayout {
         l.setBackground(f0);
         cub.j(l, f0, null, K, null);
         l.setPadding(gl.M(28.0f), 0, gl.M(28.0f), 0);
-        l.setText(ue6.M0(2131745664, null).toUpperCase());
+        l.setText(ue6.M0(2131745661, null).toUpperCase());
         cub.X(l, i3, null);
         l.setGravity(17);
         frameLayout.addView(l, vxe.d(-2, 44.0f, 5, 0.0f, 0.0f, -8.0f, 0.0f));

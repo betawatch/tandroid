@@ -37,7 +37,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class tsc extends View {
     public static int L3;
@@ -329,7 +329,7 @@ public final class tsc extends View {
         this.u1 = new Paint(1);
         this.v1 = new Paint(1);
         this.y1 = Float.NaN;
-        this.A1 = ue6.M0(2131744976, null);
+        this.A1 = ue6.M0(2131744973, null);
         this.O1 = new RectF();
         this.P1 = new RectF();
         this.Q1 = new RectF();
@@ -1165,7 +1165,7 @@ public final class tsc extends View {
                                                     for (int i49 = 0; i49 < this.F2; i49++) {
                                                         numArr[i49] = Integer.valueOf(i49);
                                                     }
-                                                    Arrays.sort(numArr, new in3(fArr3, (byte) 5));
+                                                    Arrays.sort(numArr, new qn3(fArr3, (byte) 5));
                                                     float[] copyOf = Arrays.copyOf(fArr3, this.F2 * 3);
                                                     for (int i50 = 0; i50 < this.F2; i50++) {
                                                         int i51 = i50 * 3;
@@ -2085,7 +2085,7 @@ public final class tsc extends View {
         if (str != null) {
             f3 = 6.0f;
             f4 = 22.0f;
-            if (textPaint.measureText(this.B1) + gl.M(6.0f) + gl.M(18.0f) + gl.M(12.0f) + gl.M(8.0f) + gl.M(8.0f) + gl.M(13.0f) > (rectF.right - (((rectF.left + gl.M(2.0f)) + i) + gl.M(8.0f))) - ((this.T || !z) ? 0.0f : (textPaint.measureText(ue6.M0(2131745358, null)) + (gl.M(8.0f) + (gl.M(22.0f) + (gl.M(12.0f) + gl.M(8.0f))))) + gl.M(16.0f))) {
+            if (textPaint.measureText(this.B1) + gl.M(6.0f) + gl.M(18.0f) + gl.M(12.0f) + gl.M(8.0f) + gl.M(8.0f) + gl.M(13.0f) > (rectF.right - (((rectF.left + gl.M(2.0f)) + i) + gl.M(8.0f))) - ((this.T || !z) ? 0.0f : (textPaint.measureText(ue6.M0(2131745355, null)) + (gl.M(8.0f) + (gl.M(22.0f) + (gl.M(12.0f) + gl.M(8.0f))))) + gl.M(16.0f))) {
                 this.F1 = this.E1;
             }
         } else {
@@ -2195,7 +2195,7 @@ public final class tsc extends View {
             rectF4.setEmpty();
             return;
         }
-        String M0 = ue6.M0(2131745358, null);
+        String M0 = ue6.M0(2131745355, null);
         float M7 = s + gl.M(8.0f);
         rectF4.set(M7, f8, textPaint.measureText(M0) + gl.M(12.0f) + M7 + gl.M(f4) + gl.M(8.0f) + gl.M(16.0f), M2);
         if (this.d2 == null) {
@@ -2234,7 +2234,7 @@ public final class tsc extends View {
         float M;
         float f4 = this.a0;
         float M2 = gl.M(36.0f);
-        String M0 = ue6.M0(this.q2 ? 2131744968 : 2131744969, null);
+        String M0 = ue6.M0(this.q2 ? 2131744965 : 2131744966, null);
         float m = m();
         RectF rectF = this.j0;
         float M4 = rectF.left + gl.M(2.0f);
@@ -2443,7 +2443,7 @@ public final class tsc extends View {
     }
 
     public final float m() {
-        return this.n.measureText(ue6.M0(this.q2 ? 2131744968 : 2131744969, null)) + gl.M(6.0f) + gl.M(24.0f) + gl.M(12.0f) + gl.M(12.0f) + gl.M(1.0f) + gl.M(8.0f) + gl.M(14.0f) + gl.M(10.0f);
+        return this.n.measureText(ue6.M0(this.q2 ? 2131744965 : 2131744966, null)) + gl.M(6.0f) + gl.M(24.0f) + gl.M(12.0f) + gl.M(12.0f) + gl.M(1.0f) + gl.M(8.0f) + gl.M(14.0f) + gl.M(10.0f);
     }
 
     public final boolean n() {
@@ -2752,7 +2752,7 @@ public final class tsc extends View {
         StaticLayout staticLayout = this.S0;
         TextPaint textPaint4 = this.f;
         if (staticLayout == null) {
-            this.S0 = b(ue6.L0(2131744957), textPaint3);
+            this.S0 = b(ue6.L0(2131744954), textPaint3);
             int v0 = etb.v0(etb.Me, this.b);
             textPaint4.setTextSize(textPaint3.getTextSize());
             if (this.M) {
@@ -2763,7 +2763,7 @@ public final class tsc extends View {
             }
             textPaint4.setColor(v0);
             this.h = Color.alpha(textPaint4.getColor());
-            this.T0 = b(ue6.L0(2131744951), textPaint4);
+            this.T0 = b(ue6.L0(2131744948), textPaint4);
         } else {
             i = -16777216;
         }
@@ -3645,7 +3645,7 @@ public final class tsc extends View {
                         if (btcVar4.L != null && ((b = btcVar4.c) == 2 || b == 4)) {
                             String[] I = DictationAsr.I();
                             ArrayList arrayList = new ArrayList();
-                            arrayList.add(ue6.M0(2131744980, null));
+                            arrayList.add(ue6.M0(2131744977, null));
                             boolean y = DictationAsr.y();
                             int i3 = y ? 0 : -1;
                             for (int i4 = 0; i4 < I.length; i4++) {
@@ -4313,7 +4313,7 @@ public final class tsc extends View {
         for (int i10 = 0; i10 < i5; i10++) {
             numArr[i10] = Integer.valueOf(i10);
         }
-        Arrays.sort(numArr, new in3(fArr, (byte) 4));
+        Arrays.sort(numArr, new qn3(fArr, (byte) 4));
         float[] copyOf = Arrays.copyOf(fArr, i5 * 3);
         for (int i11 = 0; i11 < i5; i11++) {
             int i12 = i11 * 3;

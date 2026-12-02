@@ -7,7 +7,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class v4c extends tg3 {
     public boolean b5;
@@ -191,7 +191,7 @@ public final class v4c extends tg3 {
                 this.N1 = etb.d9;
                 this.O1 = etb.c9;
                 this.P1 = "Unhide";
-                this.Q1 = 2131743529;
+                this.Q1 = 2131743526;
                 this.R1 = etb.y1;
             } else {
                 this.M1 = true;

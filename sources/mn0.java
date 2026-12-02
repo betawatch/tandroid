@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class mn0 extends tnc {
     public final /* synthetic */ byte a;
@@ -415,13 +415,13 @@ public final class mn0 extends tnc {
         Object obj = this.b;
         switch (b) {
             case 1:
-                return i == 0 ? ue6.M0(2131746427, null) : w8c.F0(((rab) ((bla) this.c).f.get(i - 1)).E);
+                return i == 0 ? ue6.M0(2131746424, null) : w8c.F0(((rab) ((bla) this.c).f.get(i - 1)).E);
             case 2:
-                return i != 1 ? i != 2 ? ue6.M0(2131745427, null) : ue6.M0(2131745430, null) : ue6.M0(2131745456, null);
+                return i != 1 ? i != 2 ? ue6.M0(2131745424, null) : ue6.M0(2131745427, null) : ue6.M0(2131745453, null);
             case 6:
                 ArrayList arrayList = (ArrayList) obj;
                 if (((i2a) arrayList.get(i)).a == 0) {
-                    return ue6.M0(2131745541, null);
+                    return ue6.M0(2131745538, null);
                 }
                 if (((i2a) arrayList.get(i)).a == 1) {
                     return ue6.M0(2131752215, null);
@@ -430,13 +430,13 @@ public final class mn0 extends tnc {
                     return ue6.M0(2131754163, null);
                 }
                 if (((i2a) arrayList.get(i)).a == 6) {
-                    return ue6.M0(2131745451, null);
+                    return ue6.M0(2131745448, null);
                 }
                 if (((i2a) arrayList.get(i)).a == 2) {
                     return ue6.M0(2131751300, null);
                 }
                 if (((i2a) arrayList.get(i)).a == 5) {
-                    return ue6.M0(2131746301, null);
+                    return ue6.M0(2131746298, null);
                 }
                 qj4 qj4Var = sj4.k3[((i2a) arrayList.get(i)).b];
                 String str = qj4Var.c;
@@ -444,7 +444,7 @@ public final class mn0 extends tnc {
             case 9:
                 ArrayList arrayList2 = (ArrayList) obj;
                 if (((r4c) arrayList2.get(i)).a == 0) {
-                    return ue6.M0(2131745474, null);
+                    return ue6.M0(2131745471, null);
                 }
                 if (((r4c) arrayList2.get(i)).a == 1) {
                     return ue6.M0(2131751300, null);
@@ -453,7 +453,7 @@ public final class mn0 extends tnc {
                 String str2 = qj4Var2.c;
                 return str2 != null ? str2 : ue6.M0(qj4Var2.b, null);
             case 11:
-                return ue6.M0(i == 0 ? 2131742544 : 2131742811, null);
+                return ue6.M0(i == 0 ? 2131742541 : 2131742808, null);
             default:
                 return super.g(i);
         }

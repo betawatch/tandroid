@@ -12,7 +12,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class br8 extends FrameLayout {
     public final int a;
@@ -39,7 +39,7 @@ public final class br8 extends FrameLayout {
         String r = rgc.r(f);
         pf0 pf0Var = va8Var.b;
         pf0Var.l(yw3.m(r, pf0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
-        va8Var.b(ue6.M0(2131745715, null), false);
+        va8Var.b(ue6.M0(2131745712, null), false);
         o81Var.addView(va8Var, vxe.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(activity);
         imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());
@@ -63,7 +63,7 @@ public final class br8 extends FrameLayout {
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 18.0f);
         textView.setTextColor(1694498815);
-        textView.setText(ue6.M0(2131745972, null));
+        textView.setText(ue6.M0(2131745969, null));
         frameLayout2.addView(textView, vxe.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
         ImageView imageView3 = new ImageView(activity);
         imageView3.setImageResource(R.drawable.input_attach);

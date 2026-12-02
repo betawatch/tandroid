@@ -5,7 +5,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class a78 implements j78 {
     public final /* synthetic */ Runnable a;
@@ -36,7 +36,7 @@ public final class a78 implements j78 {
             } else {
                 str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
             }
-            iqbVar2.b(R.drawable.msg_payment_card, str3, ue6.M0(2131747131, null), true);
+            iqbVar2.b(R.drawable.msg_payment_card, str3, ue6.M0(2131747128, null), true);
             iqb iqbVar3 = iqbVarArr[1];
             if (iqbVar3 != null) {
                 iqbVar3.setVisibility(0);

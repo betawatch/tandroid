@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zm implements en, mi0, ed, mi7, ru2, xq5, a39, kb9 {
     public final /* synthetic */ byte a;
@@ -119,7 +119,7 @@ public final /* synthetic */ class zm implements en, mi0, ed, mi7, ru2, xq5, a39
                 h1a h1aVar = (h1a) arrayList.get(i);
                 hx5 K = hx5.K(eVar, view);
                 K.i = (byte) 3;
-                K.b(R.drawable.menu_tag_rename, ue6.M0(TextUtils.isEmpty(h1aVar.c) ? 2131745599 : 2131745587, null), new a76((Object) k1aVar, i2, (Object) h1aVar, (Object) atbVar, (byte) 25), false);
+                K.b(R.drawable.menu_tag_rename, ue6.M0(TextUtils.isEmpty(h1aVar.c) ? 2131745596 : 2131745584, null), new a76((Object) k1aVar, i2, (Object) h1aVar, (Object) atbVar, (byte) 25), false);
                 K.c0();
                 return true;
             }

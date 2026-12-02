@@ -41,7 +41,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class j2b {
     public static volatile j2b[][] S = (j2b[][]) Array.newInstance((Class<?>) j2b.class, 2, 4);
@@ -127,11 +127,11 @@ public final class j2b {
 
     public static void d0(Context context, atb atbVar) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-        String M0 = ue6.M0(2131744707, null);
+        String M0 = ue6.M0(2131744704, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ue6.M0(2131744708, null);
-        m00.u(null, 2131747548, alertDialog$Builder, null);
+        hdVar.U = ue6.M0(2131744705, null);
+        m00.u(null, 2131747545, alertDialog$Builder, null);
     }
 
     public static boolean h(TL_stars.SavedStarGift savedStarGift, TL_stars.SavedStarGift savedStarGift2) {
@@ -742,11 +742,11 @@ public final class j2b {
                             iArr = null;
                         } else {
                             iArr = null;
-                            M0 = ue6.M0(2131744762, null);
+                            M0 = ue6.M0(2131744759, null);
                         }
                         textView2.setText(yw3.m(M0, textView2.getPaint().getFontMetricsInt(), false, iArr, 0));
                     } else {
-                        textView2.setText(yw3.m(webDocument != null ? str4 : ue6.M0(2131744769, null), textView2.getPaint().getFontMetricsInt(), false, null, 0));
+                        textView2.setText(yw3.m(webDocument != null ? str4 : ue6.M0(2131744766, null), textView2.getPaint().getFontMetricsInt(), false, null, 0));
                     }
                     or7.i(textView2);
                     textView2.setGravity(17);
@@ -815,7 +815,7 @@ public final class j2b {
                                     str3 = z3 ? "StarsConfirmPurchaseMediaBotOne2" : "StarsConfirmPurchaseMediaOne2";
                                     int i17 = (int) j5;
                                     if (i16 == r2) {
-                                        G4 = ue6.M0(2131744778, null);
+                                        G4 = ue6.M0(2131744775, null);
                                         c2 = 0;
                                     } else {
                                         c2 = 0;
@@ -829,7 +829,7 @@ public final class j2b {
                                     str3 = z3 ? "StarsConfirmPurchaseMediaBotOne2" : "StarsConfirmPurchaseMediaOne2";
                                     int i18 = (int) j5;
                                     if (i3 == r2) {
-                                        G3 = ue6.M0(2131744777, null);
+                                        G3 = ue6.M0(2131744774, null);
                                         c = 0;
                                     } else {
                                         c = 0;
@@ -843,13 +843,13 @@ public final class j2b {
                                     String str5 = z3 ? "StarsConfirmPurchaseMediaBotTwo2" : "StarsConfirmPurchaseMediaTwo2";
                                     int i19 = (int) j5;
                                     if (i16 == r2) {
-                                        G = ue6.M0(2131744778, null);
+                                        G = ue6.M0(2131744775, null);
                                         i4 = 0;
                                     } else {
                                         i4 = 0;
                                         G = ue6.G(i16, "StarsConfirmPurchaseMedia_Photos", new Object[0]);
                                     }
-                                    String M03 = i3 == r2 ? ue6.M0(2131744777, null) : ue6.G(i3, "StarsConfirmPurchaseMedia_Videos", new Object[i4]);
+                                    String M03 = i3 == r2 ? ue6.M0(2131744774, null) : ue6.G(i3, "StarsConfirmPurchaseMedia_Videos", new Object[i4]);
                                     Object[] objArr3 = new Object[3];
                                     objArr3[i4] = G;
                                     objArr3[r2] = M03;
@@ -898,7 +898,7 @@ public final class j2b {
                     cub.X(t96Var, etb.z6, F);
                     cub.G(t96Var, etb.Xc, F);
                     t96Var.setTextSize(r2, 14.0f);
-                    t96Var.setText(gl.O2(ue6.M0(i <= 0 ? 2131744766 : 2131744773, null), -1, 0, new lg1(context2, (byte) 20), null));
+                    t96Var.setText(gl.O2(ue6.M0(i <= 0 ? 2131744763 : 2131744770, null), -1, 0, new lg1(context2, (byte) 20), null));
                     t96Var.setGravity(17);
                     i11.addView(t96Var, vxe.k(0.0f, 12.0f, 0.0f, 2.0f, -1, -2));
                     yx0 yx0Var2 = yx0Var;
@@ -1018,7 +1018,7 @@ public final class j2b {
             cub.X(t96Var2, etb.z6, F);
             cub.G(t96Var2, etb.Xc, F);
             t96Var2.setTextSize(r2, 14.0f);
-            t96Var2.setText(gl.O2(ue6.M0(i <= 0 ? 2131744766 : 2131744773, null), -1, 0, new lg1(context2, (byte) 20), null));
+            t96Var2.setText(gl.O2(ue6.M0(i <= 0 ? 2131744763 : 2131744770, null), -1, 0, new lg1(context2, (byte) 20), null));
             t96Var2.setGravity(17);
             i11.addView(t96Var2, vxe.k(0.0f, 12.0f, 0.0f, 2.0f, -1, -2));
             yx0 yx0Var22 = yx0Var;
@@ -1152,7 +1152,7 @@ public final class j2b {
                                     }
                                 }
                                 vhcVar3.a(Boolean.FALSE);
-                                Y.Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
+                                Y.Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
                                 if (z77Var3 != null) {
                                     TLRPC.TL_messages_getExtendedMedia tL_messages_getExtendedMedia = new TLRPC.TL_messages_getExtendedMedia();
                                     tL_messages_getExtendedMedia.peer = fg7.s1(j2bVar2.a).j1(j7);
@@ -1166,7 +1166,7 @@ public final class j2b {
                             Utilities.d.c(new f1b(j2bVar2, (TLRPC.TL_payments_paymentResult) tLObject2, b));
                             if (z77Var4 != null && (message2 = z77Var4.k) != null && (message2.media instanceof TLRPC.TL_messageMediaPaidMedia)) {
                                 Drawable e = m00.e(context3, R.drawable.star_small_inner);
-                                String M02 = ue6.M0(2131744735, null);
+                                String M02 = ue6.M0(2131744732, null);
                                 SpannableStringBuilder T2 = gl.T2(ue6.G((int) j6, "StarsMediaPurchaseCompletedInfo", str6));
                                 Y.getClass();
                                 e31 e31Var = new e31(Y.X(), Y.c);
@@ -1177,7 +1177,7 @@ public final class j2b {
                             } else {
                                 if (i5 <= 0) {
                                     z = true;
-                                    Y.I(R.raw.stars_send, ue6.M0(2131744699, null), gl.T2(ue6.G((int) j6, "StarsPurchaseCompletedInfo", str7, str6))).j();
+                                    Y.I(R.raw.stars_send, ue6.M0(2131744696, null), gl.T2(ue6.G((int) j6, "StarsPurchaseCompletedInfo", str7, str6))).j();
                                     launchActivity = LaunchActivity.H1;
                                     if (launchActivity != null && (a56Var = launchActivity.w0) != null) {
                                         a56Var.c(z);
@@ -1194,7 +1194,7 @@ public final class j2b {
                                     }
                                     return;
                                 }
-                                Y.I(R.raw.stars_send, ue6.M0(2131744801, null), gl.T2(ue6.G((int) j6, "StarsBotSubscriptionCompletedInfo", str7, str6))).j();
+                                Y.I(R.raw.stars_send, ue6.M0(2131744798, null), gl.T2(ue6.G((int) j6, "StarsBotSubscriptionCompletedInfo", str7, str6))).j();
                             }
                             z = true;
                             launchActivity = LaunchActivity.H1;
@@ -1368,7 +1368,7 @@ public final class j2b {
                 }
                 hn hnVar = b31Var.b;
                 int i = e2bVar4.g;
-                hnVar.setText(i == 1 ? ue6.M0(2131747420, null) : ue6.G(i, "PaidMessageSentTitle", new Object[0]));
+                hnVar.setText(i == 1 ? ue6.M0(2131747417, null) : ue6.G(i, "PaidMessageSentTitle", new Object[0]));
                 b31Var.c.setText(gl.T2(ue6.H(',', "PaidMessageSentSubtitle", Math.max(0, (int) e2bVar4.h))));
                 b31Var.a.d();
                 return;
@@ -1811,7 +1811,7 @@ public final class j2b {
                                                 ohcVar5.a(Boolean.FALSE, null);
                                                 Object[] objArr = new Object[i3];
                                                 objArr[0] = tL_error4 != null ? tL_error4.text : "FAILED_SEND_STARS";
-                                                Y.Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, objArr)).j();
+                                                Y.Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, objArr)).j();
                                                 return;
                                             }
                                             Utilities.d.c(new f1b(j2bVar4, (TLRPC.TL_payments_paymentResult) tLObject8, (byte) 3));
@@ -1954,7 +1954,7 @@ public final class j2b {
                                 }
                             }
                             ohcVar3.a(Boolean.FALSE, null);
-                            Y.Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
+                            Y.Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
                             return;
                         }
                         Utilities.d.c(new f1b(j2bVar2, (TLRPC.TL_payments_paymentResult) tLObject2, (byte) 4));
@@ -2148,7 +2148,7 @@ public final class j2b {
                                                 }
                                             }
                                             l9aVar5.a(Boolean.FALSE, null);
-                                            Y.Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, tL_error4 != null ? tL_error4.text : "FAILED_SEND_STARS")).j();
+                                            Y.Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, tL_error4 != null ? tL_error4.text : "FAILED_SEND_STARS")).j();
                                             return;
                                         }
                                         Utilities.d.c(new f1b(j2bVar4, (TLRPC.TL_payments_paymentResult) tLObject4, (byte) 2));
@@ -2194,7 +2194,7 @@ public final class j2b {
                                                     }
                                                     p31 b0 = p31.b0(Q);
                                                     TLRPC.Document document = starGift5.sticker;
-                                                    String M0 = ue6.M0(2131744756, null);
+                                                    String M0 = ue6.M0(2131744753, null);
                                                     if (spannableStringBuilder == null) {
                                                         Object[] objArr = new Object[1];
                                                         objArr[r10] = str4;
@@ -2212,7 +2212,7 @@ public final class j2b {
                                         } else if ((Q instanceof ov1) && ((ov1) Q).a() == j8) {
                                             p31 b02 = p31.b0(Q);
                                             TLRPC.Document document2 = starGift5.sticker;
-                                            String M02 = ue6.M0(2131744756, null);
+                                            String M02 = ue6.M0(2131744753, null);
                                             if (spannableStringBuilder == null) {
                                                 spannableStringBuilder = gl.T2(ue6.G((int) j7, "StarsGiftCompletedText", new Object[0]));
                                             }
@@ -2253,7 +2253,7 @@ public final class j2b {
         if (S2 == null) {
             return;
         }
-        h31 K = p31.b0(S2).K(R.raw.stars_topup, ue6.M0(2131744611, null), ue6.M0(2131744610, null), new oxa((byte) 2));
+        h31 K = p31.b0(S2).K(R.raw.stars_topup, ue6.M0(2131744608, null), ue6.M0(2131744607, null), new oxa((byte) 2));
         K.j = 5000;
         K.k(true);
     }
@@ -2338,7 +2338,7 @@ public final class j2b {
             textView.setTextSize(1, 20.0f);
             textView.setTypeface(gl.o());
             int i4 = etb.j5;
-            zo8.x(textView, i4, F, null, 2131744659);
+            zo8.x(textView, i4, F, null, 2131744656);
             textView.setGravity(17);
             TextView m = zo8.m(i2, textView, vxe.t(-2, -2, 1, 0, 8, 0, 0), context2);
             m.setTextSize(1, 14.0f);
@@ -2362,10 +2362,10 @@ public final class j2b {
                 i2.addView(textView2, vxe.t(-2, -2, 1, 0, 6, 0, 22));
             }
             o51 o51Var = new o51(F, context2, true);
-            o51Var.i(ue6.M0(2131744668, null), false, true);
+            o51Var.i(ue6.M0(2131744665, null), false, true);
             i2.addView(o51Var, vxe.o(-1, 48));
             t96 t96Var = new t96(context2, F);
-            t96Var.setText(gl.O2(ue6.M0(2131744667, null), -1, 0, new lg1(context2, (byte) 19), null));
+            t96Var.setText(gl.O2(ue6.M0(2131744664, null), -1, 0, new lg1(context2, (byte) 19), null));
             t96Var.setGravity(17);
             t96Var.setTextSize(1, 13.0f);
             cub.X(t96Var, etb.B6, F);

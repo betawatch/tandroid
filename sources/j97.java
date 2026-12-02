@@ -13,7 +13,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class j97 extends FrameLayout implements xsb {
     public final ArrayList a;
@@ -120,7 +120,7 @@ public final class j97 extends FrameLayout implements xsb {
         if (arrayList2.size() == 1 && arrayList.get(0) != null) {
             eraVar.l(pw2.o((TLObject) arrayList.get(0)), false);
         } else if (arrayList2.size() == 0) {
-            eraVar.l(ue6.M0(2131747845, null), false);
+            eraVar.l(ue6.M0(2131747842, null), false);
         } else {
             eraVar.l(ue6.G(arrayList2.size(), this.h ? "MessagePlayed" : "MessageSeen", new Object[0]), false);
         }

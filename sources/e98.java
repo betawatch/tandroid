@@ -3,7 +3,7 @@
 import android.app.Activity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class e98 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final /* synthetic */ class e98 implements Runnable {
                         kj5Var.i(yn2.o(yn2.f(0.13f, -16777216, -1), or7.O3));
                         kj5 kj5Var2 = ya8Var.x0;
                         kj5Var2.V = false;
-                        kj5Var2.u(ue6.M0(2131746116, null));
+                        kj5Var2.u(ue6.M0(2131746113, null));
                         ya8Var.x0.setPadding(gl.M(8.0f), 0, gl.M(8.0f), gl.M(1.0f));
                         ya8Var.S0.addView(ya8Var.x0, vxe.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, ya8Var.n2 ? 0.0f : 56.0f));
                     }

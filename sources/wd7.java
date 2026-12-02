@@ -43,7 +43,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.web.BotWebViewContainer$WebViewProxy;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wd7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -476,7 +476,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                     DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str9));
                     request.setMimeType(str10);
                     request.addRequestHeader("User-Agent", str11);
-                    request.setDescription(ue6.M0(2131742476, null));
+                    request.setDescription(ue6.M0(2131742473, null));
                     request.setTitle(str12);
                     request.setNotificationVisibility(1);
                     request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str12);
@@ -486,7 +486,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                     }
                     cw0 cw0Var5 = yv0Var.R;
                     if (cw0Var5 != null) {
-                        new p31(cw0Var5, cw0Var5.e).Q(R.raw.ic_download, 36, gl.T2(ue6.a0(null, null, 2131742475, str12))).k(true);
+                        new p31(cw0Var5, cw0Var5.e).Q(R.raw.ic_download, 36, gl.T2(ue6.a0(null, null, 2131742472, str12))).k(true);
                         break;
                     }
                 } catch (Exception e) {
@@ -551,7 +551,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                                 if (bArr == null) {
                                 }
                                 launchActivity2.q1 = new wf2(botWebViewContainer$WebViewProxy, (byte) 9);
-                                launchActivity2.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745177, null)), 521);
+                                launchActivity2.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745174, null)), 521);
                                 return;
                             }
                             StringBuilder sb2 = new StringBuilder();
@@ -622,7 +622,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                                 intent2.setType("text/plain");
                             }
                             launchActivity2.q1 = new wf2(botWebViewContainer$WebViewProxy, (byte) 9);
-                            launchActivity2.startActivityForResult(Intent.createChooser(intent2, ue6.M0(2131745177, null)), 521);
+                            launchActivity2.startActivityForResult(Intent.createChooser(intent2, ue6.M0(2131745174, null)), 521);
                         }
                     }
                 }
@@ -667,13 +667,13 @@ public final /* synthetic */ class wd7 implements Runnable {
                     if (tL_error6 != null || !(tLObject6 instanceof TLRPC.TL_boolTrue)) {
                         if (jf1Var.H != null) {
                             if (tL_error6 != null && "USERNAME_INVALID".equals(tL_error6.text) && checkusername.username.length() == 4) {
-                                jf1Var.H.setText(ue6.M0(2131743299, null));
+                                jf1Var.H.setText(ue6.M0(2131743296, null));
                                 hf1 hf1Var = jf1Var.H;
                                 int i7 = etb.p7;
                                 hf1Var.setTag(Integer.valueOf(i7));
                                 cub.X(jf1Var.H, i7, null);
                             } else if (tL_error6 == null || !"USERNAME_PURCHASE_AVAILABLE".equals(tL_error6.text)) {
-                                jf1Var.H.setText(ue6.M0(2131743303, null));
+                                jf1Var.H.setText(ue6.M0(2131743300, null));
                                 hf1 hf1Var2 = jf1Var.H;
                                 int i8 = etb.p7;
                                 hf1Var2.setTag(Integer.valueOf(i8));
@@ -682,9 +682,9 @@ public final /* synthetic */ class wd7 implements Runnable {
                                 int length = checkusername.username.length();
                                 hf1 hf1Var3 = jf1Var.H;
                                 if (length == 4) {
-                                    hf1Var3.setText(ue6.M0(2131743298, null));
+                                    hf1Var3.setText(ue6.M0(2131743295, null));
                                 } else {
-                                    hf1Var3.setText(ue6.M0(2131743302, null));
+                                    hf1Var3.setText(ue6.M0(2131743299, null));
                                 }
                                 hf1 hf1Var4 = jf1Var.H;
                                 int i9 = etb.F6;
@@ -701,7 +701,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                     } else {
                         hf1 hf1Var5 = jf1Var.H;
                         if (hf1Var5 != null) {
-                            hf1Var5.setText(ue6.a0("UsernameAvailable", null, 2131743312, str16));
+                            hf1Var5.setText(ue6.a0("UsernameAvailable", null, 2131743309, str16));
                             hf1 hf1Var6 = jf1Var.H;
                             int i11 = etb.w6;
                             hf1Var6.setTag(Integer.valueOf(i11));
@@ -729,7 +729,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                         kg1Var.e1(tL_messages_exportedChatInvite, kg1Var.B0);
                         break;
                     } else {
-                        et2.u(null, 2131748659, p31.b0(kg1Var), R.raw.linkbroken, 36);
+                        et2.u(null, 2131748656, p31.b0(kg1Var), R.raw.linkbroken, 36);
                         break;
                     }
                 }
@@ -749,7 +749,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                             break;
                         } else {
                             ki1Var.Q.setLoading(false);
-                            p31.b0(ki1Var).Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, tL_error7.text)).j();
+                            p31.b0(ki1Var).Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, tL_error7.text)).j();
                             break;
                         }
                     } else {
@@ -782,7 +782,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                 if (str19 != null && str19.equals(str18)) {
                     if (tL_error8 == null) {
                         if (tLObject7 instanceof TLRPC.TL_boolTrue) {
-                            ui1Var.W.setText(ue6.a0("LinkAvailable", null, 2131748670, str18));
+                            ui1Var.W.setText(ue6.a0("LinkAvailable", null, 2131748667, str18));
                             hf1 hf1Var7 = ui1Var.W;
                             int i14 = etb.w6;
                             hf1Var7.setTag(Integer.valueOf(i14));
@@ -791,7 +791,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                             break;
                         }
                     } else if ("USERNAME_INVALID".equals(tL_error8.text) && tL_channels_checkUsername.username.length() == 4) {
-                        ui1Var.W.setText(ue6.M0(2131743299, null));
+                        ui1Var.W.setText(ue6.M0(2131743296, null));
                         cub.X(ui1Var.W, etb.p7, null);
                         ui1Var.b0 = false;
                         break;
@@ -801,9 +801,9 @@ public final /* synthetic */ class wd7 implements Runnable {
                             int length2 = tL_channels_checkUsername.username.length();
                             hf1 hf1Var8 = ui1Var.W;
                             if (length2 == 4) {
-                                hf1Var8.setText(ue6.M0(2131743298, null));
+                                hf1Var8.setText(ue6.M0(2131743295, null));
                             } else {
-                                hf1Var8.setText(ue6.M0(2131743302, null));
+                                hf1Var8.setText(ue6.M0(2131743299, null));
                             }
                             cub.X(ui1Var.W, etb.F6, null);
                         } else if ("CHANNELS_ADMIN_PUBLIC_TOO_MUCH".equals(tL_error8.text)) {
@@ -814,7 +814,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                         ui1Var.b0 = false;
                     }
                     cub.X(ui1Var.W, etb.p7, null);
-                    ui1Var.W.setText(ue6.M0(2131748658, null));
+                    ui1Var.W.setText(ue6.M0(2131748655, null));
                     ui1Var.b0 = false;
                 }
                 break;
@@ -941,13 +941,13 @@ public final /* synthetic */ class wd7 implements Runnable {
                 if (str21 != null && str21.equals(str20)) {
                     if (tL_error9 == null) {
                         if (tLObject8 instanceof TLRPC.TL_boolTrue) {
-                            wa2Var.h.setText(ue6.a0("LinkAvailable", null, 2131748670, str20));
+                            wa2Var.h.setText(ue6.a0("LinkAvailable", null, 2131748667, str20));
                             wa2Var.h.setTextColorByKey(etb.w6);
                             wa2Var.l0 = true;
                             break;
                         }
                     } else if ("USERNAME_INVALID".equals(tL_error9.text) && tL_channels_checkUsername2.username.length() == 4) {
-                        wa2Var.h.setText(ue6.M0(2131743299, null));
+                        wa2Var.h.setText(ue6.M0(2131743296, null));
                         cub.X(wa2Var.h.getTextView(), etb.p7, null);
                         wa2Var.l0 = false;
                         break;
@@ -957,9 +957,9 @@ public final /* synthetic */ class wd7 implements Runnable {
                             int length3 = tL_channels_checkUsername2.username.length();
                             qa2 qa2Var = wa2Var.h;
                             if (length3 == 4) {
-                                qa2Var.setText(ue6.M0(2131743298, null));
+                                qa2Var.setText(ue6.M0(2131743295, null));
                             } else {
-                                qa2Var.setText(ue6.M0(2131743302, null));
+                                qa2Var.setText(ue6.M0(2131743299, null));
                             }
                             cub.X(wa2Var.h.getTextView(), etb.F6, null);
                         } else if ("CHANNELS_ADMIN_PUBLIC_TOO_MUCH".equals(tL_error9.text)) {
@@ -968,7 +968,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                         }
                         wa2Var.l0 = false;
                     }
-                    wa2Var.h.setText(ue6.M0(2131748658, null));
+                    wa2Var.h.setText(ue6.M0(2131748655, null));
                     wa2Var.h.setTextColorByKey(etb.p7);
                     wa2Var.l0 = false;
                 }

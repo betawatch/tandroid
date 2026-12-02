@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class b97 extends FrameLayout {
     public final f87 E;
@@ -56,13 +56,13 @@ public abstract class b97 extends FrameLayout {
         int i3 = 0;
         for (int i4 = 0; i4 < 3; i4++) {
             if (i4 == 0 && d87Var.a != null) {
-                this.e.a(0, ue6.M0(2131748293, null));
+                this.e.a(0, ue6.M0(2131748290, null));
             } else if (i4 != 1 || d87Var.b == null || z) {
                 if (i4 == 2 && d87Var.c != null && !z) {
-                    this.e.a(2, ue6.M0(2131748296, null));
+                    this.e.a(2, ue6.M0(2131748293, null));
                 }
             } else {
-                this.e.a(1, ue6.M0(2131748297, null));
+                this.e.a(1, ue6.M0(2131748294, null));
             }
             if (i4 == i2) {
                 i3 = this.e.a.size() - 1;

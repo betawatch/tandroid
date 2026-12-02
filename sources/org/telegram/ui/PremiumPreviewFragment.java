@@ -35,7 +35,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implements kr7 {
     public xr0 A0;
@@ -327,18 +327,18 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
         fg7 s1 = fg7.s1(i);
         SparseIntArray sparseIntArray = s1.F0;
         if (z) {
-            arrayList.add(new kq8(12, R.drawable.filled_premium_status2, ue6.M0(2131746735, null), ue6.M0(2131746734, null)));
-            arrayList.add(new kq8(35, R.drawable.premium_tags, ue6.M0(2131746721, null), ue6.M0(2131746720, null)));
-            arrayList.add(new kq8(14, R.drawable.filled_premium_camera, ue6.M0(2131746733, null), ue6.M0(2131746732, null)));
+            arrayList.add(new kq8(12, R.drawable.filled_premium_status2, ue6.M0(2131746732, null), ue6.M0(2131746731, null)));
+            arrayList.add(new kq8(35, R.drawable.premium_tags, ue6.M0(2131746718, null), ue6.M0(2131746717, null)));
+            arrayList.add(new kq8(14, R.drawable.filled_premium_camera, ue6.M0(2131746730, null), ue6.M0(2131746729, null)));
         } else {
-            arrayList.add(new kq8(29, R.drawable.filled_location, ue6.M0(2131746772, null), ue6.M0(2131746771, null)));
-            arrayList.add(new kq8(30, R.drawable.filled_premium_hours, ue6.M0(2131746770, null), ue6.M0(2131746769, null)));
-            arrayList.add(new kq8(31, R.drawable.filled_open_message, ue6.M0(2131746768, null), ue6.M0(2131746767, null)));
-            arrayList.add(new kq8(32, R.drawable.premium_status, ue6.M0(2131746776, null), ue6.M0(2131746775, null)));
-            arrayList.add(new kq8(33, R.drawable.filled_premium_away, ue6.M0(2131746783, null), ue6.M0(2131746782, null)));
-            arrayList.add(new kq8(34, R.drawable.filled_premium_bots, ue6.M0(2131746778, null), ue6.M0(2131746777, null)));
-            arrayList.add(new kq8(37, R.drawable.filled_premium_chatlink, ue6.M0(2131746781, null), ue6.M0(2131746780, null)));
-            arrayList.add(new kq8(36, R.drawable.filled_premium_intro, ue6.M0(2131746774, null), ue6.M0(2131746773, null)));
+            arrayList.add(new kq8(29, R.drawable.filled_location, ue6.M0(2131746769, null), ue6.M0(2131746768, null)));
+            arrayList.add(new kq8(30, R.drawable.filled_premium_hours, ue6.M0(2131746767, null), ue6.M0(2131746766, null)));
+            arrayList.add(new kq8(31, R.drawable.filled_open_message, ue6.M0(2131746765, null), ue6.M0(2131746764, null)));
+            arrayList.add(new kq8(32, R.drawable.premium_status, ue6.M0(2131746773, null), ue6.M0(2131746772, null)));
+            arrayList.add(new kq8(33, R.drawable.filled_premium_away, ue6.M0(2131746780, null), ue6.M0(2131746779, null)));
+            arrayList.add(new kq8(34, R.drawable.filled_premium_bots, ue6.M0(2131746775, null), ue6.M0(2131746774, null)));
+            arrayList.add(new kq8(37, R.drawable.filled_premium_chatlink, ue6.M0(2131746778, null), ue6.M0(2131746777, null)));
+            arrayList.add(new kq8(36, R.drawable.filled_premium_intro, ue6.M0(2131746771, null), ue6.M0(2131746770, null)));
         }
         if (sparseIntArray.size() > 0) {
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
@@ -352,35 +352,35 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
 
     public static void r0(int i, ArrayList arrayList) {
         fg7 s1 = fg7.s1(i);
-        String M0 = ue6.M0(2131746717, null);
+        String M0 = ue6.M0(2131746714, null);
         fr frVar = s1.l4;
         byte b = 4;
-        arrayList.add(new kq8(0, R.drawable.msg_premium_limits, M0, ue6.a0(null, null, 2131746716, Integer.valueOf(frVar.v3.f()), Integer.valueOf(frVar.j1.f()), Integer.valueOf(frVar.n1.f()), Integer.valueOf(frVar.o1.f()), 4)));
-        arrayList.add(new kq8(14, R.drawable.msg_filled_stories, ue6.M0(2131746693, null), ue6.a0(null, null, 2131746692, new Object[0])));
-        arrayList.add(new kq8(1, R.drawable.msg_premium_uploads, ue6.M0(2131746683, null), ue6.M0(2131746682, null)));
-        arrayList.add(new kq8(2, R.drawable.msg_premium_speed, ue6.M0(2131746731, null), ue6.M0(2131746730, null)));
-        arrayList.add(new kq8(8, R.drawable.msg_premium_voice, ue6.M0(2131746681, null), ue6.M0(2131746680, null)));
-        arrayList.add(new kq8(3, R.drawable.msg_premium_ads, ue6.M0(2131746711, null), ue6.M0(2131746710, null)));
-        arrayList.add(new kq8(4, R.drawable.msg_premium_reactions, ue6.M0(2131746701, null), ue6.M0(2131746700, null)));
-        arrayList.add(new kq8(5, R.drawable.msg_premium_stickers, ue6.M0(2131746695, null), ue6.M0(2131746694, null)));
-        arrayList.add(new kq8(11, R.drawable.msg_premium_emoji, ue6.M0(2131746726, null), ue6.M0(2131746725, null)));
-        arrayList.add(new kq8(9, R.drawable.menu_premium_tools, ue6.M0(2131746744, null), ue6.M0(2131746743, null)));
-        arrayList.add(new kq8(6, R.drawable.msg_premium_badge, ue6.M0(2131746706, null), ue6.M0(2131746705, null)));
-        arrayList.add(new kq8(27, R.drawable.filled_messages_paid, ue6.M0(2131746708, null), ue6.M0(2131746707, null)));
-        arrayList.add(new kq8(7, R.drawable.msg_premium_avatar, ue6.M0(2131746741, null), ue6.M0(2131746740, null)));
-        arrayList.add(new kq8(24, R.drawable.premium_tags, ue6.M0(2131746690, null), ue6.M0(2131746688, null)));
-        arrayList.add(new kq8(10, R.drawable.msg_premium_icons, ue6.M0(2131746739, null), ue6.M0(2131746738, null)));
-        arrayList.add(new kq8(12, R.drawable.premium_status, ue6.M0(2131746723, null), ue6.M0(2131746722, null)));
-        arrayList.add(new kq8(13, R.drawable.msg_premium_translate, ue6.M0(2131746685, null), ue6.M0(2131746684, null)));
-        arrayList.add(new kq8(22, R.drawable.premium_wallpaper, ue6.M0(2131746678, null), ue6.M0(2131746677, null)));
-        arrayList.add(new kq8(23, R.drawable.premium_colors, ue6.M0(2131746704, null), ue6.M0(2131746703, null)));
-        arrayList.add(new kq8(26, R.drawable.menu_premium_seen, ue6.M0(2131746719, null), ue6.M0(2131746718, null)));
-        arrayList.add(new kq8(28, R.drawable.filled_premium_business, ue6.M0(2131743895, null), ue6.M0(2131746736, null)));
-        arrayList.add(new kq8(38, R.drawable.menu_premium_effects, ue6.M0(2131746728, null), ue6.M0(2131746727, null)));
-        arrayList.add(new kq8(39, R.drawable.msg_premium_icons, ue6.M0(2131746687, null), ue6.M0(2131746686, null)));
-        arrayList.add(new kq8(41, R.drawable.filled_sharing_off2_24, ue6.M0(2131746697, null), ue6.M0(2131746696, null)));
-        arrayList.add(new kq8(42, R.drawable.premium_ai_editor, ue6.M0(2131746746, null), ue6.M0(2131746745, null)));
-        arrayList.add(new kq8(43, R.drawable.premium_rich_editor, ue6.M0(2131746699, null), ue6.M0(2131746698, null)));
+        arrayList.add(new kq8(0, R.drawable.msg_premium_limits, M0, ue6.a0(null, null, 2131746713, Integer.valueOf(frVar.v3.f()), Integer.valueOf(frVar.j1.f()), Integer.valueOf(frVar.n1.f()), Integer.valueOf(frVar.o1.f()), 4)));
+        arrayList.add(new kq8(14, R.drawable.msg_filled_stories, ue6.M0(2131746690, null), ue6.a0(null, null, 2131746689, new Object[0])));
+        arrayList.add(new kq8(1, R.drawable.msg_premium_uploads, ue6.M0(2131746680, null), ue6.M0(2131746679, null)));
+        arrayList.add(new kq8(2, R.drawable.msg_premium_speed, ue6.M0(2131746728, null), ue6.M0(2131746727, null)));
+        arrayList.add(new kq8(8, R.drawable.msg_premium_voice, ue6.M0(2131746678, null), ue6.M0(2131746677, null)));
+        arrayList.add(new kq8(3, R.drawable.msg_premium_ads, ue6.M0(2131746708, null), ue6.M0(2131746707, null)));
+        arrayList.add(new kq8(4, R.drawable.msg_premium_reactions, ue6.M0(2131746698, null), ue6.M0(2131746697, null)));
+        arrayList.add(new kq8(5, R.drawable.msg_premium_stickers, ue6.M0(2131746692, null), ue6.M0(2131746691, null)));
+        arrayList.add(new kq8(11, R.drawable.msg_premium_emoji, ue6.M0(2131746723, null), ue6.M0(2131746722, null)));
+        arrayList.add(new kq8(9, R.drawable.menu_premium_tools, ue6.M0(2131746741, null), ue6.M0(2131746740, null)));
+        arrayList.add(new kq8(6, R.drawable.msg_premium_badge, ue6.M0(2131746703, null), ue6.M0(2131746702, null)));
+        arrayList.add(new kq8(27, R.drawable.filled_messages_paid, ue6.M0(2131746705, null), ue6.M0(2131746704, null)));
+        arrayList.add(new kq8(7, R.drawable.msg_premium_avatar, ue6.M0(2131746738, null), ue6.M0(2131746737, null)));
+        arrayList.add(new kq8(24, R.drawable.premium_tags, ue6.M0(2131746687, null), ue6.M0(2131746685, null)));
+        arrayList.add(new kq8(10, R.drawable.msg_premium_icons, ue6.M0(2131746736, null), ue6.M0(2131746735, null)));
+        arrayList.add(new kq8(12, R.drawable.premium_status, ue6.M0(2131746720, null), ue6.M0(2131746719, null)));
+        arrayList.add(new kq8(13, R.drawable.msg_premium_translate, ue6.M0(2131746682, null), ue6.M0(2131746681, null)));
+        arrayList.add(new kq8(22, R.drawable.premium_wallpaper, ue6.M0(2131746675, null), ue6.M0(2131746674, null)));
+        arrayList.add(new kq8(23, R.drawable.premium_colors, ue6.M0(2131746701, null), ue6.M0(2131746700, null)));
+        arrayList.add(new kq8(26, R.drawable.menu_premium_seen, ue6.M0(2131746716, null), ue6.M0(2131746715, null)));
+        arrayList.add(new kq8(28, R.drawable.filled_premium_business, ue6.M0(2131743892, null), ue6.M0(2131746733, null)));
+        arrayList.add(new kq8(38, R.drawable.menu_premium_effects, ue6.M0(2131746725, null), ue6.M0(2131746724, null)));
+        arrayList.add(new kq8(39, R.drawable.msg_premium_icons, ue6.M0(2131746684, null), ue6.M0(2131746683, null)));
+        arrayList.add(new kq8(41, R.drawable.filled_sharing_off2_24, ue6.M0(2131746694, null), ue6.M0(2131746693, null)));
+        arrayList.add(new kq8(42, R.drawable.premium_ai_editor, ue6.M0(2131746743, null), ue6.M0(2131746742, null)));
+        arrayList.add(new kq8(43, R.drawable.premium_rich_editor, ue6.M0(2131746696, null), ue6.M0(2131746695, null)));
         SparseIntArray sparseIntArray = s1.E0;
         if (sparseIntArray.size() > 0) {
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
@@ -401,12 +401,12 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
         String str;
         String e;
         boolean z = r11.a;
-        int i2 = 2131744072;
+        int i2 = 2131744069;
         if (lq8Var != null) {
             if (!r11.b()) {
                 lq8Var.a();
                 if (lq8Var.g == null) {
-                    return ue6.M0(2131748525, null);
+                    return ue6.M0(2131748522, null);
                 }
             }
             boolean p = dgc.h(i).p();
@@ -415,7 +415,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
             boolean z3 = i3 == 12;
             String f = z3 ? lq8Var.f() : lq8Var.e();
             if (p) {
-                i2 = z3 ? 2131743452 : 2131743453;
+                i2 = z3 ? 2131743449 : 2131743450;
             } else {
                 if (z3) {
                     if (fg7.s1(i).l4.d3.f) {
@@ -427,18 +427,18 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
                     f = lq8Var.e();
                 } else {
                     if (!fg7.s1(i).l4.d3.f) {
-                        return ue6.a0(null, null, 2131744073, lq8Var.d(), ue6.G(lq8Var.a.months / 12, "Years", new Object[0]));
+                        return ue6.a0(null, null, 2131744070, lq8Var.d(), ue6.G(lq8Var.a.months / 12, "Years", new Object[0]));
                     }
                     f = lq8Var.e();
                 }
-                i2 = 2131744078;
+                i2 = 2131744075;
             }
             return ue6.a0(null, null, i2, f);
         }
         if (r11.b()) {
             TLRPC.TL_help_premiumPromo tL_help_premiumPromo = nv6.d0(i).E;
             if (tL_help_premiumPromo == null) {
-                return ue6.M0(2131744077, null);
+                return ue6.M0(2131744074, null);
             }
             ArrayList<TLRPC.TL_premiumSubscriptionOption> arrayList = tL_help_premiumPromo.period_options;
             int size = arrayList.size();
@@ -461,7 +461,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
                 }
             }
             if (tL_premiumSubscriptionOption == null) {
-                return ue6.M0(2131744077, null);
+                return ue6.M0(2131744074, null);
             }
             if (tL_premiumSubscriptionOption.months != 12) {
                 e = ni0.h().e(tL_premiumSubscriptionOption.amount, tL_premiumSubscriptionOption.currency);
@@ -472,7 +472,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
                 }
                 e = ni0.h().e(tL_premiumSubscriptionOption.amount / 12, tL_premiumSubscriptionOption.currency);
             }
-            i2 = 2131744078;
+            i2 = 2131744075;
             return ue6.a0(null, null, i2, e);
         }
         pt8 pt8Var = ni0.l;
@@ -502,12 +502,12 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
                         }
                     }
                 }
-                i2 = 2131744078;
-                return str != null ? ue6.M0(2131748525, null) : ue6.a0(null, null, i2, str);
+                i2 = 2131744075;
+                return str != null ? ue6.M0(2131748522, null) : ue6.a0(null, null, i2, str);
             }
         }
         str = null;
-        i2 = 2131744078;
+        i2 = 2131744075;
         if (str != null) {
         }
     }
@@ -1152,7 +1152,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
                     z = false;
                 }
                 if (!r11.b() && (!ni0.h().j() || arrayList.isEmpty() || this.e >= arrayList.size() || ((lq8) arrayList.get(this.e)).f == null)) {
-                    this.f0.b(ue6.M0(2131748525, null), null, z);
+                    this.f0.b(ue6.M0(2131748522, null), null, z);
                     this.L.setOnClickListener(new i10((byte) 1));
                     this.f0.setFlickerDisabled(true);
                 } else {

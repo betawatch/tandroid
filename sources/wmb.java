@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class wmb extends b45 implements kr7 {
     public FrameLayout S;
@@ -151,7 +151,7 @@ public final class wmb extends b45 implements kr7 {
         if (i > 0) {
             hnVar.setText("≈" + ni0.h().e(i, "USD"));
         } else {
-            hnVar.setText(ue6.M0(2131742337, null));
+            hnVar.setText(ue6.M0(2131742334, null));
         }
         TLRPC.TL_payments_starsRevenueStats j = wt0.g(this.currentAccount).j(getUserConfig().e(), false);
         if (this.r0) {
@@ -296,7 +296,7 @@ public final class wmb extends b45 implements kr7 {
         this.m0 = hnVar2;
         hnVar2.setTextSize(gl.M(14.0f));
         this.m0.setGravity(17);
-        this.m0.setText(ue6.M0(2131742337, null));
+        this.m0.setText(ue6.M0(2131742334, null));
         cub.U(this.m0, etb.z6, this.resourceProvider);
         this.j0.addView(this.m0, vxe.d(-1, 20.0f, 17, 24.0f, 0.0f, 24.0f, 8.0f));
         LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
@@ -347,7 +347,7 @@ public final class wmb extends b45 implements kr7 {
             o51Var2.setRoundRadius(24);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x  ");
             spannableStringBuilder.setSpan(new zn2(R.drawable.mini_stats, 2), 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131743687, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131743684, null));
             o51Var2.i(spannableStringBuilder, false, true);
             o51Var2.setOnClickListener(new View.OnClickListener(this) { // from class: tmb
                 public final /* synthetic */ wmb b;

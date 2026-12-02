@@ -16,7 +16,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PasskeysActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class do1 implements ohc {
     public final /* synthetic */ byte a;
@@ -136,7 +136,7 @@ public final /* synthetic */ class do1 implements ohc {
                     break;
                 } else if (tL_error3 != null) {
                     if ("SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error3.text) && (S = LaunchActivity.S()) != null) {
-                        h31 K = p31.b0(S).K(R.raw.star_premium_2, ue6.M0(2131743974, null), ue6.M0(2131743973, null), new ww8(S, (byte) 28));
+                        h31 K = p31.b0(S).K(R.raw.star_premium_2, ue6.M0(2131743971, null), ue6.M0(2131743970, null), new ww8(S, (byte) 28));
                         K.j = 5000;
                         K.k(true);
                     }

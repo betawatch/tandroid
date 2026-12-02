@@ -7,7 +7,7 @@ import android.text.TextPaint;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class wd4 {
     public final int a;
@@ -31,10 +31,10 @@ public final class wd4 {
         gnVar.setCallback(view);
         gnVar.N = (int) (gl.q.x * 0.3f);
         this.b = false;
-        gnVar.t(ue6.M0(2131746156, null), false, true);
-        String M0 = ue6.M0(2131746155, null);
+        gnVar.t(ue6.M0(2131746153, null), false, true);
+        String M0 = ue6.M0(2131746152, null);
         TextPaint textPaint = gnVar.a;
-        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(ue6.M0(2131746156, null))));
+        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(ue6.M0(2131746153, null))));
     }
 
     public final void a(ed4 ed4Var) {
@@ -87,7 +87,7 @@ public final class wd4 {
         gn gnVar = (gn) this.e;
         if (z != this.b) {
             this.b = z;
-            gnVar.t(ue6.M0(z ? 2131746155 : 2131746156, null), true, true);
+            gnVar.t(ue6.M0(z ? 2131746152 : 2131746153, null), true, true);
         }
         int c = (int) (gnVar.c() + gl.M(23.66f));
         float M = gl.M(17.66f);

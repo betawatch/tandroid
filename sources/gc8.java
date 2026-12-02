@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class gc8 extends e implements kr7 {
     public final byte E;
@@ -243,11 +243,11 @@ public final class gc8 extends e implements kr7 {
         this.actionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 18));
         r6 x = this.actionBar.x();
         if (this.F) {
-            x.a(2, R.drawable.outline_header_search).setContentDescription(ue6.M0(2131745554, null));
+            x.a(2, R.drawable.outline_header_search).setContentDescription(ue6.M0(2131745551, null));
         }
         r7 a = x.a(0, R.drawable.ic_ab_other);
         a.setContentDescription(ue6.M0(2131754834, null));
-        a.e(1, R.drawable.msg_openin, ue6.M0(2131747513, null));
+        a.e(1, R.drawable.msg_openin, ue6.M0(2131747510, null));
         ec8 ec8Var = new ec8(this, context);
         this.S = ec8Var;
         cub.h(i, null, ec8Var);
@@ -275,7 +275,7 @@ public final class gc8 extends e implements kr7 {
         this.x.setGravity(17);
         byte b2 = 8;
         this.x.setVisibility(8);
-        this.x.setText(ue6.M0(2131747901, null));
+        this.x.setText(ue6.M0(2131747898, null));
         this.S.addView(this.x, vxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
         this.x.setOnTouchListener(new q02((byte) 18));
         FrameLayout frameLayout = new FrameLayout(context);

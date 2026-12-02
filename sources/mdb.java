@@ -19,7 +19,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class mdb extends Dialog {
     public float E;
@@ -64,11 +64,11 @@ public final class mdb extends Dialog {
         frameLayout.setBackgroundColor(-14737633);
         jdbVar.addView(frameLayout, vxe.e(-1, 56, 55));
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(2131744277, null));
+        textView.setText(ue6.M0(2131744274, null));
         textView.setTextColor(-1);
         et2.s(textView, 1, 18.0f);
         TextView l = zo8.l(frameLayout, textView, vxe.d(-1, -2.0f, 55, 18.0f, 8.33f, 18.0f, 0.0f), context);
-        l.setText(ue6.M0(2131744278, null));
+        l.setText(ue6.M0(2131744275, null));
         l.setTextColor(-8421505);
         l.setTextSize(1, 14.0f);
         frameLayout.addView(l, vxe.d(-1, -2.0f, 55, 18.0f, 31.0f, 18.0f, 0.0f));
@@ -83,7 +83,7 @@ public final class mdb extends Dialog {
         this.f = kdbVar;
         o81Var.addView(kdbVar, vxe.e(-2, -2, 17));
         hx5 I = hx5.I(idbVar, d73Var, idbVar);
-        a97 a97Var = new a97(getContext(), R.raw.position_below, ue6.M0(2131744288, null), R.raw.position_above, ue6.M0(2131744287, null), d73Var);
+        a97 a97Var = new a97(getContext(), R.raw.position_below, ue6.M0(2131744285, null), R.raw.position_above, ue6.M0(2131744284, null), d73Var);
         this.x = a97Var;
         final Object[] objArr = 0 == true ? 1 : 0;
         a97Var.setOnClickListener(new View.OnClickListener(this) { // from class: hdb
@@ -117,7 +117,7 @@ public final class mdb extends Dialog {
             }
         });
         I.q(a97Var);
-        a97 a97Var2 = new a97(context, R.raw.media_shrink, ue6.M0(2131748645, null), R.raw.media_enlarge, ue6.M0(2131748644, null), d73Var);
+        a97 a97Var2 = new a97(context, R.raw.media_shrink, ue6.M0(2131748642, null), R.raw.media_enlarge, ue6.M0(2131748641, null), d73Var);
         this.y = a97Var2;
         a97Var2.setOnClickListener(new View.OnClickListener(this) { // from class: hdb
             public final /* synthetic */ mdb b;

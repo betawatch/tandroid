@@ -4,7 +4,7 @@ import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class pia implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -33,11 +33,11 @@ public final class pia implements TextWatcher {
                     String obj = ps4Var.r.getText().toString();
                     if (obj.length() != 0) {
                         if (a8bVar != null) {
-                            a8bVar.d.setText(ue6.M0(2131747888, null));
+                            a8bVar.d.setText(ue6.M0(2131747885, null));
                         }
                     } else if (jjaVar.w1.getAdapter() != cjaVar) {
                         int C0 = jjaVar.C0();
-                        a8bVar.d.setText(ue6.M0(2131747888, null));
+                        a8bVar.d.setText(ue6.M0(2131747885, null));
                         a8bVar.e(false, true);
                         jjaVar.y0(false);
                         cjaVar.f();

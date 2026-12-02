@@ -13,7 +13,7 @@ import java.util.List;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class vz7 extends FrameLayout implements kr7 {
     public static final List x = Arrays.asList(new sz7(0, 1, 20, 0), new sz7(0, 2, 20, 40), new sz7(1, 0, 0, 20), new sz7(1, 2, 60, 40), new sz7(2, 0, 40, 20), new sz7(2, 1, 40, 60));

@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class qx7 {
     public static final HashMap a = new HashMap();
@@ -123,7 +123,7 @@ public abstract class qx7 {
                         }
                         long j6 = j2;
                         if (j6 != 0) {
-                            lobVar.g(ue6.M0(2131742661, null), bh3.k(i3, j6), null, null);
+                            lobVar.g(ue6.M0(2131742658, null), bh3.k(i3, j6), null, null);
                             TLRPC.TL_textWithEntities tL_textWithEntities2 = tL_textWithEntities;
                             if (tL_textWithEntities2 == null || TextUtils.isEmpty(tL_textWithEntities2.text)) {
                                 str = null;
@@ -131,7 +131,7 @@ public abstract class qx7 {
                                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_textWithEntities2.text);
                                 z77.b(spannableStringBuilder, tL_textWithEntities2.entities, false, false, false, false, 0);
                                 str = null;
-                                lobVar.g(ue6.M0(2131748349, null), yw3.m(spannableStringBuilder, null, false, null, 0), null, null);
+                                lobVar.g(ue6.M0(2131748346, null), yw3.m(spannableStringBuilder, null, false, null, 0), null, null);
                             }
                         } else {
                             str = null;
@@ -223,7 +223,7 @@ public abstract class qx7 {
                         lobVar.g(ue6.M0(2131749374, r10), qx7.m(j4), r10, r10);
                         TLRPC.TL_textWithEntities tL_textWithEntities2 = tL_textWithEntities;
                         if (j3 != 0) {
-                            lobVar.g(ue6.M0(2131742661, r10), bh3.k(i3, j3), r10, r10);
+                            lobVar.g(ue6.M0(2131742658, r10), bh3.k(i3, j3), r10, r10);
                             if (tL_textWithEntities2 == null || TextUtils.isEmpty(tL_textWithEntities2.text)) {
                                 str4 = null;
                                 c2 = 0;
@@ -232,7 +232,7 @@ public abstract class qx7 {
                                 z77.b(spannableStringBuilder, tL_textWithEntities2.entities, false, false, false, false, 0);
                                 str4 = null;
                                 c2 = 0;
-                                lobVar.g(ue6.M0(2131748349, null), yw3.m(spannableStringBuilder, null, false, null, 0), null, null);
+                                lobVar.g(ue6.M0(2131748346, null), yw3.m(spannableStringBuilder, null, false, null, 0), null, null);
                             }
                         } else {
                             ?? r12 = r10;
@@ -381,7 +381,7 @@ public abstract class qx7 {
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         hdVar.U = str;
-        m00.u(null, 2131747548, alertDialog$Builder, null);
+        m00.u(null, 2131747545, alertDialog$Builder, null);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:89:0x0296 A[ADDED_TO_REGION] */
@@ -442,7 +442,7 @@ public abstract class qx7 {
                 break;
             case "WALLET_UNLOCK_FAILED":
             case "LOCAL_STORAGE_ERROR":
-                M0 = ue6.M0(2131742764, null);
+                M0 = ue6.M0(2131742761, null);
                 if (!z) {
                 }
                 s(context, atbVar, M0, bool);

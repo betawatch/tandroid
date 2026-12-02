@@ -40,7 +40,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class za1 extends e {
     public boolean E;
@@ -278,8 +278,8 @@ public class za1 extends e {
         this.h.setGravity(81);
         this.h.setAlpha(0.0f);
         if (b == 0) {
-            this.b.setText(ue6.M0(2131747187, null));
-            this.c.setText(ue6.M0(2131747186, null));
+            this.b.setText(ue6.M0(2131747184, null));
+            this.c.setText(ue6.M0(2131747183, null));
             cub.X(this.b, etb.G6, null);
             this.h.setTypeface(Typeface.MONOSPACE);
         } else {

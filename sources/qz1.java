@@ -16,7 +16,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class qz1 extends FrameLayout {
     public final /* synthetic */ byte a = 0;
@@ -136,7 +136,7 @@ public final class qz1 extends FrameLayout {
                     sb.append("\n");
                     sb.append((Object) ((TextView) this.e).getText());
                     sb.append("\n");
-                    sb.append(ue6.M0(r0.h ? 2131747609 : 2131747611, null));
+                    sb.append(ue6.M0(r0.h ? 2131747606 : 2131747608, null));
                     accessibilityNodeInfo.setText(sb.toString());
                     break;
                 }

@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class om1 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
     /* JADX WARN: Can't wrap try/catch for region: R(7:(4:244|245|246|(14:248|249|250|251|252|253|254|255|256|257|258|259|260|(2:262|263)))(1:332)|256|257|258|259|260|(0)) */
     /* JADX WARN: Code restructure failed: missing block: B:109:0x0713, code lost:
     
-        r5 = 2131745577;
+        r5 = 2131745574;
      */
     /* JADX WARN: Code restructure failed: missing block: B:111:0x070b, code lost:
     
@@ -63,7 +63,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
      */
     /* JADX WARN: Code restructure failed: missing block: B:65:0x070f, code lost:
     
-        r5 = 2131745232;
+        r5 = 2131745229;
      */
     /* JADX WARN: Code restructure failed: missing block: B:66:0x0716, code lost:
     
@@ -905,24 +905,24 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                         if ((x12Var3 == chatAttachAlertPhotoLayout2 || x12Var3 == j22Var.w1) && x12Var3.getSelectedItemsCount() == 1 && ov1Var5 != null && ae2.p0(ov1Var5.e)) {
                             ov1Var2 = ov1Var5;
                             j3 = j5;
-                            I.b(R.drawable.input_suggest_paid_24, ue6.M0(2131746788, r4), new md7((Object) j22Var, j5, (Object) ov1Var2, (Object) atbVar, (byte) 5), false);
+                            I.b(R.drawable.input_suggest_paid_24, ue6.M0(2131746785, r4), new md7((Object) j22Var, j5, (Object) ov1Var2, (Object) atbVar, (byte) 5), false);
                         } else {
                             j3 = j5;
                             ov1Var2 = ov1Var5;
                         }
                         if (j22Var.L2 == null && !D) {
-                            I.b(R.drawable.input_notify_off, ue6.M0(2131745301, r4), new gr0(j22Var, (byte) 6), false);
+                            I.b(R.drawable.input_notify_off, ue6.M0(2131745298, r4), new gr0(j22Var, (byte) 6), false);
                         }
                         if (j22Var.L2 == null && z && ov1Var2 != null && ae2.V(ov1Var2.e) && (chatFull = ov1Var2.s8) != null && chatFull.paid_media_allowed) {
-                            I.b(R.drawable.menu_feature_paid, ue6.M0(2131747447, r4), r4, false);
+                            I.b(R.drawable.menu_feature_paid, ue6.M0(2131747444, r4), r4, false);
                             a8 B = I.B();
                             B.setOnClickListener(new bg((Object) j22Var, (Object) context, (Object) B, (Object) atbVar, (byte) 10));
                             long starsPrice = chatAttachAlertPhotoLayout2.getStarsPrice();
                             if (starsPrice > 0) {
-                                B.setText(ue6.M0(2131747445, r4));
+                                B.setText(ue6.M0(2131747442, r4));
                                 B.setSubtext(ue6.G((int) starsPrice, "Stars", new Object[0]));
                             } else {
-                                B.setText(ue6.M0(2131747447, r4));
+                                B.setText(ue6.M0(2131747444, r4));
                                 B.setSubtext(r4);
                             }
                             j22Var.m1.t(starsPrice);

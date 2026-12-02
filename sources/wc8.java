@@ -45,7 +45,7 @@ import org.telegram.ui.ProfileActivity;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpReceiver;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wc8 implements yc8, OnFailureListener, ed, gj, bx4, sk3, jya, thc, CameraView.CameraViewDelegate, Continuation, jb9, dv3, un9, fm7, xz0, NativeLifecycleLock.NativePointerRunnable, vw9 {
     public final /* synthetic */ byte a;
@@ -227,7 +227,7 @@ public final /* synthetic */ class wc8 implements yc8, OnFailureListener, ed, gj
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hi9Var.H0, hi9Var.getContext());
                     alertDialog$Builder.a.S = ue6.M0(2131749730, null);
                     alertDialog$Builder.a.U = ue6.M0(2131749731, null);
-                    m00.u(null, 2131747548, alertDialog$Builder, null);
+                    m00.u(null, 2131747545, alertDialog$Builder, null);
                     return;
                 }
                 if (!z) {
@@ -250,7 +250,7 @@ public final /* synthetic */ class wc8 implements yc8, OnFailureListener, ed, gj
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(hi9Var.getContext());
                         alertDialog$Builder2.a.S = ue6.M0(2131749693, null);
                         alertDialog$Builder2.a.U = gl.T2(ue6.a0(null, null, 2131749694, ue6.x(savedStarGift.can_craft_at, true)));
-                        m00.u(null, 2131747548, alertDialog$Builder2, null);
+                        m00.u(null, 2131747545, alertDialog$Builder2, null);
                         return;
                     }
                 } else if (starGift instanceof TL_stars.TL_starGiftUnique) {

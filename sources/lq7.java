@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import android.widget.FrameLayout;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lq7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final /* synthetic */ class lq7 implements Runnable {
             case 1:
                 qq7 qq7Var = this.b;
                 gl.g(this.c);
-                p31.b0(qq7Var.a).i(ue6.M0(2131747012, null)).j();
+                p31.b0(qq7Var.a).i(ue6.M0(2131747009, null)).j();
                 break;
             case 2:
                 y01.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
@@ -35,7 +35,7 @@ public final /* synthetic */ class lq7 implements Runnable {
             case 3:
                 qq7 qq7Var2 = this.b;
                 gl.g(this.c);
-                p31.b0(qq7Var2.a).i(ue6.M0(2131747012, null)).j();
+                p31.b0(qq7Var2.a).i(ue6.M0(2131747009, null)).j();
                 break;
             case 4:
                 this.b.a.presentFragment(new pzc(this.c));

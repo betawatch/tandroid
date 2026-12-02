@@ -39,7 +39,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class p52 extends x12 implements xsb, kr7 {
     public Location A0;
@@ -169,8 +169,8 @@ public final class p52 extends x12 implements xsb, kr7 {
         a.E0 = new b20(this, (byte) 3);
         this.N = a;
         a.setVisibility(8);
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
-        a.setContentDescription(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
+        a.setContentDescription(ue6.M0(2131745551, null));
         EditTextBoldCursor searchField = a.getSearchField();
         int i2 = etb.j5;
         cub.X(searchField, i2, atbVar);
@@ -190,8 +190,8 @@ public final class p52 extends x12 implements xsb, kr7 {
         r7Var.setSubMenuOpenSide(2);
         r7Var.setAdditionalXOffset(gl.M(10.0f));
         r7Var.setAdditionalYOffset(-gl.M(10.0f));
-        r7Var.d(2, R.drawable.msg_map, null, ue6.M0(2131748436, null), true, false, atbVar);
-        r7Var.d(3, R.drawable.msg_satellite, null, ue6.M0(2131745666, null), true, false, atbVar);
+        r7Var.d(2, R.drawable.msg_map, null, ue6.M0(2131748433, null), true, false, atbVar);
+        r7Var.d(3, R.drawable.msg_satellite, null, ue6.M0(2131745663, null), true, false, atbVar);
         r7Var.d(4, R.drawable.msg_hybrid, null, ue6.M0(2131749021, null), true, false, atbVar);
         r7Var.setContentDescription(ue6.M0(2131754834, null));
         int M2 = gl.M(40.0f);
@@ -248,7 +248,7 @@ public final class p52 extends x12 implements xsb, kr7 {
         cub.X(textView, i6, atbVar);
         textView.setGravity(17);
         textView.setTypeface(gl.o());
-        et2.q(17.0f, 1, 2131747900, textView, null);
+        et2.q(17.0f, 1, 2131747897, textView, null);
         TextView m = zo8.m(linearLayout, textView, vxe.t(-2, -2, 17, 0, 11, 0, 0), context);
         this.M = m;
         cub.X(m, i6, atbVar);
@@ -513,7 +513,7 @@ public final class p52 extends x12 implements xsb, kr7 {
 
     @Override // x12
     public final void T(x12 x12Var) {
-        setHeaderTitle(ue6.M0(2131745174, null));
+        setHeaderTitle(ue6.M0(2131745171, null));
         byte b = 1;
         if (((rt) ((dn2) this.W).b).getParent() == null) {
             rt rtVar = (rt) ((dn2) this.W).b;

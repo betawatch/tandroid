@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class pp6 extends vp6 implements mp6 {
     public final Context a1;
@@ -220,7 +220,7 @@ public class pp6 extends vp6 implements mp6 {
         de9 L0 = L0(jq4Var, z, this.c1);
         HashMap hashMap = bq6.a;
         ArrayList arrayList = new ArrayList(L0);
-        Collections.sort(arrayList, new vz0(new wp6(this.a1, jq4Var, (byte) 0), (byte) 5));
+        Collections.sort(arrayList, new vz0(new wp6(this.a1, jq4Var, (byte) 0), (byte) 6));
         return arrayList;
     }
 

@@ -15,7 +15,7 @@ import org.telegram.messenger.b;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class og6 extends bg0 implements kr7, nm5, om5 {
     public static volatile og6[] P = new og6[4];
@@ -474,7 +474,7 @@ public final class og6 extends bg0 implements kr7, nm5, om5 {
         if (location == null || (SystemClock.elapsedRealtimeNanos() - location.getElapsedRealtimeNanos()) / 1000000000 <= 300) {
             this.s = location;
             if (location != null) {
-                gl.d3(new on3((byte) 26));
+                gl.d3(new nn3((byte) 26));
             }
         }
     }

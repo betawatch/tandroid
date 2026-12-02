@@ -6,7 +6,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s13 implements Runnable {
     public final /* synthetic */ int E;
@@ -73,11 +73,11 @@ public final /* synthetic */ class s13 implements Runnable {
         final nqb nqbVar = this.r;
         final atb atbVar = this.s;
         if (length < 4 || sb.length() > 32) {
-            nqbVar.setText(ue6.M0(sb.length() < 4 ? 2131743299 : 2131743300, null));
+            nqbVar.setText(ue6.M0(sb.length() < 4 ? 2131743296 : 2131743297, null));
             cub.X(nqbVar.getTextView(), etb.q7, atbVar);
             return;
         }
-        nqbVar.setText(ue6.M0(2131743311, null));
+        nqbVar.setText(ue6.M0(2131743308, null));
         cub.X(nqbVar.getTextView(), etb.B6, atbVar);
         final int[] iArr = this.w;
         final int i = iArr[0];

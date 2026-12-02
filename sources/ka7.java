@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ka7 extends yx0 {
     public final se0 h1;
@@ -77,7 +77,7 @@ public final class ka7 extends yx0 {
         cub.X(textView, i4, null);
         textView.setTextSize(1, 20.0f);
         textView.setGravity(8388627);
-        textView.setText(ue6.M0(i2 == 0 ? 2131746795 : 2131746801, null));
+        textView.setText(ue6.M0(i2 == 0 ? 2131746792 : 2131746798, null));
         textView.setTypeface(gl.o());
         textView.setEllipsize(TextUtils.TruncateAt.END);
         i3.addView(textView, vxe.q(-1, -1, 1.0f, or7.D1, 22, 0, 22, 0));
@@ -140,7 +140,7 @@ public final class ka7 extends yx0 {
         jt0Var.setClickable(false);
         jt0Var.setEnabled(false);
         sy7 sy7Var2 = new sy7(context, null);
-        sy7Var2.setText(ue6.M0(2131746793, null));
+        sy7Var2.setText(ue6.M0(2131746790, null));
         sy7Var2.e(jt0Var);
         sy7Var2.addView(jt0Var, vxe.d(-1, -2.0f, 48, 0.0f, 0.0f, 48.0f, 0.0f));
         g4f.b(sy7Var2, 0.02f, 1.2f);
@@ -154,9 +154,9 @@ public final class ka7 extends yx0 {
         cub.X(textView3, i7, null);
         textView3.setTextSize(1, 13.0f);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) gl.T2(ue6.M0(2131746811, null)));
+        spannableStringBuilder.append((CharSequence) gl.T2(ue6.M0(2131746808, null)));
         spannableStringBuilder.append(' ');
-        rw6.t(null, null, 2131746810, new Object[]{Long.valueOf(fg7.s1(i).l4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
+        rw6.t(null, null, 2131746807, new Object[]{Long.valueOf(fg7.s1(i).l4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
         textView3.setText(spannableStringBuilder);
         i6.addView(textView3, vxe.t(-1, -2, 55, 33, 4, 33, 24));
         LinearLayout linearLayout2 = new LinearLayout(context);
@@ -166,10 +166,10 @@ public final class ka7 extends yx0 {
         this.n1 = i8;
         i8.setOnClickListener(new tg1(this, ov1Var, i, context, atbVar, j, vhcVar));
         if (i2 == 1) {
-            i8.i(ue6.M0(2131746800, null), false, true);
+            i8.i(ue6.M0(2131746797, null), false, true);
         }
         linearLayout2.addView(i8, vxe.k(18.0f, 0.0f, 18.0f, 8.0f, -1, 48));
-        textView2.setText(ue6.M0(2131746797, null));
+        textView2.setText(ue6.M0(2131746794, null));
         editTextBoldCursor.setInputType(2);
         editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(h.a()).length())});
         if (njVar != null) {
@@ -199,7 +199,7 @@ public final class ka7 extends yx0 {
 
     public static String A0(long j) {
         if (j <= 0) {
-            return ue6.M0(2131746809, null);
+            return ue6.M0(2131746806, null);
         }
         String x = ue6.x(j, true);
         if (x.isEmpty()) {
@@ -235,21 +235,21 @@ public final class ka7 extends yx0 {
             sy7 sy7Var = this.k1;
             int i3 = this.t1;
             if ((i3 & 4) != 0) {
-                sy7Var.setText(ue6.a0(null, null, 2131744061, this.q1.g()));
+                sy7Var.setText(ue6.a0(null, null, 2131744058, this.q1.g()));
             } else if ((i3 & 2) != 0) {
-                sy7Var.setText(ue6.a0(null, null, 2131744060, this.p1.g()));
+                sy7Var.setText(ue6.a0(null, null, 2131744057, this.p1.g()));
             } else {
-                sy7Var.setText(ue6.M0(2131746794, null));
+                sy7Var.setText(ue6.M0(2131746791, null));
             }
         }
         if (z4 || z5) {
             o51 o51Var = this.n1;
             if (this.j1) {
-                o51Var.i(ue6.M0(2131746800, null), z3, true);
+                o51Var.i(ue6.M0(2131746797, null), z3, true);
             } else if (this.r1.l()) {
-                o51Var.i(ue6.M0(2131746799, null), z3, true);
+                o51Var.i(ue6.M0(2131746796, null), z3, true);
             } else {
-                o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131746798, ue6.E(this.r1.a(), ',')), this.v1), z3, true);
+                o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131746795, ue6.E(this.r1.a(), ',')), this.v1), z3, true);
             }
             z0(z3);
         }

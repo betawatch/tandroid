@@ -2,7 +2,7 @@
 
 import java.util.Calendar;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class an0 implements lu7 {
     public final /* synthetic */ byte a;
@@ -26,14 +26,14 @@ public final /* synthetic */ class an0 implements lu7 {
         switch (b) {
             case 0:
                 if (i == 0) {
-                    return ue6.M0(2131748277, "MessageScheduleToday");
+                    return ue6.M0(2131748274, "MessageScheduleToday");
                 }
                 long j2 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j2);
                 return calendar.get(1) == i2 ? ue6.D0().v0().format(j2) : ue6.D0().x0().format(j2);
             default:
                 if (i == 0) {
-                    return ue6.M0(2131748277, null);
+                    return ue6.M0(2131748274, null);
                 }
                 long j3 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j3);

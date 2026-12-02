@@ -21,7 +21,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class zi6 extends csa {
     public boolean E;
@@ -116,7 +116,7 @@ public final class zi6 extends csa {
                 textView.setTypeface(gl.o());
                 textView.setLineSpacing(gl.M(2.0f), 1.0f);
                 textView.setGravity(49);
-                textView.setText(ue6.M0(z2 ? 2131745668 : 2131745676, null));
+                textView.setText(ue6.M0(z2 ? 2131745665 : 2131745673, null));
                 addView(textView, vxe.t(-2, -2, 1, 8, !z ? 25 : 0, 8, 0));
                 TextView textView2 = new TextView(context);
                 this.r = textView2;
@@ -126,7 +126,7 @@ public final class zi6 extends csa {
                 addView(textView2, vxe.t(-2, -2, 1, 8, 5, 8, 16));
                 sy7 sy7Var = new sy7(context, null);
                 this.b = sy7Var;
-                sy7Var.setText(ue6.M0(z2 ? 2131745675 : 2131745683, null));
+                sy7Var.setText(ue6.M0(z2 ? 2131745672 : 2131745680, null));
                 l7 l7Var = new l7((byte) 4, context, this);
                 this.c = l7Var;
                 l7Var.setSingleLine();
@@ -137,7 +137,7 @@ public final class zi6 extends csa {
                 l7Var.setTextSize(1, 18.0f);
                 l7Var.setMaxLines(1);
                 l7Var.setBackground(null);
-                l7Var.setHint(ue6.M0(z2 ? 2131745671 : 2131745679, null));
+                l7Var.setHint(ue6.M0(z2 ? 2131745668 : 2131745676, null));
                 l7Var.addTextChangedListener(new fi(this));
                 l7Var.setEllipsizeByGradient(true);
                 l7Var.setInputType(1);
@@ -148,7 +148,7 @@ public final class zi6 extends csa {
                 this.s = textView3;
                 textView3.setTextSize(1, 12.0f);
                 textView3.setTypeface(gl.o());
-                textView3.setText(ue6.M0(2131747152, null));
+                textView3.setText(ue6.M0(2131747149, null));
                 textView3.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
                 textView3.setGravity(17);
                 int i2 = etb.o6;
@@ -259,7 +259,7 @@ public final class zi6 extends csa {
                                             if (i6 == 4 || i6 == 11) {
                                                 yj6Var.setText(ue6.M0(2131752570, null));
                                             } else {
-                                                yj6Var.setText(ue6.M0(2131745295, null));
+                                                yj6Var.setText(ue6.M0(2131745292, null));
                                             }
                                             final Bundle bundle3 = new Bundle();
                                             bundle3.putString("phone", zi6Var.K);
@@ -404,7 +404,7 @@ public final class zi6 extends csa {
                                             if (i6 == 4 || i6 == 11) {
                                                 yj6Var.setText(ue6.M0(2131752570, null));
                                             } else {
-                                                yj6Var.setText(ue6.M0(2131745295, null));
+                                                yj6Var.setText(ue6.M0(2131745292, null));
                                             }
                                             final Bundle bundle3 = new Bundle();
                                             bundle3.putString("phone", zi6Var.K);
@@ -445,7 +445,7 @@ public final class zi6 extends csa {
                 this.e = textView4;
                 textView4.setPivotX(0.0f);
                 textView4.setPivotY(0.0f);
-                textView4.setText(ue6.M0(z2 ? 2131745672 : 2131745680, null));
+                textView4.setText(ue6.M0(z2 ? 2131745669 : 2131745677, null));
                 cub.X(textView4, etb.p7, xk6Var.getResourceProvider());
                 textView4.setTextSize(1, 13.0f);
                 frameLayout.addView(textView4, vxe.d(-1, -2.0f, or7.D1, 16.0f, 8.0f, 16.0f, 8.0f));
@@ -457,7 +457,7 @@ public final class zi6 extends csa {
                 this.f = textView5;
                 textView5.setPivotX(0.0f);
                 textView5.setPivotY(0.0f);
-                textView5.setText(ue6.M0(z2 ? 2131745670 : 2131745678, null));
+                textView5.setText(ue6.M0(z2 ? 2131745667 : 2131745675, null));
                 cub.X(textView5, etb.y6, xk6Var.getResourceProvider());
                 textView5.setTextSize(1, 13.0f);
                 frameLayout.addView(textView5, vxe.d(-1, -2.0f, or7.D1, 16.0f, 8.0f, 16.0f, 8.0f));
@@ -561,7 +561,7 @@ public final class zi6 extends csa {
                                             if (i6 == 4 || i6 == 11) {
                                                 yj6Var2.setText(ue6.M0(2131752570, null));
                                             } else {
-                                                yj6Var2.setText(ue6.M0(2131745295, null));
+                                                yj6Var2.setText(ue6.M0(2131745292, null));
                                             }
                                             final Bundle bundle3 = new Bundle();
                                             bundle3.putString("phone", zi6Var.K);
@@ -611,7 +611,7 @@ public final class zi6 extends csa {
         textView6.setTypeface(gl.o());
         textView6.setLineSpacing(gl.M(2.0f), 1.0f);
         textView6.setGravity(49);
-        textView6.setText(ue6.M0(z2 ? 2131745668 : 2131745676, null));
+        textView6.setText(ue6.M0(z2 ? 2131745665 : 2131745673, null));
         addView(textView6, vxe.t(-2, -2, 1, 8, !z ? 25 : 0, 8, 0));
         TextView textView22 = new TextView(context);
         this.r = textView22;
@@ -621,7 +621,7 @@ public final class zi6 extends csa {
         addView(textView22, vxe.t(-2, -2, 1, 8, 5, 8, 16));
         sy7 sy7Var2 = new sy7(context, null);
         this.b = sy7Var2;
-        sy7Var2.setText(ue6.M0(z2 ? 2131745675 : 2131745683, null));
+        sy7Var2.setText(ue6.M0(z2 ? 2131745672 : 2131745680, null));
         l7 l7Var2 = new l7((byte) 4, context, this);
         this.c = l7Var2;
         l7Var2.setSingleLine();
@@ -632,7 +632,7 @@ public final class zi6 extends csa {
         l7Var2.setTextSize(1, 18.0f);
         l7Var2.setMaxLines(1);
         l7Var2.setBackground(null);
-        l7Var2.setHint(ue6.M0(z2 ? 2131745671 : 2131745679, null));
+        l7Var2.setHint(ue6.M0(z2 ? 2131745668 : 2131745676, null));
         l7Var2.addTextChangedListener(new fi(this));
         l7Var2.setEllipsizeByGradient(true);
         l7Var2.setInputType(1);
@@ -643,7 +643,7 @@ public final class zi6 extends csa {
         this.s = textView32;
         textView32.setTextSize(1, 12.0f);
         textView32.setTypeface(gl.o());
-        textView32.setText(ue6.M0(2131747152, null));
+        textView32.setText(ue6.M0(2131747149, null));
         textView32.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
         textView32.setGravity(17);
         int i22 = etb.o6;
@@ -754,7 +754,7 @@ public final class zi6 extends csa {
                                     if (i6 == 4 || i6 == 11) {
                                         yj6Var2.setText(ue6.M0(2131752570, null));
                                     } else {
-                                        yj6Var2.setText(ue6.M0(2131745295, null));
+                                        yj6Var2.setText(ue6.M0(2131745292, null));
                                     }
                                     final Bundle bundle3 = new Bundle();
                                     bundle3.putString("phone", zi6Var.K);
@@ -899,7 +899,7 @@ public final class zi6 extends csa {
                                     if (i6 == 4 || i6 == 11) {
                                         yj6Var2.setText(ue6.M0(2131752570, null));
                                     } else {
-                                        yj6Var2.setText(ue6.M0(2131745295, null));
+                                        yj6Var2.setText(ue6.M0(2131745292, null));
                                     }
                                     final Bundle bundle3 = new Bundle();
                                     bundle3.putString("phone", zi6Var.K);
@@ -940,7 +940,7 @@ public final class zi6 extends csa {
         this.e = textView42;
         textView42.setPivotX(0.0f);
         textView42.setPivotY(0.0f);
-        textView42.setText(ue6.M0(z2 ? 2131745672 : 2131745680, null));
+        textView42.setText(ue6.M0(z2 ? 2131745669 : 2131745677, null));
         cub.X(textView42, etb.p7, xk6Var.getResourceProvider());
         textView42.setTextSize(1, 13.0f);
         frameLayout3.addView(textView42, vxe.d(-1, -2.0f, or7.D1, 16.0f, 8.0f, 16.0f, 8.0f));
@@ -952,7 +952,7 @@ public final class zi6 extends csa {
         this.f = textView52;
         textView52.setPivotX(0.0f);
         textView52.setPivotY(0.0f);
-        textView52.setText(ue6.M0(z2 ? 2131745670 : 2131745678, null));
+        textView52.setText(ue6.M0(z2 ? 2131745667 : 2131745675, null));
         cub.X(textView52, etb.y6, xk6Var.getResourceProvider());
         textView52.setTextSize(1, 13.0f);
         frameLayout3.addView(textView52, vxe.d(-1, -2.0f, or7.D1, 16.0f, 8.0f, 16.0f, 8.0f));
@@ -1056,7 +1056,7 @@ public final class zi6 extends csa {
                                     if (i6 == 4 || i6 == 11) {
                                         yj6Var22.setText(ue6.M0(2131752570, null));
                                     } else {
-                                        yj6Var22.setText(ue6.M0(2131745295, null));
+                                        yj6Var22.setText(ue6.M0(2131745292, null));
                                     }
                                     final Bundle bundle3 = new Bundle();
                                     bundle3.putString("phone", zi6Var.K);
@@ -1137,7 +1137,7 @@ public final class zi6 extends csa {
 
     @Override // csa
     public String getHeaderName() {
-        return ue6.M0(2131748012, "NewPassword");
+        return ue6.M0(2131748009, "NewPassword");
     }
 
     @Override // csa
@@ -1200,7 +1200,7 @@ public final class zi6 extends csa {
             }
             cub.X(yj6Var, etb.I6, null);
             int i = this.F;
-            yj6Var.setText(gl.F2(ue6.M0(i == 17 ? 2131745767 : i == 16 ? 2131745765 : i == 3 ? 2131745764 : 2131745766, null), true, gl.M(1.0f), gl.M(1.0f)));
+            yj6Var.setText(gl.F2(ue6.M0(i == 17 ? 2131745764 : i == 16 ? 2131745762 : i == 3 ? 2131745761 : 2131745763, null), true, gl.M(1.0f), gl.M(1.0f)));
             return;
         }
         l7 l7Var = this.c;
@@ -1243,9 +1243,9 @@ public final class zi6 extends csa {
         String str2 = this.L;
         TextView textView = this.r;
         if (str2 == null) {
-            nm9.q(null, null, !z2 ? 2131745669 : 2131745677, new Object[]{str}, textView);
+            nm9.q(null, null, !z2 ? 2131745666 : 2131745674, new Object[]{str}, textView);
         } else {
-            nm9.q(null, null, !z2 ? 2131745673 : 2131745681, new Object[]{str, str2}, textView);
+            nm9.q(null, null, !z2 ? 2131745670 : 2131745678, new Object[]{str, str2}, textView);
         }
         xk6Var.M1(l7Var);
         l7Var.requestFocus();
@@ -1376,11 +1376,11 @@ public final class zi6 extends csa {
         boolean z2 = this.a != 16;
         TextView textView = this.e;
         if (z) {
-            textView.setText(ue6.M0(!z2 ? 2131745674 : 2131745682, null));
+            textView.setText(ue6.M0(!z2 ? 2131745671 : 2131745679, null));
         } else if (TextUtils.isEmpty(l7Var.getText())) {
             textView.setText("");
         } else {
-            textView.setText(ue6.M0(!z2 ? 2131745672 : 2131745680, null));
+            textView.setText(ue6.M0(!z2 ? 2131745669 : 2131745677, null));
         }
         if (!this.y && !this.E) {
             gl.B3(this.a0, l7Var, null);

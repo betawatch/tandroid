@@ -24,7 +24,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class bc8 extends yx0 {
     public static final /* synthetic */ int E1 = 0;
@@ -244,13 +244,13 @@ public final class bc8 extends yx0 {
                                     int i10 = flVar4.c;
                                     t96 t96Var = z21Var.b;
                                     if (i10 == 0) {
-                                        t96Var.setText(ue6.M0(2131747012, null));
+                                        t96Var.setText(ue6.M0(2131747009, null));
                                         z21Var.a.setImageResource(R.drawable.msg_calls);
                                     } else if (i10 == 1) {
                                         t96Var.setText(ue6.M0(2131751160, null));
                                         z21Var.a.setImageResource(R.drawable.msg_mention);
                                     } else {
-                                        t96Var.setText(ue6.M0(2131743837, null));
+                                        t96Var.setText(ue6.M0(2131743834, null));
                                         z21Var.a.setImageResource(R.drawable.msg_info);
                                     }
                                     if (gl.D3()) {
@@ -273,7 +273,7 @@ public final class bc8 extends yx0 {
                 vb8Var.setOccupyStatusBar(false);
                 vb8Var.setAlpha(0.0f);
                 if (this.z1) {
-                    vb8Var.setTitle(ue6.M0(2131745178, null));
+                    vb8Var.setTitle(ue6.M0(2131745175, null));
                 } else {
                     vb8Var.setTitle(ue6.M0(2131754442, null));
                 }
@@ -297,7 +297,7 @@ public final class bc8 extends yx0 {
                 textView.setTextColor(etb.v0(etb.Ji, this.H0));
                 textView.setTextSize(1, 14.0f);
                 if (this.z1) {
-                    textView.setText(ue6.M0(2131745178, null));
+                    textView.setText(ue6.M0(2131745175, null));
                 } else {
                     textView.setText(ue6.M0(2131754442, null));
                 }

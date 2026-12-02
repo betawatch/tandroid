@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class cj6 extends csa {
     public final /* synthetic */ xk6 E;
@@ -65,7 +65,7 @@ public final class cj6 extends csa {
                 textView2.setTextSize(1, 14.0f);
                 textView2.setGravity(17);
                 textView2.setLineSpacing(gl.M(2.0f), 1.0f);
-                textView2.setText(ue6.M0(2131745796, null));
+                textView2.setText(ue6.M0(2131745793, null));
                 addView(textView2, vxe.t(-2, -2, 1, 12, 8, 12, 0));
                 ii6 ii6Var = new ii6((byte) 1, context, this);
                 this.a = ii6Var;
@@ -106,7 +106,7 @@ public final class cj6 extends csa {
         textView22.setTextSize(1, 14.0f);
         textView22.setGravity(17);
         textView22.setLineSpacing(gl.M(2.0f), 1.0f);
-        textView22.setText(ue6.M0(2131745796, null));
+        textView22.setText(ue6.M0(2131745793, null));
         addView(textView22, vxe.t(-2, -2, 1, 12, 8, 12, 0));
         ii6 ii6Var2 = new ii6((byte) 1, context, this);
         this.a = ii6Var2;
@@ -153,7 +153,7 @@ public final class cj6 extends csa {
 
     @Override // csa
     public String getHeaderName() {
-        return ue6.M0(2131748472, "LoginPassword");
+        return ue6.M0(2131748469, "LoginPassword");
     }
 
     @Override // csa
@@ -235,7 +235,7 @@ public final class cj6 extends csa {
             wrbVar.c = i;
             valueOf.setSpan(new xrb(wrbVar, 0), indexOf, i, 0);
         }
-        this.d.setText(gl.n0(ue6.M0(2131745798, null), valueOf));
+        this.d.setText(gl.n0(ue6.M0(2131745795, null), valueOf));
         this.E.M1(ii6Var);
         ii6Var.requestFocus();
     }

@@ -42,7 +42,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class ucc extends e {
     public m81 E;
@@ -265,7 +265,7 @@ public class ucc extends e {
                         } catch (Exception unused) {
                         }
                         try {
-                            Toast.makeText(getParentActivity(), ue6.M0(2131747163, null), 0).show();
+                            Toast.makeText(getParentActivity(), ue6.M0(2131747160, null), 0).show();
                             break;
                         } catch (Exception e) {
                             zd4.g(e, true);
@@ -281,7 +281,7 @@ public class ucc extends e {
                         break;
                     } else {
                         try {
-                            Toast.makeText(getParentActivity(), ue6.M0(2131747165, null), 0).show();
+                            Toast.makeText(getParentActivity(), ue6.M0(2131747162, null), 0).show();
                         } catch (Exception e2) {
                             zd4.g(e2, true);
                         }
@@ -507,7 +507,7 @@ public class ucc extends e {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = str;
         hdVar.U = str2;
@@ -556,11 +556,11 @@ public class ucc extends e {
 
     public final void N0() {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131742496, null);
+        String M0 = ue6.M0(2131742493, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         hdVar.U = ue6.G(this.H, "ForceSetPasswordAlertMessageShort", new Object[0]);
-        alertDialog$Builder.j(ue6.M0(2131743578, null), null);
+        alertDialog$Builder.j(ue6.M0(2131743575, null), null);
         alertDialog$Builder.g(ue6.M0(2131750546, null), new lcc(this, (byte) 0));
         cub.X((TextView) alertDialog$Builder.o().c(-2), etb.q7, null);
     }
@@ -664,11 +664,11 @@ public class ucc extends e {
                     case 2:
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(ue6.M0(2131745835, null), new lcc(uccVar, (byte) 1));
-                        String M0 = ue6.M0(2131745810, null);
+                        alertDialog$Builder.j(ue6.M0(2131745832, null), new lcc(uccVar, (byte) 1));
+                        String M0 = ue6.M0(2131745807, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131745791, null);
+                        hdVar.U = ue6.M0(2131745788, null);
                         uccVar.showDialog(hdVar);
                         break;
                     case 3:
@@ -685,11 +685,11 @@ public class ucc extends e {
                                     }
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(uccVar.getParentActivity());
-                                    String M02 = ue6.M0(2131742363, null);
+                                    String M02 = ue6.M0(2131742360, null);
                                     hd hdVar2 = alertDialog$Builder2.a;
                                     hdVar2.U = M02;
-                                    hdVar2.S = ue6.M0(2131742364, null);
-                                    alertDialog$Builder2.j(ue6.M0(2131742365, null), new lcc(uccVar, (byte) 2));
+                                    hdVar2.S = ue6.M0(2131742361, null);
+                                    alertDialog$Builder2.j(ue6.M0(2131742362, null), new lcc(uccVar, (byte) 2));
                                     alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                                     uccVar.showDialog(hdVar2);
                                     TextView textView = (TextView) hdVar2.c(-1);
@@ -735,7 +735,7 @@ public class ucc extends e {
         this.e0.setProgress(0.0f);
         this.e0.setColor(etb.w0(null, etb.O9, false));
         this.e0.setDrawBackground(false);
-        this.d0.setContentDescription(ue6.M0(2131747971, null));
+        this.d0.setContentDescription(ue6.M0(2131747968, null));
         this.d0.addView(this.e0, vxe.e(56, 56, 17));
         this.d0.a(this.e0);
         TextView textView = new TextView(context);
@@ -802,11 +802,11 @@ public class ucc extends e {
                     case 2:
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(ue6.M0(2131745835, null), new lcc(uccVar, (byte) 1));
-                        String M0 = ue6.M0(2131745810, null);
+                        alertDialog$Builder.j(ue6.M0(2131745832, null), new lcc(uccVar, (byte) 1));
+                        String M0 = ue6.M0(2131745807, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131745791, null);
+                        hdVar.U = ue6.M0(2131745788, null);
                         uccVar.showDialog(hdVar);
                         break;
                     case 3:
@@ -823,11 +823,11 @@ public class ucc extends e {
                                     }
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(uccVar.getParentActivity());
-                                    String M02 = ue6.M0(2131742363, null);
+                                    String M02 = ue6.M0(2131742360, null);
                                     hd hdVar2 = alertDialog$Builder2.a;
                                     hdVar2.U = M02;
-                                    hdVar2.S = ue6.M0(2131742364, null);
-                                    alertDialog$Builder2.j(ue6.M0(2131742365, null), new lcc(uccVar, (byte) 2));
+                                    hdVar2.S = ue6.M0(2131742361, null);
+                                    alertDialog$Builder2.j(ue6.M0(2131742362, null), new lcc(uccVar, (byte) 2));
                                     alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                                     uccVar.showDialog(hdVar2);
                                     TextView textView2 = (TextView) hdVar2.c(-1);
@@ -956,11 +956,11 @@ public class ucc extends e {
                     case 2:
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(ue6.M0(2131745835, null), new lcc(uccVar, (byte) 1));
-                        String M0 = ue6.M0(2131745810, null);
+                        alertDialog$Builder.j(ue6.M0(2131745832, null), new lcc(uccVar, (byte) 1));
+                        String M0 = ue6.M0(2131745807, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131745791, null);
+                        hdVar.U = ue6.M0(2131745788, null);
                         uccVar.showDialog(hdVar);
                         break;
                     case 3:
@@ -977,11 +977,11 @@ public class ucc extends e {
                                     }
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(uccVar.getParentActivity());
-                                    String M02 = ue6.M0(2131742363, null);
+                                    String M02 = ue6.M0(2131742360, null);
                                     hd hdVar2 = alertDialog$Builder2.a;
                                     hdVar2.U = M02;
-                                    hdVar2.S = ue6.M0(2131742364, null);
-                                    alertDialog$Builder2.j(ue6.M0(2131742365, null), new lcc(uccVar, (byte) 2));
+                                    hdVar2.S = ue6.M0(2131742361, null);
+                                    alertDialog$Builder2.j(ue6.M0(2131742362, null), new lcc(uccVar, (byte) 2));
                                     alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                                     uccVar.showDialog(hdVar2);
                                     TextView textView22 = (TextView) hdVar2.c(-1);
@@ -1086,11 +1086,11 @@ public class ucc extends e {
                     case 2:
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(ue6.M0(2131745835, null), new lcc(uccVar, (byte) 1));
-                        String M0 = ue6.M0(2131745810, null);
+                        alertDialog$Builder.j(ue6.M0(2131745832, null), new lcc(uccVar, (byte) 1));
+                        String M0 = ue6.M0(2131745807, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131745791, null);
+                        hdVar.U = ue6.M0(2131745788, null);
                         uccVar.showDialog(hdVar);
                         break;
                     case 3:
@@ -1107,11 +1107,11 @@ public class ucc extends e {
                                     }
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(uccVar.getParentActivity());
-                                    String M02 = ue6.M0(2131742363, null);
+                                    String M02 = ue6.M0(2131742360, null);
                                     hd hdVar2 = alertDialog$Builder2.a;
                                     hdVar2.U = M02;
-                                    hdVar2.S = ue6.M0(2131742364, null);
-                                    alertDialog$Builder2.j(ue6.M0(2131742365, null), new lcc(uccVar, (byte) 2));
+                                    hdVar2.S = ue6.M0(2131742361, null);
+                                    alertDialog$Builder2.j(ue6.M0(2131742362, null), new lcc(uccVar, (byte) 2));
                                     alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                                     uccVar.showDialog(hdVar2);
                                     TextView textView22 = (TextView) hdVar2.c(-1);
@@ -1276,7 +1276,7 @@ public class ucc extends e {
                 this.F = c7Var;
                 c7Var.setImageResource(R.drawable.msg_message);
                 this.F.setScaleType(scaleType);
-                this.F.setContentDescription(ue6.M0(2131743577, null));
+                this.F.setContentDescription(ue6.M0(2131743574, null));
                 c7 c7Var2 = this.F;
                 int i4 = etb.i6;
                 final byte b9 = 1;
@@ -1338,11 +1338,11 @@ public class ucc extends e {
                             case 2:
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
                                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                                alertDialog$Builder.j(ue6.M0(2131745835, null), new lcc(uccVar, (byte) 1));
-                                String M0 = ue6.M0(2131745810, null);
+                                alertDialog$Builder.j(ue6.M0(2131745832, null), new lcc(uccVar, (byte) 1));
+                                String M0 = ue6.M0(2131745807, null);
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.S = M0;
-                                hdVar.U = ue6.M0(2131745791, null);
+                                hdVar.U = ue6.M0(2131745788, null);
                                 uccVar.showDialog(hdVar);
                                 break;
                             case 3:
@@ -1359,11 +1359,11 @@ public class ucc extends e {
                                             }
                                         } else {
                                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(uccVar.getParentActivity());
-                                            String M02 = ue6.M0(2131742363, null);
+                                            String M02 = ue6.M0(2131742360, null);
                                             hd hdVar2 = alertDialog$Builder2.a;
                                             hdVar2.U = M02;
-                                            hdVar2.S = ue6.M0(2131742364, null);
-                                            alertDialog$Builder2.j(ue6.M0(2131742365, null), new lcc(uccVar, (byte) 2));
+                                            hdVar2.S = ue6.M0(2131742361, null);
+                                            alertDialog$Builder2.j(ue6.M0(2131742362, null), new lcc(uccVar, (byte) 2));
                                             alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                                             uccVar.showDialog(hdVar2);
                                             TextView textView22 = (TextView) hdVar2.c(-1);
@@ -1555,7 +1555,7 @@ public class ucc extends e {
                     this.f.setTextSize(1, 14.0f);
                     this.f.setLineSpacing(gl.M(2.0f), 1.0f);
                     this.f.setPadding(gl.M(32.0f), 0, gl.M(32.0f), 0);
-                    this.f.setText(ue6.M0(2131745793, null));
+                    this.f.setText(ue6.M0(2131745790, null));
                     stbVar.addView(this.f, vxe.t(-2, -2, 49, 0, 0, 0, 25));
                     final byte b12 = 2;
                     this.f.setOnClickListener(new View.OnClickListener(this) { // from class: hcc
@@ -1613,11 +1613,11 @@ public class ucc extends e {
                                 case 2:
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
                                     alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                                    alertDialog$Builder.j(ue6.M0(2131745835, null), new lcc(uccVar, (byte) 1));
-                                    String M0 = ue6.M0(2131745810, null);
+                                    alertDialog$Builder.j(ue6.M0(2131745832, null), new lcc(uccVar, (byte) 1));
+                                    String M0 = ue6.M0(2131745807, null);
                                     hd hdVar = alertDialog$Builder.a;
                                     hdVar.S = M0;
-                                    hdVar.U = ue6.M0(2131745791, null);
+                                    hdVar.U = ue6.M0(2131745788, null);
                                     uccVar.showDialog(hdVar);
                                     break;
                                 case 3:
@@ -1634,11 +1634,11 @@ public class ucc extends e {
                                                 }
                                             } else {
                                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(uccVar.getParentActivity());
-                                                String M02 = ue6.M0(2131742363, null);
+                                                String M02 = ue6.M0(2131742360, null);
                                                 hd hdVar2 = alertDialog$Builder2.a;
                                                 hdVar2.U = M02;
-                                                hdVar2.S = ue6.M0(2131742364, null);
-                                                alertDialog$Builder2.j(ue6.M0(2131742365, null), new lcc(uccVar, (byte) 2));
+                                                hdVar2.S = ue6.M0(2131742361, null);
+                                                alertDialog$Builder2.j(ue6.M0(2131742362, null), new lcc(uccVar, (byte) 2));
                                                 alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                                                 uccVar.showDialog(hdVar2);
                                                 TextView textView22 = (TextView) hdVar2.c(-1);
@@ -1714,20 +1714,20 @@ public class ucc extends e {
             case 0:
             case 1:
                 if (this.V.has_password) {
-                    this.actionBar.setTitle(ue6.M0(2131746928, null));
-                    this.c.setText(ue6.M0(2131746928, null));
+                    this.actionBar.setTitle(ue6.M0(2131746925, null));
+                    this.c.setText(ue6.M0(2131746925, null));
                 } else {
-                    String M0 = ue6.M0(b5 == 0 ? 2131751662 : 2131746130, null);
+                    String M0 = ue6.M0(b5 == 0 ? 2131751662 : 2131746127, null);
                     this.actionBar.setTitle(M0);
                     this.c.setText(M0);
                 }
                 if (!TextUtils.isEmpty(this.b0)) {
                     this.h.setVisibility(0);
-                    this.h.setText(ue6.M0(2131742365, null));
+                    this.h.setText(ue6.M0(2131742362, null));
                 }
                 this.actionBar.getTitleTextView().setAlpha(0.0f);
-                this.s.setText(ue6.M0(b5 == 0 ? 2131751073 : 2131746130, null));
-                this.n.setContentDescription(ue6.M0(b5 == 0 ? 2131751073 : 2131746130, null));
+                this.s.setText(ue6.M0(b5 == 0 ? 2131751073 : 2131746127, null));
+                this.n.setContentDescription(ue6.M0(b5 == 0 ? 2131751073 : 2131746127, null));
                 this.n.setImeOptions(268435461);
                 this.n.setInputType(or7.M1);
                 this.n.setTransformationMethod(PasswordTransformationMethod.getInstance());
@@ -1775,15 +1775,15 @@ public class ucc extends e {
                     break;
                 }
             case 2:
-                this.actionBar.setTitle(ue6.M0(2131747161, null));
+                this.actionBar.setTitle(ue6.M0(2131747158, null));
                 this.actionBar.getTitleTextView().setAlpha(0.0f);
                 this.h.setVisibility(0);
-                this.h.setText(ue6.M0(2131742365, null));
-                this.c.setText(ue6.M0(2131747161, null));
-                this.d.setText(ue6.M0(2131747160, null));
+                this.h.setText(ue6.M0(2131742362, null));
+                this.c.setText(ue6.M0(2131747158, null));
+                this.d.setText(ue6.M0(2131747157, null));
                 this.d.setVisibility(0);
-                this.s.setText(ue6.M0(2131747159, null));
-                this.n.setContentDescription(ue6.M0(2131747159, null));
+                this.s.setText(ue6.M0(2131747156, null));
+                this.n.setContentDescription(ue6.M0(2131747156, null));
                 this.n.setImeOptions(268435461);
                 this.w.setVisibility(8);
                 this.a.f(R.raw.tsv_setup_hint, or7.E1, or7.E1, null);
@@ -1791,7 +1791,7 @@ public class ucc extends e {
                 b = 0;
                 break;
             case 3:
-                this.actionBar.setTitle(ue6.M0(2131746061, null));
+                this.actionBar.setTitle(ue6.M0(2131746058, null));
                 this.actionBar.getTitleTextView().setAlpha(0.0f);
                 if (this.a0) {
                     r12 = 0;
@@ -1799,13 +1799,13 @@ public class ucc extends e {
                     this.h.setVisibility(0);
                     this.h.setAlpha(0.0f);
                     r12 = 0;
-                    this.h.setText(ue6.M0(2131742365, null));
+                    this.h.setText(ue6.M0(2131742362, null));
                 }
-                this.c.setText(ue6.M0(2131746061, r12));
-                this.d.setText(ue6.M0(2131746062, r12));
+                this.c.setText(ue6.M0(2131746058, r12));
+                this.d.setText(ue6.M0(2131746059, r12));
                 this.d.setVisibility(0);
-                this.s.setText(ue6.M0(2131747093, r12));
-                this.n.setContentDescription(ue6.M0(2131747093, r12));
+                this.s.setText(ue6.M0(2131747090, r12));
+                this.n.setContentDescription(ue6.M0(2131747090, r12));
                 this.n.setImeOptions(268435461);
                 this.n.setInputType(33);
                 this.w.setVisibility(8);
@@ -1814,9 +1814,9 @@ public class ucc extends e {
                 b = 0;
                 break;
             case 4:
-                this.actionBar.setTitle(ue6.M0(2131747154, null));
+                this.actionBar.setTitle(ue6.M0(2131747151, null));
                 this.actionBar.getTitleTextView().setAlpha(0.0f);
-                this.c.setText(ue6.M0(2131747154, null));
+                this.c.setText(ue6.M0(2131747151, null));
                 this.f0.setVisibility(0);
                 this.s.setVisibility(8);
                 String str = this.V.email_unconfirmed_pattern;
@@ -1836,7 +1836,7 @@ public class ucc extends e {
                     valueOf.setSpan(new xrb(wrbVar, 0), indexOf, i7, 0);
                 }
                 sua suaVar2 = this.d;
-                String M02 = ue6.M0(2131745797, null);
+                String M02 = ue6.M0(2131745794, null);
                 CharSequence[] charSequenceArr = new CharSequence[1];
                 charSequenceArr[r10] = valueOf;
                 suaVar2.setText(gl.n0(M02, charSequenceArr));
@@ -1848,9 +1848,9 @@ public class ucc extends e {
                 b = 0;
                 break;
             case 5:
-                this.actionBar.setTitle(ue6.M0(2131743264, null));
+                this.actionBar.setTitle(ue6.M0(2131743261, null));
                 this.actionBar.getTitleTextView().setAlpha(0.0f);
-                this.c.setText(ue6.M0(2131743264, null));
+                this.c.setText(ue6.M0(2131743261, null));
                 this.s.setVisibility(8);
                 this.f0.setVisibility(0);
                 sua suaVar3 = this.d;
@@ -1861,7 +1861,7 @@ public class ucc extends e {
                 this.h.setVisibility(0);
                 this.h.setGravity(17);
                 ((ViewGroup.MarginLayoutParams) this.h.getLayoutParams()).bottomMargin = 0;
-                this.h.setText(ue6.M0(2131745838, null));
+                this.h.setText(ue6.M0(2131745835, null));
                 final byte b13 = 3;
                 this.h.setOnClickListener(new View.OnClickListener(this) { // from class: hcc
                     public final /* synthetic */ ucc b;
@@ -1918,11 +1918,11 @@ public class ucc extends e {
                             case 2:
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
                                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                                alertDialog$Builder.j(ue6.M0(2131745835, null), new lcc(uccVar, (byte) 1));
-                                String M03 = ue6.M0(2131745810, null);
+                                alertDialog$Builder.j(ue6.M0(2131745832, null), new lcc(uccVar, (byte) 1));
+                                String M03 = ue6.M0(2131745807, null);
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.S = M03;
-                                hdVar.U = ue6.M0(2131745791, null);
+                                hdVar.U = ue6.M0(2131745788, null);
                                 uccVar.showDialog(hdVar);
                                 break;
                             case 3:
@@ -1939,11 +1939,11 @@ public class ucc extends e {
                                             }
                                         } else {
                                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(uccVar.getParentActivity());
-                                            String M022 = ue6.M0(2131742363, null);
+                                            String M022 = ue6.M0(2131742360, null);
                                             hd hdVar2 = alertDialog$Builder2.a;
                                             hdVar2.U = M022;
-                                            hdVar2.S = ue6.M0(2131742364, null);
-                                            alertDialog$Builder2.j(ue6.M0(2131742365, null), new lcc(uccVar, (byte) 2));
+                                            hdVar2.S = ue6.M0(2131742361, null);
+                                            alertDialog$Builder2.j(ue6.M0(2131742362, null), new lcc(uccVar, (byte) 2));
                                             alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                                             uccVar.showDialog(hdVar2);
                                             TextView textView22 = (TextView) hdVar2.c(-1);
@@ -1989,26 +1989,26 @@ public class ucc extends e {
                 b = 0;
                 break;
             case 6:
-                this.c.setText(ue6.M0(2131743576, null));
-                this.d.setText(ue6.M0(2131745266, null));
-                this.b.setText(ue6.M0(2131743578, null));
+                this.c.setText(ue6.M0(2131743573, null));
+                this.d.setText(ue6.M0(2131745263, null));
+                this.b.setText(ue6.M0(2131743575, null));
                 this.d.setVisibility(0);
                 this.a.f(R.raw.tsv_setup_intro, or7.V1, or7.V1, null);
                 this.a.d();
                 b = 0;
                 break;
             case 7:
-                this.c.setText(ue6.M0(2131743580, null));
-                this.d.setText(ue6.M0(2131743579, null));
+                this.c.setText(ue6.M0(2131743577, null));
+                this.d.setText(ue6.M0(2131743576, null));
                 if (this.Z) {
-                    this.b.setText(ue6.M0(2131743582, null));
+                    this.b.setText(ue6.M0(2131743579, null));
                 } else {
                     boolean z = this.I;
                     TextView textView6 = this.b;
                     if (z) {
                         textView6.setText(ue6.M0(2131751728, null));
                     } else {
-                        textView6.setText(ue6.M0(2131743581, null));
+                        textView6.setText(ue6.M0(2131743578, null));
                     }
                 }
                 this.d.setVisibility(0);
@@ -2017,15 +2017,15 @@ public class ucc extends e {
                 b = 0;
                 break;
             case 8:
-                this.actionBar.setTitle(ue6.M0(2131746934, null));
-                this.c.setText(ue6.M0(2131746934, null));
+                this.actionBar.setTitle(ue6.M0(2131746931, null));
+                this.c.setText(ue6.M0(2131746931, null));
                 this.d.setText(ue6.M0(2131752117, null));
                 this.d.setVisibility(0);
                 this.actionBar.getTitleTextView().setAlpha(0.0f);
                 this.e.setText(ue6.M0(2131750543, null));
                 cub.X(this.e, etb.o6, null);
-                this.s.setText(ue6.M0(2131748472, null));
-                this.n.setContentDescription(ue6.M0(2131748472, null));
+                this.s.setText(ue6.M0(2131748469, null));
+                this.n.setContentDescription(ue6.M0(2131748469, null));
                 this.n.setImeOptions(268435462);
                 this.n.setInputType(or7.M1);
                 this.n.setTransformationMethod(PasswordTransformationMethod.getInstance());
@@ -2127,11 +2127,11 @@ public class ucc extends e {
     public final void n0() {
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.resendPasswordEmail(), new ag2((byte) 0));
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131745837, null);
+        String M0 = ue6.M0(2131745834, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.U = M0;
-        hdVar.S = ue6.M0(2131743576, null);
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        hdVar.S = ue6.M0(2131743573, null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         showDialog(hdVar);
     }
 
@@ -2264,7 +2264,7 @@ public class ucc extends e {
             TL_account.Password password = (TL_account.Password) tLObject;
             this.V = password;
             if (!TwoStepVerificationActivity.b0(password, false)) {
-                ij.u0(getParentActivity(), ue6.M0(2131743465, null), true);
+                ij.u0(getParentActivity(), ue6.M0(2131743462, null), true);
                 return;
             }
             this.U = !TextUtils.isEmpty(this.V.email_unconfirmed_pattern);
@@ -2389,15 +2389,15 @@ public class ucc extends e {
         byte b = 4;
         if (this.V.has_password) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder.j(ue6.M0(2131747548, null), new lcc(this, b));
+            alertDialog$Builder.j(ue6.M0(2131747545, null), new lcc(this, b));
             boolean z = this.V.has_recovery;
             hd hdVar = alertDialog$Builder.a;
             if (z) {
-                hdVar.U = ue6.M0(2131742362, null);
+                hdVar.U = ue6.M0(2131742359, null);
             } else {
-                hdVar.U = ue6.M0(2131742361, null);
+                hdVar.U = ue6.M0(2131742358, null);
             }
-            hdVar.S = ue6.M0(2131742346, null);
+            hdVar.S = ue6.M0(2131742343, null);
             Dialog showDialog = showDialog(hdVar);
             if (showDialog != null) {
                 showDialog.setCanceledOnTouchOutside(false);
@@ -2497,7 +2497,7 @@ public class ucc extends e {
         if (tL_error != null) {
             if (!"EMAIL_UNCONFIRMED".equals(tL_error.text) && !tL_error.text.startsWith("EMAIL_UNCONFIRMED_")) {
                 if ("EMAIL_INVALID".equals(tL_error.text)) {
-                    L0(ue6.M0(R.string.AppName, null), ue6.M0(2131747162, null));
+                    L0(ue6.M0(R.string.AppName, null), ue6.M0(2131747159, null));
                     return;
                 }
                 if ("EMAIL_NOT_ALLOWED".equals(tL_error.text)) {
@@ -2550,14 +2550,14 @@ public class ucc extends e {
             if (getParentActivity() != null) {
                 if (this.V.has_password) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder.j(ue6.M0(2131747548, null), new u1a(this, bArr, (byte) 17));
+                    alertDialog$Builder.j(ue6.M0(2131747545, null), new u1a(this, bArr, (byte) 17));
                     hd hdVar = alertDialog$Builder.a;
                     if (str == null && (password = this.V) != null && password.has_password) {
-                        hdVar.U = ue6.M0(2131742361, null);
+                        hdVar.U = ue6.M0(2131742358, null);
                     } else {
-                        hdVar.U = ue6.M0(2131742352, null);
+                        hdVar.U = ue6.M0(2131742349, null);
                     }
-                    hdVar.S = ue6.M0(2131742346, null);
+                    hdVar.S = ue6.M0(2131742343, null);
                     Dialog showDialog = showDialog(hdVar);
                     if (showDialog != null) {
                         showDialog.setCanceledOnTouchOutside(false);

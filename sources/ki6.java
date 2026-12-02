@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ki6 extends csa {
     public Bundle E;
@@ -102,7 +102,7 @@ public final class ki6 extends csa {
                 TextView textView = new TextView(context);
                 this.b = textView;
                 et2.s(textView, 1, 18.0f);
-                textView.setText(ue6.M0(xk6Var.G != 3 ? 2131752100 : z ? 2131743264 : 2131752102, null));
+                textView.setText(ue6.M0(xk6Var.G != 3 ? 2131752100 : z ? 2131743261 : 2131752102, null));
                 textView.setGravity(17);
                 textView.setLineSpacing(gl.M(2.0f), 1.0f);
                 addView(textView, vxe.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
@@ -128,7 +128,7 @@ public final class ki6 extends csa {
                 drawable.setBounds(0, gl.M(9.0f), gl.M(18.0f), gl.M(27.0f));
                 spannableStringBuilder.setSpan(new ImageSpan(drawable, 0), 0, 1, 33);
                 spannableStringBuilder.setSpan(new jz2(b3), 1, 2, 33);
-                spannableStringBuilder.append((CharSequence) ue6.M0(2131745039, null));
+                spannableStringBuilder.append((CharSequence) ue6.M0(2131745036, null));
                 textView2.setText(spannableStringBuilder);
                 textView2.setOnClickListener(new View.OnClickListener(this) { // from class: hi6
                     public final /* synthetic */ ki6 b;
@@ -188,7 +188,7 @@ public final class ki6 extends csa {
                 gl.U3(frameLayout2, xk6Var.G == 3 && !z, 1.0f, true, false);
                 wb wbVar = new wb(context, (byte) 24);
                 this.n = wbVar;
-                wbVar.setText(ue6.M0(2131748483, null));
+                wbVar.setText(ue6.M0(2131748480, null));
                 wbVar.setGravity(17);
                 wbVar.setTextSize(1, 14.0f);
                 wbVar.setPadding(gl.M(16.0f), gl.M(16.0f), gl.M(16.0f), gl.M(16.0f));
@@ -264,7 +264,7 @@ public final class ki6 extends csa {
                 textView3.setLineSpacing(gl.M(2.0f), 1.0f);
                 textView3.setPadding(gl.M(16.0f), gl.M(16.0f), gl.M(16.0f), gl.M(16.0f));
                 textView3.setMaxLines(2);
-                textView3.setText(ue6.M0(2131745838, null));
+                textView3.setText(ue6.M0(2131745835, null));
                 textView3.setOnClickListener(new View.OnClickListener(this) { // from class: hi6
                     public final /* synthetic */ ki6 b;
 
@@ -337,7 +337,7 @@ public final class ki6 extends csa {
                 ji6Var.addView(frameLayout3);
                 TextView textView4 = new TextView(context);
                 this.s = textView4;
-                textView4.setText(ue6.M0(2131742409, "WrongCode"));
+                textView4.setText(ue6.M0(2131742406, "WrongCode"));
                 textView4.setLineSpacing(gl.M(2.0f), 1.0f);
                 textView4.setTextSize(1, 15.0f);
                 textView4.setGravity(49);
@@ -361,7 +361,7 @@ public final class ki6 extends csa {
         TextView textView5 = new TextView(context);
         this.b = textView5;
         et2.s(textView5, 1, 18.0f);
-        textView5.setText(ue6.M0(xk6Var.G != 3 ? 2131752100 : z ? 2131743264 : 2131752102, null));
+        textView5.setText(ue6.M0(xk6Var.G != 3 ? 2131752100 : z ? 2131743261 : 2131752102, null));
         textView5.setGravity(17);
         textView5.setLineSpacing(gl.M(2.0f), 1.0f);
         addView(textView5, vxe.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
@@ -387,7 +387,7 @@ public final class ki6 extends csa {
         drawable2.setBounds(0, gl.M(9.0f), gl.M(18.0f), gl.M(27.0f));
         spannableStringBuilder2.setSpan(new ImageSpan(drawable2, 0), 0, 1, 33);
         spannableStringBuilder2.setSpan(new jz2(b32), 1, 2, 33);
-        spannableStringBuilder2.append((CharSequence) ue6.M0(2131745039, null));
+        spannableStringBuilder2.append((CharSequence) ue6.M0(2131745036, null));
         textView22.setText(spannableStringBuilder2);
         textView22.setOnClickListener(new View.OnClickListener(this) { // from class: hi6
             public final /* synthetic */ ki6 b;
@@ -447,7 +447,7 @@ public final class ki6 extends csa {
         gl.U3(frameLayout22, xk6Var.G == 3 && !z, 1.0f, true, false);
         wb wbVar3 = new wb(context, (byte) 24);
         this.n = wbVar3;
-        wbVar3.setText(ue6.M0(2131748483, null));
+        wbVar3.setText(ue6.M0(2131748480, null));
         wbVar3.setGravity(17);
         wbVar3.setTextSize(1, 14.0f);
         wbVar3.setPadding(gl.M(16.0f), gl.M(16.0f), gl.M(16.0f), gl.M(16.0f));
@@ -523,7 +523,7 @@ public final class ki6 extends csa {
         textView32.setLineSpacing(gl.M(2.0f), 1.0f);
         textView32.setPadding(gl.M(16.0f), gl.M(16.0f), gl.M(16.0f), gl.M(16.0f));
         textView32.setMaxLines(2);
-        textView32.setText(ue6.M0(2131745838, null));
+        textView32.setText(ue6.M0(2131745835, null));
         textView32.setOnClickListener(new View.OnClickListener(this) { // from class: hi6
             public final /* synthetic */ ki6 b;
 
@@ -596,7 +596,7 @@ public final class ki6 extends csa {
         ji6Var2.addView(frameLayout32);
         TextView textView42 = new TextView(context);
         this.s = textView42;
-        textView42.setText(ue6.M0(2131742409, "WrongCode"));
+        textView42.setText(ue6.M0(2131742406, "WrongCode"));
         textView42.setLineSpacing(gl.M(2.0f), 1.0f);
         textView42.setTextSize(1, 15.0f);
         textView42.setGravity(49);
@@ -617,7 +617,7 @@ public final class ki6 extends csa {
 
     @Override // csa
     public String getHeaderName() {
-        return ue6.M0(2131743264, null);
+        return ue6.M0(2131743261, null);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -759,7 +759,7 @@ public final class ki6 extends csa {
                 suaVar.setText(ue6.a0(null, null, 2131752099, this.L));
                 gl.U3(frameLayout, false, 1.0f, true, false);
             } else if (this.Q) {
-                suaVar.setText(ue6.a0(null, null, 2131743263, this.L));
+                suaVar.setText(ue6.a0(null, null, 2131743260, this.L));
                 gl.U3(frameLayout, false, 1.0f, true, false);
             } else {
                 gl.U3(frameLayout, true, 1.0f, true, false);
@@ -867,7 +867,7 @@ public final class ki6 extends csa {
         wb wbVar = this.r;
         if (i <= 0 || currentTimeMillis <= 0) {
             wbVar.setVisibility(0);
-            wbVar.setText(ue6.M0(2131748477, null));
+            wbVar.setText(ue6.M0(2131748474, null));
             gl.e3(new ei6(this, b), 1000L);
             return;
         }
@@ -881,15 +881,15 @@ public final class ki6 extends csa {
             i2++;
         }
         if (i2 != 0) {
-            a0 = ue6.a0(null, null, 2131748480, ue6.G(i2, "Days", new Object[0]));
+            a0 = ue6.a0(null, null, 2131748477, ue6.G(i2, "Days", new Object[0]));
         } else {
             StringBuilder sb = new StringBuilder(i4 != 0 ? String.format(Locale.ROOT, "%02d:", Integer.valueOf(i4)) : "");
             Locale locale = Locale.ROOT;
             sb.append(String.format(locale, "%02d:", Integer.valueOf(i6)));
             sb.append(String.format(locale, "%02d", Integer.valueOf(i7)));
-            a0 = ue6.a0(null, null, 2131748480, sb.toString());
+            a0 = ue6.a0(null, null, 2131748477, sb.toString());
         }
-        String a02 = ue6.a0(null, null, 2131748479, a0);
+        String a02 = ue6.a0(null, null, 2131748476, a0);
         SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(a02);
         int indexOf = a02.indexOf(42);
         int lastIndexOf = a02.lastIndexOf(42);

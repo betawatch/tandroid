@@ -33,7 +33,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.ui.o;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yf2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -511,11 +511,11 @@ public final /* synthetic */ class yf2 implements Runnable {
                 e eVar = (e) obj;
                 x3cVar3.getClass();
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getContext());
-                String M0 = ue6.M0(2131748724, null);
+                String M0 = ue6.M0(2131748721, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.a0(null, null, 2131748694, Integer.valueOf(fg7.s1(x3cVar3.currentAccount).l4.y1.f()));
-                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                hdVar.U = ue6.a0(null, null, 2131748691, Integer.valueOf(fg7.s1(x3cVar3.currentAccount).l4.y1.f()));
+                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                 eVar.showDialog(hdVar);
                 break;
             case 15:

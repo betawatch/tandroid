@@ -4,7 +4,7 @@ import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class qb6 extends n3a {
     public final /* synthetic */ byte d;
@@ -138,13 +138,13 @@ public final class qb6 extends n3a {
         switch (this.d) {
             case 0:
                 super.onPopulateAccessibilityEvent(view, accessibilityEvent);
-                StringBuilder sb = new StringBuilder(ue6.M0(2131748614, null));
+                StringBuilder sb = new StringBuilder(ue6.M0(2131748611, null));
                 sb.append(", ");
                 int c = mb6.c();
                 if (c <= 0) {
-                    sb.append(ue6.M0(2131748622, null));
+                    sb.append(ue6.M0(2131748619, null));
                 } else if (c >= 100) {
-                    sb.append(ue6.M0(2131748621, null));
+                    sb.append(ue6.M0(2131748618, null));
                 } else {
                     sb.append(ue6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
                 }

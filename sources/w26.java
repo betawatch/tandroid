@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w26 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -47,11 +47,11 @@ public final /* synthetic */ class w26 implements Runnable {
                         if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
                             b0 = p31.b0(S);
                             i = R.raw.fire_on;
-                            i2 = 2131743525;
+                            i2 = 2131743522;
                         } else {
                             b0 = p31.b0(S);
                             i = R.raw.error;
-                            i2 = 2131743526;
+                            i2 = 2131743523;
                         }
                         et2.u(null, i2, b0, i, 36);
                     }
@@ -96,7 +96,7 @@ public final /* synthetic */ class w26 implements Runnable {
                     StringBuilder p = zo8.p("cant import contact token. token=", str, " err=");
                     p.append(tL_error == null ? null : tL_error.text);
                     zd4.d(p.toString());
-                    psb.y(null, 2131747855, p31.b0((e) m00.g(1, launchActivity2.e0)), null);
+                    psb.y(null, 2131747852, p31.b0((e) m00.g(1, launchActivity2.e0)), null);
                 }
                 try {
                     tj5Var.run();

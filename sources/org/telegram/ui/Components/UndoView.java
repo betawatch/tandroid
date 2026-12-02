@@ -34,7 +34,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 @Deprecated
 /* loaded from: classes2.dex */
 public class UndoView extends FrameLayout implements xsb {
@@ -152,7 +152,7 @@ public class UndoView extends FrameLayout implements xsb {
         TextView textView2 = new TextView(context);
         this.d = textView2;
         et2.s(textView2, 1, 14.0f);
-        zo8.x(textView2, i2, atbVar, null, 2131743530);
+        zo8.x(textView2, i2, atbVar, null, 2131743527);
         linearLayout.addView(textView2, vxe.t(-2, -2, 19, 6, 4, 8, 4));
         this.G = new RectF(gl.M(15.0f), gl.M(15.0f), gl.M(33.0f), gl.M(33.0f));
         Paint paint = new Paint(1);
@@ -427,7 +427,7 @@ public class UndoView extends FrameLayout implements xsb {
         this.w = obj;
         this.x = obj2;
         this.P = SystemClock.elapsedRealtime();
-        String L02 = ue6.L0(2131743530);
+        String L02 = ue6.L0(2131743527);
         TextView textView2 = this.d;
         textView2.setText(L02);
         ImageView imageView = this.e;
@@ -473,22 +473,22 @@ public class UndoView extends FrameLayout implements xsb {
         if (f) {
             if (i == 83) {
                 textView3.setSingleLine(false);
-                T2 = ue6.L0(2131745000);
-                CharSequence Q2 = gl.Q2(ue6.L0(2131744999), runnable);
+                T2 = ue6.L0(2131744997);
+                CharSequence Q2 = gl.Q2(ue6.L0(2131744996), runnable);
                 this.N = null;
                 this.H = 4000L;
                 L0 = Q2;
                 i4 = R.raw.sound_download;
             } else if (i == 74) {
                 textView3.setSingleLine(false);
-                T2 = ue6.L0(2131745939);
-                L0 = ue6.Y(2131745924, "ReportSentInfo", new Object[0]);
+                T2 = ue6.L0(2131745936);
+                L0 = ue6.Y(2131745921, "ReportSentInfo", new Object[0]);
                 this.H = 4000L;
                 i4 = R.raw.ic_admin;
             } else {
                 if (i == 34) {
                     TLRPC.User user = (TLRPC.User) obj;
-                    SpannableStringBuilder T22 = ae2.W((TLRPC.Chat) obj2) ? gl.T2(ue6.Y(2131743121, "VoipChannelInvitedUser", rgc.j(user))) : gl.T2(ue6.Y(2131743013, "VoipGroupInvitedUser", rgc.j(user)));
+                    SpannableStringBuilder T22 = ae2.W((TLRPC.Chat) obj2) ? gl.T2(ue6.Y(2131743118, "VoipChannelInvitedUser", rgc.j(user))) : gl.T2(ue6.Y(2131743010, "VoipGroupInvitedUser", rgc.j(user)));
                     bc0 bc0Var = new bc0();
                     bc0Var.s(gl.M(12.0f));
                     bc0Var.q(user);
@@ -500,11 +500,11 @@ public class UndoView extends FrameLayout implements xsb {
                     TLRPC.Chat chat = (TLRPC.Chat) obj2;
                     if (obj instanceof TLRPC.User) {
                         TLRPC.User user2 = (TLRPC.User) obj;
-                        T2 = ae2.W(chat) ? gl.T2(ue6.Z(2131743092, rgc.j(user2))) : gl.T2(ue6.Z(2131743069, rgc.j(user2)));
+                        T2 = ae2.W(chat) ? gl.T2(ue6.Z(2131743089, rgc.j(user2))) : gl.T2(ue6.Z(2131743066, rgc.j(user2)));
                     } else if (obj instanceof TLRPC.Chat) {
                         boolean W = ae2.W(chat);
                         String str2 = ((TLRPC.Chat) obj).title;
-                        T2 = W ? gl.T2(ue6.Z(2131743129, str2)) : gl.T2(ue6.Z(2131743086, str2));
+                        T2 = W ? gl.T2(ue6.Z(2131743126, str2)) : gl.T2(ue6.Z(2131743083, str2));
                     } else {
                         T2 = "";
                     }
@@ -531,16 +531,16 @@ public class UndoView extends FrameLayout implements xsb {
                     }
                     if (ae2.W((TLRPC.Chat) obj2)) {
                         i5 = 0;
-                        T2 = gl.T2(ue6.Y(2131743093, "VoipChannelUserChanged", str));
+                        T2 = gl.T2(ue6.Y(2131743090, "VoipChannelUserChanged", str));
                     } else {
                         i5 = 0;
-                        T2 = gl.T2(ue6.Y(2131742954, "VoipGroupUserChanged", str));
+                        T2 = gl.T2(ue6.Y(2131742951, "VoipGroupUserChanged", str));
                     }
                     ne0Var.setVisibility(i5);
                     this.H = 3000L;
                 } else {
                     if (i == 33) {
-                        T2 = ue6.L0(2131743031);
+                        T2 = ue6.L0(2131743028);
                         this.H = 3000L;
                         hf1Var = hf1Var2;
                         i4 = R.raw.voip_invite;
@@ -561,35 +561,35 @@ public class UndoView extends FrameLayout implements xsb {
                         } else {
                             hf1Var = hf1Var2;
                             if (i == 30) {
-                                T2 = gl.T2(ue6.Y(2131742956, "VoipGroupUserCantNowSpeak", obj instanceof TLRPC.User ? rgc.j((TLRPC.User) obj) : ((TLRPC.Chat) obj).title));
+                                T2 = gl.T2(ue6.Y(2131742953, "VoipGroupUserCantNowSpeak", obj instanceof TLRPC.User ? rgc.j((TLRPC.User) obj) : ((TLRPC.Chat) obj).title));
                                 this.H = 3000L;
                             } else if (i == 35) {
-                                T2 = gl.T2(ue6.Y(2131742955, "VoipGroupUserCantNowSpeakForYou", obj instanceof TLRPC.User ? rgc.j((TLRPC.User) obj) : obj instanceof TLRPC.Chat ? ((TLRPC.Chat) obj).title : ""));
+                                T2 = gl.T2(ue6.Y(2131742952, "VoipGroupUserCantNowSpeakForYou", obj instanceof TLRPC.User ? rgc.j((TLRPC.User) obj) : obj instanceof TLRPC.Chat ? ((TLRPC.Chat) obj).title : ""));
                                 this.H = 3000L;
                             } else {
                                 if (i == 31) {
-                                    T2 = gl.T2(ue6.Y(2131742958, "VoipGroupUserCanNowSpeak", obj instanceof TLRPC.User ? rgc.j((TLRPC.User) obj) : ((TLRPC.Chat) obj).title));
+                                    T2 = gl.T2(ue6.Y(2131742955, "VoipGroupUserCanNowSpeak", obj instanceof TLRPC.User ? rgc.j((TLRPC.User) obj) : ((TLRPC.Chat) obj).title));
                                     this.H = 3000L;
                                 } else if (i == 38) {
-                                    T2 = obj instanceof TLRPC.Chat ? gl.T2(ue6.Y(2131742946, "VoipGroupYouCanNowSpeakIn", ((TLRPC.Chat) obj).title)) : gl.T2(ue6.L0(2131742947));
+                                    T2 = obj instanceof TLRPC.Chat ? gl.T2(ue6.Y(2131742943, "VoipGroupYouCanNowSpeakIn", ((TLRPC.Chat) obj).title)) : gl.T2(ue6.L0(2131742944));
                                     this.H = 3000L;
                                     i4 = R.raw.voip_allow_talk;
                                 } else if (i == 42) {
-                                    T2 = ae2.W((TLRPC.Chat) obj) ? gl.T2(ue6.L0(2131743102)) : gl.T2(ue6.L0(2131742977));
+                                    T2 = ae2.W((TLRPC.Chat) obj) ? gl.T2(ue6.L0(2131743099)) : gl.T2(ue6.L0(2131742974));
                                     this.H = 3000L;
                                     i4 = R.raw.ic_mute;
                                 } else if (i == 43) {
-                                    T2 = ae2.W((TLRPC.Chat) obj) ? gl.T2(ue6.L0(2131743101)) : gl.T2(ue6.L0(2131742976));
+                                    T2 = ae2.W((TLRPC.Chat) obj) ? gl.T2(ue6.L0(2131743098)) : gl.T2(ue6.L0(2131742973));
                                     this.H = 3000L;
                                     i4 = R.raw.ic_unmute;
                                 } else {
                                     int i10 = this.L;
                                     if (i10 == 39 || i10 == 100) {
-                                        T2 = gl.T2(ue6.L0(i10 == 39 ? 2131743039 : 2131742950));
+                                        T2 = gl.T2(ue6.L0(i10 == 39 ? 2131743036 : 2131742947));
                                         this.H = 3000L;
                                         i4 = R.raw.voip_record_start;
                                     } else if (i10 == 40 || i10 == 101) {
-                                        String L03 = ue6.L0(i10 == 40 ? 2131743040 : 2131742951);
+                                        String L03 = ue6.L0(i10 == 40 ? 2131743037 : 2131742948);
                                         this.H = 4000L;
                                         hf1Var.setMovementMethod(new cl((byte) 0));
                                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(L03);
@@ -607,11 +607,11 @@ public class UndoView extends FrameLayout implements xsb {
                                         i4 = R.raw.voip_record_saved;
                                         T2 = spannableStringBuilder;
                                     } else if (i == 36) {
-                                        T2 = gl.T2(ue6.Y(2131742957, "VoipGroupUserCanNowSpeakForYou", obj instanceof TLRPC.User ? rgc.j((TLRPC.User) obj) : ((TLRPC.Chat) obj).title));
+                                        T2 = gl.T2(ue6.Y(2131742954, "VoipGroupUserCanNowSpeakForYou", obj instanceof TLRPC.User ? rgc.j((TLRPC.User) obj) : ((TLRPC.Chat) obj).title));
                                         this.H = 3000L;
                                     } else if (i == 32 || i == 102) {
                                         String j2 = obj instanceof TLRPC.User ? rgc.j((TLRPC.User) obj) : ((TLRPC.Chat) obj).title;
-                                        T2 = i == 102 ? gl.T2(ue6.Z(2131743066, j2)) : gl.T2(ue6.Z(2131742986, j2));
+                                        T2 = i == 102 ? gl.T2(ue6.Z(2131743063, j2)) : gl.T2(ue6.Z(2131742983, j2));
                                         this.H = 3000L;
                                         i4 = R.raw.ic_ban;
                                     } else {
@@ -619,15 +619,15 @@ public class UndoView extends FrameLayout implements xsb {
                                             TLRPC.User user4 = (TLRPC.User) obj;
                                             T2 = i == 9 ? gl.T2(ue6.Y(2131751252, "EditAdminTransferChannelToast", rgc.j(user4))) : gl.T2(ue6.Y(2131751251, "EditAdminTransferGroupToast", rgc.j(user4)));
                                         } else if (i == 8) {
-                                            T2 = ue6.Y(2131747551, "NowInContacts", rgc.j((TLRPC.User) obj));
+                                            T2 = ue6.Y(2131747548, "NowInContacts", rgc.j((TLRPC.User) obj));
                                         } else if (i == 87) {
-                                            T2 = ue6.Z(2131746327, new Object[0]);
+                                            T2 = ue6.Z(2131746324, new Object[0]);
                                         } else if (i == 22) {
                                             if (bh3.D(longValue)) {
-                                                T2 = obj == null ? ue6.L0(2131748456) : ue6.L0(2131748455);
+                                                T2 = obj == null ? ue6.L0(2131748453) : ue6.L0(2131748452);
                                             } else {
                                                 TLRPC.Chat M0 = fg7.s1(dgc.t0).M0(Long.valueOf(-longValue));
-                                                T2 = (!ae2.T(M0) || M0.megagroup) ? obj == null ? ue6.L0(2131748458) : ue6.L0(2131748457) : obj == null ? ue6.L0(2131748460) : ue6.L0(2131748459);
+                                                T2 = (!ae2.T(M0) || M0.megagroup) ? obj == null ? ue6.L0(2131748455) : ue6.L0(2131748454) : obj == null ? ue6.L0(2131748457) : ue6.L0(2131748456);
                                             }
                                         } else if (i == 23) {
                                             T2 = ue6.L0(2131752152);
@@ -639,8 +639,8 @@ public class UndoView extends FrameLayout implements xsb {
                                                 i9 = 48;
                                             } else {
                                                 if (i10 == 13) {
-                                                    T2 = ue6.L0(2131746161);
-                                                    L0 = ue6.L0(2131746160);
+                                                    T2 = ue6.L0(2131746158);
+                                                    L0 = ue6.L0(2131746157);
                                                     i4 = R.raw.wallet_congrats;
                                                 } else {
                                                     if (i10 != 14) {
@@ -664,9 +664,9 @@ public class UndoView extends FrameLayout implements xsb {
                                                                     TLRPC.User X1 = fg7.s1(i8).X1(Long.valueOf(longValue));
                                                                     String j3 = rgc.j(X1);
                                                                     if (rgc.D(X1)) {
-                                                                        j3 = ue6.L0(2131745619);
+                                                                        j3 = ue6.L0(2131745616);
                                                                     } else if (rgc.B(X1)) {
-                                                                        j3 = ue6.L0(2131745983);
+                                                                        j3 = ue6.L0(2131745980);
                                                                     }
                                                                     S22 = i == 20 ? gl.S2(ue6.U(2131750650, j3, y5)) : gl.S2(ue6.U(2131750649, j3, y5));
                                                                 } else {
@@ -748,8 +748,8 @@ public class UndoView extends FrameLayout implements xsb {
                                                         }
                                                         return;
                                                     }
-                                                    T2 = ue6.L0(2131746159);
-                                                    L0 = ue6.L0(2131746158);
+                                                    T2 = ue6.L0(2131746156);
+                                                    L0 = ue6.L0(2131746155);
                                                     i4 = R.raw.wallet_science;
                                                 }
                                                 i9 = 44;
@@ -885,21 +885,21 @@ public class UndoView extends FrameLayout implements xsb {
                                 if (i15 == 80) {
                                     hf1Var.setText(ue6.L0(2131751160));
                                 } else if (i15 == 60) {
-                                    hf1Var.setText(ue6.L0(2131747012));
+                                    hf1Var.setText(ue6.L0(2131747009));
                                 } else if (i15 == 56) {
-                                    hf1Var.setText(ue6.L0(2131743310));
+                                    hf1Var.setText(ue6.L0(2131743307));
                                 } else if (i15 == 57) {
                                     hf1Var.setText(ue6.L0(2131749108));
                                 } else if (i15 == 52) {
-                                    hf1Var.setText(ue6.L0(2131748335));
+                                    hf1Var.setText(ue6.L0(2131748332));
                                 } else if (i15 == 59) {
-                                    hf1Var.setText(ue6.L0(2131748667));
+                                    hf1Var.setText(ue6.L0(2131748664));
                                     i2 = R.raw.voip_invite;
                                     w69Var.e(i2, 30, 30);
                                     this.H = 3000L;
                                     hf1Var.setTextSize(1, 15.0f);
                                 } else {
-                                    hf1Var.setText(ue6.L0(2131743837));
+                                    hf1Var.setText(ue6.L0(2131743834));
                                 }
                                 i2 = R.raw.copy;
                                 w69Var.e(i2, 30, 30);
@@ -1103,15 +1103,15 @@ public class UndoView extends FrameLayout implements xsb {
                     i(i16, "Wibe Big", false);
                     i(i16, "Wibe Big 3", false);
                     i(i16, "Wibe Small", false);
-                    hf1Var.setText(ue6.L0(2131746333));
+                    hf1Var.setText(ue6.L0(2131746330));
                     w69Var.e(R.raw.ic_unmute, 28, 28);
                     textView3.setVisibility(0);
                     textView3.setSingleLine(false);
                     textView3.setMaxLines(3);
                     if (user5 != null) {
-                        textView3.setText(ue6.Y(2131746331, "ProximityAlertSetInfoUser", rgc.j(user5), ue6.y(intValue4, 2, null)));
+                        textView3.setText(ue6.Y(2131746328, "ProximityAlertSetInfoUser", rgc.j(user5), ue6.y(intValue4, 2, null)));
                     } else {
-                        textView3.setText(ue6.Y(2131746332, "ProximityAlertSetInfoGroup2", ue6.y(intValue4, 2, null)));
+                        textView3.setText(ue6.Y(2131746329, "ProximityAlertSetInfoGroup2", ue6.y(intValue4, 2, null)));
                     }
                     linearLayout.setVisibility(8);
                     layoutParams.topMargin = gl.M(6.0f);
@@ -1126,7 +1126,7 @@ public class UndoView extends FrameLayout implements xsb {
                     i(i17, "Curve Big", false);
                     i(i17, "Curve Small", false);
                     layoutParams.topMargin = gl.M(14.0f);
-                    hf1Var.setText(ue6.L0(2131746334));
+                    hf1Var.setText(ue6.L0(2131746331));
                     w69Var.e(R.raw.ic_mute, 28, 28);
                     textView3.setVisibility(8);
                     cub.X(textView2, etb.xj, atbVar);
@@ -1152,7 +1152,7 @@ public class UndoView extends FrameLayout implements xsb {
                 w69Var.d();
             } else if (i13 == 15) {
                 this.H = 10000L;
-                textView2.setText(ue6.L0(2131747534));
+                textView2.setText(ue6.L0(2131747531));
                 hf1Var.setText(ue6.L0(2131750759));
                 w69Var.e(R.raw.filter_new, 36, 36);
                 int M3 = gl.M(26.0f) + ((int) Math.ceil(textView2.getPaint().measureText(textView2.getText().toString())));
@@ -1206,7 +1206,7 @@ public class UndoView extends FrameLayout implements xsb {
                     layoutParams2.width = gl.M(26.0f);
                     layoutParams2.height = gl.M(26.0f);
                 }
-                textView2.setText(ue6.L0(2131745345));
+                textView2.setText(ue6.L0(2131745342));
                 if (this.L == 16) {
                     M = gl.M(26.0f) + ((int) Math.ceil(textView2.getPaint().measureText(textView2.getText().toString())));
                     textView2.setVisibility(0);
@@ -1273,12 +1273,12 @@ public class UndoView extends FrameLayout implements xsb {
                 hf1Var.setVisibility(0);
                 hf1Var.setTextSize(1, 15.0f);
                 hf1Var.setTypeface(Typeface.DEFAULT);
-                hf1Var.setText(gl.T2(ue6.L0(2131743500)));
+                hf1Var.setText(gl.T2(ue6.L0(2131743497)));
                 w69Var.setVisibility(0);
                 w69Var.e(R.raw.voice_to_text, 36, 36);
                 w69Var.setProgress(0.0f);
                 w69Var.d();
-                textView2.setText(ue6.L0(2131746752));
+                textView2.setText(ue6.L0(2131746749));
                 layoutParams.leftMargin = gl.M(58.0f);
                 layoutParams.rightMargin = gl.M(26.0f) + ((int) Math.ceil(textView2.getPaint().measureText(textView2.getText().toString())));
                 int M5 = gl.M(6.0f);
@@ -1294,13 +1294,13 @@ public class UndoView extends FrameLayout implements xsb {
                 hf1Var.setVisibility(0);
                 hf1Var.setTextSize(1, 15.0f);
                 hf1Var.setTypeface(gl.o());
-                hf1Var.setText(ue6.L0(2131743949));
+                hf1Var.setText(ue6.L0(2131743946));
                 w69Var.setVisibility(0);
                 w69Var.e(R.raw.hint_swipe_reply, 64, 64);
                 w69Var.setProgress(0.0f);
                 w69Var.d();
                 textView3.setVisibility(0);
-                textView3.setText(ue6.L0(2131743948));
+                textView3.setText(ue6.L0(2131743945));
                 layoutParams.leftMargin = gl.M(58.0f);
                 layoutParams.rightMargin = gl.M(26.0f) + ((int) Math.ceil(textView2.getPaint().measureText(textView2.getText().toString())));
                 layoutParams.topMargin = gl.M(6.0f);
@@ -1410,7 +1410,7 @@ public class UndoView extends FrameLayout implements xsb {
                             if (bh3.y(longValue)) {
                                 TLRPC.Chat M04 = fg7.s1(i8).M0(Long.valueOf(-longValue));
                                 if (ae2.p0(M04)) {
-                                    hf1Var.setText(ue6.L0(2131748095));
+                                    hf1Var.setText(ue6.L0(2131748092));
                                 } else if (!ae2.T(M04) || M04.megagroup) {
                                     hf1Var.setText(ue6.L0(2131749176));
                                 } else {
@@ -1422,7 +1422,7 @@ public class UndoView extends FrameLayout implements xsb {
                         } else if (bh3.y(longValue)) {
                             TLRPC.Chat M05 = fg7.s1(i8).M0(Long.valueOf(-longValue));
                             if (ae2.p0(M05)) {
-                                hf1Var.setText(ue6.L0(2131748095));
+                                hf1Var.setText(ue6.L0(2131748092));
                             } else if (!ae2.T(M05) || M05.megagroup) {
                                 hf1Var.setText(ue6.L0(2131749195));
                             } else {

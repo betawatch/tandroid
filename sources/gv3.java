@@ -8,7 +8,7 @@ import android.view.ActionMode;
 import android.view.Menu;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class gv3 extends fv3 {
     public final /* synthetic */ int f2;
@@ -45,12 +45,12 @@ public final class gv3 extends fv3 {
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131748833, null));
             spannableStringBuilder2.setSpan(new edc(gl.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
             menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
-            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ue6.M0(2131744080, null));
+            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ue6.M0(2131744077, null));
             wrb wrbVar = new wrb();
             wrbVar.a |= 8;
             spannableStringBuilder3.setSpan(new xrb(wrbVar, 0), 0, spannableStringBuilder3.length(), 33);
             menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 8, spannableStringBuilder3);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, ue6.M0(2131746054, null));
+            menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, ue6.M0(2131746051, null));
         }
     }
 

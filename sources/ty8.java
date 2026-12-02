@@ -13,7 +13,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ty8 extends FrameLayout implements kr7 {
     public final LinearLayout E;
@@ -151,7 +151,7 @@ public final class ty8 extends FrameLayout implements kr7 {
         textView3.setTextSize(1, 17.0f);
         this.w.setTypeface(gl.o());
         cub.X(this.w, etb.G6, atbVar);
-        this.w.setText(ue6.M0(2131746386, null));
+        this.w.setText(ue6.M0(2131746383, null));
         this.s.addView(this.w, vxe.t(-2, -2, 1, 0, 12, 0, 0));
         TextView textView4 = new TextView(getContext());
         this.x = textView4;
@@ -159,7 +159,7 @@ public final class ty8 extends FrameLayout implements kr7 {
         TextView textView5 = this.x;
         int i2 = etb.Fi;
         cub.X(textView5, i2, atbVar);
-        this.x.setText(ue6.M0(2131746387, null));
+        this.x.setText(ue6.M0(2131746384, null));
         this.x.setOnClickListener(new View.OnClickListener(this) { // from class: ly8
             public final /* synthetic */ ty8 b;
 

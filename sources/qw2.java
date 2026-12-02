@@ -6,7 +6,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class qw2 extends LinearLayout {
     public final ne0 a;
@@ -24,14 +24,14 @@ public final class qw2 extends LinearLayout {
         textView.setTextSize(1, 20.0f);
         cub.X(textView, etb.G6, null);
         textView.setGravity(1);
-        textView.setText(ue6.M0(2131747940, null));
+        textView.setText(ue6.M0(2131747937, null));
         textView.setTypeface(gl.o());
         addView(textView, vxe.t(-2, -2, 49, 0, 15, 0, 7));
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 14.0f);
         cub.X(textView2, etb.c7, null);
         textView2.setGravity(1);
-        textView2.setText(ue6.M0(2131747939, null));
+        textView2.setText(ue6.M0(2131747936, null));
         textView2.setMaxWidth(gl.M(260.0f));
         textView2.setLineSpacing(gl.M(2.0f), 1.0f);
         addView(textView2, vxe.t(-2, -2, 49, 0, 0, 0, 19));
@@ -41,7 +41,7 @@ public final class qw2 extends LinearLayout {
         o51Var.setPadding(gl.M(28.0f), 0, gl.M(28.0f), 0);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
         spannableStringBuilder.setSpan(new zn2(R.drawable.filled_new_contact_24, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ue6.M0(2131748029, null));
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ue6.M0(2131748026, null));
         o51Var.i(spannableStringBuilder, false, true);
         addView(o51Var, vxe.r(-2, 44, 49));
     }

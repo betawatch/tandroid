@@ -2,7 +2,7 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gm6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -58,7 +58,7 @@ public final /* synthetic */ class gm6 implements Runnable {
                     lm6Var.U.setPadding(gl.M(7.33f), 0, gl.M(7.33f), 0);
                     lm6Var.U.q(false);
                     lm6Var.U.j(true);
-                    lm6Var.U.u(ue6.M0(2131743944, null));
+                    lm6Var.U.u(ue6.M0(2131743941, null));
                     lm6Var.U.o(1.0f, (-width) + 7.33f);
                     lm6Var.b.addView(lm6Var.U, vxe.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
                     kj5 kj5Var2 = lm6Var.U;

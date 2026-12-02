@@ -35,7 +35,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class s5c extends FrameLayout implements kr7 {
     public static final /* synthetic */ int r0 = 0;
@@ -147,7 +147,7 @@ public final class s5c extends FrameLayout implements kr7 {
             bc0Var.f(1);
             bc0Var.p = 0.75f;
             ne0Var.setImageDrawable(bc0Var);
-            String M03 = ue6.M0(2131745619, null);
+            String M03 = ue6.M0(2131745616, null);
             i2 = i3;
             M0 = ue6.G(s1.F1().j.size(), "Chats", new Object[0]);
             z = p0;
@@ -167,14 +167,14 @@ public final class s5c extends FrameLayout implements kr7 {
                 } else {
                     str = "";
                 }
-                M0 = ue6.M0(2131743628, null);
+                M0 = ue6.M0(2131743625, null);
             } else if (M02 != null) {
                 bc0Var.p(M02);
                 ne0Var.g(M02, bc0Var);
                 str = M02.title;
                 TLRPC.ChatFull N0 = s1.N0(M02.id);
                 int i4 = (N0 == null || (i4 = N0.participants_count) <= 0) ? M02.participants_count : i4;
-                M0 = i4 > 0 ? ue6.H(',', "Members", i4) : ue6.M0(2131743641, null);
+                M0 = i4 > 0 ? ue6.H(',', "Members", i4) : ue6.M0(2131743638, null);
             } else {
                 TLRPC.User X1 = s1.X1(Long.valueOf(j));
                 if (X1 != null) {
@@ -184,7 +184,7 @@ public final class s5c extends FrameLayout implements kr7 {
                 } else {
                     str = "";
                 }
-                M0 = ue6.M0(2131743641, null);
+                M0 = ue6.M0(2131743638, null);
             }
         }
         idb idbVar = new idb(activity);
@@ -437,7 +437,7 @@ public final class s5c extends FrameLayout implements kr7 {
         editText.setTextSize(1, 15.0f);
         editText.setSingleLine();
         editText.setImeOptions(268435459);
-        editText.setHint(ue6.M0(2131745554, null));
+        editText.setHint(ue6.M0(2131745551, null));
         editText.setHintTextColor(etb.v0(i6, atbVar));
         editText.setTextColor(etb.v0(i5, atbVar));
         editText.addTextChangedListener(new uk6(this, (byte) 20));
@@ -510,7 +510,7 @@ public final class s5c extends FrameLayout implements kr7 {
             textView3.setTypeface(gl.o());
             int i8 = etb.Ji;
             textView3.setTextColor(etb.v0(i8, atbVar));
-            textView3.setText(ue6.M0(2131747997, null));
+            textView3.setText(ue6.M0(2131747994, null));
             textView3.setGravity(17);
             textView3.setPadding(gl.M(20.0f), 0, gl.M(22.0f), 0);
             textView3.setCompoundDrawablePadding(gl.M(8.0f));
@@ -669,7 +669,7 @@ public final class s5c extends FrameLayout implements kr7 {
         int i = this.a;
         fg7 s1 = fg7.s1(i);
         if (j == dgc.h(i).e()) {
-            return ue6.M0(2131748049, null);
+            return ue6.M0(2131748046, null);
         }
         if (j == 2666000) {
             return ue6.M0(2131754237, null);

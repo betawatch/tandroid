@@ -29,7 +29,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class MusicPlayerService extends Service implements kr7 {
     public static final boolean s;
@@ -235,7 +235,7 @@ public class MusicPlayerService extends Service implements kr7 {
         } else {
             builder.setLargeIcon(this.d);
         }
-        String M02 = ue6.M0(2131747971, null);
+        String M02 = ue6.M0(2131747968, null);
         String M03 = ue6.M0(2131754795, null);
         this.c = new f();
         if (MediaController.z().B0) {
@@ -246,7 +246,7 @@ public class MusicPlayerService extends Service implements kr7 {
             if (z77Var.I3()) {
                 builder.addAction(new Notification.Action.Builder(R.drawable.ic_action_previous, M03, broadcast).build());
             }
-            builder.addAction(new Notification.Action.Builder(R.drawable.loading_animation2, ue6.M0(2131748525, null), (PendingIntent) null).build());
+            builder.addAction(new Notification.Action.Builder(R.drawable.loading_animation2, ue6.M0(2131748522, null), (PendingIntent) null).build());
             if (z77Var.I3()) {
                 builder.addAction(new Notification.Action.Builder(R.drawable.ic_action_next, M02, pendingIntent2).build());
             }
@@ -264,7 +264,7 @@ public class MusicPlayerService extends Service implements kr7 {
                 f fVar2 = this.c;
                 str2 = y1;
                 r00Var = r00Var3;
-                String M04 = ue6.M0(2131745040, null);
+                String M04 = ue6.M0(2131745037, null);
                 if (TextUtils.isEmpty(M04)) {
                     te6.i("You must specify a name to build a CustomAction");
                     return;
@@ -286,7 +286,7 @@ public class MusicPlayerService extends Service implements kr7 {
                 int i8 = i7 != 1 ? i7 != 2 ? R.drawable.player_new_repeat_off : R.drawable.player_new_repeatone : R.drawable.player_new_repeatall;
                 f fVar4 = this.c;
                 str4 = null;
-                String M05 = ue6.M0(2131745990, null);
+                String M05 = ue6.M0(2131745987, null);
                 if (TextUtils.isEmpty(M05)) {
                     te6.i("You must specify a name to build a CustomAction");
                     return;
@@ -297,7 +297,7 @@ public class MusicPlayerService extends Service implements kr7 {
             }
             String M06 = ue6.M0(!G ? 2131754926 : 2131754925, str4);
             if (z77Var.I3()) {
-                builder.addAction(new Notification.Action.Builder(wja.J0 ? R.drawable.player_new_shuffle : R.drawable.player_new_shuffle_off, ue6.M0(2131745040, str4), pendingIntent).build());
+                builder.addAction(new Notification.Action.Builder(wja.J0 ? R.drawable.player_new_shuffle : R.drawable.player_new_shuffle_off, ue6.M0(2131745037, str4), pendingIntent).build());
                 builder.addAction(new Notification.Action.Builder(R.drawable.ic_action_previous, M03, broadcast).build());
             }
             builder.addAction(new Notification.Action.Builder(!G ? R.drawable.ic_action_pause : R.drawable.ic_action_play, M06, broadcast2).build());
@@ -305,7 +305,7 @@ public class MusicPlayerService extends Service implements kr7 {
                 builder.addAction(new Notification.Action.Builder(R.drawable.ic_action_next, M02, pendingIntent3).build());
                 int i9 = wja.O0;
                 str5 = null;
-                builder.addAction(new Notification.Action.Builder(i9 != 1 ? i9 != 2 ? R.drawable.player_new_repeat_off : R.drawable.player_new_repeatone : R.drawable.player_new_repeatall, ue6.M0(2131745990, null), broadcast4).build());
+                builder.addAction(new Notification.Action.Builder(i9 != 1 ? i9 != 2 ? R.drawable.player_new_repeat_off : R.drawable.player_new_repeatone : R.drawable.player_new_repeatall, ue6.M0(2131745987, null), broadcast4).build());
                 w.t0(this.c.b());
                 g();
                 u07Var = w;
@@ -558,7 +558,7 @@ public class MusicPlayerService extends Service implements kr7 {
             } else {
                 int i = wja.J0 ? R.drawable.player_new_shuffle : R.drawable.player_new_shuffle_off;
                 f fVar2 = this.c;
-                String M0 = ue6.M0(2131745040, null);
+                String M0 = ue6.M0(2131745037, null);
                 if (TextUtils.isEmpty(M0)) {
                     te6.i("You must specify a name to build a CustomAction");
                     return;
@@ -574,7 +574,7 @@ public class MusicPlayerService extends Service implements kr7 {
                 int i2 = wja.O0;
                 int i3 = i2 != 1 ? i2 != 2 ? R.drawable.player_new_repeat_off : R.drawable.player_new_repeatone : R.drawable.player_new_repeatall;
                 f fVar4 = this.c;
-                String M02 = ue6.M0(2131745990, null);
+                String M02 = ue6.M0(2131745987, null);
                 if (TextUtils.isEmpty(M02)) {
                     te6.i("You must specify a name to build a CustomAction");
                     return;

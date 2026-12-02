@@ -35,7 +35,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y0 implements vhc {
     public final /* synthetic */ byte a;
@@ -718,7 +718,7 @@ public final /* synthetic */ class y0 implements vhc {
                 hdVarArr[0] = null;
                 if (tL_statsPollStats != null) {
                     if (tL_statsPollStats.votes_graph instanceof TL_stats.TL_statsGraphError) {
-                        et2.u(null, 2131746874, p31.b0(ov1Var5), R.raw.timer_toast, 24);
+                        et2.u(null, 2131746871, p31.b0(ov1Var5), R.raw.timer_toast, 24);
                         break;
                     } else {
                         new dn8(ov1Var5.getParentActivity(), ov1Var5.Da, tL_statsPollStats).show();
@@ -792,7 +792,7 @@ public final /* synthetic */ class y0 implements vhc {
                 ov1 ov1Var10 = yu1Var.a;
                 if (booleanValue) {
                     ov1Var10.getMessagesController().S4(true);
-                    p31.b0(ov1Var10).P(R.raw.chats_infotip, gl.E2(gl.O2(ue6.M0(2131745292, null), -1, 2, new hu1(yu1Var, b3), null), true)).k(true);
+                    p31.b0(ov1Var10).P(R.raw.chats_infotip, gl.E2(gl.O2(ue6.M0(2131745289, null), -1, 2, new hu1(yu1Var, b3), null), true)).k(true);
                     y0Var.a(Boolean.TRUE);
                     break;
                 } else {

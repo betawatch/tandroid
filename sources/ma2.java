@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ma2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -29,12 +29,12 @@ public final /* synthetic */ class ma2 implements View.OnClickListener {
                 hdVar.S = M0;
                 byte b2 = 2;
                 if (wa2Var.b0) {
-                    hdVar.U = gl.T2(ue6.a0("RevokeLinkAlertChannel", null, 2131745738, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
+                    hdVar.U = gl.T2(ue6.a0("RevokeLinkAlertChannel", null, 2131745735, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
                 } else {
-                    hdVar.U = gl.T2(ue6.a0("RevokeLinkAlert", null, 2131745739, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
+                    hdVar.U = gl.T2(ue6.a0("RevokeLinkAlert", null, 2131745736, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
                 }
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                alertDialog$Builder.j(ue6.M0(2131745741, null), new r82(wa2Var, currentChannel, b2));
+                alertDialog$Builder.j(ue6.M0(2131745738, null), new r82(wa2Var, currentChannel, b2));
                 wa2Var.showDialog(hdVar);
                 break;
             case 1:

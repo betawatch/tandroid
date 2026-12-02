@@ -18,7 +18,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class na4 extends FrameLayout implements xsb {
     public int E;
@@ -74,7 +74,7 @@ public final class na4 extends FrameLayout implements xsb {
             this.e = textView3;
             textView3.setGravity(17);
             nf4.x(textView3, etb.Ii, atbVar, 1, 14.0f);
-            textView3.setText(ue6.M0(2131744502, null));
+            textView3.setText(ue6.M0(2131744499, null));
             addView(textView3, z ? vxe.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : vxe.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
         }
         setWillNotDraw(false);

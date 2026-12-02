@@ -30,7 +30,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class wdb extends FrameLayout implements View.OnClickListener {
     public final lm E;
@@ -520,12 +520,12 @@ public abstract class wdb extends FrameLayout implements View.OnClickListener {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             TL_stories.MediaArea mediaArea4 = this.b.b;
             if (mediaArea4 instanceof TL_stories.TL_mediaAreaChannelPost) {
-                spannableStringBuilder.append((CharSequence) ue6.M0(2131744091, null));
+                spannableStringBuilder.append((CharSequence) ue6.M0(2131744088, null));
             } else {
                 if (!(mediaArea4 instanceof TL_stories.TL_mediaAreaStarGift)) {
                     if (!(mediaArea4 instanceof TL_stories.TL_mediaAreaUrl)) {
                         f = 8.0f;
-                        spannableStringBuilder.append((CharSequence) ue6.M0(2131744092, null));
+                        spannableStringBuilder.append((CharSequence) ue6.M0(2131744089, null));
                         objArr = false;
                         SpannableString spannableString = new SpannableString(">");
                         zn2 zn2Var = new zn2(R.drawable.photos_arrow, 0);
@@ -565,7 +565,7 @@ public abstract class wdb extends FrameLayout implements View.OnClickListener {
                         b(true);
                     }
                     kj5Var2.q(true);
-                    spannableStringBuilder.append((CharSequence) ue6.M0(2131744237, null));
+                    spannableStringBuilder.append((CharSequence) ue6.M0(2131744234, null));
                     spannableStringBuilder.append((CharSequence) "\n");
                     TL_stories.TL_mediaAreaUrl tL_mediaAreaUrl = (TL_stories.TL_mediaAreaUrl) this.b.b;
                     int length = spannableStringBuilder.length();
@@ -618,7 +618,7 @@ public abstract class wdb extends FrameLayout implements View.OnClickListener {
                     kj5Var2.w();
                     b(true);
                 }
-                spannableStringBuilder.append((CharSequence) ue6.M0(2131744093, null));
+                spannableStringBuilder.append((CharSequence) ue6.M0(2131744090, null));
             }
             f = 8.0f;
             objArr = false;

@@ -25,7 +25,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class vbb {
     public static d45 b;
@@ -50,7 +50,7 @@ public abstract class vbb {
     private static final Path t = new Path();
 
     public static void a(era eraVar) {
-        String M0 = ue6.M0(2131743445, null);
+        String M0 = ue6.M0(2131743442, null);
         if (M0.indexOf("…") <= 0) {
             eraVar.l(M0, false);
             return;
@@ -143,7 +143,7 @@ public abstract class vbb {
 
     public static SpannableStringBuilder f() {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d ").append((CharSequence) ue6.M0(2131744382, null));
+        spannableStringBuilder.append((CharSequence) "d ").append((CharSequence) ue6.M0(2131744379, null));
         spannableStringBuilder.setSpan(new zn2(R.drawable.msg_mini_replystory2, 0), 0, 1, 0);
         return spannableStringBuilder;
     }
@@ -730,7 +730,7 @@ public abstract class vbb {
     public static void k(float f2, float f3, Canvas canvas, RectF rectF, boolean z) {
         Canvas canvas2;
         if (i == null) {
-            i = new upb(ue6.M0(2131748571, null), 9.66f, gl.o());
+            i = new upb(ue6.M0(2131748568, null), 9.66f, gl.o());
         }
         if (g == null) {
             Paint paint = new Paint(1);
@@ -1219,7 +1219,7 @@ public abstract class vbb {
     }
 
     public static CharSequence u(TextView textView, boolean z) {
-        String M0 = z ? ue6.M0(2131744316, null) : ue6.M0(2131743445, null);
+        String M0 = z ? ue6.M0(2131744313, null) : ue6.M0(2131743442, null);
         if (M0.indexOf("…") <= 0) {
             return M0;
         }

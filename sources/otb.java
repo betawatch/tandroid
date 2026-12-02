@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class otb extends d6 {
     public final /* synthetic */ ThemeActivity a;
@@ -51,9 +51,9 @@ public final class otb extends d6 {
         if (i == 4) {
             if (this.a.getParentActivity() != null) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
-                alertDialog$Builder.a.S = ue6.M0(2131743789, "ThemeResetToDefaultsTitle");
-                alertDialog$Builder.a.U = ue6.M0(2131743790, "ThemeResetToDefaultsText");
-                alertDialog$Builder.j(ue6.M0(2131745835, "Reset"), new ioa(this, (byte) 27));
+                alertDialog$Builder.a.S = ue6.M0(2131743786, "ThemeResetToDefaultsTitle");
+                alertDialog$Builder.a.U = ue6.M0(2131743787, "ThemeResetToDefaultsText");
+                alertDialog$Builder.j(ue6.M0(2131745832, "Reset"), new ioa(this, (byte) 27));
                 alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
                 hd hdVar = alertDialog$Builder.a;
                 this.a.showDialog(hdVar);

@@ -20,7 +20,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class j71 extends ka {
     public final /* synthetic */ byte d;
@@ -98,7 +98,7 @@ public final class j71 extends ka {
                 if (i3 == 0) {
                     vrb vrbVar = (vrb) view;
                     if (i == l71Var.K) {
-                        vrbVar.c(ue6.M0(2131748180, null), null, false, false);
+                        vrbVar.c(ue6.M0(2131748177, null), null, false, false);
                         break;
                     }
                 } else if (i3 == 1) {
@@ -119,10 +119,10 @@ public final class j71 extends ka {
                     vrb vrbVar2 = gabVar.E;
                     gabVar.e = z;
                     TextView textView4 = gabVar.r;
-                    textView4.setText(ue6.a0("TotalDeviceFreeSize", null, 2131743618, gl.j0(j3, false, false)));
+                    textView4.setText(ue6.a0("TotalDeviceFreeSize", null, 2131743615, gl.j0(j3, false, false)));
                     TextView textView5 = gabVar.s;
                     long j5 = j4 - j3;
-                    textView5.setText(ue6.a0("TotalDeviceSize", null, 2131743617, gl.j0(j5, false, false)));
+                    textView5.setText(ue6.a0("TotalDeviceSize", null, 2131743614, gl.j0(j5, false, false)));
                     if (z) {
                         textView3.setVisibility(0);
                         textView2.setVisibility(8);
@@ -148,12 +148,12 @@ public final class j71 extends ka {
                             textView2.setVisibility(0);
                             textView.setVisibility(8);
                             vrbVar2.c(ue6.M0(2131752004, null), gl.j0(j2, false, false), false, true);
-                            textView2.setText(ue6.a0("TelegramCacheSize", null, 2131743889, gl.j0(j2 + j, false, false)));
+                            textView2.setText(ue6.a0("TelegramCacheSize", null, 2131743886, gl.j0(j2 + j, false, false)));
                         } else {
                             i2 = 0;
                             textView2.setVisibility(8);
                             textView.setVisibility(0);
-                            textView.setText(ue6.a0("LocalDatabaseSize", null, 2131748515, gl.j0(j, false, false)));
+                            textView.setText(ue6.a0("LocalDatabaseSize", null, 2131748512, gl.j0(j, false, false)));
                             view2.setVisibility(8);
                             vrbVar2.setVisibility(8);
                         }
@@ -240,7 +240,7 @@ public final class j71 extends ka {
                     String f5 = i61.f(i61Var.c(i4));
                     if (((h71) arrayList.get(i)).c == 0) {
                         xpbVar = xpbVar2;
-                        xpbVar.r(ue6.M0(2131746472, null), f5, true, R.drawable.msg_filled_menu_users, -11565578, -13276952, true);
+                        xpbVar.r(ue6.M0(2131746469, null), f5, true, R.drawable.msg_filled_menu_users, -11565578, -13276952, true);
                     } else {
                         xpbVar = xpbVar2;
                         if (((h71) arrayList.get(i)).c == 1) {
@@ -553,7 +553,7 @@ public final class j71 extends ka {
                                 if (((Integer) arrayList.get(i4)).intValue() == 1) {
                                     strArr[i4] = "300 MB";
                                 } else if (((Integer) arrayList.get(i4)).intValue() == Integer.MAX_VALUE) {
-                                    strArr[i4] = ue6.M0(2131747923, null);
+                                    strArr[i4] = ue6.M0(2131747920, null);
                                 } else {
                                     strArr[i4] = String.format("%d GB", arrayList.get(i4));
                                 }

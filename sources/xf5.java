@@ -28,7 +28,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class xf5 extends e implements kr7, xq5 {
     public TLRPC.FileLocation E;
@@ -144,7 +144,7 @@ public final class xf5 extends e implements kr7, xq5 {
         this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
         final byte b = 1;
         this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(ue6.M0(2131748019, null));
+        this.actionBar.setTitle(ue6.M0(2131748016, null));
         a aVar = this.actionBar;
         int i = etb.a7;
         cub.h(i, getResourceProvider(), aVar);

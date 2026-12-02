@@ -6,7 +6,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ox7 implements ohc {
     public final /* synthetic */ uwa a;
@@ -62,7 +62,7 @@ public final /* synthetic */ class ox7 implements ohc {
         hdVar.S = M0;
         hdVar.U = gl.T2(ue6.a0(null, null, 2131749270, ue6.a0(null, null, 2131749572, c.s(longValue2, false))));
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        alertDialog$Builder.j(ue6.M0(2131746462, null), new fu0(longValue2, uwaVar, i, j, x36Var));
+        alertDialog$Builder.j(ue6.M0(2131746459, null), new fu0(longValue2, uwaVar, i, j, x36Var));
         alertDialog$Builder.o();
     }
 }

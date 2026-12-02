@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class b02 extends dhc {
     public final int J1;
@@ -37,7 +37,7 @@ public final class b02 extends dhc {
         this.K1 = x37Var;
         x37Var.B = false;
         this.o0 = (byte) 75;
-        this.r1.L.setHint(ue6.M0(2131745476, null));
+        this.r1.L.setHint(ue6.M0(2131745473, null));
         b47 b47Var = x37Var.f;
         this.l1 = b47Var;
         this.k1 = b47Var;

@@ -7,7 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class b0 extends tb9 {
     public final /* synthetic */ PremiumPreviewFragment c;
@@ -80,17 +80,17 @@ public final class b0 extends tb9 {
         }
         if (i != premiumPreviewFragment.E && i != premiumPreviewFragment.F && i != premiumPreviewFragment.I) {
             if (i == premiumPreviewFragment.s) {
-                ((li5) view).setText(ue6.M0(2131746713, null));
+                ((li5) view).setText(ue6.M0(2131746710, null));
                 return;
             }
             if (i == premiumPreviewFragment.H) {
-                ((li5) view).setText(ue6.M0(2131745068, null));
+                ((li5) view).setText(ue6.M0(2131745065, null));
                 return;
             }
             if (i == premiumPreviewFragment.showAdsRow) {
                 TLRPC.UserFull Y1 = premiumPreviewFragment.getMessagesController().Y1(premiumPreviewFragment.getUserConfig().e());
                 xpb xpbVar = (xpb) view;
-                String M0 = ue6.M0(2131745070, null);
+                String M0 = ue6.M0(2131745067, null);
                 if (Y1 != null && !Y1.sponsored_enabled) {
                     r3 = false;
                 }
@@ -107,12 +107,12 @@ public final class b0 extends tb9 {
         }
         nqbVar2.setFixedSize(0);
         if (i == premiumPreviewFragment.I) {
-            nqbVar2.setText(gl.E2(gl.O2(ue6.M0(2131745069, null), -1, 0, new bj8(this, (byte) 7), null), true));
+            nqbVar2.setText(gl.E2(gl.O2(ue6.M0(2131745066, null), -1, 0, new bj8(this, (byte) 7), null), true));
             return;
         }
         if (i == premiumPreviewFragment.E) {
             if (premiumPreviewFragment.h0) {
-                nqbVar2.setText(ue6.M0(2131746712, null));
+                nqbVar2.setText(ue6.M0(2131746709, null));
                 return;
             }
             TLRPC.TL_help_premiumPromo tL_help_premiumPromo = premiumPreviewFragment.getMediaDataController().E;

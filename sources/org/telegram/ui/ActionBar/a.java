@@ -40,7 +40,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class a extends FrameLayout implements y94, xsb, s57 {
     public boolean A0;
@@ -720,7 +720,7 @@ public class a extends FrameLayout implements y94, xsb, s57 {
         this.g0 = str;
         tl tlVar = null;
         if (this.A1 != null) {
-            this.A1.a(i == 2131751762 ? gl.F2(ue6.M0(2131743756, null), true, gl.M(2.6666667f), gl.M(2.0f)) : null, true);
+            this.A1.a(i == 2131751762 ? gl.F2(ue6.M0(2131743753, null), true, gl.M(2.6666667f), gl.M(2.0f)) : null, true);
         }
         if (str != null) {
             charSequence = ue6.M0(i, str);

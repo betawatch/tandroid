@@ -33,7 +33,7 @@ import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class yv9 extends Dialog implements kr7, VoIPService.StateListener {
     public static yv9 Q0;
@@ -283,10 +283,10 @@ public final class yv9 extends Dialog implements kr7, VoIPService.StateListener 
         sqa a = F.a(2, R.drawable.ic_ab_other);
         this.M = a;
         a.setContentDescription(ue6.M0(2131754834, null));
-        this.N = a.e(9, R.drawable.msg_link, ue6.M0(2131742979, null));
-        this.O = a.e(10, R.drawable.msg_edit, ue6.M0(W ? 2131743127 : 2131743026, null));
-        this.P = a.e(11, R.drawable.msg_voice_unmuted, ue6.M0(2131742990, null));
-        a8 e = a.e(12, R.drawable.msg_cancel, ue6.M0(W ? 2131743123 : 2131743022, null));
+        this.N = a.e(9, R.drawable.msg_link, ue6.M0(2131742976, null));
+        this.O = a.e(10, R.drawable.msg_edit, ue6.M0(W ? 2131743124 : 2131743023, null));
+        this.P = a.e(11, R.drawable.msg_voice_unmuted, ue6.M0(2131742987, null));
+        a8 e = a.e(12, R.drawable.msg_cancel, ue6.M0(W ? 2131743120 : 2131743019, null));
         this.Q = e;
         int v0 = etb.v0(etb.q7, d73Var);
         e.d(v0, v0);
@@ -302,7 +302,7 @@ public final class yv9 extends Dialog implements kr7, VoIPService.StateListener 
         zl0Var2.f(0, 0);
         zl0Var2.e(0, 0);
         zl0Var2.d(0, 0);
-        uh2 uh2Var = new uh2(launchActivity, R.drawable.msg_voiceshare, qv9Var, zl0Var2, ue6.M0(2131743079, null));
+        uh2 uh2Var = new uh2(launchActivity, R.drawable.msg_voiceshare, qv9Var, zl0Var2, ue6.M0(2131743076, null));
         this.H = uh2Var;
         final byte b4 = 1;
         uh2Var.setOnClickListener(new View.OnClickListener(this) { // from class: gv9
@@ -376,7 +376,7 @@ public final class yv9 extends Dialog implements kr7, VoIPService.StateListener 
         zl0Var3.f(0, 0);
         zl0Var3.e(0, 0);
         zl0Var3.d(0, 0);
-        uh2 uh2Var2 = new uh2(launchActivity, R.drawable.voice_expand, qv9Var, zl0Var3, ue6.M0(2131743020, null));
+        uh2 uh2Var2 = new uh2(launchActivity, R.drawable.voice_expand, qv9Var, zl0Var3, ue6.M0(2131743017, null));
         this.I = uh2Var2;
         final byte b5 = 2;
         uh2Var2.setOnClickListener(new View.OnClickListener(this) { // from class: gv9
@@ -450,7 +450,7 @@ public final class yv9 extends Dialog implements kr7, VoIPService.StateListener 
         zl0Var4.f(0, 0);
         zl0Var4.e(0, 0);
         zl0Var4.d(0, 0);
-        uh2 uh2Var3 = new uh2(launchActivity, R.drawable.msg_voiceclose, qv9Var, zl0Var4, ue6.M0(2131743006, null));
+        uh2 uh2Var3 = new uh2(launchActivity, R.drawable.msg_voiceclose, qv9Var, zl0Var4, ue6.M0(2131743003, null));
         final byte b6 = 3;
         uh2Var3.setOnClickListener(new View.OnClickListener(this) { // from class: gv9
             public final /* synthetic */ yv9 b;
@@ -641,17 +641,17 @@ public final class yv9 extends Dialog implements kr7, VoIPService.StateListener 
             String str = (String) objArr[1];
             boolean W = ae2.W(this.d);
             if ("GROUPCALL_PARTICIPANTS_TOO_MUCH".equals(str)) {
-                M0 = ue6.M0(W ? 2131743094 : 2131742961, null);
+                M0 = ue6.M0(W ? 2131743091 : 2131742958, null);
             } else if ("ANONYMOUS_CALLS_DISABLED".equals(str) || "GROUPCALL_ANONYMOUS_FORBIDDEN".equals(str)) {
-                M0 = ue6.M0(W ? 2131743120 : 2131743012, null);
+                M0 = ue6.M0(W ? 2131743117 : 2131743009, null);
             } else {
                 M0 = m00.k(new StringBuilder(ue6.M0(2131751062, null)), "\n", str);
             }
             AlertDialog$Builder c = c();
             hd hdVar = c.a;
-            hdVar.S = ue6.M0(2131742948, null);
+            hdVar.S = ue6.M0(2131742945, null);
             hdVar.U = M0;
-            c.j(ue6.M0(2131747548, null), null);
+            c.j(ue6.M0(2131747545, null), null);
             c.i(new jv9(this, b));
             try {
                 o(hdVar);
@@ -781,7 +781,7 @@ public final class yv9 extends Dialog implements kr7, VoIPService.StateListener 
         }
         byte b = 0;
         if (z) {
-            str2 = ue6.a0(null, null, ae2.W(this.d) ? 2131743122 : 2131743014, str);
+            str2 = ue6.a0(null, null, ae2.W(this.d) ? 2131743119 : 2131743011, str);
         } else {
             str2 = str;
         }
@@ -1026,7 +1026,7 @@ public final class yv9 extends Dialog implements kr7, VoIPService.StateListener 
     public final void r() {
         boolean g = g();
         int i = g ? R.drawable.voice_minimize : R.drawable.voice_expand;
-        String M0 = ue6.M0(!this.v0 ? 2131743034 : g ? 2131743002 : 2131743020, null);
+        String M0 = ue6.M0(!this.v0 ? 2131743031 : g ? 2131742999 : 2131743017, null);
         uh2 uh2Var = this.I;
         ((ImageView) uh2Var.b).setImageResource(i);
         ((TextView) uh2Var.d).setText(M0);
@@ -1070,7 +1070,7 @@ public final class yv9 extends Dialog implements kr7, VoIPService.StateListener 
         a8Var.setVisibility(i);
         this.Q.setVisibility(w ? 0 : 8);
         this.M.setVisibility((w || z2) ? 0 : 8);
-        a8Var.setText(ue6.M0(yd2Var.w ? 2131742965 : 2131742990, null));
+        a8Var.setText(ue6.M0(yd2Var.w ? 2131742962 : 2131742987, null));
         if (ae2.t0(this.d) || (ae2.N(this.d) && ae2.w(3, this.d))) {
             z = true;
         }

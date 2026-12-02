@@ -36,7 +36,7 @@ import org.webrtc.PeerConnection;
 import org.webrtc.PeerConnectionFactory;
 import org.webrtc.SSLCertificateVerifier;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nt implements ed, sk3, gj, OnFailureListener, pe3, nu7, kv6, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativePointerCallable, pi7, phc, mi0 {
     public final /* synthetic */ byte a;
@@ -590,12 +590,12 @@ public final /* synthetic */ class nt implements ed, sk3, gj, OnFailureListener,
                             break;
                         } else {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, sycVar.getResourceProvider(), sycVar.getParentActivity());
-                            String M0 = ue6.M0(2131742706, null);
+                            String M0 = ue6.M0(2131742703, null);
                             hd hdVar2 = alertDialog$Builder.a;
                             hdVar2.S = M0;
-                            hdVar2.U = ue6.V(null, null, 2131742514, c.r(l.longValue(), false), cVar.q(l.longValue(), true));
-                            alertDialog$Builder.g(ue6.M0(2131742704, null), new ew9((byte) 27));
-                            alertDialog$Builder.j(ue6.M0(2131742552, null), new lyb(sycVar, b5));
+                            hdVar2.U = ue6.V(null, null, 2131742511, c.r(l.longValue(), false), cVar.q(l.longValue(), true));
+                            alertDialog$Builder.g(ue6.M0(2131742701, null), new ew9((byte) 27));
+                            alertDialog$Builder.j(ue6.M0(2131742549, null), new lyb(sycVar, b5));
                             alertDialog$Builder.o();
                             break;
                         }

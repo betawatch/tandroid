@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class hn6 extends tb9 {
     public final Context c;
@@ -129,25 +129,25 @@ public final class hn6 extends tb9 {
             li5 li5Var = (li5) view;
             if (i == in6Var.s) {
                 if (in6Var.p0 && j == dgc.h(in6Var.getAccountInstance().a).n) {
-                    li5Var.setText(ue6.M0(2131746308, null));
+                    li5Var.setText(ue6.M0(2131746305, null));
                     return;
                 } else if (j == dgc.h(in6Var.getAccountInstance().a).n) {
                     li5Var.setText(ue6.M0(2131752367, null));
                     return;
                 } else {
-                    li5Var.setText(ue6.M0(2131747037, null));
+                    li5Var.setText(ue6.M0(2131747034, null));
                     return;
                 }
             }
             if (i == in6Var.M) {
-                li5Var.setText(ue6.M0(2131745730, null));
+                li5Var.setText(ue6.M0(2131745727, null));
                 return;
             } else if (i == in6Var.Q) {
-                li5Var.setText(ue6.M0(2131748626, null));
+                li5Var.setText(ue6.M0(2131748623, null));
                 return;
             } else {
                 if (i == in6Var.T) {
-                    li5Var.setText(ue6.M0(2131748627, null));
+                    li5Var.setText(ue6.M0(2131748624, null));
                     return;
                 }
                 return;
@@ -321,7 +321,7 @@ public final class hn6 extends tb9 {
                 cub.X(textView, etb.g9, null);
                 textView.setTextSize(1, 14.0f);
                 textView.setGravity(17);
-                textView.setText(ue6.M0(in6Var.h ? 2131746589 : 2131746590, null));
+                textView.setText(ue6.M0(in6Var.h ? 2131746586 : 2131746587, null));
                 b6Var.addView(textView, vxe.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));
                 b6Var.setTag(-33024);
                 view = b6Var;

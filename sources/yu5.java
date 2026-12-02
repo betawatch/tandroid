@@ -21,7 +21,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class yu5 extends e implements kr7 {
     public boolean E;
@@ -214,7 +214,7 @@ public final class yu5 extends e implements kr7 {
         this.F = e;
         final byte b = 0;
         e.setBounds(0, gl.M(8.666f), gl.M(115.0f), gl.M(35.0f));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131747465, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131747462, null));
         spannableStringBuilder.setSpan(new ImageSpan(this.F), 0, spannableStringBuilder.length(), 33);
         this.G[0] = spannableStringBuilder;
         this.actionBar.setAddToContainer(false);
@@ -254,7 +254,7 @@ public final class yu5 extends e implements kr7 {
         t8 t8Var = new t8(this, context);
         this.n = t8Var;
         g4f.b(t8Var, 0.02f, 1.2f);
-        this.n.setText(ue6.M0(2131744558, null));
+        this.n.setText(ue6.M0(2131744555, null));
         this.n.setGravity(17);
         this.n.setTypeface(gl.o());
         this.n.setTextSize(1, 15.0f);
@@ -386,8 +386,8 @@ public final class yu5 extends e implements kr7 {
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
         fg7.e1().edit().putLong("intro_crashed_time", System.currentTimeMillis()).apply();
-        this.G = new CharSequence[]{null, ue6.M0(2131747463, null), ue6.M0(2131747461, null), ue6.M0(2131747457, null), ue6.M0(2131747459, null), ue6.M0(2131747455, null)};
-        this.H = new String[]{ue6.M0(2131747466, null), ue6.M0(2131747464, null), ue6.M0(2131747462, null), ue6.M0(2131747458, null), ue6.M0(2131747460, null), ue6.M0(2131747456, null)};
+        this.G = new CharSequence[]{null, ue6.M0(2131747460, null), ue6.M0(2131747458, null), ue6.M0(2131747454, null), ue6.M0(2131747456, null), ue6.M0(2131747452, null)};
+        this.H = new String[]{ue6.M0(2131747463, null), ue6.M0(2131747461, null), ue6.M0(2131747459, null), ue6.M0(2131747455, null), ue6.M0(2131747457, null), ue6.M0(2131747453, null)};
         return true;
     }
 

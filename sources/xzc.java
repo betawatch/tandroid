@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class xzc extends sec {
     public String E;
@@ -135,7 +135,7 @@ public final class xzc extends sec {
         if (this.N != null) {
             arrayList.add(hdc.E(gl.M(4.0f)));
             qecVar.V();
-            arrayList.add(hdc.v(ue6.M0(2131742661, null)));
+            arrayList.add(hdc.v(ue6.M0(2131742658, null)));
             idb idbVar = this.N;
             hdc hdcVar = new hdc(-1);
             hdcVar.c = idbVar;
@@ -160,7 +160,7 @@ public final class xzc extends sec {
                     frameLayout.addView(imageView, vxe.d(46, 46.0f, i | 16, z ? 0.0f : 11.0f, 0.0f, z ? 11.0f : 0.0f, 0.0f));
                     TextView textView = new TextView(getParentActivity());
                     this.G = textView;
-                    nf4.v(16.0f, 2131742739, 1, textView, null);
+                    nf4.v(16.0f, 2131742736, 1, textView, null);
                     cub.X(textView, etb.G6, getResourceProvider());
                     textView.setTypeface(gl.o());
                     textView.setSingleLine();
@@ -180,7 +180,7 @@ public final class xzc extends sec {
                 TextView textView3 = this.G;
                 String str = this.E;
                 if (str == null) {
-                    str = ue6.M0(2131742739, null);
+                    str = ue6.M0(2131742736, null);
                 }
                 textView3.setText(str);
                 this.I.setText(this.y);
@@ -237,7 +237,7 @@ public final class xzc extends sec {
                     arrayList.add(hdc.E(gl.M(f)));
                     qecVar.V();
                     if (TextUtils.isEmpty(lowerCase)) {
-                        pp1.o(2131746087, null, arrayList);
+                        pp1.o(2131746084, null, arrayList);
                     }
                 }
                 hdc x = hdc.x(user2);
@@ -268,13 +268,13 @@ public final class xzc extends sec {
             if (this.M || i4 > 0 || TextUtils.isEmpty(lowerCase)) {
                 return;
             }
-            arrayList.add(r22.i(ue6.a0(null, null, 2131742646, lowerCase), ue6.M0(2131745519, null)));
+            arrayList.add(r22.i(ue6.a0(null, null, 2131742643, lowerCase), ue6.M0(2131745516, null)));
         }
     }
 
     @Override // sec
     public final CharSequence a0() {
-        return ue6.M0(this.e == null ? 2131742641 : 2131742542, null);
+        return ue6.M0(this.e == null ? 2131742638 : 2131742539, null);
     }
 
     @Override // sec
@@ -313,7 +313,7 @@ public final class xzc extends sec {
         ytb K = cub.K(0.72f, etb.H6);
         cub.n(l7Var2, 1, K.a, -1, 2, K.d, getResourceProvider());
         this.O.setTextSize(1, 16.0f);
-        this.O.setHint(ue6.M0(2131742838, null));
+        this.O.setHint(ue6.M0(2131742835, null));
         this.O.setSingleLine(true);
         this.O.setBackground(null);
         this.O.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
@@ -325,7 +325,7 @@ public final class xzc extends sec {
         idbVar.addView(this.O, vxe.d(-1, -1.0f, or7.D1, 8.0f, 0.0f, 52.0f, 0.0f));
         TextView textView = new TextView(context);
         this.P = textView;
-        textView.setText(ue6.M0(2131742676, null));
+        textView.setText(ue6.M0(2131742673, null));
         TextView textView2 = this.P;
         int i = etb.n6;
         cub.X(textView2, i, getResourceProvider());
@@ -347,7 +347,7 @@ public final class xzc extends sec {
         this.Q.setImageResource(R.drawable.scan_qr);
         cub.s(this.Q, i, getResourceProvider(), PorterDuff.Mode.SRC_IN);
         cub.R(this.Q, etb.f0(etb.p1(0.12f, getThemedColor(i)), 1, -1), null, cub.K(0.12f, i), getResourceProvider());
-        this.Q.setContentDescription(ue6.M0(2131742648, null));
+        this.Q.setContentDescription(ue6.M0(2131742645, null));
         this.Q.setOnClickListener(new szc(this, (byte) 3));
         idbVar.addView(this.Q, vxe.d(32, 40.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
         k0(false);
@@ -368,7 +368,7 @@ public final class xzc extends sec {
         o51 o51Var = new o51(getResourceProvider(), context, true);
         o51Var.setRoundRadius(24);
         this.a0 = o51Var;
-        o51Var.setText(ue6.M0(2131742795, null));
+        o51Var.setText(ue6.M0(2131742792, null));
         this.a0.setEnabled(false);
         this.a0.setOnClickListener(new szc(this, 1 == true ? 1 : 0));
         o51 o51Var2 = this.a0;
@@ -419,7 +419,7 @@ public final class xzc extends sec {
             this.h = false;
             p31 b0 = p31.b0(this);
             if (str2 == null) {
-                str2 = ue6.M0(2131742813, null);
+                str2 = ue6.M0(2131742810, null);
             }
             b0.f0(str2, false);
             return;
@@ -658,8 +658,8 @@ public final class xzc extends sec {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746220, null));
-        alertDialog$Builder.j(ue6.M0(2131747017, null), new vzc(this));
+        alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746217, null));
+        alertDialog$Builder.j(ue6.M0(2131747014, null), new vzc(this));
         alertDialog$Builder.g(ue6.M0(2131751729, null), null);
         int i2 = etb.L5;
         alertDialog$Builder.l(R.raw.permission_request_camera, 72, etb.w0(null, i2, false), null);

@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class kpc extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -61,7 +61,7 @@ public final class kpc extends AnimatorListenerAdapter {
                 vpcVar.S.setVisibility(8);
                 break;
             case 5:
-                vpcVar.F.setText(ue6.M0(2131743132, null));
+                vpcVar.F.setText(ue6.M0(2131743129, null));
                 vpcVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
                 break;
             case 6:

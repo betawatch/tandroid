@@ -17,7 +17,7 @@ import org.telegram.ui.NotificationsSettingsActivity;
 import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ja7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -212,7 +212,7 @@ public final /* synthetic */ class ja7 implements Runnable {
                 ((v48) obj).a.finishFragment();
                 return;
             default:
-                ij.u0(((a58) obj).e.getParentActivity(), ue6.M0(2131743465, null), true);
+                ij.u0(((a58) obj).e.getParentActivity(), ue6.M0(2131743462, null), true);
                 return;
         }
     }

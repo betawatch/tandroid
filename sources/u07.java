@@ -57,7 +57,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class u07 implements wd6, d22, ncb, z89, sd8 {
     public static int e;
@@ -780,7 +780,7 @@ public class u07 implements wd6, d22, ncb, z89, sd8 {
         if (yc1Var.getParent() != null) {
             sc1Var.K(yc1Var);
         }
-        new p31(sc1Var.j(), sc1Var.l()).Q(R.raw.error, 36, ue6.M0(2131744353, null)).k(true);
+        new p31(sc1Var.j(), sc1Var.l()).Q(R.raw.error, 36, ue6.M0(2131744350, null)).k(true);
     }
 
     public final void f(Object obj, a07 a07Var, gea geaVar, pk8 pk8Var) {

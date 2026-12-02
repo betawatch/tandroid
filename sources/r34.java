@@ -16,7 +16,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class r34 extends tb9 {
     public boolean E;
@@ -191,7 +191,7 @@ public final class r34 extends tb9 {
             } else {
                 int i17 = this.y;
                 this.y = i17 + 1;
-                sparseArray2.put(i17, ue6.M0(2131744521, null));
+                sparseArray2.put(i17, ue6.M0(2131744518, null));
                 int i18 = i + 1;
                 int size3 = this.J.size();
                 int i19 = 0;
@@ -253,7 +253,7 @@ public final class r34 extends tb9 {
             if (z2) {
                 int i29 = this.y;
                 this.y = i29 + 1;
-                sparseArray2.put(i29, ue6.M0(2131744522, null));
+                sparseArray2.put(i29, ue6.M0(2131744519, null));
                 int i30 = i + 1;
                 String str5 = (String) this.I.get(this.L);
                 if (str5 != null) {
@@ -436,7 +436,7 @@ public final class r34 extends tb9 {
                 imageView.setTranslationY(-gl.M(24.0f));
                 ycVar.addView(imageView, vxe.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 28.0f));
                 TextView textView = new TextView(context);
-                nf4.v(16.0f, 2131747870, 1, textView, null);
+                nf4.v(16.0f, 2131747867, 1, textView, null);
                 cub.X(textView, i2, atbVar);
                 ycVar.addView(textView, vxe.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 9.0f));
                 ycVar.setLayoutParams(new lc9(-1, -2));

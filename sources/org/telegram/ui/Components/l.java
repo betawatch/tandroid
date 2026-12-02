@@ -33,7 +33,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class l extends FrameLayout implements xsb {
     public int A0;
@@ -199,7 +199,7 @@ public final class l extends FrameLayout implements xsb {
         this.c = etb.b0(gl.M(5.0f), chatActivityEnterView.J0(etb.hg));
         textPaint.setTextSize(gl.M(14.0f));
         this.d = context.getDrawable(R.drawable.tooltip_arrow);
-        this.e = ue6.M0(2131745030, "SlideUpToLock");
+        this.e = ue6.M0(2131745027, "SlideUpToLock");
         float M = gl.M(3.0f);
         float M2 = gl.M(3.0f);
         this.F = getResources().getDrawable(R.drawable.input_mic).mutate();
@@ -610,7 +610,7 @@ public final class l extends FrameLayout implements xsb {
         ChatActivityEnterView chatActivityEnterView = this.W0;
         boolean z = chatActivityEnterView.d1;
         boolean z2 = chatActivityEnterView.P;
-        this.b.u(gl.T2(ue6.M0(z ? z2 ? 2131743224 : 2131743225 : z2 ? 2131743152 : 2131743153, null)));
+        this.b.u(gl.T2(ue6.M0(z ? z2 ? 2131743221 : 2131743222 : z2 ? 2131743149 : 2131743150, null)));
         rz1 rz1Var2 = this.b;
         rz1Var2.h = kj5.a(rz1Var2.getText(), this.b.getTextPaint());
         if (chatActivityEnterView.P) {
@@ -1697,11 +1697,11 @@ public final class l extends FrameLayout implements xsb {
                         sy1 sy1Var = new sy1(this, no1Var, b);
                         if (fg7.e1().getBoolean("trimvoicehint", true)) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, chatActivityEnterView.K4, getContext());
-                            String M0 = ue6.M0(2131746065, null);
+                            String M0 = ue6.M0(2131746062, null);
                             hd hdVar = alertDialog$Builder.a;
                             hdVar.S = M0;
-                            hdVar.U = ue6.M0(2131746066, null);
-                            alertDialog$Builder.j(ue6.M0(2131747548, null), new fe1((Object) sy1Var, (byte) 15));
+                            hdVar.U = ue6.M0(2131746063, null);
+                            alertDialog$Builder.j(ue6.M0(2131747545, null), new fe1((Object) sy1Var, (byte) 15));
                             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                         } else {

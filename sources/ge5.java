@@ -13,7 +13,7 @@ import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ge5 extends dz7 {
     public final /* synthetic */ byte c;
@@ -95,11 +95,11 @@ public final class ge5 extends dz7 {
                 dj4Var.setScaleType(ImageView.ScaleType.FIT_XY);
                 dj4Var.setLayoutParams(new ViewGroup.LayoutParams(gl.M(200.0f), -1));
                 if (i == 0) {
-                    dj4Var.setContentDescription(ue6.M0(2131742894, null));
+                    dj4Var.setContentDescription(ue6.M0(2131742891, null));
                 } else if (i == 1) {
-                    dj4Var.setContentDescription(ue6.M0(2131742892, null));
+                    dj4Var.setContentDescription(ue6.M0(2131742889, null));
                 } else {
-                    dj4Var.setContentDescription(ue6.M0(2131742893, null));
+                    dj4Var.setContentDescription(ue6.M0(2131742890, null));
                 }
                 jlb h = klb.h(gl.w2(null, i == 0 ? R.raw.record_audio : i == 1 ? R.raw.record_video_p : R.raw.record_video_l));
                 h.s = false;
@@ -150,38 +150,38 @@ public final class ge5 extends dz7 {
                         textView3.setText(ue6.M0(2131754346, null));
                         t96Var.setText(gl.T2(ue6.M0(2131754345, null)));
                     } else if (b5 == 3) {
-                        textView3.setText(ue6.M0(2131746711, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746709, null)));
+                        textView3.setText(ue6.M0(2131746708, null));
+                        t96Var.setText(gl.T2(ue6.M0(2131746706, null)));
                     } else if (b5 == 24) {
-                        textView3.setText(ue6.M0(2131746691, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746689, null)));
+                        textView3.setText(ue6.M0(2131746688, null));
+                        t96Var.setText(gl.T2(ue6.M0(2131746686, null)));
                     } else if (b5 == 10) {
-                        textView3.setText(ue6.M0(2131746739, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746737, null)));
+                        textView3.setText(ue6.M0(2131746736, null));
+                        t96Var.setText(gl.T2(ue6.M0(2131746734, null)));
                     } else if (b5 == 2) {
-                        textView3.setText(ue6.M0(2131746731, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746729, null)));
-                    } else if (b5 == 9) {
-                        textView3.setText(ue6.M0(2131746744, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746742, null)));
-                    } else if (b5 == 8) {
-                        textView3.setText(ue6.M0(2131746681, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746679, null)));
-                    } else if (b5 == 13) {
-                        textView3.setText(ue6.M0(2131746685, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746684, null)));
-                    } else if (b5 == 38) {
                         textView3.setText(ue6.M0(2131746728, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746727, null)));
-                    } else if (b5 == 22) {
+                        t96Var.setText(gl.T2(ue6.M0(2131746726, null)));
+                    } else if (b5 == 9) {
+                        textView3.setText(ue6.M0(2131746741, null));
+                        t96Var.setText(gl.T2(ue6.M0(2131746739, null)));
+                    } else if (b5 == 8) {
                         textView3.setText(ue6.M0(2131746678, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746677, null)));
+                        t96Var.setText(gl.T2(ue6.M0(2131746676, null)));
+                    } else if (b5 == 13) {
+                        textView3.setText(ue6.M0(2131746682, null));
+                        t96Var.setText(gl.T2(ue6.M0(2131746681, null)));
+                    } else if (b5 == 38) {
+                        textView3.setText(ue6.M0(2131746725, null));
+                        t96Var.setText(gl.T2(ue6.M0(2131746724, null)));
+                    } else if (b5 == 22) {
+                        textView3.setText(ue6.M0(2131746675, null));
+                        t96Var.setText(gl.T2(ue6.M0(2131746674, null)));
                     } else if (b5 == 23) {
-                        textView3.setText(ue6.M0(2131746704, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746703, null)));
+                        textView3.setText(ue6.M0(2131746701, null));
+                        t96Var.setText(gl.T2(ue6.M0(2131746700, null)));
                     } else if (b5 == 41) {
-                        textView3.setText(ue6.M0(2131746697, null));
-                        t96Var.setText(gl.T2(ue6.M0(2131746696, null)));
+                        textView3.setText(ue6.M0(2131746694, null));
+                        t96Var.setText(gl.T2(ue6.M0(2131746693, null)));
                     } else {
                         textView3.setText(str2);
                         t96Var.setText(gl.T2(str));
@@ -230,7 +230,7 @@ public final class ge5 extends dz7 {
                     imageView2.setImageResource(R.drawable.screencast_big);
                     frameLayout.addView(imageView2, vxe.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
                     TextView textView4 = new TextView(ss8Var.getContext());
-                    textView4.setText(ue6.M0(2131742865, null));
+                    textView4.setText(ue6.M0(2131742862, null));
                     textView4.setGravity(17);
                     textView4.setLineSpacing(gl.M(2.0f), 1.0f);
                     textView4.setTextColor(-1);

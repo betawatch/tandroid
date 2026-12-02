@@ -17,7 +17,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k83 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -75,8 +75,8 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                         String M0 = ue6.M0(2131751558, null);
                         hd hdVar = alertDialog$Builder2.a;
                         hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131745557, null);
-                        alertDialog$Builder2.j(ue6.M0(2131746462, null), new iv2(dataSettingsActivity, str, alertDialog$Builder, b3));
+                        hdVar.U = ue6.M0(2131745554, null);
+                        alertDialog$Builder2.j(ue6.M0(2131746459, null), new iv2(dataSettingsActivity, str, alertDialog$Builder, b3));
                         zo8.y(null, 2131753741, alertDialog$Builder2, null);
                         break;
                     }
@@ -100,32 +100,32 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                                 z = secureValueType2 instanceof TLRPC.TL_secureValueTypePersonalDetails;
                                 hd hdVar2 = alertDialog$Builder3.a;
                                 if (!z) {
-                                    hdVar2.S = ue6.M0(2131747282, null);
+                                    hdVar2.S = ue6.M0(2131747279, null);
                                 } else if (secureValueType2 instanceof TLRPC.TL_secureValueTypeAddress) {
-                                    hdVar2.S = ue6.M0(2131747319, null);
+                                    hdVar2.S = ue6.M0(2131747316, null);
                                 }
                                 ArrayList arrayList2 = new ArrayList();
                                 size = arrayList.size();
                                 for (i = 0; i < size; i++) {
                                     TLRPC.SecureValueType secureValueType3 = ((TLRPC.TL_secureRequiredType) arrayList.get(i)).type;
                                     if (secureValueType3 instanceof TLRPC.TL_secureValueTypeDriverLicense) {
-                                        arrayList2.add(ue6.M0(2131747332, null));
-                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypePassport) {
-                                        arrayList2.add(ue6.M0(2131747331, null));
-                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeInternalPassport) {
-                                        arrayList2.add(ue6.M0(2131747334, null));
-                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeIdentityCard) {
-                                        arrayList2.add(ue6.M0(2131747337, null));
-                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeUtilityBill) {
-                                        arrayList2.add(ue6.M0(2131747339, null));
-                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeBankStatement) {
-                                        arrayList2.add(ue6.M0(2131747341, null));
-                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeRentalAgreement) {
-                                        arrayList2.add(ue6.M0(2131747343, null));
-                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeTemporaryRegistration) {
-                                        arrayList2.add(ue6.M0(2131747327, null));
-                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypePassportRegistration) {
                                         arrayList2.add(ue6.M0(2131747329, null));
+                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypePassport) {
+                                        arrayList2.add(ue6.M0(2131747328, null));
+                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeInternalPassport) {
+                                        arrayList2.add(ue6.M0(2131747331, null));
+                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeIdentityCard) {
+                                        arrayList2.add(ue6.M0(2131747334, null));
+                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeUtilityBill) {
+                                        arrayList2.add(ue6.M0(2131747336, null));
+                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeBankStatement) {
+                                        arrayList2.add(ue6.M0(2131747338, null));
+                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeRentalAgreement) {
+                                        arrayList2.add(ue6.M0(2131747340, null));
+                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeTemporaryRegistration) {
+                                        arrayList2.add(ue6.M0(2131747324, null));
+                                    } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypePassportRegistration) {
+                                        arrayList2.add(ue6.M0(2131747326, null));
                                     }
                                 }
                                 alertDialog$Builder3.e((CharSequence[]) arrayList2.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() { // from class: i48
@@ -142,12 +142,12 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                             boolean z3 = secureValueType instanceof TLRPC.TL_secureValueTypePhone;
                             if ((z3 || (secureValueType instanceof TLRPC.TL_secureValueTypeEmail)) && l58Var.l1(tL_secureRequiredType2, false) != null) {
                                 AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(l58Var.getParentActivity());
-                                alertDialog$Builder4.j(ue6.M0(2131747548, null), new ah((Object) l58Var, (Object) tL_secureRequiredType2, z2, (byte) 11));
+                                alertDialog$Builder4.j(ue6.M0(2131747545, null), new ah((Object) l58Var, (Object) tL_secureRequiredType2, z2, (byte) 11));
                                 alertDialog$Builder4.g(ue6.M0(2131752562, null), null);
                                 String M02 = ue6.M0(R.string.AppName, null);
                                 hd hdVar3 = alertDialog$Builder4.a;
                                 hdVar3.S = M02;
-                                hdVar3.U = ue6.M0(z3 ? 2131747302 : 2131747305, null);
+                                hdVar3.U = ue6.M0(z3 ? 2131747299 : 2131747302, null);
                                 l58Var.showDialog(hdVar3);
                                 break;
                             }
@@ -316,7 +316,7 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                                 break;
                             }
                         } else {
-                            new p31(g7bVar.c, atbVar).t(gl.T2(ue6.M0(2131744531, null)), null).k(true);
+                            new p31(g7bVar.c, atbVar).t(gl.T2(ue6.M0(2131744528, null)), null).k(true);
                             break;
                         }
                     }

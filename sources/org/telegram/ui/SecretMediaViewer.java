@@ -44,7 +44,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class SecretMediaViewer implements kr7, GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener {
     public static volatile SecretMediaViewer w1;
@@ -1308,7 +1308,7 @@ public class SecretMediaViewer implements kr7, GestureDetector.OnGestureListener
 
     public final void m() {
         this.r.q(true);
-        String M0 = ue6.M0(this.K ? 2131743222 : 2131746979, null);
+        String M0 = ue6.M0(this.K ? 2131743219 : 2131746976, null);
         kj5 kj5Var = this.r;
         kj5Var.h = kj5.a(M0, kj5Var.getTextPaint());
         this.r.u(M0);
@@ -1489,7 +1489,7 @@ public class SecretMediaViewer implements kr7, GestureDetector.OnGestureListener
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     public class PhotoBackgroundDrawable extends ColorDrawable {
         public ko9 a;
         public int b;

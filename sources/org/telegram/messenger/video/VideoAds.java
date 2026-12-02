@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class VideoAds {
     private static final LruCache<VideoAdsLocation, VideoAdsCache> cached = new LruCache<>(3);
@@ -61,7 +61,7 @@ public class VideoAds {
     private boolean first = true;
     private final Runnable showRunnable = new kjc(this, 1);
 
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     public static class CloseDrawable extends Drawable {
         private int alpha;
         private final long max_display_duration;
@@ -192,7 +192,7 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     private static class VideoAdsCache {
         final ArrayList<TLRPC.TL_sponsoredMessage> ads = new ArrayList<>();
         int betweenDelay;
@@ -206,7 +206,7 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     private static class VideoAdsLocation {
         int currentAccount;
         long dialogId;
@@ -438,14 +438,14 @@ public class VideoAds {
             }
             if (tL_sponsoredMessage.can_report) {
                 hx5Var.b(R.drawable.msg_info, ue6.M0(2131754939, null), new j9c(context2, c73Var, (byte) 15), false);
-                String M0 = ue6.M0(2131745951, null);
+                String M0 = ue6.M0(2131745948, null);
                 hxa hxaVar = new hxa((Object) this, (Object) context2, (Object) tL_sponsoredMessage, (Object) hx5Var, (byte) 24);
                 hx5Var = hx5Var;
                 hx5Var.b(R.drawable.msg_block2, M0, hxaVar, false);
                 if (!fg7.s1(this.currentAccount).M3()) {
                     hx5Var.k();
                     final byte b2 = 0;
-                    hx5Var.b(R.drawable.msg_cancel, ue6.M0(2131746037, null), new Runnable(this) { // from class: jjc
+                    hx5Var.b(R.drawable.msg_cancel, ue6.M0(2131746034, null), new Runnable(this) { // from class: jjc
                         public final /* synthetic */ VideoAds b;
 
                         {
@@ -583,7 +583,7 @@ public class VideoAds {
             }
             M.r(view2, vxe.o(i, -2));
         }
-        hx5Var.b(R.drawable.msg_channel, ue6.M0(2131744895, null), new m10(hx5Var, M, (byte) 13), false);
+        hx5Var.b(R.drawable.msg_channel, ue6.M0(2131744892, null), new m10(hx5Var, M, (byte) 13), false);
         if (!dgc.h(this.currentAccount).p()) {
             final byte b5 = 1;
             hx5Var.b(R.drawable.msg_block2, ue6.M0(2131749069, null), new Runnable(this) { // from class: jjc
@@ -975,7 +975,7 @@ public class VideoAds {
         setWaitingPaused(true);
     }
 
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     /* loaded from: classes2.dex */
     public static class AdLayout extends c21 {
         public final ImageView buttonView;
@@ -1045,12 +1045,12 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     public static class AdOptionsDrawable extends Drawable {
         public final int color;
         public final Drawable icon;
         public final Paint backgroundPaint = new Paint(1);
-        public final upb text = new upb(ue6.M0(2131744905, null), 11.0f, gl.o());
+        public final upb text = new upb(ue6.M0(2131744902, null), 11.0f, gl.o());
         private float alpha = 1.0f;
 
         public AdOptionsDrawable(Context context, int i) {

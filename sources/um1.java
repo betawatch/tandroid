@@ -4,7 +4,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class um1 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -32,11 +32,11 @@ public final /* synthetic */ class um1 implements Runnable {
                 String M0 = ue6.M0(R.string.AppName, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                String M02 = ue6.M0(2131747548, null);
+                String M02 = ue6.M0(2131747545, null);
                 fg7 fg7Var = this.c;
                 alertDialog$Builder.j(M02, new zf((e) ov1Var, (kr7) fg7Var, this.d, this.e, (byte) 1));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                hdVar.U = ue6.M0(2131745403, null);
+                hdVar.U = ue6.M0(2131745400, null);
                 ov1Var.showDialog(hdVar);
                 fg7Var.z2 = 0;
                 fg7.e1().edit().putInt("secretWebpage2", fg7Var.z2).commit();

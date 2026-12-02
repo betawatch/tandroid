@@ -6,7 +6,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class m8a extends f9 {
     public final /* synthetic */ n8a c;
@@ -26,7 +26,7 @@ public final class m8a extends f9 {
         u8a u8aVar = v8aVar.F;
         final byte b2 = 0;
         boolean z = u8aVar != null && u8aVar.f;
-        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, z ? R.drawable.menu_views_reposts : v8aVar.P.a ? R.drawable.menu_views_reactions2 : R.drawable.menu_views_reactions, ue6.M0(z ? 2131745007 : 2131745008, null), false, v8aVar.s);
+        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, z ? R.drawable.menu_views_reposts : v8aVar.P.a ? R.drawable.menu_views_reactions2 : R.drawable.menu_views_reactions, ue6.M0(z ? 2131745004 : 2131745005, null), false, v8aVar.s);
         if (!v8aVar.P.a) {
             c.setAlpha(0.5f);
         }
@@ -87,7 +87,7 @@ public final class m8a extends f9 {
                 }
             }
         });
-        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, !v8aVar.P.a ? R.drawable.menu_views_recent2 : R.drawable.menu_views_recent, ue6.M0(2131745006, null), false, v8aVar.s);
+        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, !v8aVar.P.a ? R.drawable.menu_views_recent2 : R.drawable.menu_views_recent, ue6.M0(2131745003, null), false, v8aVar.s);
         if (v8aVar.P.a) {
             c2.setAlpha(0.5f);
         }
@@ -151,7 +151,7 @@ public final class m8a extends f9 {
         View j8Var = new j8(etb.H8, v8aVar.s, n8aVar.getContext());
         j8Var.setTag(R.id.fit_width_tag, 1);
         actionBarPopupWindow$ActionBarPopupWindowLayout.a(j8Var, vxe.o(-1, 8));
-        String M0 = ue6.M0(z ? 2131744146 : 2131744089, null);
+        String M0 = ue6.M0(z ? 2131744143 : 2131744086, null);
         d73 d73Var = v8aVar.s;
         TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
         textView.setTextSize(1, 13.0f);

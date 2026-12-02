@@ -47,7 +47,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class iyc extends View {
     public static final /* synthetic */ int J1 = 0;
@@ -980,7 +980,7 @@ public final class iyc extends View {
         hx5 L = hx5.L(this.a, wxcVar);
         L.s = (short) 51;
         if (m(w) || str.equals(this.Q0)) {
-            L.b(R.drawable.msg_colors, ue6.M0(str.equals(this.Q0) ? 2131742743 : 2131742749, null), new Runnable(this) { // from class: ayc
+            L.b(R.drawable.msg_colors, ue6.M0(str.equals(this.Q0) ? 2131742740 : 2131742746, null), new Runnable(this) { // from class: ayc
                 public final /* synthetic */ iyc b;
 
                 {
@@ -1003,7 +1003,7 @@ public final class iyc extends View {
                 }
             }, false);
         }
-        L.b(R.drawable.msg_sticker, ue6.M0(w.b() ? 2131742742 : 2131742750, null), new Runnable(this) { // from class: ayc
+        L.b(R.drawable.msg_sticker, ue6.M0(w.b() ? 2131742739 : 2131742747, null), new Runnable(this) { // from class: ayc
             public final /* synthetic */ iyc b;
 
             {
@@ -1244,7 +1244,7 @@ public final class iyc extends View {
                     if (b02 != null) {
                         kj5 kj5Var = this.x1;
                         if (kj5Var == null) {
-                            kj5Var = C(2131742745, true);
+                            kj5Var = C(2131742742, true);
                             this.x1 = kj5Var;
                         } else if (this.k1 && !(z = kj5Var.W)) {
                             this.k1 = false;
@@ -1273,7 +1273,7 @@ public final class iyc extends View {
                     }
                     if (this.j1 && gycVar2.a > 0.5f && (xhbVar = this.d) != null && xhbVar.m() && D()) {
                         if (this.y1 == null) {
-                            this.y1 = C(2131742746, false);
+                            this.y1 = C(2131742743, false);
                         }
                         Path path = this.v1;
                         RectF rectF = this.w1;
@@ -1860,7 +1860,7 @@ public final class iyc extends View {
                     float M = gl.M(15.0f);
                     Paint paint = this.H;
                     paint.setTextSize(M);
-                    f = (getWidth() / 2.0f) - ((paint.measureText(ue6.M0(2131746038, null)) + gl.M(72.0f)) / 2.0f);
+                    f = (getWidth() / 2.0f) - ((paint.measureText(ue6.M0(2131746035, null)) + gl.M(72.0f)) / 2.0f);
                     f3 = gl.M(30.0f);
                 }
                 gycVar.b = f + f3;
@@ -2505,7 +2505,7 @@ public final class iyc extends View {
                     float M = gl.M(15.0f);
                     Paint paint = this.H;
                     paint.setTextSize(M);
-                    gycVar4.b = ((getWidth() / 2.0f) - ((paint.measureText(ue6.M0(2131746038, null)) + gl.M(72.0f)) / 2.0f)) + gl.M(30.0f);
+                    gycVar4.b = ((getWidth() / 2.0f) - ((paint.measureText(ue6.M0(2131746035, null)) + gl.M(72.0f)) / 2.0f)) + gl.M(30.0f);
                     gycVar3.d = 500.0f;
                     gycVar3.e = 0.9f;
                     gycVar3.b = h();

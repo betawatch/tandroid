@@ -26,7 +26,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class aw3 extends FrameLayout {
     public he0 a;
@@ -52,7 +52,7 @@ public final class aw3 extends FrameLayout {
         LinearLayout i2 = nm9.i(context, 1);
         addView(i2, vxe.e(-2, -2, 17));
         rl1 rl1Var = new rl1(context);
-        rl1Var.setCustomText(ue6.M0(2131742417, null));
+        rl1Var.setCustomText(ue6.M0(2131742414, null));
         i2.addView(rl1Var, vxe.t(-2, -2, 17, 0, 0, 0, 4));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
@@ -159,8 +159,8 @@ public final class aw3 extends FrameLayout {
         bw3 bw3Var = this.r;
         ArrayList arrayList = bw3Var.e;
         int i3 = bw3Var.x;
-        int i4 = 2131745983;
-        int i5 = 2131745619;
+        int i4 = 2131745980;
+        int i5 = 2131745616;
         int i6 = 8;
         int i7 = 2;
         ?? r15 = 1;
@@ -476,8 +476,8 @@ public final class aw3 extends FrameLayout {
                 }
                 i9++;
                 viewGroupArr3 = viewGroupArr2;
-                i4 = 2131745983;
-                i5 = 2131745619;
+                i4 = 2131745980;
+                i5 = 2131745616;
                 i8 = 0;
                 r12 = 0;
                 i6 = 8;
@@ -541,7 +541,7 @@ public final class aw3 extends FrameLayout {
                             }
                             if (bh3.D(dialog.id)) {
                                 TLRPC.User X1 = bw3Var.getMessagesController().X1(Long.valueOf(dialog.id));
-                                str = rgc.D(X1) ? ue6.M0(2131745619, null) : rgc.B(X1) ? ue6.M0(2131745983, null) : rgc.z(X1) ? ue6.M0(2131749074, null) : rgc.k(X1, true);
+                                str = rgc.D(X1) ? ue6.M0(2131745616, null) : rgc.B(X1) ? ue6.M0(2131745980, null) : rgc.z(X1) ? ue6.M0(2131749074, null) : rgc.k(X1, true);
                                 if (rgc.B(X1) || rgc.D(X1) || X1 == null || (userProfilePhoto = X1.photo) == null || (fileLocation2 = userProfilePhoto.photo_small) == null) {
                                     i = i10;
                                 } else {

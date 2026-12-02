@@ -54,7 +54,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
     public static boolean J1;
@@ -227,12 +227,12 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
         a97Var.a(!this.d.h1, false);
         this.r1 = this.d.q2.e(7, R.drawable.msg_view_file, ue6.M0(2131753942, null));
         this.d.q2.a(5);
-        this.d.q2.e(4, R.drawable.msg_openin, ue6.M0(2131747513, null));
-        this.o1 = this.d.q2.e(1, R.drawable.msg_filehq, ue6.M0(2131745303, null));
-        this.d.q2.e(0, R.drawable.msg_ungroup, ue6.M0(2131745302, null));
+        this.d.q2.e(4, R.drawable.msg_openin, ue6.M0(2131747510, null));
+        this.o1 = this.d.q2.e(1, R.drawable.msg_filehq, ue6.M0(2131745300, null));
+        this.d.q2.e(0, R.drawable.msg_ungroup, ue6.M0(2131745299, null));
         this.d.q2.a(6);
         this.n1 = this.d.q2.e(3, R.drawable.msg_spoiler, ue6.M0(2131751111, null));
-        this.p1 = this.d.q2.e(2, R.drawable.menu_quality_hd, ue6.M0(2131745339, null));
+        this.p1 = this.d.q2.e(2, R.drawable.menu_quality_hd, ue6.M0(2131745336, null));
         r7 r7Var = this.d.q2;
         r7Var.q();
         a97Var.setMinimumWidth(gl.M(196.0f));
@@ -246,7 +246,7 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
         layoutParams.height = gl.M(48.0f);
         a97Var.setLayoutParams(layoutParams);
         a97Var.setOnClickListener(new s6(r7Var, b2));
-        this.q1 = this.d.q2.e(9, R.drawable.menu_feature_paid, ue6.M0(2131747447, null));
+        this.q1 = this.d.q2.e(9, R.drawable.menu_feature_paid, ue6.M0(2131747444, null));
         this.d.q2.setFitSubItems(true);
         f62 f62Var = new f62(this, context, atbVar, b3);
         this.Q = f62Var;
@@ -300,7 +300,7 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
         this.n = true;
         j44 j44Var = new j44(context, atbVar);
         this.T = j44Var;
-        j44Var.setText(ue6.M0(2131747901, null));
+        j44Var.setText(ue6.M0(2131747898, null));
         j44Var.setOnTouchListener(null);
         j44Var.setTextSize(16);
         addView(j44Var, vxe.c(-2.0f, -1));
@@ -585,7 +585,7 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
         this.C0 = textView3;
         textView3.setTextSize(1, 15.0f);
         textView3.setTextColor(-1);
-        textView3.setText(ue6.M0(2131743913, null));
+        textView3.setText(ue6.M0(2131743910, null));
         textView3.setShadowLayer(gl.M(3.33333f), 0.0f, gl.M(0.666f), 1275068416);
         textView3.setPadding(gl.M(6.0f), 0, gl.M(6.0f), 0);
         this.v0.addView(textView3, vxe.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
@@ -1122,7 +1122,7 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
             return;
         }
         if ((i == 0 || i == 1) && j22Var.W2 > 0 && M1.size() > 1 && (h0 = j22Var.h0()) != null && !ae2.N(h0) && h0.slowmode_enabled) {
-            ij.L(getContext(), ue6.M0(2131745028, null), ue6.M0(2131745020, null), null, null, this.c).o();
+            ij.L(getContext(), ue6.M0(2131745025, null), ue6.M0(2131745017, null), null, null, this.c).o();
             return;
         }
         atb atbVar = this.c;
@@ -1264,7 +1264,7 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
                         default:
                             boolean z6 = ChatAttachAlertPhotoLayout.J1;
                             a8 a8Var2 = chatAttachAlertPhotoLayout.p1;
-                            a8Var2.setText(ue6.M0(z4 ? 2131745338 : 2131745339, null));
+                            a8Var2.setText(ue6.M0(z4 ? 2131745335 : 2131745336, null));
                             if (!z4) {
                                 a8Var2.setIcon(R.drawable.menu_quality_hd);
                                 break;
@@ -1351,7 +1351,7 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
                         default:
                             boolean z6 = ChatAttachAlertPhotoLayout.J1;
                             a8 a8Var2 = chatAttachAlertPhotoLayout.p1;
-                            a8Var2.setText(ue6.M0(z42 ? 2131745338 : 2131745339, null));
+                            a8Var2.setText(ue6.M0(z42 ? 2131745335 : 2131745336, null));
                             if (!z42) {
                                 a8Var2.setIcon(R.drawable.menu_quality_hd);
                                 break;
@@ -1754,12 +1754,12 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
                     if (i <= 1) {
                         j22Var.q2.S(5);
                         j22Var.q2.S(7);
-                        a8Var.setText(ue6.M0(2131745353, null));
+                        a8Var.setText(ue6.M0(2131745350, null));
                     } else {
                         j22Var.q2.u(5);
                         j22Var.q2.u(7);
                         if (i != 0) {
-                            a8Var.setText(ue6.M0(2131745354, null));
+                            a8Var.setText(ue6.M0(2131745351, null));
                         }
                     }
                     if (i > 0 && getStarsPrice() <= 0) {
@@ -1829,10 +1829,10 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
                                                         int selectedPhotosHighQualityCount = getSelectedPhotosHighQualityCount();
                                                         a8 a8Var3 = this.p1;
                                                         if (selectedPhotosHighQualityCount > 0) {
-                                                            a8Var3.setText(ue6.M0(2131745338, null));
+                                                            a8Var3.setText(ue6.M0(2131745335, null));
                                                             a8Var3.setIcon(R.drawable.menu_quality_sd);
                                                         } else {
-                                                            a8Var3.setText(ue6.M0(2131745339, null));
+                                                            a8Var3.setText(ue6.M0(2131745336, null));
                                                             a8Var3.setIcon(R.drawable.menu_quality_hd);
                                                         }
                                                         r7Var2.S(2);
@@ -1859,10 +1859,10 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
                                                 if (a8Var4 != null) {
                                                     long starsPrice = getStarsPrice();
                                                     if (starsPrice > j) {
-                                                        a8Var4.setText(ue6.M0(2131747445, null));
+                                                        a8Var4.setText(ue6.M0(2131747442, null));
                                                         a8Var4.setSubtext(ue6.G((int) starsPrice, "Stars", new Object[0]));
                                                     } else {
-                                                        a8Var4.setText(ue6.M0(2131747447, null));
+                                                        a8Var4.setText(ue6.M0(2131747444, null));
                                                         a8Var4.setSubtext(null);
                                                     }
                                                 }

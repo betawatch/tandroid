@@ -31,7 +31,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class kj5 extends View {
     public float A0;
@@ -937,7 +937,7 @@ public class kj5 extends View {
                                 b.d(this.M, spanStart, 0.0f);
                                 this.M.getSelectionPath(spanStart, spanEnd, b);
                                 invalidate();
-                                gl.e3(new on3(this, u96Var, clickableSpan, (byte) 17), ViewConfiguration.getLongPressTimeout());
+                                gl.e3(new nn3(this, u96Var, clickableSpan, (byte) 17), ViewConfiguration.getLongPressTimeout());
                                 gl.r(tgVar);
                                 return true;
                             }

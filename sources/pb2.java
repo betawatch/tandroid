@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class pb2 extends e implements kr7 {
     public lb2 E;
@@ -132,14 +132,14 @@ public final class pb2 extends e implements kr7 {
         a.N();
         a.E0 = new b20(this, (byte) 4);
         this.c = a;
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         this.e = new ob2(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         j44 j44Var = new j44(context, null);
         this.d = j44Var;
         j44Var.b();
-        this.d.setText(ue6.M0(2131747888, null));
+        this.d.setText(ue6.M0(2131747885, null));
         ub9 ub9Var = new ub9(context, null);
         this.b = ub9Var;
         ub9Var.x1();

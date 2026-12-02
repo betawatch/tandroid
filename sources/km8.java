@@ -9,7 +9,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class km8 extends tb9 {
     public final Context c;
@@ -77,20 +77,20 @@ public final class km8 extends tb9 {
         if (i2 == 0) {
             li5 li5Var = (li5) view;
             if (i == mm8Var.i0) {
-                li5Var.setText(ue6.M0(z ? mm8Var.A0 != null ? 2131743717 : 2131743697 : 2131746882, null));
+                li5Var.setText(ue6.M0(z ? mm8Var.A0 != null ? 2131743714 : 2131743694 : 2131746879, null));
                 return;
             }
             if (i != mm8Var.n0) {
                 if (i == mm8Var.r0) {
-                    li5Var.setText(ue6.M0(2131745213, null));
+                    li5Var.setText(ue6.M0(2131745210, null));
                     return;
                 }
                 return;
             } else if (b == 1) {
-                li5Var.setText(ue6.M0(2131746164, null));
+                li5Var.setText(ue6.M0(2131746161, null));
                 return;
             } else {
-                li5Var.setText(ue6.M0(z ? 2131743715 : 2131754231, null));
+                li5Var.setText(ue6.M0(z ? 2131743712 : 2131754231, null));
                 return;
             }
         }
@@ -99,26 +99,26 @@ public final class km8 extends tb9 {
             bqbVar.setEnabled(!mm8Var.J);
             bqbVar.getCheckBox().setAlpha(!mm8Var.J ? 1.0f : 0.6f);
             if (i == mm8Var.v0) {
-                bqbVar.f(ue6.M0(2131743736, null), mm8Var.I, true);
+                bqbVar.f(ue6.M0(2131743733, null), mm8Var.I, true);
                 bqbVar.e(null, true);
                 return;
             }
             if (i == mm8Var.w0) {
-                bqbVar.f(ue6.M0(2131743735, null), mm8Var.K, false);
+                bqbVar.f(ue6.M0(2131743732, null), mm8Var.K, false);
                 bqbVar.e(null, true);
                 return;
             }
             if (i == mm8Var.s0) {
-                bqbVar.f(ue6.M0(2131746895, null), mm8Var.H, (mm8Var.t0 == -1 && mm8Var.u0 == -1) ? false : true);
+                bqbVar.f(ue6.M0(2131746892, null), mm8Var.H, (mm8Var.t0 == -1 && mm8Var.u0 == -1) ? false : true);
                 bqbVar.e(null, true);
                 return;
             } else if (i == mm8Var.t0) {
-                bqbVar.f(ue6.M0(2131746883, null), mm8Var.L, mm8Var.u0 != -1);
+                bqbVar.f(ue6.M0(2131746880, null), mm8Var.L, mm8Var.u0 != -1);
                 bqbVar.e(null, true);
                 return;
             } else {
                 if (i == mm8Var.u0) {
-                    bqbVar.f(ue6.M0(2131746881, null), mm8Var.M, false);
+                    bqbVar.f(ue6.M0(2131746878, null), mm8Var.M, false);
                     bqbVar.e(null, b == 0);
                     return;
                 }
@@ -136,7 +136,7 @@ public final class km8 extends tb9 {
                 PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
                 cub.x(xpbVar, drawable, i3, null, mode);
                 cub.x(xpbVar, drawable2, etb.k7, null, mode);
-                xpbVar.p(ue6.M0(z ? 2131743711 : 2131754464, null), new co2(drawable, drawable2), false);
+                xpbVar.p(ue6.M0(z ? 2131743708 : 2131754464, null), new co2(drawable, drawable2), false);
                 return;
             }
             return;
@@ -155,7 +155,7 @@ public final class km8 extends tb9 {
         }
         int i4 = mm8Var.n - mm8Var.E;
         if (i4 <= 0) {
-            nqbVar.setText(ue6.M0(z ? 2131743751 : 2131754462, null));
+            nqbVar.setText(ue6.M0(z ? 2131743748 : 2131754462, null));
         } else if (z) {
             nqbVar.setText(ue6.H(',', "TodoNewTaskInfo", i4));
         } else {
@@ -230,7 +230,7 @@ public final class km8 extends tb9 {
             pm8Var.setTag(1);
             bz bzVar = pm8Var.d;
             CharSequence charSequence = mm8Var.F;
-            pm8Var.o(charSequence != null ? charSequence : "", ue6.M0(z ? 2131743696 : 2131746165, null), false);
+            pm8Var.o(charSequence != null ? charSequence : "", ue6.M0(z ? 2131743693 : 2131746162, null), false);
             pm8Var.setTag(null);
             pm8Var.setEnabled(!mm8Var.J);
             bzVar.setEnabled(!mm8Var.J);
@@ -258,7 +258,7 @@ public final class km8 extends tb9 {
         boolean z2 = !mm8Var.J || i2 >= mm8Var.y;
         bzVar2.setEnabled(z2);
         cub.Y(bzVar2, cub.K(z2 ? 1.0f : 0.6f, etb.G6), mm8Var.getResourceProvider());
-        pm8Var3.o(mm8Var.w[i2], ue6.M0(z ? 2131743698 : 2131747491, null), true);
+        pm8Var3.o(mm8Var.w[i2], ue6.M0(z ? 2131743695 : 2131747488, null), true);
         pm8Var3.setTag(null);
         ImageView imageView = pm8Var3.f;
         if (imageView != null) {

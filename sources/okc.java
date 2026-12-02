@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class okc {
     public final boolean a;
@@ -79,7 +79,7 @@ public final class okc {
             sb.append(b());
             sb.append("p");
             if (z2) {
-                str2 = " (" + ue6.M0(2131746167, null) + ")";
+                str2 = " (" + ue6.M0(2131746164, null) + ")";
             }
             sb.append(str2);
             return sb.toString();
@@ -89,7 +89,7 @@ public final class okc {
         sb2.append("x");
         sb2.append(this.c);
         if (z2) {
-            str = " (" + ue6.M0(2131746167, null) + ")";
+            str = " (" + ue6.M0(2131746164, null) + ")";
         } else {
             str = "";
         }

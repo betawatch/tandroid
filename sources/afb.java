@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class afb extends View {
     public int a;
@@ -126,13 +126,13 @@ public final class afb extends View {
 
     public final void c(float f, int i) {
         if (i == R.drawable.msg_stories_closefriends) {
-            setContentDescription(ue6.M0(2131744176, null));
+            setContentDescription(ue6.M0(2131744173, null));
         } else if (i == R.drawable.msg_folders_private) {
-            setContentDescription(ue6.M0(2131744174, null));
+            setContentDescription(ue6.M0(2131744171, null));
         } else if (i == R.drawable.msg_folders_groups) {
-            setContentDescription(ue6.M0(2131744164, null));
+            setContentDescription(ue6.M0(2131744161, null));
         } else if (i == R.drawable.msg_folders_channels) {
-            setContentDescription(ue6.M0(2131744172, null));
+            setContentDescription(ue6.M0(2131744169, null));
         }
         Drawable[] drawableArr = this.n;
         Drawable drawable = drawableArr[0];

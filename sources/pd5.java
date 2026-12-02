@@ -15,7 +15,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.a;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class pd5 extends FrameLayout {
     public float a;
@@ -23,7 +23,7 @@ public final class pd5 extends FrameLayout {
     public boolean c;
     public AnimatorSet d;
     public final od5 e;
-    public final on3 f;
+    public final nn3 f;
     public final /* synthetic */ float h;
     public final /* synthetic */ rd5 n;
 
@@ -33,7 +33,7 @@ public final class pd5 extends FrameLayout {
         this.n = rd5Var;
         this.h = f;
         this.e = new od5(this);
-        this.f = new on3((byte) 15);
+        this.f = new nn3((byte) 15);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -372,7 +372,7 @@ public final class pd5 extends FrameLayout {
         ofFloat9.setStartDelay(245L);
         ofFloat9.setDuration(105L);
         animatorSet.playTogether(ofFloat9);
-        gl.e3(new on3((byte) 14), 370L);
+        gl.e3(new nn3((byte) 14), 370L);
         long j = m + 530;
         ObjectAnimator ofFloat10 = ObjectAnimator.ofFloat(m81Var, (Property<m81, Float>) property, 1.0f, 1.05f);
         ofFloat10.setDuration(j);

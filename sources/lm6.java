@@ -26,7 +26,7 @@ import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class lm6 extends onc implements kr7, y94 {
     public static final int[] c0 = {1, 0, 2, 3, 4, 5};
@@ -146,19 +146,19 @@ public final class lm6 extends onc implements kr7, y94 {
         this.J.setMaxWidth(gl.M(344.0f));
         j25[] j25VarArr = new j25[6];
         this.O = j25VarArr;
-        j25VarArr[0] = j25.c(context, this.resourceProvider, i25.r, 2131748453);
+        j25VarArr[0] = j25.c(context, this.resourceProvider, i25.r, 2131748450);
         final byte b2 = 1;
-        this.O[1] = j25.c(context, this.resourceProvider, i25.h, 2131747972);
+        this.O[1] = j25.c(context, this.resourceProvider, i25.h, 2131747969);
         final byte b3 = 2;
-        this.O[2] = j25.c(context, this.resourceProvider, i25.f, 2131748452);
+        this.O[2] = j25.c(context, this.resourceProvider, i25.f, 2131748449);
         final byte b4 = 3;
-        this.O[3] = j25.c(context, this.resourceProvider, i25.s, 2131745213);
-        this.O[4] = j25.c(context, this.resourceProvider, i25.n, 2131748454);
+        this.O[3] = j25.c(context, this.resourceProvider, i25.s, 2131745210);
+        this.O[4] = j25.c(context, this.resourceProvider, i25.n, 2131748451);
         j25[] j25VarArr2 = this.O;
         atb atbVar = this.resourceProvider;
         int i = this.currentAccount;
         j25 j25Var = new j25(context);
-        j25Var.a.setText(ue6.M0(2131748451, null));
+        j25Var.a.setText(ue6.M0(2131748448, null));
         j25Var.b.setVisibility(8);
         TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(dgc.h(i).e()));
         bc0 bc0Var = new bc0(0, X1);
@@ -190,8 +190,8 @@ public final class lm6 extends onc implements kr7, y94 {
                     case 1:
                         if (lm6Var.getParentActivity() != null && lm6Var.getParentActivity() != null) {
                             hx5 K = hx5.K(lm6Var, view);
-                            K.b(R.drawable.msg_contact_add, ue6.M0(2131748029, null), new gm6(lm6Var, (byte) 4), false);
-                            K.b(R.drawable.msg_calls, ue6.M0(2131743081, null), new gm6(lm6Var, (byte) 5), false);
+                            K.b(R.drawable.msg_contact_add, ue6.M0(2131748026, null), new gm6(lm6Var, (byte) 4), false);
+                            K.b(R.drawable.msg_calls, ue6.M0(2131743078, null), new gm6(lm6Var, (byte) 5), false);
                             K.u = true;
                             K.v = true;
                             K.d0(0.0f, -gl.M(4.0f));
@@ -243,8 +243,8 @@ public final class lm6 extends onc implements kr7, y94 {
                     case 1:
                         if (lm6Var.getParentActivity() != null && lm6Var.getParentActivity() != null) {
                             hx5 K = hx5.K(lm6Var, view);
-                            K.b(R.drawable.msg_contact_add, ue6.M0(2131748029, null), new gm6(lm6Var, (byte) 4), false);
-                            K.b(R.drawable.msg_calls, ue6.M0(2131743081, null), new gm6(lm6Var, (byte) 5), false);
+                            K.b(R.drawable.msg_contact_add, ue6.M0(2131748026, null), new gm6(lm6Var, (byte) 4), false);
+                            K.b(R.drawable.msg_calls, ue6.M0(2131743078, null), new gm6(lm6Var, (byte) 5), false);
                             K.u = true;
                             K.v = true;
                             K.d0(0.0f, -gl.M(4.0f));
@@ -296,8 +296,8 @@ public final class lm6 extends onc implements kr7, y94 {
                     case 1:
                         if (lm6Var.getParentActivity() != null && lm6Var.getParentActivity() != null) {
                             hx5 K = hx5.K(lm6Var, view);
-                            K.b(R.drawable.msg_contact_add, ue6.M0(2131748029, null), new gm6(lm6Var, (byte) 4), false);
-                            K.b(R.drawable.msg_calls, ue6.M0(2131743081, null), new gm6(lm6Var, (byte) 5), false);
+                            K.b(R.drawable.msg_contact_add, ue6.M0(2131748026, null), new gm6(lm6Var, (byte) 4), false);
+                            K.b(R.drawable.msg_calls, ue6.M0(2131743078, null), new gm6(lm6Var, (byte) 5), false);
                             K.u = true;
                             K.v = true;
                             K.d0(0.0f, -gl.M(4.0f));
@@ -349,8 +349,8 @@ public final class lm6 extends onc implements kr7, y94 {
                     case 1:
                         if (lm6Var.getParentActivity() != null && lm6Var.getParentActivity() != null) {
                             hx5 K = hx5.K(lm6Var, view);
-                            K.b(R.drawable.msg_contact_add, ue6.M0(2131748029, null), new gm6(lm6Var, (byte) 4), false);
-                            K.b(R.drawable.msg_calls, ue6.M0(2131743081, null), new gm6(lm6Var, (byte) 5), false);
+                            K.b(R.drawable.msg_contact_add, ue6.M0(2131748026, null), new gm6(lm6Var, (byte) 4), false);
+                            K.b(R.drawable.msg_calls, ue6.M0(2131743078, null), new gm6(lm6Var, (byte) 5), false);
                             K.u = true;
                             K.v = true;
                             K.d0(0.0f, -gl.M(4.0f));

@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class pa8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -123,11 +123,11 @@ public final /* synthetic */ class pa8 implements View.OnClickListener {
                     sa8Var3.a();
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, d73Var, ya8Var2.getContext());
-                String M0 = ue6.M0(2131748563, null);
+                String M0 = ue6.M0(2131748560, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131748564, null);
-                alertDialog$Builder.j(ue6.M0(2131748565, null), new wp6(sa8Var, ohbVar, (byte) 29));
+                hdVar.U = ue6.M0(2131748561, null);
+                alertDialog$Builder.j(ue6.M0(2131748562, null), new wp6(sa8Var, ohbVar, (byte) 29));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();

@@ -23,7 +23,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class vv8 extends d6 {
     public final /* synthetic */ Context a;
@@ -83,8 +83,8 @@ public final class vv8 extends d6 {
             }
             if (i == 3) {
                 Bundle j2 = nf4.j(3, "onlySelect", "dialogsType", true);
-                j2.putString("selectAlertString", ue6.M0(2131745348, null));
-                j2.putString("selectAlertStringGroup", ue6.M0(2131745349, null));
+                j2.putString("selectAlertString", ue6.M0(2131745345, null));
+                j2.putString("selectAlertStringGroup", ue6.M0(2131745346, null));
                 yk3 yk3Var = new yk3(j2);
                 yk3Var.E2 = profileActivity;
                 profileActivity.presentFragment(yk3Var);
@@ -509,7 +509,7 @@ public final class vv8 extends d6 {
                         hd hdVar3 = alertDialog$Builder3.a;
                         hdVar3.S = M02;
                         hdVar3.U = ue6.M0(2131754064, null);
-                        alertDialog$Builder3.j(ue6.M0(2131744562, null), new ed(this) { // from class: tv8
+                        alertDialog$Builder3.j(ue6.M0(2131744559, null), new ed(this) { // from class: tv8
                             public final /* synthetic */ vv8 b;
 
                             {

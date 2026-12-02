@@ -32,7 +32,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class bb7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -971,11 +971,11 @@ public final /* synthetic */ class bb7 implements Runnable {
                 return;
             default:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (atb) obj, (Context) obj2);
-                String M02 = ue6.M0(2131742713, null);
+                String M02 = ue6.M0(2131742710, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M02;
-                hdVar.U = gl.S2(ue6.V(null, null, 2131742711, c.D(i4).q(j7, true)));
-                m00.u(null, 2131742703, alertDialog$Builder, null);
+                hdVar.U = gl.S2(ue6.V(null, null, 2131742708, c.D(i4).q(j7, true)));
+                m00.u(null, 2131742700, alertDialog$Builder, null);
                 return;
         }
     }

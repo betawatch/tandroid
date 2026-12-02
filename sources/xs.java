@@ -30,7 +30,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xs implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -69,7 +69,7 @@ public final /* synthetic */ class xs implements View.OnLongClickListener {
                 a8Var.setTextColor(etb.v0(etb.eh, jjaVar.H0));
             }
             actionBarPopupWindow$ActionBarPopupWindowLayout.a(a8Var, vxe.o(-1, 48));
-            a8Var.j(ue6.M0(2131745049, null), 0, null);
+            a8Var.j(ue6.M0(2131745046, null), 0, null);
             jjaVar.z2 = true;
             a8Var.setChecked(true);
             final a8 a8Var2 = new a8(1, jjaVar.H0, jjaVar.getContext(), false, true);
@@ -138,7 +138,7 @@ public final /* synthetic */ class xs implements View.OnLongClickListener {
             a8Var3.setTextColor(etb.v0(etb.eh, jjaVar.H0));
             a8Var3.setIconColor(etb.v0(etb.H6, jjaVar.H0));
         }
-        a8Var3.j(ue6.M0(2131745301, null), R.drawable.input_notify_off, null);
+        a8Var3.j(ue6.M0(2131745298, null), R.drawable.input_notify_off, null);
         a8Var3.setMinimumWidth(gl.M(196.0f));
         actionBarPopupWindow$ActionBarPopupWindowLayout2.a(a8Var3, vxe.o(-1, 48));
         a8Var3.setOnClickListener(new cia(jjaVar, b3));
@@ -147,7 +147,7 @@ public final /* synthetic */ class xs implements View.OnLongClickListener {
             a8Var4.setTextColor(etb.v0(etb.eh, jjaVar.H0));
             a8Var4.setIconColor(etb.v0(etb.H6, jjaVar.H0));
         }
-        a8Var4.j(ue6.M0(2131745319, null), R.drawable.msg_send, null);
+        a8Var4.j(ue6.M0(2131745316, null), R.drawable.msg_send, null);
         a8Var4.setMinimumWidth(gl.M(196.0f));
         actionBarPopupWindow$ActionBarPopupWindowLayout2.a(a8Var4, vxe.o(-1, 48));
         a8Var4.setOnClickListener(new cia(jjaVar, b4));
@@ -478,11 +478,11 @@ public final /* synthetic */ class xs implements View.OnLongClickListener {
                                 gc8Var.N[i11] = new a8(gc8Var.getParentActivity(), i11 == 0, i11 == 1);
                                 a8[] a8VarArr = gc8Var.N;
                                 if (i11 != 0) {
-                                    a8VarArr[i11].j(ue6.M0(2131745301, null), R.drawable.input_notify_off, null);
+                                    a8VarArr[i11].j(ue6.M0(2131745298, null), R.drawable.input_notify_off, null);
                                 } else if (rgc.D(i10)) {
-                                    a8VarArr[i11].j(ue6.M0(2131745232, null), R.drawable.msg_calendar2, null);
+                                    a8VarArr[i11].j(ue6.M0(2131745229, null), R.drawable.msg_calendar2, null);
                                 } else {
-                                    a8VarArr[i11].j(ue6.M0(2131745577, null), R.drawable.msg_calendar2, null);
+                                    a8VarArr[i11].j(ue6.M0(2131745574, null), R.drawable.msg_calendar2, null);
                                 }
                                 gc8Var.N[i11].setMinimumWidth(gl.M(196.0f));
                                 gc8Var.M.a(gc8Var.N[i11], vxe.o(-1, 48));
@@ -536,11 +536,11 @@ public final /* synthetic */ class xs implements View.OnLongClickListener {
                                 ud8Var.p0[i13] = new a8(ud8Var.getParentActivity(), i13 == 0, i13 == 1);
                                 a8[] a8VarArr2 = ud8Var.p0;
                                 if (i13 != 0) {
-                                    a8VarArr2[i13].j(ue6.M0(2131745301, null), R.drawable.input_notify_off, null);
+                                    a8VarArr2[i13].j(ue6.M0(2131745298, null), R.drawable.input_notify_off, null);
                                 } else if (rgc.D(i12)) {
-                                    a8VarArr2[i13].j(ue6.M0(2131745232, null), R.drawable.msg_calendar2, null);
+                                    a8VarArr2[i13].j(ue6.M0(2131745229, null), R.drawable.msg_calendar2, null);
                                 } else {
-                                    a8VarArr2[i13].j(ue6.M0(2131745577, null), R.drawable.msg_calendar2, null);
+                                    a8VarArr2[i13].j(ue6.M0(2131745574, null), R.drawable.msg_calendar2, null);
                                 }
                                 ud8Var.p0[i13].setMinimumWidth(gl.M(196.0f));
                                 ud8Var.o0.a(ud8Var.p0[i13], vxe.o(-1, 48));
@@ -659,11 +659,11 @@ public final /* synthetic */ class xs implements View.OnLongClickListener {
                                         rh8 rh8Var8 = photoViewer.d;
                                         boolean z12 = rh8Var8 == null && rh8Var8.G() > 1;
                                         I = hx5.I(photoViewer.f0, new d73(), view);
-                                        I.l(R.drawable.msg_sendfile, ue6.M0(z12 ? 2131745353 : 2131745354, null), new je8(photoViewer, (byte) 28), z4);
-                                        I.l(R.drawable.msg_send, ue6.M0(2131745352, null), new je8(photoViewer, (byte) 29), z9);
-                                        I.l(R.drawable.msg_replace, ue6.M0(2131745986, null), new ze8(photoViewer, r3 == true ? (byte) 1 : (byte) 0), z9);
-                                        I.l(R.drawable.msg_calendar2, ue6.M0(D ? 2131745232 : 2131745577, null), new ze8(photoViewer, (byte) 1), z10);
-                                        I.l(R.drawable.input_notify_off, ue6.M0(2131745301, null), new ze8(photoViewer, (byte) 2), z11);
+                                        I.l(R.drawable.msg_sendfile, ue6.M0(z12 ? 2131745350 : 2131745351, null), new je8(photoViewer, (byte) 28), z4);
+                                        I.l(R.drawable.msg_send, ue6.M0(2131745349, null), new je8(photoViewer, (byte) 29), z9);
+                                        I.l(R.drawable.msg_replace, ue6.M0(2131745983, null), new ze8(photoViewer, r3 == true ? (byte) 1 : (byte) 0), z9);
+                                        I.l(R.drawable.msg_calendar2, ue6.M0(D ? 2131745229 : 2131745574, null), new ze8(photoViewer, (byte) 1), z10);
+                                        I.l(R.drawable.input_notify_off, ue6.M0(2131745298, null), new ze8(photoViewer, (byte) 2), z11);
                                         if (I.A() != 0) {
                                             I.Y(5);
                                             I.c0();
@@ -680,11 +680,11 @@ public final /* synthetic */ class xs implements View.OnLongClickListener {
                                 if (rh8Var82 == null) {
                                 }
                                 I = hx5.I(photoViewer.f0, new d73(), view);
-                                I.l(R.drawable.msg_sendfile, ue6.M0(z12 ? 2131745353 : 2131745354, null), new je8(photoViewer, (byte) 28), z4);
-                                I.l(R.drawable.msg_send, ue6.M0(2131745352, null), new je8(photoViewer, (byte) 29), z9);
-                                I.l(R.drawable.msg_replace, ue6.M0(2131745986, null), new ze8(photoViewer, r3 == true ? (byte) 1 : (byte) 0), z9);
-                                I.l(R.drawable.msg_calendar2, ue6.M0(D ? 2131745232 : 2131745577, null), new ze8(photoViewer, (byte) 1), z10);
-                                I.l(R.drawable.input_notify_off, ue6.M0(2131745301, null), new ze8(photoViewer, (byte) 2), z11);
+                                I.l(R.drawable.msg_sendfile, ue6.M0(z12 ? 2131745350 : 2131745351, null), new je8(photoViewer, (byte) 28), z4);
+                                I.l(R.drawable.msg_send, ue6.M0(2131745349, null), new je8(photoViewer, (byte) 29), z9);
+                                I.l(R.drawable.msg_replace, ue6.M0(2131745983, null), new ze8(photoViewer, r3 == true ? (byte) 1 : (byte) 0), z9);
+                                I.l(R.drawable.msg_calendar2, ue6.M0(D ? 2131745229 : 2131745574, null), new ze8(photoViewer, (byte) 1), z10);
+                                I.l(R.drawable.input_notify_off, ue6.M0(2131745298, null), new ze8(photoViewer, (byte) 2), z11);
                                 if (I.A() != 0) {
                                 }
                             }
@@ -701,11 +701,11 @@ public final /* synthetic */ class xs implements View.OnLongClickListener {
                         if (rh8Var822 == null) {
                         }
                         I = hx5.I(photoViewer.f0, new d73(), view);
-                        I.l(R.drawable.msg_sendfile, ue6.M0(z12 ? 2131745353 : 2131745354, null), new je8(photoViewer, (byte) 28), z4);
-                        I.l(R.drawable.msg_send, ue6.M0(2131745352, null), new je8(photoViewer, (byte) 29), z9);
-                        I.l(R.drawable.msg_replace, ue6.M0(2131745986, null), new ze8(photoViewer, r3 == true ? (byte) 1 : (byte) 0), z9);
-                        I.l(R.drawable.msg_calendar2, ue6.M0(D ? 2131745232 : 2131745577, null), new ze8(photoViewer, (byte) 1), z10);
-                        I.l(R.drawable.input_notify_off, ue6.M0(2131745301, null), new ze8(photoViewer, (byte) 2), z11);
+                        I.l(R.drawable.msg_sendfile, ue6.M0(z12 ? 2131745350 : 2131745351, null), new je8(photoViewer, (byte) 28), z4);
+                        I.l(R.drawable.msg_send, ue6.M0(2131745349, null), new je8(photoViewer, (byte) 29), z9);
+                        I.l(R.drawable.msg_replace, ue6.M0(2131745983, null), new ze8(photoViewer, r3 == true ? (byte) 1 : (byte) 0), z9);
+                        I.l(R.drawable.msg_calendar2, ue6.M0(D ? 2131745229 : 2131745574, null), new ze8(photoViewer, (byte) 1), z10);
+                        I.l(R.drawable.input_notify_off, ue6.M0(2131745298, null), new ze8(photoViewer, (byte) 2), z11);
                         if (I.A() != 0) {
                         }
                     }
@@ -790,13 +790,13 @@ public final /* synthetic */ class xs implements View.OnLongClickListener {
                             hx5 I3 = hx5.I(w82Var, atbVar, sendButton);
                             boolean z13 = ov1Var7 != null && rgc.D(ov1Var7.i());
                             if (ov1Var7 != null && ov1Var7.M4()) {
-                                I3.b(R.drawable.msg_calendar2, ue6.M0(z13 ? 2131745232 : 2131745577, null), new ht((Object) w82Var, k0, (byte) 8), false);
+                                I3.b(R.drawable.msg_calendar2, ue6.M0(z13 ? 2131745229 : 2131745574, null), new ht((Object) w82Var, k0, (byte) 8), false);
                                 if (!z13 && k0 > 0) {
-                                    I3.b(R.drawable.msg_online, ue6.M0(2131745304, null), new m82(w82Var, r3 == true ? (byte) 1 : (byte) 0), false);
+                                    I3.b(R.drawable.msg_online, ue6.M0(2131745301, null), new m82(w82Var, r3 == true ? (byte) 1 : (byte) 0), false);
                                 }
                             }
                             if (!z13) {
-                                I3.b(R.drawable.input_notify_off, ue6.M0(2131745301, null), new m82(w82Var, (byte) 1), false);
+                                I3.b(R.drawable.input_notify_off, ue6.M0(2131745298, null), new m82(w82Var, (byte) 1), false);
                             }
                             I3.b0();
                             w82Var.l0.q(I3);

@@ -2,7 +2,7 @@
 
 import android.app.Activity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class a2a extends di5 {
     public final /* synthetic */ fk3 f0;
@@ -18,7 +18,7 @@ public final class a2a extends di5 {
         super.O(z);
         w1a w1aVar = this.f0.v0;
         w1aVar.e(false, z);
-        w1aVar.d.setText(ue6.M0(2131747888, null));
+        w1aVar.d.setText(ue6.M0(2131747885, null));
         w1aVar.e.setVisibility(8);
     }
 }

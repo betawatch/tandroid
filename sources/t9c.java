@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class t9c implements ohc {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class t9c implements ohc {
                 Boolean bool = (Boolean) obj2;
                 if (str2 == null) {
                     gacVar.K(j, false);
-                    or7.e().k(or7.S4, 1, ue6.M0(bool.booleanValue() ? 2131743592 : 2131743591, null));
+                    or7.e().k(or7.S4, 1, ue6.M0(bool.booleanValue() ? 2131743589 : 2131743588, null));
                     break;
                 } else {
                     TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
@@ -51,7 +51,7 @@ public final /* synthetic */ class t9c implements ohc {
                 Boolean bool2 = (Boolean) obj2;
                 if (str3 == null) {
                     gacVar.K(j, false);
-                    or7.e().k(or7.S4, 1, ue6.M0(bool2.booleanValue() ? 2131743592 : 2131743591, null));
+                    or7.e().k(or7.S4, 1, ue6.M0(bool2.booleanValue() ? 2131743589 : 2131743588, null));
                     break;
                 } else {
                     TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();

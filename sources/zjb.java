@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class zjb implements tx2 {
     public final /* synthetic */ dkb a;
@@ -178,11 +178,11 @@ public final class zjb implements tx2 {
         e parentFragment = bkbVar == null ? null : bkbVar.getParentFragment();
         if (parentFragment != null) {
             if (document != null) {
-                p31.b0(parentFragment).r(document, ue6.M0(2131745263, null), ue6.M0(2131743530, null), pdbVar).j();
+                p31.b0(parentFragment).r(document, ue6.M0(2131745260, null), ue6.M0(2131743527, null), pdbVar).j();
                 return;
             }
             z21 z21Var = new z21(dkbVar.getContext(), atbVar);
-            z21Var.b.setText(ue6.M0(2131746004, null));
+            z21Var.b.setText(ue6.M0(2131746001, null));
             z21Var.a.setImageResource(R.drawable.msg_settings_premium);
             f31 f31Var = new f31(atbVar, dkbVar.getContext(), true);
             f31Var.b = pdbVar;

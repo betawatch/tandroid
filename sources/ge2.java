@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ge2 extends cc9 {
     public final /* synthetic */ Context c;
@@ -43,7 +43,7 @@ public final class ge2 extends cc9 {
         he2 he2Var = this.d;
         if (d != 0) {
             if (d == 1) {
-                ((li5) view).setText(ue6.M0(2131747539, null));
+                ((li5) view).setText(ue6.M0(2131747536, null));
                 return;
             } else {
                 if (d == 2) {

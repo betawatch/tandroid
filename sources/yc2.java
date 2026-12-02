@@ -89,7 +89,7 @@ import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
     public static final float[] Jd = new float[8];
@@ -6852,7 +6852,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                         if (this.j5 != null) {
                             z77 z77Var = this.Q5;
                             if (z77Var.r1) {
-                                Toast.makeText(getContext(), ue6.M0(2131748236, null), 1).show();
+                                Toast.makeText(getContext(), ue6.M0(2131748233, null), 1).show();
                             } else {
                                 ed2 ed2Var = this.x2;
                                 if (ed2Var == null || !ed2Var.t) {
@@ -10133,7 +10133,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
         Ld.setTextSize(etb.Z2.getTextSize());
         int repliesCount = getRepliesCount();
         if (this.u6) {
-            i = 2131743194;
+            i = 2131743191;
         } else {
             if (repliesCount != 0) {
                 G = ue6.G(repliesCount, "CommentsCount", new Object[0]);
@@ -10351,7 +10351,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                 Ld.setColor(color);
                 canvas.restore();
             }
-            i = 2131748754;
+            i = 2131748751;
         }
         G = ue6.M0(i, null);
         if (this.cd != null) {
@@ -11167,7 +11167,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
         }
         String N3 = N3(z77Var3, z77Var, z2, i);
         if (this.Q5.k.video_processing_pending) {
-            N3 = ue6.a0(null, null, 2131745564, N3);
+            N3 = ue6.a0(null, null, 2131745561, N3);
         }
         if (replace != null) {
             TLRPC.Message message3 = z77Var.k;
@@ -11200,21 +11200,21 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
         TLRPC.Message message4 = this.Q5.k;
         if (message4 != null && (i3 = message4.schedule_repeat_period) != 0) {
             if (i3 == 31536000) {
-                this.R9 = TextUtils.concat(ue6.M0(2131748240, null), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.M0(2131748237, null), ", ", this.R9);
             } else if (i3 == 15724800) {
                 this.R9 = TextUtils.concat(ue6.G(6, "MessageScheduledRepeatMonthlyMany", new Object[0]), ", ", this.R9);
             } else if (i3 == 7862400) {
                 this.R9 = TextUtils.concat(ue6.G(3, "MessageScheduledRepeatMonthlyMany", new Object[0]), ", ", this.R9);
             } else if (i3 == 2592000) {
-                this.R9 = TextUtils.concat(ue6.M0(2131748256, null), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.M0(2131748253, null), ", ", this.R9);
             } else if (i3 == 1209600) {
-                this.R9 = TextUtils.concat(ue6.M0(2131748272, null), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.M0(2131748269, null), ", ", this.R9);
             } else if (i3 == 604800) {
-                this.R9 = TextUtils.concat(ue6.M0(2131748241, null), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.M0(2131748238, null), ", ", this.R9);
             } else if (i3 == 86400) {
-                this.R9 = TextUtils.concat(ue6.M0(2131748271, null), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.M0(2131748268, null), ", ", this.R9);
             } else {
-                this.R9 = TextUtils.concat(ue6.a0(null, null, 2131748242, Integer.valueOf(i3)), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.a0(null, null, 2131748239, Integer.valueOf(i3)), ", ", this.R9);
             }
         }
         TextPaint textPaint = etb.T2;
@@ -11238,7 +11238,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
             TLRPC.MessageMedia messageMedia = z77Var.k.media;
             String p = D0.p(messageMedia.total_amount, messageMedia.currency);
             Locale locale = Locale.ROOT;
-            String a0 = ue6.a0(null, null, 2131747128, p.toUpperCase(locale));
+            String a0 = ue6.a0(null, null, 2131747125, p.toUpperCase(locale));
             if (a0.length() >= 2) {
                 a0 = a0.substring(0, 1).toUpperCase(locale) + a0.substring(1).toLowerCase(locale);
             }
@@ -20605,7 +20605,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                 }
                 upb upbVar = yc2Var.D3;
                 if (upbVar == null) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x ".concat(ue6.L0(2131748231)));
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x ".concat(ue6.L0(2131748228)));
                     i8 = 1;
                     spannableStringBuilder.setSpan(new zn2(org.telegram.messenger.beta.R.drawable.filled_sensitive), 0, 1, 33);
                     upb upbVar2 = new upb(spannableStringBuilder, 14.0f, gl.o1("fonts/rmedium.ttf"));
@@ -20615,7 +20615,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                     i8 = 1;
                 }
                 if (mlVar.N0 < (gl.M(13.0f) << i8) + upbVar.c && (upbVar = yc2Var.E3) == null) {
-                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x ".concat(ue6.L0(2131748230)));
+                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x ".concat(ue6.L0(2131748227)));
                     spannableStringBuilder2.setSpan(new zn2(org.telegram.messenger.beta.R.drawable.filled_sensitive), 0, 1, 33);
                     upb upbVar3 = new upb(spannableStringBuilder2, 14.0f, gl.o1("fonts/rmedium.ttf"));
                     yc2Var.E3 = upbVar3;
@@ -20624,7 +20624,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                 if (mlVar.N0 < (gl.M(26.0f) << 1) + upbVar.c) {
                     upbVar = yc2Var.F3;
                     if (upbVar == null) {
-                        upb upbVar4 = new upb(new SpannableStringBuilder(ue6.L0(2131748230)), 13.0f, gl.o1("fonts/rmedium.ttf"));
+                        upb upbVar4 = new upb(new SpannableStringBuilder(ue6.L0(2131748227)), 13.0f, gl.o1("fonts/rmedium.ttf"));
                         yc2Var.F3 = upbVar4;
                         upbVar = upbVar4;
                     }
@@ -25231,7 +25231,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:615:0x14a1, code lost:
     
-        r2 = ue6.M0(2131748525, r12);
+        r2 = ue6.M0(2131748522, r12);
      */
     /* JADX WARN: Code restructure failed: missing block: B:616:0x14a8, code lost:
     
@@ -25478,7 +25478,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:680:0x15fc, code lost:
     
-        r3 = 2131746162;
+        r3 = 2131746159;
      */
     /* JADX WARN: Code restructure failed: missing block: B:681:0x1603, code lost:
     
@@ -25487,7 +25487,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:682:0x1600, code lost:
     
-        r3 = 2131746902;
+        r3 = 2131746899;
      */
     /* JADX WARN: Code restructure failed: missing block: B:683:0x160d, code lost:
     
@@ -26467,7 +26467,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                 String p2 = rgc.p(X1);
                 if (X1 != null && !TextUtils.isEmpty(p2)) {
                     str = m00.i("@", p2);
-                    T2 = gl.T2(" " + ue6.M0(2131743260, "ViaBot") + " <b>" + str + "</b>");
+                    T2 = gl.T2(" " + ue6.M0(2131743257, "ViaBot") + " <b>" + str + "</b>");
                     this.Q6 = (int) Math.ceil((double) etb.Y2.measureText(T2, 0, T2.length()));
                     this.Ga = X1;
                 }
@@ -26476,7 +26476,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
             } else {
                 if (!TextUtils.isEmpty(message3.via_bot_name)) {
                     String str9 = "@" + z77Var.k.via_bot_name;
-                    T2 = gl.T2(" " + ue6.M0(2131743260, "ViaBot") + " <b>" + str9 + "</b>");
+                    T2 = gl.T2(" " + ue6.M0(2131743257, "ViaBot") + " <b>" + str9 + "</b>");
                     this.Q6 = (int) Math.ceil((double) etb.Y2.measureText(T2, 0, T2.length()));
                     str = str9;
                 }
@@ -26488,7 +26488,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
             String p3 = rgc.p(X12);
             if (X12 != null && !TextUtils.isEmpty(p3)) {
                 str = m00.i("@", p3);
-                T2 = gl.T2(" " + ue6.M0(2131743260, "ViaBot") + " <b>" + str + "</b>");
+                T2 = gl.T2(" " + ue6.M0(2131743257, "ViaBot") + " <b>" + str + "</b>");
                 this.Q6 = (int) Math.ceil((double) etb.Y2.measureText(T2, 0, T2.length()));
                 this.Ga = X12;
             }
@@ -26622,7 +26622,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                                     this.R6 = gl.M(4.0f) + ceil;
                                 }
                                 int a2 = this.Q5.O5() ? a2(etb.Id) : a2(this.Q5.O3() ? etb.Qb : etb.Hd);
-                                String L0 = ue6.L0(2131743260);
+                                String L0 = ue6.L0(2131743257);
                                 if (this.za.length() > 0) {
                                     SpannableStringBuilder spannableStringBuilder9 = new SpannableStringBuilder();
                                     spannableStringBuilder9.append(ellipsize2).append((CharSequence) " ").append((CharSequence) L0).append((CharSequence) " ").append((CharSequence) str);
@@ -27137,7 +27137,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                         }
                         if (spannableStringBuilder == null) {
                             int i14 = textSize2;
-                            spannableStringBuilder2 = new SpannableStringBuilder(m00.j(B24, " ", ue6.M0(2131743260, "ViaBot"), " ", str));
+                            spannableStringBuilder2 = new SpannableStringBuilder(m00.j(B24, " ", ue6.M0(2131743257, "ViaBot"), " ", str));
                             String str12 = str;
                             this.R6 = ((int) Math.ceil(etb.X2.measureText(B24, 0, D2 ? length2 : B24.length()))) + i14;
                             i = 33;
@@ -27315,7 +27315,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                                     charSequence4 = gl.B2(T1(bh3.n(messageReplyHeader4.peer)));
                                     TL_stories.StoryItem storyItem = z77Var.k.replyStory;
                                     if (storyItem == null) {
-                                        charSequence5 = ue6.M0(2131748525, "Loading");
+                                        charSequence5 = ue6.M0(2131748522, "Loading");
                                         z8 = false;
                                     } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
                                         z8 = false;
@@ -27476,8 +27476,8 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                                 } else {
                                     this.s8 = true;
                                     if (this.w8 == null) {
-                                        this.w8 = new upb(ue6.L0(2131743971), 14.0f, gl.o());
-                                        this.x8 = new upb(ue6.L0(2131743972), 14.0f);
+                                        this.w8 = new upb(ue6.L0(2131743968), 14.0f, gl.o());
+                                        this.x8 = new upb(ue6.L0(2131743969), 14.0f);
                                     }
                                     upb upbVar = this.w8;
                                     upbVar.l(3);
@@ -27519,7 +27519,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                                 } else if (z77Var2.D == 5) {
                                     maxNameWidth3 += gl.M(13.0f);
                                 }
-                                staticLayout = new StaticLayout(ue6.M0(2131748525, "Loading"), etb.Y2, gl.M(6.0f) + maxNameWidth3, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                                staticLayout = new StaticLayout(ue6.M0(2131748522, "Loading"), etb.Y2, gl.M(6.0f) + maxNameWidth3, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                                 this.Q7 = staticLayout;
                                 if (staticLayout.getLineCount() > 0) {
                                     this.X7 = nm9.v(8.0f, (int) Math.ceil(this.Q7.getLineWidth(0)), this.X7);
@@ -27577,7 +27577,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                         int maxNameWidth32 = getMaxNameWidth();
                         if (z77Var2.O5()) {
                         }
-                        staticLayout = new StaticLayout(ue6.M0(2131748525, "Loading"), etb.Y2, gl.M(6.0f) + maxNameWidth32, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                        staticLayout = new StaticLayout(ue6.M0(2131748522, "Loading"), etb.Y2, gl.M(6.0f) + maxNameWidth32, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                         this.Q7 = staticLayout;
                         if (staticLayout.getLineCount() > 0) {
                         }
@@ -27597,7 +27597,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                     int maxNameWidth322 = getMaxNameWidth();
                     if (z77Var2.O5()) {
                     }
-                    staticLayout = new StaticLayout(ue6.M0(2131748525, "Loading"), etb.Y2, gl.M(6.0f) + maxNameWidth322, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                    staticLayout = new StaticLayout(ue6.M0(2131748522, "Loading"), etb.Y2, gl.M(6.0f) + maxNameWidth322, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                     this.Q7 = staticLayout;
                     if (staticLayout.getLineCount() > 0) {
                     }
@@ -27641,7 +27641,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                 int maxNameWidth3222 = getMaxNameWidth();
                 if (z77Var2.O5()) {
                 }
-                staticLayout = new StaticLayout(ue6.M0(2131748525, "Loading"), etb.Y2, gl.M(6.0f) + maxNameWidth3222, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                staticLayout = new StaticLayout(ue6.M0(2131748522, "Loading"), etb.Y2, gl.M(6.0f) + maxNameWidth3222, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                 this.Q7 = staticLayout;
                 if (staticLayout.getLineCount() > 0) {
                 }
@@ -27686,7 +27686,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
         int maxNameWidth32222 = getMaxNameWidth();
         if (z77Var2.O5()) {
         }
-        staticLayout = new StaticLayout(ue6.M0(2131748525, "Loading"), etb.Y2, gl.M(6.0f) + maxNameWidth32222, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        staticLayout = new StaticLayout(ue6.M0(2131748522, "Loading"), etb.Y2, gl.M(6.0f) + maxNameWidth32222, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         this.Q7 = staticLayout;
         if (staticLayout.getLineCount() > 0) {
         }
@@ -28813,62 +28813,62 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
             if (charSequence == null) {
                 byte b = this.y2;
                 if (b == 12) {
-                    charSequence = ue6.M0(2131747525, null);
+                    charSequence = ue6.M0(2131747522, null);
                 } else if (b == 1) {
-                    charSequence = ue6.M0(2131747529, null);
-                } else if (b == 29) {
                     charSequence = ue6.M0(2131747526, null);
+                } else if (b == 29) {
+                    charSequence = ue6.M0(2131747523, null);
                 } else if (b == 13) {
-                    charSequence = ue6.M0(2131745319, null).toUpperCase();
+                    charSequence = ue6.M0(2131745316, null).toUpperCase();
                 } else if (b == 32) {
-                    charSequence = ue6.M0(2131747503, null).toUpperCase();
+                    charSequence = ue6.M0(2131747500, null).toUpperCase();
                 } else if (b == 85) {
-                    charSequence = ue6.M0(2131747533, null);
-                } else if (b == 10) {
                     charSequence = ue6.M0(2131747530, null);
+                } else if (b == 10) {
+                    charSequence = ue6.M0(2131747527, null);
                 } else if (b == 2) {
-                    charSequence = ue6.M0(2131747517, null);
+                    charSequence = ue6.M0(2131747514, null);
                 } else if (b == 3) {
-                    charSequence = ue6.M0(2131747504, null);
-                } else if (b == 5) {
-                    charSequence = ue6.M0(2131743198, null);
-                } else if (b == 6) {
-                    charSequence = ue6.M0(2131747531, null);
-                } else if (b == 7) {
                     charSequence = ue6.M0(2131747501, null);
+                } else if (b == 5) {
+                    charSequence = ue6.M0(2131743195, null);
+                } else if (b == 6) {
+                    charSequence = ue6.M0(2131747528, null);
+                } else if (b == 7) {
+                    charSequence = ue6.M0(2131747498, null);
                 } else if (b == 9 || b == 11) {
                     TLRPC.TL_webPage tL_webPage = (TLRPC.TL_webPage) z77.n1(this.Q5.k).webpage;
-                    charSequence = (tL_webPage == null || !tL_webPage.url.contains("voicechat=")) ? ue6.M0(2131743009, null) : ue6.M0(2131743008, null);
+                    charSequence = (tL_webPage == null || !tL_webPage.url.contains("voicechat=")) ? ue6.M0(2131743006, null) : ue6.M0(2131743005, null);
                 } else if (b == 25) {
-                    charSequence = ue6.M0(2131743009, null);
+                    charSequence = ue6.M0(2131743006, null);
                 } else if (b == 14) {
-                    charSequence = ue6.M0(2131743200, null).toUpperCase();
+                    charSequence = ue6.M0(2131743197, null).toUpperCase();
                 } else if (b == 15) {
                     charSequence = ue6.M0(2131752891, null).toUpperCase();
                 } else if (b == 16) {
-                    charSequence = ue6.M0(2131747506, null).toUpperCase();
+                    charSequence = ue6.M0(2131747503, null).toUpperCase();
                 } else if (b == 17) {
-                    charSequence = ue6.M0(2131743183, null).toUpperCase();
+                    charSequence = ue6.M0(2131743180, null).toUpperCase();
                 } else if (b == 18 || b == 22) {
                     charSequence = ue6.M0(2131753601, null);
                 } else if (b == 19) {
                     charSequence = ue6.M0(2131753331, null);
                 } else if (b == 20) {
-                    charSequence = ue6.M0(2131747521, null);
+                    charSequence = ue6.M0(2131747518, null);
                 } else if (b == 21) {
                     charSequence = ue6.M0(2131754215, null);
                 } else if (b == 23) {
-                    charSequence = ue6.M0(2131747502, null);
+                    charSequence = ue6.M0(2131747499, null);
                 } else if (b == 24) {
-                    charSequence = ue6.M0(2131747524, null);
+                    charSequence = ue6.M0(2131747521, null);
                 } else if (b == 26) {
                     TL_stars.StarGift starGift = this.Id;
                     if (starGift != null) {
                         if (starGift.auction_start_date > ConnectionsManager.getInstance(this.a6).getCurrentTime()) {
-                            charSequence = ue6.M0(2131747518, null);
+                            charSequence = ue6.M0(2131747515, null);
                             z = false;
                         } else {
-                            charSequence = this.Id.sold_out ? ue6.M0(2131747519, null) : ue6.M0(2131747520, null);
+                            charSequence = this.Id.sold_out ? ue6.M0(2131747516, null) : ue6.M0(2131747517, null);
                             z = true;
                         }
                         if (z) {
@@ -28877,10 +28877,10 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                             charSequence = TextUtils.concat(spannableString, " ", charSequence);
                         }
                     } else {
-                        charSequence = ue6.M0(2131747500, null);
+                        charSequence = ue6.M0(2131747497, null);
                     }
                 } else {
-                    charSequence = b == 27 ? ue6.M0(2131748826, null).toUpperCase() : b == 28 ? ue6.M0(2131743199, null) : ue6.M0(2131748939, null);
+                    charSequence = b == 27 ? ue6.M0(2131748826, null).toUpperCase() : b == 28 ? ue6.M0(2131743196, null) : ue6.M0(2131748939, null);
                 }
             }
             if (this.Q5.q4() && this.b7 < (measureText = (int) (etb.M2.measureText(charSequence, 0, charSequence.length()) + gl.M(75.0f)))) {

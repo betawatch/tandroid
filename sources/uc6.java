@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class uc6 extends FrameLayout implements kr7 {
     public boolean E;
@@ -242,7 +242,7 @@ public abstract class uc6 extends FrameLayout implements kr7 {
     }
 
     private String getStarsToastTitle() {
-        return ue6.M0(2131744672, null);
+        return ue6.M0(2131744669, null);
     }
 
     private int getTotalMyStars() {
@@ -848,7 +848,7 @@ public abstract class uc6 extends FrameLayout implements kr7 {
             this.b0.b.setText(getStarsToastTitle());
             f31 f31Var = new f31(d73Var, getContext(), true, false);
             this.c0 = f31Var;
-            f31Var.e(ue6.M0(2131744670, null));
+            f31Var.e(ue6.M0(2131744667, null));
             this.c0.b = new ec6((l98) this, b);
             a31 a31Var = new a31(getContext(), d73Var);
             this.d0 = a31Var;

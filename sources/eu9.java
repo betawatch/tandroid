@@ -10,7 +10,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class eu9 extends e {
     public static final int[] d = {750000, 1000000, 1200000, 2000000};
@@ -63,7 +63,7 @@ public final class eu9 extends e {
             case 0:
                 setHasOwnBackground(true);
                 this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(ue6.M0(2131745702, null));
+                this.simpleActionBar.setTitle(ue6.M0(2131745699, null));
                 this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 10));
                 FrameLayout frameLayout = new FrameLayout(context);
                 this.fragmentView = frameLayout;

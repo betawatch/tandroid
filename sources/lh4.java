@@ -28,7 +28,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class lh4 extends e {
     public int E;
@@ -263,13 +263,13 @@ public final class lh4 extends e {
             return;
         }
         if ("INVITE_SLUG_EXPIRED".equals(tL_error.text)) {
-            psb.y(null, 2131747930, p31Var, null);
+            psb.y(null, 2131747927, p31Var, null);
             return;
         }
         if ("FILTER_INCLUDE_TOO_MUCH".equals(tL_error.text)) {
             new o76(4, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
         } else if (!"DIALOG_FILTERS_TOO_MUCH".equals(tL_error.text)) {
-            psb.y(null, 2131743524, p31Var, null);
+            psb.y(null, 2131743521, p31Var, null);
         } else {
             new o76(3, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
         }
@@ -466,7 +466,7 @@ public final class lh4 extends e {
             }
         }
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        alertDialog$Builder.j(ue6.M0(2131744502, null), new ah((Object) this, (Object) bh4Var, z, (byte) 8));
+        alertDialog$Builder.j(ue6.M0(2131744499, null), new ah((Object) this, (Object) bh4Var, z, (byte) 8));
         showDialog(hdVar);
         TextView textView = (TextView) hdVar.c(-1);
         if (textView != null) {
@@ -1048,7 +1048,7 @@ public final class lh4 extends e {
             }
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 16));
-        this.c = this.simpleActionBar.C(1, ue6.M0(this.s ? 2131751710 : 2131745664, null), null, null);
+        this.c = this.simpleActionBar.C(1, ue6.M0(this.s ? 2131751710 : 2131745661, null), null, null);
         k91 k91Var = new k91((byte) 2, context, this);
         this.fragmentView = k91Var;
         eu euVar = new eu((byte) 17, context, (Object) this);
@@ -1123,7 +1123,7 @@ public final class lh4 extends e {
                 hdVar.U = ue6.M0(2131750743, null);
                 alertDialog$Builder.j(ue6.M0(2131754201, null), new ig4(this, (byte) 3));
             }
-            alertDialog$Builder.g(ue6.M0(2131747297, null), new ig4(this, (byte) 4));
+            alertDialog$Builder.g(ue6.M0(2131747294, null), new ig4(this, (byte) 4));
             showDialog(hdVar);
         }
         return false;

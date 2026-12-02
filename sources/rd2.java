@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class rd2 {
     public final a8 a;
@@ -44,7 +44,7 @@ public final class rd2 {
             this.a = c;
             c.setOnClickListener(new h70(xn8Var, (byte) 1));
         }
-        a8 c2 = r7.c(false, false, pd2Var, R.drawable.msg_tone_on, ue6.M0(2131744993, null), false, atbVar);
+        a8 c2 = r7.c(false, false, pd2Var, R.drawable.msg_tone_on, ue6.M0(2131744990, null), false, atbVar);
         this.b = c2;
         c2.setOnClickListener(new View.OnClickListener(this) { // from class: md2
             public final /* synthetic */ rd2 b;
@@ -86,7 +86,7 @@ public final class rd2 {
                 }
             }
         });
-        a8 c3 = r7.c(false, false, pd2Var, R.drawable.msg_mute_1h, ue6.M0(2131748057, null), false, atbVar);
+        a8 c3 = r7.c(false, false, pd2Var, R.drawable.msg_mute_1h, ue6.M0(2131748054, null), false, atbVar);
         this.d = c3;
         c3.setOnClickListener(new View.OnClickListener(this) { // from class: md2
             public final /* synthetic */ rd2 b;
@@ -128,7 +128,7 @@ public final class rd2 {
                 }
             }
         });
-        a8 c4 = r7.c(false, false, pd2Var, R.drawable.msg_mute_1h, ue6.M0(2131748057, null), false, atbVar);
+        a8 c4 = r7.c(false, false, pd2Var, R.drawable.msg_mute_1h, ue6.M0(2131748054, null), false, atbVar);
         this.e = c4;
         final byte b3 = 2;
         c4.setOnClickListener(new View.OnClickListener(this) { // from class: md2
@@ -171,9 +171,9 @@ public final class rd2 {
                 }
             }
         });
-        r7.c(false, false, pd2Var, R.drawable.msg_mute_period, ue6.M0(2131748054, null), false, atbVar).setOnClickListener(new nd2(this, context, atbVar, i, qd2Var, (byte) 0));
+        r7.c(false, false, pd2Var, R.drawable.msg_mute_period, ue6.M0(2131748051, null), false, atbVar).setOnClickListener(new nd2(this, context, atbVar, i, qd2Var, (byte) 0));
         final byte b4 = 3;
-        r7.c(false, false, pd2Var, R.drawable.msg_customize, ue6.M0(2131747634, null), false, atbVar).setOnClickListener(new View.OnClickListener(this) { // from class: md2
+        r7.c(false, false, pd2Var, R.drawable.msg_customize, ue6.M0(2131747631, null), false, atbVar).setOnClickListener(new View.OnClickListener(this) { // from class: md2
             public final /* synthetic */ rd2 b;
 
             {
@@ -324,23 +324,23 @@ public final class rd2 {
         int i5 = (i3 - (i4 * 3600)) / 60;
         if (i2 != 0) {
             sb.append(i2);
-            sb.append(ue6.M0(2131745410, null));
+            sb.append(ue6.M0(2131745407, null));
         }
         if (i4 != 0) {
             if (sb.length() > 0) {
                 sb.append(" ");
             }
             sb.append(i4);
-            sb.append(ue6.M0(2131745409, null));
+            sb.append(ue6.M0(2131745406, null));
         }
         if (i5 != 0) {
             if (sb.length() > 0) {
                 sb.append(" ");
             }
             sb.append(i5);
-            sb.append(ue6.M0(2131745408, null));
+            sb.append(ue6.M0(2131745405, null));
         }
-        return ue6.a0("MuteForButton", null, 2131748055, sb.toString());
+        return ue6.a0("MuteForButton", null, 2131748052, sb.toString());
     }
 
     public static void c(a8 a8Var, int i) {
@@ -412,17 +412,17 @@ public final class rd2 {
         a8 a8Var = this.c;
         a8 a8Var2 = this.b;
         if (p2) {
-            a8Var.j(ue6.M0(2131743493, null), R.drawable.msg_unmute, null);
+            a8Var.j(ue6.M0(2131743490, null), R.drawable.msg_unmute, null);
             i = etb.x6;
             a8Var2.setVisibility(8);
         } else {
-            a8Var.j(ue6.M0(2131748052, null), R.drawable.msg_mute, null);
+            a8Var.j(ue6.M0(2131748049, null), R.drawable.msg_mute, null);
             int i5 = etb.q7;
             a8Var2.setVisibility(0);
             if (fg7.s1(i4).q2(j, j2)) {
-                a8Var2.j(ue6.M0(2131744995, null), R.drawable.msg_tone_off, null);
+                a8Var2.j(ue6.M0(2131744992, null), R.drawable.msg_tone_off, null);
             } else {
-                a8Var2.j(ue6.M0(2131744993, null), R.drawable.msg_tone_on, null);
+                a8Var2.j(ue6.M0(2131744990, null), R.drawable.msg_tone_on, null);
             }
             i = i5;
         }

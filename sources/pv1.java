@@ -8,7 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class pv1 extends LinearLayout {
     public final atb a;
@@ -32,7 +32,7 @@ public final class pv1 extends LinearLayout {
         dn2Var2.b = c2;
         c2.setOnClickListener(new i10(b));
         g4f.b((qv1) dn2Var2.b, 0.065f, 2.0f);
-        a(dn2Var, ue6.M0(2131745980, null), R.drawable.input_reply, false);
+        a(dn2Var, ue6.M0(2131745977, null), R.drawable.input_reply, false);
         a(dn2Var2, ue6.M0(2131750539, null), R.drawable.input_forward, true);
         setOrientation(0);
         setClipChildren(false);

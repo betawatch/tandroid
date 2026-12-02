@@ -24,7 +24,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.d;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class xo3 extends FrameLayout {
     public static TextPaint K0;
@@ -138,7 +138,7 @@ public final class xo3 extends FrameLayout {
         this.s0 = new lm(this, 0L, 300L, q53Var);
         this.t0 = new Paint(1);
         this.v0 = new lm(this, 0L, 260L, q53Var3);
-        String M02 = ue6.M0(2131744976, null);
+        String M02 = ue6.M0(2131744973, null);
         this.w0 = M02;
         this.z0 = true;
         this.C0 = new lm(this, 0L, 380L, q53Var2);
@@ -170,7 +170,7 @@ public final class xo3 extends FrameLayout {
         gnVar.w(gl.M(15.0f));
         gnVar.x(gl.o());
         gnVar.setCallback(this);
-        gnVar.t(ue6.M0(2131744969, null), false, true);
+        gnVar.t(ue6.M0(2131744966, null), false, true);
         gn gnVar2 = new gn(false, false, false);
         this.x0 = gnVar2;
         gnVar2.n(0.33f, 260L, q53Var3);
@@ -843,7 +843,7 @@ public final class xo3 extends FrameLayout {
                                         ny4Var2.L = 0;
                                         int v02 = etb.v0(etb.G6, atbVar2);
                                         boolean y = DictationAsr.y();
-                                        ny4Var2.a(new k7(ho3Var.h, ue6.M0(2131744980, null), null, v02, y), 44, new on3((byte) 1));
+                                        ny4Var2.a(new k7(ho3Var.h, ue6.M0(2131744977, null), null, v02, y), 44, new nn3((byte) 1));
                                         String[] I = DictationAsr.I();
                                         int length2 = I.length;
                                         int i4 = 0;

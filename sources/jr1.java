@@ -30,7 +30,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class jr1 extends gu1 {
     public final vm4 A3;
@@ -2194,10 +2194,10 @@ public final class jr1 extends gu1 {
                         } else {
                             if (z3) {
                                 i3 = 0;
-                                M0 = ue6.a0(null, null, 2131743951, fg7.s1(de2Var5.f0).M0(Long.valueOf(-de2Var5.j0)).title);
+                                M0 = ue6.a0(null, null, 2131743948, fg7.s1(de2Var5.f0).M0(Long.valueOf(-de2Var5.j0)).title);
                             } else {
                                 i3 = 0;
-                                M0 = ue6.M0(2131743954, null);
+                                M0 = ue6.M0(2131743951, null);
                             }
                             int measureText = (int) textPaint.measureText((CharSequence) M0, i3, M0.length());
                             de2Var5.y = measureText;
@@ -2205,22 +2205,22 @@ public final class jr1 extends gu1 {
                             de2Var5.y = y;
                             de2Var5.s = n5b.c(M0, textPaint, y, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, y, 1, true);
                             if (!de2Var5.W) {
-                                M02 = ue6.M0(2131743952, null);
-                                M03 = ue6.M0(2131746044, null);
+                                M02 = ue6.M0(2131743949, null);
+                                M03 = ue6.M0(2131746041, null);
                             } else if (z3) {
-                                M02 = ue6.M0(2131743950, null);
-                                M03 = ue6.M0(2131746043, null);
+                                M02 = ue6.M0(2131743947, null);
+                                M03 = ue6.M0(2131746040, null);
                             } else {
                                 boolean z4 = de2Var5.X;
                                 if (z4 && (i4 = de2Var5.a) != de2Var5.g0 && i4 != 0) {
-                                    M02 = ue6.M0(2131743956, null);
-                                    M03 = ue6.M0(2131746047, null);
-                                } else if (z4) {
                                     M02 = ue6.M0(2131743953, null);
-                                    M03 = ue6.M0(2131746045, null);
+                                    M03 = ue6.M0(2131746044, null);
+                                } else if (z4) {
+                                    M02 = ue6.M0(2131743950, null);
+                                    M03 = ue6.M0(2131746042, null);
                                 } else {
-                                    M02 = ue6.M0(2131743955, null);
-                                    M03 = ue6.M0(2131746046, null);
+                                    M02 = ue6.M0(2131743952, null);
+                                    M03 = ue6.M0(2131746043, null);
                                 }
                             }
                             int measureText2 = (int) textPaint2.measureText(M02);

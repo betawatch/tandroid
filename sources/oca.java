@@ -61,7 +61,7 @@ import org.telegram.ui.Components.AnimatedFileNative;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class oca extends bg0 implements kr7 {
     public static final zp3 J = new zp3("mediaSendQueue");
@@ -8177,7 +8177,7 @@ public final class oca extends bg0 implements kr7 {
                         hn hnVar = b31Var.b;
                         int i9 = e2bVar2.g;
                         if (i9 == 1) {
-                            G = ue6.M0(2131747420, null);
+                            G = ue6.M0(2131747417, null);
                             i4 = 0;
                         } else {
                             i4 = 0;

@@ -36,7 +36,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class th4 implements kv7, o3a, qp4, r9, za6, fda, g54, ex4, xn6, l0a, vjb, ya1, sc1, zia, o7, td8, ykc {
     public final /* synthetic */ byte a;
@@ -801,7 +801,7 @@ public final class th4 implements kv7, o3a, qp4, r9, za6, fda, g54, ex4, xn6, l0
     @Override // o7
     public final void h2() {
         ud8 ud8Var = (ud8) this.b;
-        ud8Var.R.setText(ue6.M0(ud8Var.Z ? 2131745064 : 2131745063, null));
+        ud8Var.R.setText(ue6.M0(ud8Var.Z ? 2131745061 : 2131745060, null));
         ud8Var.R.setIcon(ud8Var.Z ? R.drawable.msg_media : R.drawable.msg_list);
     }
 
@@ -1107,10 +1107,10 @@ public final class th4 implements kv7, o3a, qp4, r9, za6, fda, g54, ex4, xn6, l0
                 if (i != 0) {
                     if (i == 1) {
                         l58Var.x = "male";
-                        l58Var.Z[4].setText(ue6.M0(2131747225, null));
+                        l58Var.Z[4].setText(ue6.M0(2131747222, null));
                     } else if (i == 2) {
                         l58Var.x = "female";
-                        l58Var.Z[4].setText(ue6.M0(2131747286, null));
+                        l58Var.Z[4].setText(ue6.M0(2131747283, null));
                     }
                 }
                 if (!TextUtils.isEmpty(rl7Var.m)) {

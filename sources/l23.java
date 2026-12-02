@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class l23 extends zy0 {
     public final bz5 O1;
@@ -48,7 +48,7 @@ public final class l23 extends zy0 {
         textView.setSingleLine(true);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(gl.o());
-        textView.setText(W ? ue6.a0(null, null, 2131743097, new Object[0]) : ue6.a0(null, null, 2131742966, new Object[0]));
+        textView.setText(W ? ue6.a0(null, null, 2131743094, new Object[0]) : ue6.a0(null, null, 2131742963, new Object[0]));
         cub.X(textView, etb.Ji, null);
         int M = gl.M(8.0f);
         int i = etb.Fi;
@@ -69,10 +69,10 @@ public final class l23 extends zy0 {
         textView2.setTypeface(gl.o());
         if (W) {
             z = false;
-            a0 = ue6.a0(null, null, 2131743104, new Object[0]);
+            a0 = ue6.a0(null, null, 2131743101, new Object[0]);
         } else {
             z = false;
-            a0 = ue6.a0(null, null, 2131742983, new Object[0]);
+            a0 = ue6.a0(null, null, 2131742980, new Object[0]);
         }
         textView2.setText(a0);
         textView2.setLetterSpacing(0.025f);
@@ -148,7 +148,7 @@ public final class l23 extends zy0 {
 
     @Override // zy0
     public final CharSequence E0() {
-        return this.S1 ? ue6.M0(2131744550, null) : ue6.M0(2131744547, null);
+        return this.S1 ? ue6.M0(2131744547, null) : ue6.M0(2131744544, null);
     }
 
     @Override // yx0

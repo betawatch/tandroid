@@ -2,7 +2,7 @@
 
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nj6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -80,11 +80,11 @@ public final /* synthetic */ class nj6 implements Runnable {
                 } catch (Exception unused) {
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ak6Var.getContext());
-                String M0 = ue6.M0(2131742346, null);
+                String M0 = ue6.M0(2131742343, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = ue6.a0(null, null, 2131752507, psb.l(new StringBuilder("+"), ak6Var.d, pb8.f()));
-                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                 hdVar.setOnDismissListener(new vj6(ak6Var, b2));
                 alertDialog$Builder.o();
                 break;

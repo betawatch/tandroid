@@ -21,7 +21,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class mj9 extends FrameLayout {
     public final /* synthetic */ byte a = 0;
@@ -50,21 +50,21 @@ public final class mj9 extends FrameLayout {
         TextView textView = new TextView(context);
         textView.setTextColor(-1);
         textView.setTypeface(gl.o());
-        textView.setText(ue6.M0(2131744410, null));
+        textView.setText(ue6.M0(2131744407, null));
         textView.setTextSize(1, 20.0f);
         linearLayout.addView(textView, vxe.o(-2, -2));
         TextView textView2 = new TextView(context);
         textView2.setTextColor(-1761607681);
-        textView2.setText(ue6.M0(2131744407, null));
+        textView2.setText(ue6.M0(2131744404, null));
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
         linearLayout.addView(textView2, vxe.k(68.0f, 8.0f, 68.0f, 36.0f, -2, -2));
         ArrayList arrayList = new ArrayList(4);
         this.d = arrayList;
-        arrayList.add(new hbb(context, R.raw.stories_intro_go_forward, ue6.M0(2131744414, null), ue6.M0(2131744413, null)));
-        arrayList.add(new hbb(context, R.raw.stories_intro_pause, ue6.M0(2131744409, null), ue6.M0(2131744408, null)));
-        arrayList.add(new hbb(context, R.raw.stories_intro_go_back, ue6.M0(2131744416, null), ue6.M0(2131744415, null)));
-        arrayList.add(new hbb(context, R.raw.stories_intro_go_to_next, ue6.M0(2131744412, null), ue6.M0(2131744411, null)));
+        arrayList.add(new hbb(context, R.raw.stories_intro_go_forward, ue6.M0(2131744411, null), ue6.M0(2131744410, null)));
+        arrayList.add(new hbb(context, R.raw.stories_intro_pause, ue6.M0(2131744406, null), ue6.M0(2131744405, null)));
+        arrayList.add(new hbb(context, R.raw.stories_intro_go_back, ue6.M0(2131744413, null), ue6.M0(2131744412, null)));
+        arrayList.add(new hbb(context, R.raw.stories_intro_go_to_next, ue6.M0(2131744409, null), ue6.M0(2131744408, null)));
         int measuredWidth = chbVar.getMeasuredWidth() - gl.M(100.0f);
         int size = arrayList.size();
         int i2 = 0;
@@ -98,7 +98,7 @@ public final class mj9 extends FrameLayout {
         TextView textView3 = new TextView(context);
         textView3.setTextColor(-1);
         textView3.setTypeface(gl.o());
-        textView3.setText(ue6.M0(2131744417, null));
+        textView3.setText(ue6.M0(2131744414, null));
         textView3.setTextSize(1, 14.0f);
         linearLayout.addView(textView3, vxe.k(0.0f, 73.0f, 0.0f, 0.0f, -2, -2));
         addView(linearLayout, vxe.e(-1, -2, 17));

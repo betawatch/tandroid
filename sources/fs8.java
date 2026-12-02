@@ -16,7 +16,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class fs8 extends tb9 {
     public final Context c;
@@ -211,7 +211,7 @@ public final class fs8 extends tb9 {
                 PrivacyControlActivity privacyControlActivity2 = this.d;
                 if (privacyControlActivity2.F[privacyControlActivity2.K == 2 ? (char) 0 : (char) 1]) {
                     ArrayList arrayList = privacyControlActivity2.I;
-                    G = (arrayList == null || arrayList.isEmpty()) ? ue6.a0(null, null, 2131746499, new Object[0]) : ue6.a0(null, null, 2131746498, G);
+                    G = (arrayList == null || arrayList.isEmpty()) ? ue6.a0(null, null, 2131746496, new Object[0]) : ue6.a0(null, null, 2131746495, G);
                 }
                 PrivacyControlActivity privacyControlActivity3 = this.d;
                 if (privacyControlActivity3.E != 10) {
@@ -219,12 +219,12 @@ public final class fs8 extends tb9 {
                     byte b2 = privacyControlActivity3.K;
                     if (zArr[b2] && b2 != 0) {
                         ArrayList arrayList2 = privacyControlActivity3.I;
-                        G = (arrayList2 == null || arrayList2.isEmpty()) ? ue6.a0(null, null, 2131746486, new Object[0]) : ue6.a0(null, null, 2131746485, G);
+                        G = (arrayList2 == null || arrayList2.isEmpty()) ? ue6.a0(null, null, 2131746483, new Object[0]) : ue6.a0(null, null, 2131746482, G);
                     }
                 }
                 int i21 = this.d.E;
                 if (i21 == 10) {
-                    vrbVar.c(ue6.M0(2131746468, null), G, false, false);
+                    vrbVar.c(ue6.M0(2131746465, null), G, false, false);
                 } else if (i21 == 0 || i21 == 4 || i21 == 9 || i21 == 14) {
                     vrbVar.c(ue6.M0(2131754253, null), G, false, this.d.V != -1);
                 } else {
@@ -239,11 +239,11 @@ public final class fs8 extends tb9 {
             if (i != privacyControlActivity.V) {
                 if (i == privacyControlActivity.d0) {
                     i2 = ((e) privacyControlActivity).currentAccount;
-                    vrbVar.c(ue6.M0(2131746518, null), pw2.r(i2).t(3) ? ue6.M0(2131748525, null) : PrivacySettingsActivity.A0(this.d.getAccountInstance(), 3), false, false);
+                    vrbVar.c(ue6.M0(2131746515, null), pw2.r(i2).t(3) ? ue6.M0(2131748522, null) : PrivacySettingsActivity.A0(this.d.getAccountInstance(), 3), false, false);
                     return;
                 } else {
                     if (i == privacyControlActivity.g0) {
-                        vrbVar.b(ue6.M0(privacyControlActivity.getUserConfig().p() ? 2131746532 : 2131746533, null), false);
+                        vrbVar.b(ue6.M0(privacyControlActivity.getUserConfig().p() ? 2131746529 : 2131746530, null), false);
                         cub.X(vrbVar.getTextView(), etb.n6, this.d.getResourceProvider());
                         return;
                     }
@@ -256,13 +256,13 @@ public final class fs8 extends tb9 {
             byte b3 = privacyControlActivity4.K;
             if (zArr2[b3] && b3 == 0) {
                 ArrayList arrayList3 = privacyControlActivity4.J;
-                G2 = (arrayList3 == null || arrayList3.isEmpty()) ? ue6.a0(null, null, 2131746486, new Object[0]) : ue6.a0(null, null, 2131746485, G2);
+                G2 = (arrayList3 == null || arrayList3.isEmpty()) ? ue6.a0(null, null, 2131746483, new Object[0]) : ue6.a0(null, null, 2131746482, G2);
             }
             int i22 = this.d.E;
             if (i22 == 0 || i22 == 4 || i22 == 9 || i22 == 14) {
-                vrbVar.c(ue6.M0(2131748037, null), G2, false, false);
+                vrbVar.c(ue6.M0(2131748034, null), G2, false, false);
             } else {
-                vrbVar.c(ue6.M0(2131748038, null), G2, false, false);
+                vrbVar.c(ue6.M0(2131748035, null), G2, false, false);
             }
             if (this.d.E == 12) {
                 vrbVar.setEnabled(!r0.y0());
@@ -274,12 +274,12 @@ public final class fs8 extends tb9 {
             nqb nqbVar = (nqb) zc9Var.a;
             PrivacyControlActivity privacyControlActivity5 = this.d;
             if (i == privacyControlActivity5.S) {
-                nqbVar.setText(ue6.M0(2131746469, null));
+                nqbVar.setText(ue6.M0(2131746466, null));
             } else {
                 if (i == privacyControlActivity5.R) {
                     int i23 = privacyControlActivity5.E;
                     if (i23 == 10) {
-                        String M0 = ue6.M0(2131746527, null);
+                        String M0 = ue6.M0(2131746524, null);
                         final byte b4 = r14 ? (byte) 1 : (byte) 0;
                         nqbVar.setText(gl.O2(M0, -1, 0, new Runnable(this) { // from class: cs8
                             public final /* synthetic */ fs8 b;
@@ -304,12 +304,12 @@ public final class fs8 extends tb9 {
                             }
                         }, null));
                     } else if (i23 == 8) {
-                        nqbVar.setText(ue6.M0(2131746476, null));
+                        nqbVar.setText(ue6.M0(2131746473, null));
                     }
                 }
                 i3 = privacyControlActivity5.setBirthdayRow;
                 if (i == i3) {
-                    nqbVar.setText(gl.E2(gl.O2(ue6.M0(2131746576, null), -1, 0, new Runnable(this) { // from class: cs8
+                    nqbVar.setText(gl.E2(gl.O2(ue6.M0(2131746573, null), -1, 0, new Runnable(this) { // from class: cs8
                         public final /* synthetic */ fs8 b;
 
                         {
@@ -337,60 +337,60 @@ public final class fs8 extends tb9 {
                         int i24 = privacyControlActivity6.E;
                         if (i24 == 6) {
                             if (privacyControlActivity6.K == 1 && privacyControlActivity6.L == 1) {
-                                nqbVar.setText(ue6.M0(2131746506, null));
+                                nqbVar.setText(ue6.M0(2131746503, null));
                             } else {
                                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                                 Locale locale = Locale.ENGLISH;
                                 String concat = "https://t.me/+".concat(this.d.getUserConfig().d());
                                 SpannableString spannableString = new SpannableString(concat);
                                 spannableString.setSpan(new r1((Object) this, (Object) concat, (byte) 7), 0, concat.length(), 33);
-                                spannableStringBuilder.append((CharSequence) ue6.M0(2131746508, null)).append((CharSequence) "\n\n").append((CharSequence) ue6.M0(2131746505, null)).append((CharSequence) "\n").append((CharSequence) spannableString);
+                                spannableStringBuilder.append((CharSequence) ue6.M0(2131746505, null)).append((CharSequence) "\n\n").append((CharSequence) ue6.M0(2131746502, null)).append((CharSequence) "\n").append((CharSequence) spannableString);
                                 nqbVar.setText(spannableStringBuilder);
                             }
                         } else if (i24 == 5) {
-                            nqbVar.setText(ue6.M0(2131746553, null));
+                            nqbVar.setText(ue6.M0(2131746550, null));
                         } else if (i24 == 4) {
-                            nqbVar.setText(ue6.M0(2131746495, null));
+                            nqbVar.setText(ue6.M0(2131746492, null));
                         } else if (i24 == 9) {
-                            nqbVar.setText(ue6.M0(2131746584, null));
+                            nqbVar.setText(ue6.M0(2131746581, null));
                         } else if (i24 == 14) {
-                            nqbVar.setText(ue6.M0(2131746521, null));
+                            nqbVar.setText(ue6.M0(2131746518, null));
                         } else if (i24 == 11) {
-                            nqbVar.setText(ue6.M0(2131746578, null));
+                            nqbVar.setText(ue6.M0(2131746575, null));
                         } else if (i24 == 12) {
-                            nqbVar.setText(ue6.M0(2131746547, null));
+                            nqbVar.setText(ue6.M0(2131746544, null));
                         } else if (i24 == 3) {
-                            nqbVar.setText(ue6.M0(2131746567, null));
+                            nqbVar.setText(ue6.M0(2131746564, null));
                         } else if (i24 == 2) {
-                            nqbVar.setText(ue6.M0(2131742427, null));
+                            nqbVar.setText(ue6.M0(2131742424, null));
                         } else if (i24 == 1) {
-                            nqbVar.setText(ue6.M0(2131742429, null));
+                            nqbVar.setText(ue6.M0(2131742426, null));
                         } else {
                             nqbVar.setText(ue6.M0(2131751642, null));
                         }
                     } else if (i == privacyControlActivity6.W) {
                         int i25 = privacyControlActivity6.E;
                         if (i25 == 6) {
-                            nqbVar.setText(ue6.M0(2131746507, null));
+                            nqbVar.setText(ue6.M0(2131746504, null));
                         } else if (i25 == 5) {
-                            nqbVar.setText(ue6.M0(2131746552, null));
+                            nqbVar.setText(ue6.M0(2131746549, null));
                         } else if (i25 == 4) {
                             byte b5 = privacyControlActivity6.K;
                             if (b5 == 2) {
-                                nqbVar.setText(gl.T2(ue6.M0(2131746492, null)));
+                                nqbVar.setText(gl.T2(ue6.M0(2131746489, null)));
                             } else if (b5 == 0) {
-                                nqbVar.setText(gl.T2(ue6.M0(2131746494, null)));
+                                nqbVar.setText(gl.T2(ue6.M0(2131746491, null)));
                             } else {
-                                nqbVar.setText(ue6.M0(2131746493, null));
+                                nqbVar.setText(ue6.M0(2131746490, null));
                             }
                         } else if (i25 == 3) {
                             nqbVar.setText(ue6.M0(2131751640, null));
                         } else if (i25 == 9) {
-                            nqbVar.setText(ue6.M0(2131746585, null));
+                            nqbVar.setText(ue6.M0(2131746582, null));
                         } else if (i25 == 14) {
-                            nqbVar.setText(ue6.M0(2131746522, null));
+                            nqbVar.setText(ue6.M0(2131746519, null));
                         } else if (i25 == 11) {
-                            nqbVar.setText(ue6.M0(2131746577, null));
+                            nqbVar.setText(ue6.M0(2131746574, null));
                         } else if (i25 == 2) {
                             nqbVar.setText(ue6.M0(2131751643, null));
                         } else if (i25 == 1) {
@@ -398,31 +398,31 @@ public final class fs8 extends tb9 {
                         } else if (i25 == 12) {
                             nqbVar.setText(ue6.M0(2131751639, null));
                         } else if (i25 == 8) {
-                            nqbVar.setText(ue6.M0(2131746475, null));
+                            nqbVar.setText(ue6.M0(2131746472, null));
                         } else if (i25 == 10) {
-                            nqbVar.setText(ue6.M0(2131746466, null));
+                            nqbVar.setText(ue6.M0(2131746463, null));
                         } else {
                             nqbVar.setText(ue6.M0(2131751637, null));
                         }
                     } else if (i == privacyControlActivity6.b0) {
-                        nqbVar.setText(ue6.M0(2131746983, null));
+                        nqbVar.setText(ue6.M0(2131746980, null));
                     } else if (i == privacyControlActivity6.f0) {
                         nqbVar.setText(ue6.M0(2131749058, null));
                     } else if (i == privacyControlActivity6.h0) {
-                        nqbVar.setText(ue6.M0(privacyControlActivity6.getUserConfig().p() ? 2131746530 : 2131746531, null));
+                        nqbVar.setText(ue6.M0(privacyControlActivity6.getUserConfig().p() ? 2131746527 : 2131746528, null));
                     } else if (i == privacyControlActivity6.l0) {
                         float f = privacyControlActivity6.getMessagesController().l4.R1.f() / 1000.0f;
                         PrivacyControlActivity privacyControlActivity7 = this.d;
-                        nqbVar.setText(ue6.a0(null, null, 2131746464, bc.J0(this.d.getMessagesController().l4.R1.f()), String.valueOf(((int) (((privacyControlActivity7.N * f) / 1000.0d) * privacyControlActivity7.getMessagesController().l4.B3.i)) / 100.0d)));
+                        nqbVar.setText(ue6.a0(null, null, 2131746461, bc.J0(this.d.getMessagesController().l4.R1.f()), String.valueOf(((int) (((privacyControlActivity7.N * f) / 1000.0d) * privacyControlActivity7.getMessagesController().l4.B3.i)) / 100.0d)));
                     } else if (i == privacyControlActivity6.m0) {
                         SpannableString spannableString2 = new SpannableString("g");
                         zn2 zn2Var = new zn2(R.drawable.msg_input_gift, 0);
                         zn2Var.I = 0.583f;
                         zn2Var.J = 0.583f;
                         spannableString2.setSpan(zn2Var, 0, 1, 33);
-                        nqbVar.setText(ue6.V(null, null, 2131746545, spannableString2));
+                        nqbVar.setText(ue6.V(null, null, 2131746542, spannableString2));
                     } else if (i == privacyControlActivity6.s0) {
-                        nqbVar.setText(ue6.M0(2131746541, null));
+                        nqbVar.setText(ue6.M0(2131746538, null));
                     }
                 }
             }
@@ -435,7 +435,7 @@ public final class fs8 extends tb9 {
             if (i != privacyControlActivity8.P) {
                 if (i == privacyControlActivity8.T) {
                     if (privacyControlActivity8.E == 10) {
-                        li5Var.setText(ue6.M0(2131746467, null));
+                        li5Var.setText(ue6.M0(2131746464, null));
                         return;
                     } else {
                         li5Var.setText(ue6.M0(2131754424, null));
@@ -443,73 +443,73 @@ public final class fs8 extends tb9 {
                     }
                 }
                 if (i == privacyControlActivity8.c0) {
-                    li5Var.setText(ue6.M0(2131746517, null));
+                    li5Var.setText(ue6.M0(2131746514, null));
                     return;
                 }
                 if (i == privacyControlActivity8.X) {
-                    li5Var.setText(ue6.M0(2131746503, null));
+                    li5Var.setText(ue6.M0(2131746500, null));
                     return;
                 }
                 if (i == privacyControlActivity8.j0) {
-                    li5Var.setText(ue6.M0(2131746465, null));
+                    li5Var.setText(ue6.M0(2131746462, null));
                     return;
                 }
                 i4 = privacyControlActivity8.giftTypesHeaderRow;
                 if (i == i4) {
-                    li5Var.setText(ue6.M0(2131746542, null));
+                    li5Var.setText(ue6.M0(2131746539, null));
                     return;
                 }
                 return;
             }
             int i26 = privacyControlActivity8.E;
             if (i26 == 6) {
-                li5Var.setText(ue6.M0(2131746504, null));
+                li5Var.setText(ue6.M0(2131746501, null));
                 return;
             }
             if (i26 == 5) {
-                li5Var.setText(ue6.M0(2131746549, null));
+                li5Var.setText(ue6.M0(2131746546, null));
                 return;
             }
             if (i26 == 4) {
-                li5Var.setText(ue6.M0(2131746491, null));
+                li5Var.setText(ue6.M0(2131746488, null));
                 return;
             }
             if (i26 == 9) {
-                li5Var.setText(ue6.M0(2131746583, null));
+                li5Var.setText(ue6.M0(2131746580, null));
                 return;
             }
             if (i26 == 14) {
-                li5Var.setText(ue6.M0(2131746520, null));
+                li5Var.setText(ue6.M0(2131746517, null));
                 return;
             }
             if (i26 == 3) {
-                li5Var.setText(ue6.M0(2131747471, null));
+                li5Var.setText(ue6.M0(2131747468, null));
                 return;
             }
             if (i26 == 2) {
-                li5Var.setText(ue6.M0(2131742428, null));
+                li5Var.setText(ue6.M0(2131742425, null));
                 return;
             }
             if (i26 == 1) {
-                li5Var.setText(ue6.M0(2131742430, null));
+                li5Var.setText(ue6.M0(2131742427, null));
                 return;
             }
             if (i26 == 8) {
-                li5Var.setText(ue6.M0(2131746473, null));
+                li5Var.setText(ue6.M0(2131746470, null));
                 return;
             }
             if (i26 == 10) {
-                li5Var.setText(ue6.M0(2131746526, null));
+                li5Var.setText(ue6.M0(2131746523, null));
                 return;
             }
             if (i26 == 11) {
-                li5Var.setText(ue6.M0(2131746573, null));
+                li5Var.setText(ue6.M0(2131746570, null));
                 return;
             } else if (i26 == 12) {
-                li5Var.setText(ue6.M0(2131746544, null));
+                li5Var.setText(ue6.M0(2131746541, null));
                 return;
             } else {
-                li5Var.setText(ue6.M0(2131748758, null));
+                li5Var.setText(ue6.M0(2131748755, null));
                 return;
             }
         }
@@ -542,12 +542,12 @@ public final class fs8 extends tb9 {
             }
             i13 = this.d.showGiftIconRow;
             if (i == i13) {
-                bqbVar.f(ue6.M0(2131746546, null), this.d.F0, false);
+                bqbVar.f(ue6.M0(2131746543, null), this.d.F0, false);
                 return;
             }
             PrivacyControlActivity privacyControlActivity10 = this.d;
             if (i == privacyControlActivity10.n0) {
-                bqbVar.f(ue6.M0(2131746537, null), this.d.H0, true);
+                bqbVar.f(ue6.M0(2131746534, null), this.d.H0, true);
                 if (!this.d.getUserConfig().p() && this.d.H0) {
                     i16 = R.drawable.permission_locked;
                 }
@@ -555,7 +555,7 @@ public final class fs8 extends tb9 {
                 return;
             }
             if (i == privacyControlActivity10.o0) {
-                bqbVar.f(ue6.M0(2131746540, null), this.d.J0, true);
+                bqbVar.f(ue6.M0(2131746537, null), this.d.J0, true);
                 if (!this.d.getUserConfig().p() && this.d.J0) {
                     i17 = R.drawable.permission_locked;
                 }
@@ -563,7 +563,7 @@ public final class fs8 extends tb9 {
                 return;
             }
             if (i == privacyControlActivity10.p0) {
-                bqbVar.f(ue6.M0(2131746538, null), this.d.L0, true);
+                bqbVar.f(ue6.M0(2131746535, null), this.d.L0, true);
                 if (!this.d.getUserConfig().p() && this.d.L0) {
                     i18 = R.drawable.permission_locked;
                 }
@@ -571,7 +571,7 @@ public final class fs8 extends tb9 {
                 return;
             }
             if (i == privacyControlActivity10.q0) {
-                bqbVar.f(ue6.M0(2131746543, null), this.d.N0, true);
+                bqbVar.f(ue6.M0(2131746540, null), this.d.N0, true);
                 if (!this.d.getUserConfig().p() && this.d.N0) {
                     i19 = R.drawable.permission_locked;
                 }
@@ -579,7 +579,7 @@ public final class fs8 extends tb9 {
                 return;
             }
             if (i == privacyControlActivity10.r0) {
-                bqbVar.f(ue6.M0(2131746539, null), this.d.P0, false);
+                bqbVar.f(ue6.M0(2131746536, null), this.d.P0, false);
                 if (!this.d.getUserConfig().p() && this.d.P0) {
                     i20 = R.drawable.permission_locked;
                 }
@@ -599,9 +599,9 @@ public final class fs8 extends tb9 {
                     PrivacyControlActivity privacyControlActivity12 = this.d;
                     if (i != privacyControlActivity12.i0) {
                         if (i == privacyControlActivity12.Z) {
-                            a79Var.c(ue6.M0(2131748775, null), this.d.L == 1, false);
+                            a79Var.c(ue6.M0(2131748772, null), this.d.L == 1, false);
                         } else if (i == privacyControlActivity12.Y) {
-                            a79Var.c(ue6.M0(2131748765, null), this.d.L == 0, true);
+                            a79Var.c(ue6.M0(2131748762, null), this.d.L == 0, true);
                         }
                         if (this.d.E != 12) {
                             a79Var.b(null, !r0.y0());
@@ -616,9 +616,9 @@ public final class fs8 extends tb9 {
         PrivacyControlActivity privacyControlActivity13 = this.d;
         if (i == i6) {
             if (privacyControlActivity13.E == 3) {
-                a79Var.c(ue6.M0(2131747470, null), this.d.K == 0, true);
+                a79Var.c(ue6.M0(2131747467, null), this.d.K == 0, true);
             } else {
-                a79Var.c(ue6.M0(2131748765, null), this.d.K == 0, true);
+                a79Var.c(ue6.M0(2131748762, null), this.d.K == 0, true);
             }
         } else if (i == privacyControlActivity13.Q) {
             if (privacyControlActivity13.E != 8 || privacyControlActivity13.getUserConfig().p()) {
@@ -629,19 +629,19 @@ public final class fs8 extends tb9 {
                 }
                 i7 = this.d.E;
                 if (i7 != 3) {
-                    String M02 = ue6.M0(2131747475, null);
+                    String M02 = ue6.M0(2131747472, null);
                     PrivacyControlActivity privacyControlActivity15 = this.d;
                     boolean z = privacyControlActivity15.K == 2;
                     i10 = privacyControlActivity15.nobodyRow;
                     a79Var.c(M02, z, (i10 == -1 && this.d.i0 == -1) ? false : true);
                 } else if (i7 == 10) {
-                    String M03 = ue6.M0(2131746528, null);
+                    String M03 = ue6.M0(2131746525, null);
                     PrivacyControlActivity privacyControlActivity16 = this.d;
                     boolean z2 = privacyControlActivity16.K == 2;
                     i9 = privacyControlActivity16.nobodyRow;
                     a79Var.c(M03, z2, (i9 == -1 && this.d.i0 == -1) ? false : true);
                 } else {
-                    String M04 = ue6.M0(2131748775, null);
+                    String M04 = ue6.M0(2131748772, null);
                     PrivacyControlActivity privacyControlActivity17 = this.d;
                     boolean z3 = privacyControlActivity17.K == 2;
                     i8 = privacyControlActivity17.nobodyRow;
@@ -659,7 +659,7 @@ public final class fs8 extends tb9 {
                 if (i28 == 10 && !privacyControlActivity13.getUserConfig().p()) {
                     a79Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
                 }
-                a79Var.c(ue6.M0(2131746470, null), this.d.K == 3, false);
+                a79Var.c(ue6.M0(2131746467, null), this.d.K == 3, false);
             } else {
                 if (i28 != 8 || privacyControlActivity13.getUserConfig().p()) {
                     PrivacyControlActivity privacyControlActivity18 = this.d;
@@ -668,9 +668,9 @@ public final class fs8 extends tb9 {
                         }
                     }
                     if (this.d.E != 3) {
-                        a79Var.c(ue6.M0(2131747468, null), this.d.K == 1, false);
+                        a79Var.c(ue6.M0(2131747465, null), this.d.K == 1, false);
                     } else {
-                        a79Var.c(ue6.M0(2131748762, null), this.d.K == 1, false);
+                        a79Var.c(ue6.M0(2131748759, null), this.d.K == 1, false);
                     }
                 }
                 a79Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
@@ -718,9 +718,9 @@ public final class fs8 extends tb9 {
                 xpb xpbVar = new xpb(privacyControlActivity.getParentActivity());
                 privacyControlActivity.w0 = xpbVar;
                 if (privacyControlActivity.z0 == null) {
-                    xpbVar.o(R.drawable.msg_addphoto, ue6.a0(null, null, 2131745235, new Object[0]), false);
+                    xpbVar.o(R.drawable.msg_addphoto, ue6.a0(null, null, 2131745232, new Object[0]), false);
                 } else {
-                    xpbVar.o(R.drawable.msg_addphoto, ue6.a0("UpdatePhotoForRest", null, 2131743462, new Object[0]), true);
+                    xpbVar.o(R.drawable.msg_addphoto, ue6.a0("UpdatePhotoForRest", null, 2131743459, new Object[0]), true);
                 }
                 privacyControlActivity.w0.setBackgroundDrawable(etb.L0(false));
                 privacyControlActivity.w0.g(etb.v6, etb.u6);
@@ -747,7 +747,7 @@ public final class fs8 extends tb9 {
                     }
                 }
                 privacyControlActivity.y0.addView(privacyControlActivity.x0, vxe.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-                privacyControlActivity.y0.k(ue6.M0(2131746006, null), false);
+                privacyControlActivity.y0.k(ue6.M0(2131746003, null), false);
                 privacyControlActivity.y0.getImageView().setVisibility(0);
                 privacyControlActivity.y0.setBackgroundDrawable(etb.L0(false));
                 dv2 dv2Var = privacyControlActivity.y0;
@@ -769,7 +769,7 @@ public final class fs8 extends tb9 {
                 o51 o51Var = new o51(atbVar3, context, true);
                 o51Var.setRoundRadius(24);
                 zn2 zn2Var = new zn2(R.drawable.msg_mini_lock3, 0);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131746471, null));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131746468, null));
                 spannableStringBuilder.append((CharSequence) " l");
                 spannableStringBuilder.setSpan(zn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                 o51Var.i(spannableStringBuilder, false, true);

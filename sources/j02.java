@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class j02 extends FrameLayout implements y94 {
     public static final int[] s = {R.drawable.msg_input_attach2, R.drawable.pagedown, R.drawable.mentionbutton, R.drawable.reactionbutton, R.drawable.menu_poll_notify, R.drawable.pagedown, R.drawable.pagedown};
@@ -173,7 +173,7 @@ public final class j02 extends FrameLayout implements y94 {
                             actionBarPopupWindow$ActionBarPopupWindowLayout.setMinimumWidth(gl.M(200.0f));
                             a8 a8Var = new a8(0, resourceProvider, parentActivity, true, true);
                             a8Var.setMinimumWidth(gl.M(200.0f));
-                            a8Var.j(!z3 ? ue6.M0(2131746089, null) : z3 ? ue6.M0(2131746091, null) : ue6.M0(2131746090, null), R.drawable.msg_seen, null);
+                            a8Var.j(!z3 ? ue6.M0(2131746086, null) : z3 ? ue6.M0(2131746088, null) : ue6.M0(2131746087, null), R.drawable.msg_seen, null);
                             a8Var.setOnClickListener(new im3(vm1Var, (byte) 6));
                             actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
                             m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);

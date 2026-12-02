@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class epa extends yx0 implements kr7 {
     public final c1a h1;
@@ -99,14 +99,14 @@ public final class epa extends yx0 implements kr7 {
         cub.X(m, i3, null);
         m.setGravity(17);
         m.setCompoundDrawablePadding(gl.M(8.0f));
-        m.setText(ue6.M0(2131745358, null).toUpperCase());
+        m.setText(ue6.M0(2131745355, null).toUpperCase());
         m.setTypeface(gl.o());
         i4.addView(m, vxe.r(-2, -2, 16));
         cub.h(i, atbVar, b6Var);
         this.b.addView(b6Var, vxe.e(-1, 48, 83));
         textView.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
         cub.X(textView, etb.q7, atbVar);
-        textView.setText(ue6.M0(2131744487, null));
+        textView.setText(ue6.M0(2131744484, null));
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: cpa
             public final /* synthetic */ epa b;
 

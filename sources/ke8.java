@@ -23,7 +23,7 @@ import org.telegram.ui.Components.CheckBox;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ke8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -68,7 +68,7 @@ public final /* synthetic */ class ke8 implements View.OnClickListener {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, photoViewer2.w2, activity);
                         alertDialog$Builder.a.U = ue6.M0(2131751362, "DiscardChanges");
                         alertDialog$Builder.a.S = ue6.M0(R.string.AppName, "AppName");
-                        alertDialog$Builder.j(ue6.M0(2131747548, "OK"), new qe8(photoViewer2));
+                        alertDialog$Builder.j(ue6.M0(2131747545, "OK"), new qe8(photoViewer2));
                         alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
                         photoViewer2.b2(alertDialog$Builder);
                         break;
@@ -271,7 +271,7 @@ public final /* synthetic */ class ke8 implements View.OnClickListener {
                     ((kj5) obj5).f(true);
                 }
                 final kj5 kj5Var2 = new kj5(photoViewer13.E, 3);
-                kj5Var2.u(gl.T2(ue6.M0(photoViewer13.U0() ? 2131748582 : 2131748581, null)));
+                kj5Var2.u(gl.T2(ue6.M0(photoViewer13.U0() ? 2131748579 : 2131748578, null)));
                 kj5Var2.setPadding(gl.M(6.0f), 0, gl.M(6.0f), gl.M(6.0f));
                 kj5Var2.o(0.0f, 28.0f);
                 final char c2 = c == true ? 1 : 0;
@@ -369,7 +369,7 @@ public final /* synthetic */ class ke8 implements View.OnClickListener {
                             m8bVar2.getClass();
                             m8bVar2.setOnClickListener(new f29(m8bVar2, b62Var, (byte) 25));
                             TextView textView = m8bVar2.N;
-                            textView.setText(ue6.M0(2131745393, null));
+                            textView.setText(ue6.M0(2131745390, null));
                             textView.animate().cancel();
                             textView.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(240L).setInterpolator(q53.h).start();
                             ValueAnimator valueAnimator = m8bVar2.O;

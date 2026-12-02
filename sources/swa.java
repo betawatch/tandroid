@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class swa implements Runnable {
     public final /* synthetic */ byte a;
@@ -53,7 +53,7 @@ public final /* synthetic */ class swa implements Runnable {
                         if (Q instanceof ov1) {
                             ov1 ov1Var = (ov1) Q;
                             if (ov1Var.a() == j) {
-                                p31.b0(ov1Var).I(R.raw.gift, ue6.M0(2131744743, null), gl.T2(ue6.a0(null, null, 2131744741, bh3.s(j)))).k(true);
+                                p31.b0(ov1Var).I(R.raw.gift, ue6.M0(2131744740, null), gl.T2(ue6.a0(null, null, 2131744738, bh3.s(j)))).k(true);
                                 break;
                             }
                         }

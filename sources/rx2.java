@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class rx2 implements Runnable {
     public final /* synthetic */ vx2 a;
@@ -170,20 +170,20 @@ public final class rx2 implements Runnable {
                     tx2 tx2Var5 = vx2Var.l;
                     if (tx2Var5 == null || !tx2Var5.y()) {
                         if (vx2Var.l.t()) {
-                            m00.t(null, 2131745306, arrayList, arrayList3, valueOf4);
+                            m00.t(null, 2131745303, arrayList, arrayList3, valueOf4);
                             arrayList2.add(0);
                         }
                         m00.s(null, 2131754367, arrayList, R.drawable.msg_fave, arrayList3);
                         arrayList2.add(1);
                     } else {
-                        m00.s(null, 2131745242, arrayList, R.drawable.menu_sticker_add, arrayList3);
+                        m00.s(null, 2131745239, arrayList, R.drawable.menu_sticker_add, arrayList3);
                         arrayList2.add(0);
                     }
                 }
                 tx2 tx2Var6 = vx2Var.l;
                 if (tx2Var6 == null || !tx2Var6.y()) {
                     tx2 tx2Var7 = vx2Var.l;
-                    arrayList.add(ue6.M0((tx2Var7 == null || !tx2Var7.M()) ? 2131754363 : 2131744496, null));
+                    arrayList.add(ue6.M0((tx2Var7 == null || !tx2Var7.M()) ? 2131754363 : 2131744493, null));
                     tx2 tx2Var8 = vx2Var.l;
                     if (tx2Var8 != null && tx2Var8.M()) {
                         i7 = R.drawable.msg_replace;
@@ -249,7 +249,7 @@ public final class rx2 implements Runnable {
                     vx2Var.P.setClipChildren(false);
                     vx2Var.P.setClipToPadding(false);
                     vx2Var.P.setVisibility(0);
-                    vx2Var.P.setHint(ue6.M0(2131744495, null));
+                    vx2Var.P.setHint(ue6.M0(2131744492, null));
                     vx2Var.P.setBubbleOffset(-gl.M(105.0f));
                     vx2Var.P.setMiniBubblesOffset(-gl.M(14.0f));
                     FrameLayout frameLayout2 = new FrameLayout(vx2Var.z.getContext());
@@ -280,15 +280,15 @@ public final class rx2 implements Runnable {
                             ArrayList arrayList7 = new ArrayList();
                             ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout5 = actionBarPopupWindow$ActionBarPopupWindowLayout;
                             if (vx2Var.l.j(vx2Var.V) && !vx2Var.l.c()) {
-                                pp1.p(2131745341, arrayList5, arrayList7, valueOf4);
+                                pp1.p(2131745338, arrayList5, arrayList7, valueOf4);
                                 arrayList6.add(0);
                             }
                             if (vx2Var.l.j(vx2Var.V) && !vx2Var.l.c()) {
-                                pp1.p(2131745301, arrayList5, arrayList7, valueOf3);
+                                pp1.p(2131745298, arrayList5, arrayList7, valueOf3);
                                 arrayList6.add(4);
                             }
                             if (vx2Var.l.b()) {
-                                pp1.p(2131745578, arrayList5, arrayList7, valueOf2);
+                                pp1.p(2131745575, arrayList5, arrayList7, valueOf2);
                                 arrayList6.add(3);
                             }
                             TLRPC.Document document = vx2Var.W;
@@ -318,7 +318,7 @@ public final class rx2 implements Runnable {
                                     arrayList7.add(valueOf5);
                                     arrayList6.add(1);
                                 } else {
-                                    arrayList5.add(ue6.Y(2131745648, "SaveToGIFs", new Object[0]));
+                                    arrayList5.add(ue6.Y(2131745645, "SaveToGIFs", new Object[0]));
                                     arrayList7.add(Integer.valueOf(R.drawable.msg_gif_add));
                                     arrayList6.add(2);
                                 }
@@ -423,16 +423,16 @@ public final class rx2 implements Runnable {
                         ArrayList arrayList9 = new ArrayList();
                         ArrayList arrayList10 = new ArrayList();
                         if (vx2Var.l.j(vx2Var.V)) {
-                            pp1.p(2131745344, arrayList8, arrayList10, valueOf4);
+                            pp1.p(2131745341, arrayList8, arrayList10, valueOf4);
                             arrayList9.add(0);
                         }
                         Boolean T = vx2Var.l.T(vx2Var.W);
                         if (T != null) {
                             if (T.booleanValue()) {
-                                pp1.p(2131745264, arrayList8, arrayList10, valueOf);
+                                pp1.p(2131745261, arrayList8, arrayList10, valueOf);
                                 arrayList9.add(1);
                             } else {
-                                pp1.p(2131746005, arrayList8, arrayList10, valueOf);
+                                pp1.p(2131746002, arrayList8, arrayList10, valueOf);
                                 arrayList9.add(2);
                             }
                         }
@@ -442,7 +442,7 @@ public final class rx2 implements Runnable {
                             arrayList9.add(3);
                         }
                         if (vx2Var.l.R(vx2Var.W)) {
-                            pp1.p(2131746028, arrayList8, arrayList10, valueOf5);
+                            pp1.p(2131746025, arrayList8, arrayList10, valueOf5);
                             arrayList9.add(4);
                         }
                         boolean C0 = nv6.d0(vx2Var.r).C0(vx2Var.W);
@@ -586,18 +586,18 @@ public final class rx2 implements Runnable {
                     tx2 tx2Var9 = vx2Var.l;
                     if (tx2Var9 != null) {
                         if (tx2Var9.j(vx2Var.V) && !vx2Var.l.c()) {
-                            m00.t(null, 2131745306, arrayList11, arrayList13, valueOf4);
+                            m00.t(null, 2131745303, arrayList11, arrayList13, valueOf4);
                             arrayList12.add(0);
                         }
                         if (!vx2Var.l.j(vx2Var.V) || vx2Var.l.c()) {
                             str = null;
                         } else {
                             str = null;
-                            m00.t(null, 2131745301, arrayList11, arrayList13, valueOf3);
+                            m00.t(null, 2131745298, arrayList11, arrayList13, valueOf3);
                             arrayList12.add(6);
                         }
                         if (vx2Var.l.b()) {
-                            m00.t(str, 2131745578, arrayList11, arrayList13, valueOf2);
+                            m00.t(str, 2131745575, arrayList11, arrayList13, valueOf2);
                             arrayList12.add(3);
                         }
                         if (vx2Var.l.f()) {
@@ -615,7 +615,7 @@ public final class rx2 implements Runnable {
                     }
                     tx2 tx2Var10 = vx2Var.l;
                     if (tx2Var10 != null && (inputStickerSet = vx2Var.a0) != null && !(inputStickerSet instanceof TLRPC.TL_inputStickerSetEmpty) && tx2Var10.U()) {
-                        arrayList11.add(ue6.a0(null, null, 2131743190, new Object[0]));
+                        arrayList11.add(ue6.a0(null, null, 2131743187, new Object[0]));
                         arrayList13.add(Integer.valueOf(R.drawable.msg_media));
                         arrayList12.add(1);
                     }

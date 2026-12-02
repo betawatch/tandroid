@@ -19,7 +19,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class g6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -102,7 +102,7 @@ public final class g6 implements View.OnClickListener {
                 hn hnVar = new hn(rf2Var.getContext(), true, true, true);
                 rf2Var.P1 = hnVar;
                 hnVar.setTextSize(gl.M(14.0f));
-                rf2Var.P1.setText(ue6.M0(2131745255, null));
+                rf2Var.P1.setText(ue6.M0(2131745252, null));
                 rf2Var.P1.setGravity(17);
                 hn hnVar2 = rf2Var.P1;
                 int i4 = etb.Fi;
@@ -350,7 +350,7 @@ public final class g6 implements View.OnClickListener {
                 }
                 break;
             case 15:
-                y01.u((Activity) this.b, ue6.M0(2131744902, null));
+                y01.u((Activity) this.b, ue6.M0(2131744899, null));
                 break;
             case 16:
                 l2c l2cVar = ((Toolbar) this.b).f0;

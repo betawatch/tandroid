@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class v79 extends FrameLayout implements xsb {
     public static final f97 I;
@@ -351,7 +351,7 @@ public class v79 extends FrameLayout implements xsb {
                             spannableStringBuilder.setSpan(uq3Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                             spannableStringBuilder.append((CharSequence) "\u2004");
                             int length = spannableStringBuilder.length();
-                            spannableStringBuilder.append((CharSequence) ue6.M0(2131744134, str));
+                            spannableStringBuilder.append((CharSequence) ue6.M0(2131744131, str));
                             spannableStringBuilder.setSpan(new RelativeSizeSpan(0.95f), length, spannableStringBuilder.length(), 33);
                             r62.l(spannableStringBuilder, false);
                             r62.setTranslationY(z3 ? gl.M(-1.0f) : 0.0f);

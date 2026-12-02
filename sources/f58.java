@@ -21,7 +21,7 @@ import org.telegram.ui.p;
 import org.telegram.ui.v;
 import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f58 implements Runnable {
     public final /* synthetic */ byte a;
@@ -89,7 +89,7 @@ public final /* synthetic */ class f58 implements Runnable {
                     if (i10 == 4 || i10 == 3) {
                         wbVar.setText(ue6.a0("CallText", null, 2131752574, Integer.valueOf(i8), Integer.valueOf(i9)));
                     } else if (i10 == 2) {
-                        wbVar.setText(ue6.a0("SmsText", null, 2131745013, Integer.valueOf(i8), Integer.valueOf(i9)));
+                        wbVar.setText(ue6.a0("SmsText", null, 2131745010, Integer.valueOf(i8), Integer.valueOf(i9)));
                     }
                     if (i58Var != null) {
                         i58Var.c = 1.0f - (h58Var2.E / h58Var2.Q);
@@ -115,7 +115,7 @@ public final /* synthetic */ class f58 implements Runnable {
                         if (i12 == 4) {
                             wbVar.setText(ue6.M0(2131752570, null));
                         } else if (i12 == 2) {
-                            wbVar.setText(ue6.M0(2131745295, null));
+                            wbVar.setText(ue6.M0(2131745292, null));
                         } else if (i12 == 3) {
                             gl.z3(false);
                             or7.e().n(h58Var2, or7.j4);

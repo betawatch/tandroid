@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class he2 extends e implements kr7 {
     public a79 E;
@@ -102,7 +102,7 @@ public final class he2 extends e implements kr7 {
     public final View createView(Context context) {
         final byte b = 1;
         setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(ue6.M0(2131746104, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131746101, null));
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 26));
         FrameLayout frameLayout = new FrameLayout(context);
@@ -119,10 +119,10 @@ public final class he2 extends e implements kr7 {
         a79Var.c(ue6.M0(2131754276, null), false, true);
         a79 a79Var2 = new a79(context, null);
         this.y = a79Var2;
-        a79Var2.c(ue6.M0(2131745010, null), false, true);
+        a79Var2.c(ue6.M0(2131745007, null), false, true);
         a79 a79Var3 = new a79(context, null);
         this.E = a79Var3;
-        a79Var3.c(ue6.M0(2131747896, null), false, false);
+        a79Var3.c(ue6.M0(2131747893, null), false, false);
         this.r.addView(li5Var, vxe.o(-1, -2));
         this.r.addView(this.x, vxe.o(-1, -2));
         this.r.addView(this.y, vxe.o(-1, -2));

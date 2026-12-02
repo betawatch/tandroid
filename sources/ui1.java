@@ -33,7 +33,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ui1 extends e implements kr7, xq5 {
     public TLRPC.FileLocation E;
@@ -209,7 +209,7 @@ public final class ui1 extends e implements kr7, xq5 {
         byte b3 = 2;
         int i3 = ui1Var.j0;
         if (i3 == 0) {
-            ui1Var.actionBar.setTitle(ue6.M0(2131748032, null));
+            ui1Var.actionBar.setTitle(ue6.M0(2131748029, null));
             uy0 uy0Var = new uy0(ui1Var, context, b);
             uy0Var.setOnTouchListener(new p8((byte) 26));
             ui1Var.fragmentView = uy0Var;
@@ -406,7 +406,7 @@ public final class ui1 extends e implements kr7, xq5 {
             z69 z69Var2 = ui1Var.S;
             if (z8) {
                 i = 1;
-                z69Var2.b(ue6.M0(2131748384, null), ue6.M0(2131748383, null), false, !ui1Var.c0);
+                z69Var2.b(ue6.M0(2131748381, null), ue6.M0(2131748380, null), false, !ui1Var.c0);
             } else {
                 i = 1;
                 z69Var2.b(ue6.M0(2131752280, null), ue6.M0(2131752277, null), false, !ui1Var.c0);
@@ -427,7 +427,7 @@ public final class ui1 extends e implements kr7, xq5 {
             boolean z9 = ui1Var.K;
             z69 z69Var4 = ui1Var.T;
             if (z9) {
-                z69Var4.b(ue6.M0(2131748387, null), ue6.M0(2131748386, null), false, ui1Var.c0);
+                z69Var4.b(ue6.M0(2131748384, null), ue6.M0(2131748383, null), false, ui1Var.c0);
             } else {
                 z69Var4.b(ue6.M0(2131752291, null), ue6.M0(2131752290, null), false, ui1Var.c0);
             }
@@ -627,7 +627,7 @@ public final class ui1 extends e implements kr7, xq5 {
         this.b0 = false;
         if (str != null) {
             if (str.startsWith("_") || str.endsWith("_")) {
-                this.W.setText(ue6.M0(2131748655, null));
+                this.W.setText(ue6.M0(2131748652, null));
                 hf1 hf1Var = this.W;
                 int i = etb.p7;
                 hf1Var.setTag(Integer.valueOf(i));
@@ -637,7 +637,7 @@ public final class ui1 extends e implements kr7, xq5 {
             for (int i2 = 0; i2 < str.length(); i2++) {
                 char charAt = str.charAt(i2);
                 if (i2 == 0 && charAt >= '0' && charAt <= '9') {
-                    this.W.setText(ue6.M0(2131748651, null));
+                    this.W.setText(ue6.M0(2131748648, null));
                     hf1 hf1Var2 = this.W;
                     int i3 = etb.p7;
                     hf1Var2.setTag(Integer.valueOf(i3));
@@ -645,7 +645,7 @@ public final class ui1 extends e implements kr7, xq5 {
                     return;
                 }
                 if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
-                    this.W.setText(ue6.M0(2131748655, null));
+                    this.W.setText(ue6.M0(2131748652, null));
                     hf1 hf1Var3 = this.W;
                     int i4 = etb.p7;
                     hf1Var3.setTag(Integer.valueOf(i4));
@@ -655,7 +655,7 @@ public final class ui1 extends e implements kr7, xq5 {
             }
         }
         if (str == null || str.length() < 4) {
-            this.W.setText(ue6.M0(2131748653, null));
+            this.W.setText(ue6.M0(2131748650, null));
             hf1 hf1Var4 = this.W;
             int i5 = etb.p7;
             hf1Var4.setTag(Integer.valueOf(i5));
@@ -665,14 +665,14 @@ public final class ui1 extends e implements kr7, xq5 {
         int length = str.length();
         hf1 hf1Var5 = this.W;
         if (length > 32) {
-            hf1Var5.setText(ue6.M0(2131748654, null));
+            hf1Var5.setText(ue6.M0(2131748651, null));
             hf1 hf1Var6 = this.W;
             int i6 = etb.p7;
             hf1Var6.setTag(Integer.valueOf(i6));
             cub.X(this.W, i6, null);
             return;
         }
-        hf1Var5.setText(ue6.M0(2131748668, null));
+        hf1Var5.setText(ue6.M0(2131748665, null));
         hf1 hf1Var7 = this.W;
         int i7 = etb.F6;
         hf1Var7.setTag(Integer.valueOf(i7));
@@ -737,12 +737,12 @@ public final class ui1 extends e implements kr7, xq5 {
         boolean z = currentChannel.megagroup;
         int i = this.currentAccount;
         if (z) {
-            hdVar.U = gl.T2(ue6.a0("RevokeLinkAlert", null, 2131745739, fg7.s1(i).N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
+            hdVar.U = gl.T2(ue6.a0("RevokeLinkAlert", null, 2131745736, fg7.s1(i).N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
         } else {
-            hdVar.U = gl.T2(ue6.a0("RevokeLinkAlertChannel", null, 2131745738, fg7.s1(i).N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
+            hdVar.U = gl.T2(ue6.a0("RevokeLinkAlertChannel", null, 2131745735, fg7.s1(i).N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
         }
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        alertDialog$Builder.j(ue6.M0(2131745741, null), new t01((Object) this, (Object) currentChannel, (byte) 10));
+        alertDialog$Builder.j(ue6.M0(2131745738, null), new t01((Object) this, (Object) currentChannel, (byte) 10));
         showDialog(hdVar);
     }
 
@@ -809,12 +809,12 @@ public final class ui1 extends e implements kr7, xq5 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131744479, null);
+        String M0 = ue6.M0(2131744476, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ue6.M0(2131744480, null);
-        alertDialog$Builder.j(ue6.M0(2131742855, null), null);
-        alertDialog$Builder.g(ue6.M0(2131744488, null), new fe1((Object) this, (byte) 2));
+        hdVar.U = ue6.M0(2131744477, null);
+        alertDialog$Builder.j(ue6.M0(2131742852, null), null);
+        alertDialog$Builder.g(ue6.M0(2131744485, null), new fe1((Object) this, (byte) 2));
         this.w0 = alertDialog$Builder.o();
     }
 
@@ -867,7 +867,7 @@ public final class ui1 extends e implements kr7, xq5 {
             nqb nqbVar3 = this.U;
             boolean z2 = this.c0;
             if (z) {
-                nqbVar3.setText(ue6.M0(z2 ? 2131748385 : 2131748382, null));
+                nqbVar3.setText(ue6.M0(z2 ? 2131748382 : 2131748379, null));
                 this.X.setText(this.c0 ? ue6.M0(2131752367, null) : ue6.M0(2131752349, null));
             } else {
                 nqbVar3.setText(ue6.M0(z2 ? 2131752289 : 2131752224, null));

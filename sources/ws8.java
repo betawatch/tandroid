@@ -10,7 +10,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ws8 extends TextView {
     public final /* synthetic */ byte a = 1;
@@ -76,7 +76,7 @@ public final class ws8 extends TextView {
                 }
                 super.onDraw(canvas);
                 if (ppcVar.P) {
-                    canvas.drawText(ue6.M0(2131742882, null), getWidth() / 2, (int) ((getHeight() / 2) - ((ws8Var.getPaint().ascent() + ws8Var.getPaint().descent()) / 2.0f)), ws8Var.getPaint());
+                    canvas.drawText(ue6.M0(2131742879, null), getWidth() / 2, (int) ((getHeight() / 2) - ((ws8Var.getPaint().ascent() + ws8Var.getPaint().descent()) / 2.0f)), ws8Var.getPaint());
                     break;
                 }
                 break;

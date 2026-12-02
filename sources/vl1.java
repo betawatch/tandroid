@@ -3,7 +3,7 @@
 import android.net.Uri;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vl1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -63,7 +63,7 @@ public final /* synthetic */ class vl1 implements Runnable {
             case 7:
                 ov1 ov1Var4 = this.b;
                 gl.g(this.c);
-                p31.b0(ov1Var4).i(ue6.M0(2131747012, null)).j();
+                p31.b0(ov1Var4).i(ue6.M0(2131747009, null)).j();
                 break;
             case 8:
                 this.b.W8(this.c);
@@ -74,7 +74,7 @@ public final /* synthetic */ class vl1 implements Runnable {
             case 10:
                 ov1 ov1Var5 = this.b;
                 gl.g(this.c);
-                p31.b0(ov1Var5).i(ue6.M0(2131747012, null)).j();
+                p31.b0(ov1Var5).i(ue6.M0(2131747009, null)).j();
                 break;
             default:
                 y01.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));

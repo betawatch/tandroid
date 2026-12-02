@@ -3,7 +3,7 @@
 import org.telegram.messenger.support.SparseLongArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class s21 extends o21 implements kr7 {
     public final p21 d;
@@ -27,7 +27,7 @@ public final class s21 extends o21 implements kr7 {
         this.d.setClipToPadding(false);
         this.d.setVisibility(0);
         this.d.setBubbleOffset(-gl.M(80.0f));
-        this.d.setHint(ue6.M0(2131745593, null));
+        this.d.setHint(ue6.M0(2131745590, null));
         addView(this.d, vxe.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
         this.d.m(null, null, true);
     }

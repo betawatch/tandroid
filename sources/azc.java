@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class azc extends e {
     public final ArrayList a;
@@ -122,12 +122,12 @@ public final class azc extends e {
         textView.setTypeface(gl.o());
         textView.setGravity(1);
         cub.X(textView, i, this.resourceProvider);
-        textView.setText(ue6.M0(this.h ? 2131742787 : 2131742710, null));
+        textView.setText(ue6.M0(this.h ? 2131742784 : 2131742707, null));
         TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 1, 32, 0, 32, 10), context);
         m.setTextSize(1, 14.0f);
         m.setGravity(1);
         cub.X(m, etb.z6, this.resourceProvider);
-        m.setText(ue6.M0(this.h ? 2131742786 : 2131742709, null));
+        m.setText(ue6.M0(this.h ? 2131742783 : 2131742706, null));
         linearLayout.addView(m, vxe.t(-1, -2, 1, 32, 0, 32, 8));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.d = linearLayout2;
@@ -138,7 +138,7 @@ public final class azc extends e {
         o51 o51Var = new o51(this.resourceProvider, context, true);
         this.e = o51Var;
         o51Var.f();
-        this.e.setText(ue6.M0(2131742795, null));
+        this.e.setText(ue6.M0(2131742792, null));
         this.e.setOnClickListener(new View.OnClickListener(this) { // from class: zyc
             public final /* synthetic */ azc b;
 

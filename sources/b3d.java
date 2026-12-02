@@ -25,7 +25,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class b3d extends sec implements kr7 {
     public m98 e;
@@ -102,10 +102,10 @@ public final class b3d extends sec implements kr7 {
         int i = 0;
         if (!S2) {
             getMessagesController().U2();
-            hdc i2 = hdc.i(17, ue6.M0(2131742482, null));
+            hdc i2 = hdc.i(17, ue6.M0(2131742479, null));
             i2.M(getMessagesController().U2());
             arrayList.add(i2);
-            arrayList.add(hdc.D(ue6.M0(2131742481, null)));
+            arrayList.add(hdc.D(ue6.M0(2131742478, null)));
             arrayList.add(hdc.v(ue6.M0(2131752838, null)));
             arrayList.size();
             m98 m98Var = this.e;
@@ -197,7 +197,7 @@ public final class b3d extends sec implements kr7 {
             arrayList.add(hdc.D(null));
         }
         arrayList.size();
-        arrayList.add(hdc.d(6, R.drawable.msg_search, ue6.M0(2131745517, null), w0a.a().a));
+        arrayList.add(hdc.d(6, R.drawable.msg_search, ue6.M0(2131745514, null), w0a.a().a));
         arrayList.add(hdc.D(ue6.M0(2131752815, null)));
         boolean z = r11.a;
     }
@@ -606,10 +606,10 @@ public final class b3d extends sec implements kr7 {
         }
         if (i == 5) {
             AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M04 = ue6.M0(2131742485, null);
+            String M04 = ue6.M0(2131742482, null);
             hd hdVar4 = alertDialog$Builder4.a;
             hdVar4.S = M04;
-            hdVar4.U = ue6.M0(2131742486, null);
+            hdVar4.U = ue6.M0(2131742483, null);
             alertDialog$Builder4.j(ue6.M0(2131751555, null), new ed(this) { // from class: y2d
                 public final /* synthetic */ b3d b;
 
@@ -715,7 +715,7 @@ public final class b3d extends sec implements kr7 {
             String str = a3dVar.e;
             hx5 I = hx5.I((ViewGroup) this.fragmentView, null, a3dVar);
             I.s = (short) 40;
-            I.b(R.drawable.menu_delete_old, ue6.M0(2131746038, null), new vyc(this, str, (byte) 8), false);
+            I.b(R.drawable.menu_delete_old, ue6.M0(2131746035, null), new vyc(this, str, (byte) 8), false);
             I.c0();
             return;
         }
@@ -745,7 +745,7 @@ public final class b3d extends sec implements kr7 {
                     i4++;
                 }
                 AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(getParentActivity());
-                String M05 = ue6.M0(2131745517, null);
+                String M05 = ue6.M0(2131745514, null);
                 hd hdVar5 = alertDialog$Builder5.a;
                 hdVar5.S = M05;
                 alertDialog$Builder5.n(linearLayout);
@@ -759,7 +759,7 @@ public final class b3d extends sec implements kr7 {
         if (i3 == 15 || i3 == 16) {
             boolean S22 = getMessagesController().S2();
             if (getMessagesController().R2(S22)) {
-                ij.r0(this, ue6.M0(2131742483, null), ue6.M0(2131742484, null), null);
+                ij.r0(this, ue6.M0(2131742480, null), ue6.M0(2131742481, null), null);
                 return;
             }
             Activity parentActivity = getParentActivity();

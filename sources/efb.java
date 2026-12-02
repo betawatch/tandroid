@@ -10,7 +10,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class efb implements Runnable {
     public final /* synthetic */ byte a;
@@ -278,7 +278,7 @@ public final /* synthetic */ class efb implements Runnable {
             case 12:
                 ugb ugbVar3 = vgbVar.n;
                 d73 d73Var = vgbVar.a;
-                new p31(ugbVar3, d73Var).Q(R.raw.voip_invite, 36, gl.O2(ue6.M0(2131744225, null), etb.Xc, 0, new pfb(vgbVar, (byte) 2), d73Var)).k(true);
+                new p31(ugbVar3, d73Var).Q(R.raw.voip_invite, 36, gl.O2(ue6.M0(2131744222, null), etb.Xc, 0, new pfb(vgbVar, (byte) 2), d73Var)).k(true);
                 break;
             case 13:
                 vgbVar.l0(-1, false, true);

@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class m46 implements vhc {
     public final /* synthetic */ byte a;
@@ -50,7 +50,7 @@ public final /* synthetic */ class m46 implements vhc {
                     if (X1 == null) {
                         e Q = LaunchActivity.Q();
                         if (Q != null) {
-                            psb.y(null, 2131747855, p31.b0(Q), null);
+                            psb.y(null, 2131747852, p31.b0(Q), null);
                             break;
                         }
                     } else {

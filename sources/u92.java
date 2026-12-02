@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class u92 extends e implements kr7 {
     public final Paint E;
@@ -127,7 +127,7 @@ public final class u92 extends e implements kr7 {
         SpannableStringBuilder spannableStringBuilder3;
         setHasOwnBackground(true);
         TLRPC.Document document = null;
-        this.simpleActionBar.setTitle(ue6.M0(2131746104, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131746101, null));
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 23));
         final byte b = 0;
@@ -208,7 +208,7 @@ public final class u92 extends e implements kr7 {
         cub.X(textView, i4, null);
         this.f.setTopPadding(12);
         this.f.setBottomPadding(16);
-        this.f.setText(ue6.M0(2131746126, null));
+        this.f.setText(ue6.M0(2131746123, null));
         li5 li5Var = new li5(context);
         li5Var.setText(ue6.M0(2131753744, null));
         cub.h(etb.d6, null, li5Var);
@@ -224,10 +224,10 @@ public final class u92 extends e implements kr7 {
         b0(this.h, false);
         nqb nqbVar2 = new nqb(12, this.resourceProvider, context);
         cub.X(nqbVar2.getTextView(), i4, null);
-        nqbVar2.setText(gl.O2(ue6.M0(2131746123, null), etb.Xc, 0, new m92(this, (byte) 4), getResourceProvider()));
+        nqbVar2.setText(gl.O2(ue6.M0(2131746120, null), etb.Xc, 0, new m92(this, (byte) 4), getResourceProvider()));
         b0(nqbVar2, true);
         li5 li5Var2 = new li5(context, this.resourceProvider);
-        li5Var2.setText(ue6.M0(2131748413, null));
+        li5Var2.setText(ue6.M0(2131748410, null));
         b0(li5Var2, false);
         this.n = new bsa(context, this.resourceProvider);
         TLRPC.ChatFull chatFull = this.S;
@@ -252,7 +252,7 @@ public final class u92 extends e implements kr7 {
         nqb nqbVar3 = new nqb(12, this.resourceProvider, context);
         nqbVar3.setTopPadding(12);
         nqbVar3.setBottomPadding(16);
-        nqbVar3.setText(ue6.M0(2131748412, null));
+        nqbVar3.setText(ue6.M0(2131748409, null));
         b0(nqbVar3, true);
         if (chatFull.paid_media_allowed) {
             bqb bqbVar3 = new bqb(context);
@@ -337,7 +337,7 @@ public final class u92 extends e implements kr7 {
         rfcVar.f();
         rfc rfcVar2 = this.s;
         rfcVar2.getClass();
-        rfcVar2.i(new SpannableStringBuilder(ue6.M0(2131746105, null)), false, true);
+        rfcVar2.i(new SpannableStringBuilder(ue6.M0(2131746102, null)), false, true);
         rfcVar2.m0 = new SpannableStringBuilder("l");
         zn2 zn2Var = new zn2(R.drawable.mini_switch_lock, 0);
         zn2Var.n = 1;
@@ -586,10 +586,10 @@ public final class u92 extends e implements kr7 {
         }
         if (z && z2) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = ue6.M0(2131743480, "UnsavedChanges");
+            String M0 = ue6.M0(2131743477, "UnsavedChanges");
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131746124, "ReactionApplyChangesDialog");
+            hdVar.U = ue6.M0(2131746121, "ReactionApplyChangesDialog");
             alertDialog$Builder.j(ue6.M0(2131754201, "ApplyTheme"), new ed(this) { // from class: l92
                 public final /* synthetic */ u92 b;
 

@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class st7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class st7 implements Runnable {
                     if (i >= 0 && i < arrayList.size()) {
                         ((yt7) arrayList.get(i)).h = notificationsCustomSettingsActivity.g0();
                     }
-                    ((dqb) view).b(notificationsCustomSettingsActivity.g0(), ue6.M0(2131748735, "LedColor"), true);
+                    ((dqb) view).b(notificationsCustomSettingsActivity.g0(), ue6.M0(2131748732, "LedColor"), true);
                     break;
                 }
                 break;
@@ -49,7 +49,7 @@ public final /* synthetic */ class st7 implements Runnable {
                         ((yt7) arrayList2.get(i)).f = notificationsCustomSettingsActivity.h0();
                     }
                     vrb vrbVar = (vrb) view;
-                    vrbVar.c(ue6.M0(2131746815, "PopupNotification"), notificationsCustomSettingsActivity.h0(), true, vrbVar.h);
+                    vrbVar.c(ue6.M0(2131746812, "PopupNotification"), notificationsCustomSettingsActivity.h0(), true, vrbVar.h);
                     break;
                 }
                 break;
@@ -63,7 +63,7 @@ public final /* synthetic */ class st7 implements Runnable {
                         ((yt7) arrayList3.get(i)).f = notificationsCustomSettingsActivity.i0();
                     }
                     vrb vrbVar2 = (vrb) view;
-                    vrbVar2.c(ue6.M0(2131747623, "NotificationsImportance"), notificationsCustomSettingsActivity.i0(), true, vrbVar2.h);
+                    vrbVar2.c(ue6.M0(2131747620, "NotificationsImportance"), notificationsCustomSettingsActivity.i0(), true, vrbVar2.h);
                     break;
                 }
                 break;

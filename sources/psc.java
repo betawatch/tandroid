@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class psc implements Runnable {
     public final /* synthetic */ byte a;
@@ -108,10 +108,10 @@ public final /* synthetic */ class psc implements Runnable {
                             hx5 I = hx5.I(chatActivityEnterView, atbVar, qx1Var);
                             byte b2 = (ov1Var == null || !rgc.D(ov1Var.i())) ? (byte) 0 : (byte) 1;
                             if (ov1Var != null && ov1Var.M4()) {
-                                I.b(R.drawable.msg_calendar2, ue6.M0(b2 != 0 ? 2131745232 : 2131745577, null), new xj1(chatActivityEnterView, qw1Var, (byte) 26), false);
+                                I.b(R.drawable.msg_calendar2, ue6.M0(b2 != 0 ? 2131745229 : 2131745574, null), new xj1(chatActivityEnterView, qw1Var, (byte) 26), false);
                             }
                             if (b2 == 0 && (chatActivityEnterView.H0 <= 0 || chatActivityEnterView.c())) {
-                                I.b(R.drawable.input_notify_off, ue6.M0(2131745301, null), new no1(qw1Var, (byte) 13), false);
+                                I.b(R.drawable.input_notify_off, ue6.M0(2131745298, null), new no1(qw1Var, (byte) 13), false);
                             }
                             I.b0();
                             chatActivityEnterView.M0.q(I);

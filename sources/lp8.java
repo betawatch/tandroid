@@ -3,7 +3,7 @@
 import android.view.KeyEvent;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class lp8 implements jnc {
     public final /* synthetic */ byte a;
@@ -28,13 +28,13 @@ public final class lp8 implements jnc {
                     op8Var.D1.setTitle(ue6.M0(2131751306, null));
                     op8Var.D1.requestLayout();
                 } else if (((kq8) arrayList.get(i)).a == 14) {
-                    op8Var.D1.setTitle(ue6.M0(2131743450, null));
+                    op8Var.D1.setTitle(ue6.M0(2131743447, null));
                     op8Var.D1.requestLayout();
                 } else if (((kq8) arrayList.get(i)).a == 40) {
                     op8Var.D1.setTitle(ue6.M0(2131750794, null));
                     op8Var.D1.requestLayout();
                 } else if (((kq8) arrayList.get(i)).a == 28) {
-                    op8Var.D1.setTitle(ue6.M0(2131743895, null));
+                    op8Var.D1.setTitle(ue6.M0(2131743892, null));
                     op8Var.D1.requestLayout();
                 }
                 d();

@@ -15,7 +15,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lv5 implements vhc {
     public final /* synthetic */ byte a;
@@ -83,22 +83,22 @@ public final /* synthetic */ class lv5 implements vhc {
                     if (contentsettings != null && contentsettings.sensitive_can_change) {
                         vh2 vh2Var = new vh2(1, resourceProvider, context);
                         vh2Var.setBackground(etb.L0(false));
-                        vh2Var.e(ue6.M0(2131748228, null), "", zArr[0], false, false);
+                        vh2Var.e(ue6.M0(2131748225, null), "", zArr[0], false, false);
                         vh2Var.setPadding(ue6.a0 ? gl.M(16.0f) : gl.M(8.0f), 0, ue6.a0 ? gl.M(8.0f) : gl.M(16.0f), 0);
                         frameLayout.addView(vh2Var, vxe.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                         vh2Var.setOnClickListener(new ce(zArr, (byte) 10));
                         i = 1;
                         final boolean[] zArr2 = new boolean[i];
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, resourceProvider, context);
-                        alertDialog$Builder.a.S = ue6.M0(2131748223, null);
-                        alertDialog$Builder.a.U = ue6.M0(!z2 ? 2131748225 : 2131748226, null);
+                        alertDialog$Builder.a.S = ue6.M0(2131748220, null);
+                        alertDialog$Builder.a.U = ue6.M0(!z2 ? 2131748222 : 2131748223, null);
                         alertDialog$Builder.n(frameLayout);
                         alertDialog$Builder.a.H = (byte) 9;
-                        alertDialog$Builder.g(ue6.M0(!z2 ? 2131748224 : 2131752562, null), null);
+                        alertDialog$Builder.g(ue6.M0(!z2 ? 2131748221 : 2131752562, null), null);
                         alertDialog$Builder.a.setOnDismissListener(new ff(zArr2, un1Var, (byte) 12));
                         if (!z2) {
                             final boolean z3 = z;
-                            alertDialog$Builder.j(ue6.M0(2131748227, null), new ed() { // from class: ld7
+                            alertDialog$Builder.j(ue6.M0(2131748224, null), new ed() { // from class: ld7
                                 @Override // ed
                                 public final void r(hd hdVar2, int i2) {
                                     TL_account.contentSettings contentsettings2;
@@ -126,11 +126,11 @@ public final /* synthetic */ class lv5 implements vhc {
                 i = 1;
                 final boolean[] zArr22 = new boolean[i];
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, resourceProvider, context);
-                alertDialog$Builder2.a.S = ue6.M0(2131748223, null);
-                alertDialog$Builder2.a.U = ue6.M0(!z2 ? 2131748225 : 2131748226, null);
+                alertDialog$Builder2.a.S = ue6.M0(2131748220, null);
+                alertDialog$Builder2.a.U = ue6.M0(!z2 ? 2131748222 : 2131748223, null);
                 alertDialog$Builder2.n(frameLayout);
                 alertDialog$Builder2.a.H = (byte) 9;
-                alertDialog$Builder2.g(ue6.M0(!z2 ? 2131748224 : 2131752562, null), null);
+                alertDialog$Builder2.g(ue6.M0(!z2 ? 2131748221 : 2131752562, null), null);
                 alertDialog$Builder2.a.setOnDismissListener(new ff(zArr22, un1Var, (byte) 12));
                 if (!z2) {
                 }
@@ -151,7 +151,7 @@ public final /* synthetic */ class lv5 implements vhc {
                         int i2 = xzaVar.a;
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(gl.T2(ue6.a0(null, null, 2131749851, xzaVar.n1(), j2 >= 0 ? rgc.l(fg7.s1(i2).X1(Long.valueOf(j2))) : bh3.r(i2, j2))));
                         if (l.longValue() > 0) {
-                            spannableStringBuilder.append((CharSequence) "\n\n").append(ue6.V(null, null, 2131742712, c.w(l.longValue(), false)));
+                            spannableStringBuilder.append((CharSequence) "\n\n").append(ue6.V(null, null, 2131742709, c.w(l.longValue(), false)));
                         }
                         xzaVar.W1(j2, 0L, spannableStringBuilder, false, new q78(xzaVar, j2, stargiftdepositpayload, l, pz4Var));
                         break;

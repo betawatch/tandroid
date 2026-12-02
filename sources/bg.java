@@ -25,7 +25,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bg implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -206,7 +206,7 @@ public final /* synthetic */ class bg implements View.OnClickListener {
                     a8Var3.setOnClickListener(new f86(l86Var, b2));
                     if (!l86Var.G) {
                         a8 a8Var4 = new a8(context3, false, true);
-                        a8Var4.j(ue6.M0(2131745740, null), R.drawable.msg_delete, null);
+                        a8Var4.j(ue6.M0(2131745737, null), R.drawable.msg_delete, null);
                         int i7 = etb.p7;
                         a8Var4.d(etb.w0(null, i7, false), etb.w0(null, i7, false));
                         a8Var4.setOnClickListener(new f86(l86Var, b));
@@ -251,7 +251,7 @@ public final /* synthetic */ class bg implements View.OnClickListener {
                 String str3 = (String) this.e;
                 String str4 = (String) this.b;
                 hx5 K = hx5.K(fk6Var.w, fk6Var.a);
-                K.b(R.drawable.msg_help, ue6.M0(2131745197, null), new e95(fk6Var, str2, str3, str4, (byte) 19), false);
+                K.b(R.drawable.msg_help, ue6.M0(2131745194, null), new e95(fk6Var, str2, str3, str4, (byte) 19), false);
                 K.Y(5);
                 K.c0();
                 break;
@@ -332,8 +332,8 @@ public final /* synthetic */ class bg implements View.OnClickListener {
                 olc olcVar = (olc) this.e;
                 yx0 yx0Var4 = (yx0) this.b;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar4, activity);
-                alertDialog$Builder.a.S = ue6.M0(2131742779, null);
-                alertDialog$Builder.a.U = ue6.M0(2131742780, null);
+                alertDialog$Builder.a.S = ue6.M0(2131742776, null);
+                alertDialog$Builder.a.U = ue6.M0(2131742777, null);
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.j(ue6.M0(2131751555, null), new u1a(olcVar, yx0Var4, (byte) 25));
                 alertDialog$Builder.c(-1);
@@ -376,7 +376,7 @@ public final /* synthetic */ class bg implements View.OnClickListener {
                         int i10 = etb.G6;
                         cub.X(textView, i10, atbVar6);
                         textView.setTextSize(1, 20.0f);
-                        textView.setText(ue6.a0(null, null, 2131742512, l));
+                        textView.setText(ue6.a0(null, null, 2131742509, l));
                         textView.setTypeface(gl.o());
                         textView.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
                         linearLayout2.addView(textView, vxe.t(-1, -2, 16, 9, 0, 0, 0));
@@ -386,7 +386,7 @@ public final /* synthetic */ class bg implements View.OnClickListener {
                         cub.G(t96Var, etb.Xc, atbVar6);
                         t96Var.setTextSize(1, 16.0f);
                         t96Var.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-                        t96Var.setText(gl.O2(ue6.a0(null, null, 2131742840, rgc.r(xycVar.r)), -1, 0, new vyc(hdVarArr, runnable, objArr == true ? 1 : 0), null));
+                        t96Var.setText(gl.O2(ue6.a0(null, null, 2131742837, rgc.r(xycVar.r)), -1, 0, new vyc(hdVarArr, runnable, objArr == true ? 1 : 0), null));
                         linearLayout.addView(t96Var, vxe.t(-1, -2, 55, 0, 14, 0, 0));
                     } else {
                         f3 = 4.0f;
@@ -416,7 +416,7 @@ public final /* synthetic */ class bg implements View.OnClickListener {
                     textView2.setOnClickListener(new zy4(xycVar, hdVarArr, runnable2, (byte) 28));
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, atbVar6, xycVar.getContext());
                     alertDialog$Builder2.n(linearLayout);
-                    alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
+                    alertDialog$Builder2.j(ue6.M0(2131747545, null), null);
                     hdVarArr[0] = alertDialog$Builder2.o();
                     break;
                 }

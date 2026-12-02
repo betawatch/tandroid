@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class b1 extends zy0 implements kr7 {
     public boolean A2;
@@ -717,7 +717,7 @@ public final class b1 extends zy0 implements kr7 {
                     }
                     int M2 = gl.M((int) (Math.random() * 50.0d));
                     int length = spannableStringBuilder.length();
-                    spannableStringBuilder.append((CharSequence) ue6.M0(2131748525, null));
+                    spannableStringBuilder.append((CharSequence) ue6.M0(2131748522, null));
                     de6 de6Var = new de6(null, M2, 0, null);
                     de6Var.f = gl.M(6.0f);
                     de6Var.h = 0.5f;
@@ -1010,7 +1010,7 @@ public final class b1 extends zy0 implements kr7 {
         byte b2 = 1;
         o51 o51Var = this.x2;
         if (z2) {
-            o51Var.setText(ue6.M0(2131747548, null));
+            o51Var.setText(ue6.M0(2131747545, null));
             o51Var.setOnClickListener(new b(this, r4));
         } else {
             a1 a1Var = this.p2;
@@ -1018,7 +1018,7 @@ public final class b1 extends zy0 implements kr7 {
                 o51Var.setText(ue6.M0(2131754044, null));
                 o51Var.setOnClickListener(new b(this, b2));
             } else if (this.b2 == null && this.a2 == null) {
-                o51Var.setText(ue6.M0(2131747548, null));
+                o51Var.setText(ue6.M0(2131747545, null));
                 o51Var.setOnClickListener(new b(this, (byte) 3));
             } else {
                 o51Var.setText(ue6.M0(2131754999, null));
@@ -1112,7 +1112,7 @@ public final class b1 extends zy0 implements kr7 {
         o51 o51Var = this.y2;
         o51Var.setVisibility(i);
         String str2 = null;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131745358, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131745355, null));
         zn2 zn2Var = new zn2(this.d2 ? R.drawable.filled_profile_edit_24 : R.drawable.send_plane_24, 0);
         zn2Var.s = gl.M(1.0f);
         spannableStringBuilder.setSpan(zn2Var, 0, spannableStringBuilder.length(), 33);

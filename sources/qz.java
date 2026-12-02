@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class qz extends zy0 implements by4 {
     public static final k51[] g2 = new k51[1];
@@ -186,7 +186,7 @@ public final class qz extends zy0 implements by4 {
                 Object[] objArr = new Object[2];
                 objArr[i5] = E;
                 objArr[1] = E2;
-                lobVar.g(M02, ue6.a0(null, null, 2131747545, objArr), null, null);
+                lobVar.g(M02, ue6.a0(null, null, 2131747542, objArr), null, null);
             }
         }
         yx4 yx4Var = this.d2;
@@ -327,9 +327,9 @@ public final class qz extends zy0 implements by4 {
         aVar.setActionBarMenuOnItemClick(new pz(atbVar, context, starGift));
         r7 a = aVar.x().a(0, R.drawable.ic_ab_other);
         a.setContentDescription(ue6.M0(2131754834, "AccDescrMoreOptions"));
-        a.e(4, R.drawable.msg_info, ue6.M0(2131748077, null));
+        a.e(4, R.drawable.msg_info, ue6.M0(2131748074, null));
         a.e(3, R.drawable.menu_feature_links, ue6.M0(2131751719, null));
-        a.e(2, R.drawable.msg_share, ue6.M0(2131745176, null));
+        a.e(2, R.drawable.msg_share, ue6.M0(2131745173, null));
     }
 
     public static void U0(Context context, atb atbVar, int i, long j, long j2, sz4 sz4Var) {
@@ -412,7 +412,7 @@ public final class qz extends zy0 implements by4 {
         linearLayout.addView(pp8Var3, vxe.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
         o51 o51Var = new o51(atbVar, context, true);
         o51Var.setOnClickListener(new iz(lx0Var, (byte) 0));
-        o51Var.i(xza.f2(ue6.M0(2131743533, null)), false, true);
+        o51Var.i(xza.f2(ue6.M0(2131743530, null)), false, true);
         linearLayout.addView(o51Var, vxe.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
         h.N = linearLayout;
         h.show();
@@ -520,7 +520,7 @@ public final class qz extends zy0 implements by4 {
             t96Var2.setText(M0);
             cub.X(t96Var2, etb.q7, this.H0);
             tableRow.setVisibility(0);
-            o51Var.i(ue6.M0(2131747548, null), z, true);
+            o51Var.i(ue6.M0(2131747545, null), z, true);
             o51Var.g(null, z);
             return;
         }

@@ -53,7 +53,7 @@ import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class kg1 extends e implements kr7 {
     public static int R0 = 10;
@@ -368,11 +368,11 @@ public final class kg1 extends e implements kr7 {
         String M0 = ue6.M0(R.string.AppName, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         if (z77Var.D == 3) {
-            hdVar.U = ue6.M0(2131747899, null);
+            hdVar.U = ue6.M0(2131747896, null);
         } else {
-            hdVar.U = ue6.a0(null, null, 2131747926, z77Var.F0().mime_type);
+            hdVar.U = ue6.a0(null, null, 2131747923, z77Var.F0().mime_type);
         }
         showDialog(hdVar);
     }
@@ -558,7 +558,7 @@ public final class kg1 extends e implements kr7 {
                         return true;
                     }
                     tL_channelAdminLogEvent = tL_channelAdminLogEvent2;
-                    m00.s(null, 2131745936, arrayList, R.drawable.msg_notspam, arrayList3);
+                    m00.s(null, 2131745933, arrayList, R.drawable.msg_notspam, arrayList3);
                     arrayList2.add(34);
                     arrayList.add(null);
                     arrayList3.add(null);
@@ -604,7 +604,7 @@ public final class kg1 extends e implements kr7 {
             } else if (c == 3) {
                 TLRPC.MessageMedia messageMedia = kg1Var.Z.k.media;
                 if ((messageMedia instanceof TLRPC.TL_messageMediaWebPage) && z77.M3(messageMedia.webpage.document)) {
-                    m00.t(null, 2131745648, arrayList, arrayList3, valueOf);
+                    m00.t(null, 2131745645, arrayList, arrayList3, valueOf);
                     arrayList2.add(11);
                 }
             } else if (c != 4) {
@@ -613,10 +613,10 @@ public final class kg1 extends e implements kr7 {
                 if (c == 5) {
                     m00.s(null, 2131754202, arrayList, R.drawable.msg_language, arrayList3);
                     arrayList2.add(num);
-                    arrayList.add(ue6.M0(2131745649, null));
+                    arrayList.add(ue6.M0(2131745646, null));
                     arrayList3.add(num6);
                     arrayList2.add(num5);
-                    arrayList.add(ue6.M0(2131745177, null));
+                    arrayList.add(ue6.M0(2131745174, null));
                     arrayList3.add(valueOf5);
                     arrayList2.add(6);
                 } else {
@@ -624,19 +624,19 @@ public final class kg1 extends e implements kr7 {
                     if (c == '\n') {
                         m00.s(null, 2131754200, arrayList, R.drawable.msg_theme, arrayList3);
                         arrayList2.add(num7);
-                        arrayList.add(ue6.M0(2131745649, null));
+                        arrayList.add(ue6.M0(2131745646, null));
                         arrayList3.add(num6);
                         arrayList2.add(num5);
-                        arrayList.add(ue6.M0(2131745177, null));
+                        arrayList.add(ue6.M0(2131745174, null));
                         arrayList3.add(valueOf5);
                         arrayList2.add(6);
                     } else if (c == 6) {
-                        m00.t(null, 2131745647, arrayList, arrayList3, valueOf3);
+                        m00.t(null, 2131745644, arrayList, arrayList3, valueOf3);
                         arrayList2.add(7);
-                        arrayList.add(ue6.M0(2131745649, null));
+                        arrayList.add(ue6.M0(2131745646, null));
                         arrayList3.add(num6);
                         arrayList2.add(num5);
-                        arrayList.add(ue6.M0(2131745177, null));
+                        arrayList.add(ue6.M0(2131745174, null));
                         arrayList3.add(valueOf5);
                         arrayList2.add(6);
                     } else if (c == 7) {
@@ -665,17 +665,17 @@ public final class kg1 extends e implements kr7 {
                     }
                 }
             } else if (z77.K4(kg1Var.Z.k)) {
-                m00.t(null, 2131745647, arrayList, arrayList3, valueOf3);
+                m00.t(null, 2131745644, arrayList, arrayList3, valueOf3);
                 arrayList2.add(num4);
-                arrayList.add(ue6.M0(2131745177, null));
+                arrayList.add(ue6.M0(2131745174, null));
                 arrayList3.add(valueOf5);
                 arrayList2.add(6);
             } else {
                 Integer num8 = num4;
                 if (kg1Var.Z.I3()) {
-                    m00.t(null, 2131745629, arrayList, arrayList3, num3);
+                    m00.t(null, 2131745626, arrayList, arrayList3, num3);
                     arrayList2.add(num2);
-                    arrayList.add(ue6.M0(2131745177, null));
+                    arrayList.add(ue6.M0(2131745174, null));
                     arrayList3.add(valueOf5);
                     arrayList2.add(6);
                 } else {
@@ -684,18 +684,18 @@ public final class kg1 extends e implements kr7 {
                     if (kg1Var.Z.F0() != null) {
                         if (z77.M3(kg1Var.Z.F0())) {
                             str2 = null;
-                            m00.t(null, 2131745648, arrayList, arrayList3, valueOf);
+                            m00.t(null, 2131745645, arrayList, arrayList3, valueOf);
                             arrayList2.add(11);
                         } else {
                             str2 = null;
                         }
-                        m00.t(str2, 2131745649, arrayList, arrayList3, num10);
+                        m00.t(str2, 2131745646, arrayList, arrayList3, num10);
                         arrayList2.add(num9);
-                        arrayList.add(ue6.M0(2131745177, str2));
+                        arrayList.add(ue6.M0(2131745174, str2));
                         arrayList3.add(valueOf5);
                         arrayList2.add(6);
                     } else {
-                        m00.t(null, 2131745647, arrayList, arrayList3, valueOf3);
+                        m00.t(null, 2131745644, arrayList, arrayList3, valueOf3);
                         arrayList2.add(num8);
                     }
                 }
@@ -1016,7 +1016,7 @@ public final class kg1 extends e implements kr7 {
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.S = M02;
                                 hdVar.U = ue6.M0(2131748946, null);
-                                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                 showDialog(hdVar);
                             }
                         } else if (ue6.D0().e(file, this.currentAccount)) {
@@ -1032,7 +1032,7 @@ public final class kg1 extends e implements kr7 {
                             hd hdVar2 = alertDialog$Builder2.a;
                             hdVar2.S = M03;
                             hdVar2.U = ue6.M0(2131748947, null);
-                            alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
+                            alertDialog$Builder2.j(ue6.M0(2131747545, null), null);
                             showDialog(hdVar2);
                         }
                     }
@@ -1062,7 +1062,7 @@ public final class kg1 extends e implements kr7 {
                         intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(new File(str3)));
                     }
                     try {
-                        getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745177, null)), 500);
+                        getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745174, null)), 500);
                     } catch (Exception unused2) {
                     }
                 } else if (intValue != 7) {
@@ -1111,7 +1111,7 @@ public final class kg1 extends e implements kr7 {
                                     break;
                                 case 16:
                                     gl.g(z77Var.k.media.phone_number);
-                                    p31.b0(this).i(ue6.M0(2131747012, null)).j();
+                                    p31.b0(this).i(ue6.M0(2131747009, null)).j();
                                     break;
                                 case 17:
                                     try {
@@ -1207,7 +1207,7 @@ public final class kg1 extends e implements kr7 {
                     spannableStringBuilder.append(z77Var.v);
                 }
                 gl.g(spannableStringBuilder);
-                p31.b0(this).i(ue6.M0(2131748335, null)).j();
+                p31.b0(this).i(ue6.M0(2131748332, null)).j();
             }
             this.Z = r8;
             this.a0 = r8;
@@ -1898,7 +1898,7 @@ public final class kg1 extends e implements kr7 {
         a.N();
         a.I = new b20(this, b2);
         this.O = a;
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         this.O.setSearchPaddingStart(7);
         this.J.setEnabled(false);
         g92 g92Var2 = this.J;
@@ -2051,7 +2051,7 @@ public final class kg1 extends e implements kr7 {
                         } else {
                             hdVar.U = gl.T2(ue6.M0(2131750933, null));
                         }
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         hdVar.S = ue6.M0(2131750932, null);
                         kg1Var.showDialog(hdVar);
                         break;
@@ -2068,7 +2068,7 @@ public final class kg1 extends e implements kr7 {
         this.G.setTextSize(1, 15.0f);
         this.G.setTypeface(gl.o());
         cub.X(this.G, etb.sf, null);
-        this.G.setText(ue6.M0(2131745701, null));
+        this.G.setText(ue6.M0(2131745698, null));
         this.G.setPadding(gl.M(24.0f), 0, gl.M(24.0f), 0);
         this.H.getContainer().addView(this.G, vxe.e(-2, -2, 17));
         this.H.f.add(this.G);
@@ -2103,7 +2103,7 @@ public final class kg1 extends e implements kr7 {
                         } else {
                             hdVar.U = gl.T2(ue6.M0(2131750933, null));
                         }
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         hdVar.S = ue6.M0(2131750932, null);
                         kg1Var.showDialog(hdVar);
                         break;
@@ -2162,7 +2162,7 @@ public final class kg1 extends e implements kr7 {
                         } else {
                             hdVar.U = gl.T2(ue6.M0(2131750933, null));
                         }
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         hdVar.S = ue6.M0(2131750932, null);
                         kg1Var.showDialog(hdVar);
                         break;
@@ -2351,13 +2351,13 @@ public final class kg1 extends e implements kr7 {
         if (!TextUtils.isEmpty(this.x0)) {
             this.L.setVisibility(8);
             this.M.setPadding(gl.M(8.0f), gl.M(3.0f), gl.M(8.0f), gl.M(3.0f));
-            this.M.setText(gl.T2(ue6.M0(2131747922, null)));
+            this.M.setText(gl.T2(ue6.M0(2131747919, null)));
             return;
         }
         if (this.y0 != null || this.w0 != null) {
             this.L.setVisibility(8);
             this.M.setPadding(gl.M(8.0f), gl.M(3.0f), gl.M(8.0f), gl.M(3.0f));
-            this.M.setText(gl.T2(ue6.M0(2131747921, null)));
+            this.M.setText(gl.T2(ue6.M0(2131747918, null)));
             return;
         }
         this.L.setVisibility(0);

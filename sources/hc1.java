@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class hc1 extends dc1 {
     public boolean S0;
@@ -74,10 +74,10 @@ public abstract class hc1 extends dc1 {
         gnVar.u(-1);
         boolean z = this instanceof cg8;
         if (z) {
-            gnVar.t(ue6.M0(2131748071, null), true, true);
+            gnVar.t(ue6.M0(2131748068, null), true, true);
             this.g1 = context.getResources().getDrawable(R.drawable.menu_link_below);
         } else {
-            gnVar.t(ue6.M0(2131748070, null), true, true);
+            gnVar.t(ue6.M0(2131748067, null), true, true);
             this.g1 = context.getResources().getDrawable(R.drawable.menu_link_above);
         }
         ImageView imageView = new ImageView(context);
@@ -362,7 +362,7 @@ public abstract class hc1 extends dc1 {
         } else if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && h51Var.i) {
             if (motionEvent.getAction() == 1) {
                 A();
-                this.h1.t(ue6.M0(this instanceof cg8 ? 2131748071 : 2131748070, null), true, true);
+                this.h1.t(ue6.M0(this instanceof cg8 ? 2131748068 : 2131748067, null), true, true);
             }
             h51Var.c(false);
             return true;

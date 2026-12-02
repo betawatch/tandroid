@@ -30,7 +30,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class eo3 implements jo3, hoa, m19, r9, tm5, sc1, pm5, if9, vv7, sd8, vz9, pkc, j70 {
     public final /* synthetic */ byte a;
@@ -796,7 +796,7 @@ public final class eo3 implements jo3, hoa, m19, r9, tm5, sc1, pm5, if9, vv7, sd
         pVar.N0(true, false);
         pVar.J0(false);
         if ((exc instanceof f1) || (exc instanceof g1)) {
-            ij.t0(ue6.M0(2131747121, null), pVar);
+            ij.t0(ue6.M0(2131747118, null), pVar);
         } else {
             ij.t0(exc.getMessage(), pVar);
         }
@@ -1060,9 +1060,9 @@ public final class eo3 implements jo3, hoa, m19, r9, tm5, sc1, pm5, if9, vv7, sd
         ce8Var.w = z;
         r7 r7Var = ce8Var.c;
         if (i == 0) {
-            r7Var.setSearchFieldHint(ue6.M0(2131745479, null));
+            r7Var.setSearchFieldHint(ue6.M0(2131745476, null));
         } else {
-            r7Var.setSearchFieldHint(ue6.M0(2131745482, null));
+            r7Var.setSearchFieldHint(ue6.M0(2131745479, null));
         }
     }
 

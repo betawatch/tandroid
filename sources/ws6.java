@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ws6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -273,7 +273,7 @@ public final /* synthetic */ class ws6 implements Runnable {
                 final TLRPC.Chat chat = (TLRPC.Chat) obj;
                 final boolean z3 = (channelParticipant instanceof TLRPC.TL_channelParticipantBanned) && (tL_chatBannedRights = channelParticipant.banned_rights) != null && tL_chatBannedRights.view_messages;
                 a8Var.setVisibility(0);
-                a8Var.setText(ue6.M0(z3 ? 2131743557 : 2131753711, null));
+                a8Var.setText(ue6.M0(z3 ? 2131743554 : 2131753711, null));
                 final long j6 = this.b;
                 a8Var.setOnClickListener(new View.OnClickListener() { // from class: c6c
                     @Override // android.view.View.OnClickListener

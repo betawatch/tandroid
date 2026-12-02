@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class di6 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -82,9 +82,9 @@ public final /* synthetic */ class di6 implements Runnable {
                     ki6Var.F = false;
                     xk6Var.K1(false, true);
                     if (tL_error.text.contains("EMAIL_ADDRESS_INVALID")) {
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751161, null));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751161, null));
                     } else if (tL_error.text.contains("PHONE_NUMBER_INVALID")) {
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
                     } else if (tL_error.text.contains("CODE_EMPTY") || tL_error.text.contains("CODE_INVALID") || tL_error.text.contains("EMAIL_CODE_INVALID") || tL_error.text.contains("PHONE_CODE_INVALID")) {
                         ei6 ei6Var = ki6Var.T;
                         ji6 ji6Var = ki6Var.R;
@@ -113,16 +113,16 @@ public final /* synthetic */ class di6 implements Runnable {
                             }
                         }
                     } else if (tL_error.text.contains("EMAIL_NOT_ALLOWED")) {
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751157, null));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751157, null));
                     } else if (tL_error.text.contains("EMAIL_TOKEN_INVALID")) {
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751154, null));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751154, null));
                     } else if (tL_error.text.contains("EMAIL_VERIFY_EXPIRED")) {
                         xk6Var.J1(0, true, null, true);
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, "CodeExpired"));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, "CodeExpired"));
                     } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131750639, "FloodWait"));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131750639, "FloodWait"));
                     } else {
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error.text);
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error.text);
                     }
                     if (ii6Var.f != null) {
                         int i3 = 0;
@@ -146,12 +146,12 @@ public final /* synthetic */ class di6 implements Runnable {
                 xk6 xk6Var2 = ki6Var2.a0;
                 xk6Var2.K1(false, true);
                 if (tL_error != null) {
-                    xk6Var2.z1(ue6.M0(2131745788, null), tL_error.text);
+                    xk6Var2.z1(ue6.M0(2131745785, null), tL_error.text);
                     break;
                 } else {
                     TL_account.Password password = (TL_account.Password) this.d;
                     if (!TwoStepVerificationActivity.b0(password, true)) {
-                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743465, "UpdateAppAlert"), true);
+                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743462, "UpdateAppAlert"), true);
                         break;
                     } else {
                         final Bundle bundle2 = new Bundle();

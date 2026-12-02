@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class x6a extends zy0 {
     public TLRPC.Chat O1;
@@ -75,7 +75,7 @@ public final class x6a extends zy0 {
         p6aVar.setTextIsSelectable(false);
         p6aVar.setOnEditorActionListener(new j(this, (byte) 23));
         p6aVar.addTextChangedListener(new q6a(this));
-        p6aVar.setHint(ue6.M0(2131745475, null));
+        p6aVar.setHint(ue6.M0(2131745472, null));
         frameLayout2.addView(p6aVar, vxe.e(-1, -1, or7.D1));
         frameLayout.addView(frameLayout2, vxe.d(-1, 40.0f, 23, 11.0f, 0.0f, 11.0f, 0.0f));
         ViewGroup viewGroup = this.b;
@@ -170,7 +170,7 @@ public final class x6a extends zy0 {
     }
 
     public final void U0(boolean z) {
-        int i = ae2.V(this.O1) ? 2131748749 : 2131748740;
+        int i = ae2.V(this.O1) ? 2131748746 : 2131748737;
         float M = gl.M(32.0f);
         o51 o51Var = this.Y1;
         float max = Math.max(M, ((o51Var.getWidth() > 0 ? o51Var.getWidth() : gl.q.x - gl.M(20.0f)) - gl.M(16.0f)) - o51Var.getTextPaint().measureText(ue6.M0(i, null)));

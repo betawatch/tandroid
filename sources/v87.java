@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class v87 extends FrameLayout {
     public static final /* synthetic */ int e0 = 0;
@@ -173,7 +173,7 @@ public final class v87 extends FrameLayout {
                 } else {
                     LinearLayout i5 = nm9.i(context3, 1);
                     if (z4) {
-                        i3 = 2131746147;
+                        i3 = 2131746144;
                         d87Var2 = d87Var3;
                         z2 = z5;
                         z3 = true;
@@ -382,8 +382,8 @@ public final class v87 extends FrameLayout {
                         j8Var.setTag(R.id.fit_width_tag, 1);
                         i5.addView(j8Var, vxe.o(-1, 8));
                         a8 a8Var2 = new a8(0, b97Var.G, context3, false, true);
-                        i3 = 2131746147;
-                        a8Var2.j(ue6.M0(2131746147, null), R.drawable.menu_quote_specific, null);
+                        i3 = 2131746144;
+                        a8Var2.j(ue6.M0(2131746144, null), R.drawable.menu_quote_specific, null);
                         z3 = true;
                         final boolean z7 = true ? 1 : 0;
                         a8Var2.setOnClickListener(new View.OnClickListener(this) { // from class: j87
@@ -587,7 +587,7 @@ public final class v87 extends FrameLayout {
                     ?? r112 = obj;
                     o87 o87Var = new o87(context, 1, true, false, b97Var.G, (byte) 0);
                     this.w = o87Var;
-                    o87Var.j(ue6.M0(z4 ? i6 : 2131745371, r112), R.drawable.menu_select_quote, r112);
+                    o87Var.j(ue6.M0(z4 ? i6 : 2131745368, r112), R.drawable.menu_select_quote, r112);
                     o87 o87Var2 = new o87(context, 1, true, false, b97Var.G, (byte) 1);
                     context3 = context;
                     this.x = o87Var2;
@@ -802,7 +802,7 @@ public final class v87 extends FrameLayout {
                     float f2 = f;
                     a8 a8Var3 = new a8(1, b97Var.G, context3, false, false);
                     this.y = a8Var3;
-                    a8Var3.j(ue6.M0(2131745970, r11), R.drawable.msg_forward_replace, r11);
+                    a8Var3.j(ue6.M0(2131745967, r11), R.drawable.msg_forward_replace, r11);
                     final byte b7 = 3;
                     a8Var3.setOnClickListener(new View.OnClickListener(this) { // from class: j87
                         public final /* synthetic */ v87 b;
@@ -999,7 +999,7 @@ public final class v87 extends FrameLayout {
                     context3 = context;
                     a8 a8Var4 = new a8(1, b97Var.G, context3, false, false);
                     this.E = a8Var4;
-                    a8Var4.j(ue6.M0(2131746145, r11), R.drawable.msg_forward_replace, r11);
+                    a8Var4.j(ue6.M0(2131746142, r11), R.drawable.msg_forward_replace, r11);
                     final byte b8 = 4;
                     a8Var4.setOnClickListener(new View.OnClickListener(this) { // from class: j87
                         public final /* synthetic */ v87 b;
@@ -1631,7 +1631,7 @@ public final class v87 extends FrameLayout {
             if (i == 2) {
                 v87Var = v87Var3;
                 if (d87Var.c != null) {
-                    a97 a97Var3 = new a97(context, R.raw.position_below, ue6.M0(2131748673, null), R.raw.position_above, ue6.M0(2131748669, null), b97Var.G);
+                    a97 a97Var3 = new a97(context, R.raw.position_below, ue6.M0(2131748670, null), R.raw.position_above, ue6.M0(2131748666, null), b97Var.G);
                     v87Var3.F = a97Var3;
                     a97Var3.a(!d87Var.r, false);
                     actionBarPopupWindow$ActionBarPopupWindowLayout.a(a97Var3, vxe.o(-1, 48));
@@ -1642,12 +1642,12 @@ public final class v87 extends FrameLayout {
                     ytb M2 = cub.M(i10);
                     frameLayout3.setBackground(Y2);
                     cub.j(frameLayout3, Y2, null, M2, x87Var);
-                    a97 a97Var4 = new a97(context, R.raw.media_shrink, ue6.M0(2131748645, null), R.raw.media_enlarge, ue6.M0(2131748644, null), b97Var.G);
+                    a97 a97Var4 = new a97(context, R.raw.media_shrink, ue6.M0(2131748642, null), R.raw.media_enlarge, ue6.M0(2131748641, null), b97Var.G);
                     v87Var3.H = a97Var4;
                     a97Var4.setBackground(null);
                     a97Var4.setVisibility(d87Var.p ? 4 : 0);
                     frameLayout3.addView(a97Var4, vxe.o(-1, 48));
-                    a97 a97Var5 = new a97(context, R.raw.media_shrink, ue6.M0(2131748631, null), R.raw.media_enlarge, ue6.M0(2131748630, null), b97Var.G);
+                    a97 a97Var5 = new a97(context, R.raw.media_shrink, ue6.M0(2131748628, null), R.raw.media_enlarge, ue6.M0(2131748627, null), b97Var.G);
                     v87Var3.I = a97Var5;
                     a97Var5.setBackground(null);
                     a97Var5.setVisibility(!d87Var.p ? 4 : 0);
@@ -2468,11 +2468,11 @@ public final class v87 extends FrameLayout {
                 }
             }
             z = true;
-            a97 a97Var6 = new a97(context, R.raw.name_hide, ue6.M0(d87Var.j ? 2131745050 : 2131745049, null), R.raw.name_show, ue6.M0(d87Var.j ? 2131749055 : 2131749054, null), b97Var.G);
+            a97 a97Var6 = new a97(context, R.raw.name_hide, ue6.M0(d87Var.j ? 2131745047 : 2131745046, null), R.raw.name_show, ue6.M0(d87Var.j ? 2131749055 : 2131749054, null), b97Var.G);
             this.s.a(a97Var6, vxe.o(-1, 48));
             if (d87Var.g) {
                 a97Var = a97Var6;
-                a97 a97Var7 = new a97(context, R.raw.caption_hide, ue6.M0(2131745062, null), R.raw.caption_show, ue6.M0(2131749067, null), b97Var.G);
+                a97 a97Var7 = new a97(context, R.raw.caption_hide, ue6.M0(2131745059, null), R.raw.caption_show, ue6.M0(2131749067, null), b97Var.G);
                 a97Var7.a(d87Var.l, false);
                 this.s.a(a97Var7, vxe.o(-1, 48));
                 a97Var2 = a97Var7;
@@ -3188,7 +3188,7 @@ public final class v87 extends FrameLayout {
 
     public final void f() {
         b97 b97Var = this.d0;
-        new p31(b97Var, b97Var.G).I(R.raw.error, ue6.M0(2131746154, null), ue6.M0(2131746153, null)).j();
+        new p31(b97Var, b97Var.G).I(R.raw.error, ue6.M0(2131746151, null), ue6.M0(2131746150, null)).j();
     }
 
     public final void g(boolean z, boolean z2) {
@@ -3447,18 +3447,18 @@ public final class v87 extends FrameLayout {
         } else {
             if (i != 0) {
                 if (i == 2) {
-                    i87Var.b(ue6.M0(2131748294, null), z);
-                    i87Var.a(ue6.M0(2131748295, null), z);
+                    i87Var.b(ue6.M0(2131748291, null), z);
+                    i87Var.a(ue6.M0(2131748292, null), z);
                     return;
                 }
                 return;
             }
             if (d87Var.d == null || !d87Var.a.j) {
-                i87Var.b(ue6.M0(2131748291, null), z);
-                i87Var.a(d87Var.a.j ? ue6.M0(2131748292, null) : "", z);
+                i87Var.b(ue6.M0(2131748288, null), z);
+                i87Var.a(d87Var.a.j ? ue6.M0(2131748289, null) : "", z);
             } else {
-                i87Var.b(ue6.M0(2131746599, null), z);
-                i87Var.a(ue6.M0(2131746598, null), z);
+                i87Var.b(ue6.M0(2131746596, null), z);
+                i87Var.a(ue6.M0(2131746595, null), z);
             }
         }
     }

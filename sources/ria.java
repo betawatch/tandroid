@@ -6,7 +6,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ria implements kr7 {
     public final /* synthetic */ TLRPC.Dialog a;
@@ -49,14 +49,14 @@ public final class ria implements kr7 {
                 aVar.setAlpha(0.0f);
                 if (rgc.w(fg7.s1(jjaVar.a).X1(Long.valueOf(dialog.id)))) {
                     aVar.setTitle(bh3.t(fg7.s1(jjaVar.a).X1(Long.valueOf(dialog.id))));
-                    aVar.setSubtitle(ue6.M0(2131745387, null));
+                    aVar.setSubtitle(ue6.M0(2131745384, null));
                 } else if (ae2.o0(jjaVar.a, dialog.id)) {
                     int i3 = jjaVar.a;
                     aVar.setTitle(qq4.j(i3, fg7.s1(i3).M0(Long.valueOf(-dialog.id)), false));
-                    aVar.setSubtitle(ue6.M0(2131745387, null));
+                    aVar.setSubtitle(ue6.M0(2131745384, null));
                 } else {
                     aVar.setTitle(fg7.s1(jjaVar.a).M0(Long.valueOf(-dialog.id)).title);
-                    aVar.setSubtitle(ue6.M0(2131745367, null));
+                    aVar.setSubtitle(ue6.M0(2131745364, null));
                 }
                 jjaVar.D2 = jjaVar.C2;
                 uua uuaVar = jjaVar.s2;

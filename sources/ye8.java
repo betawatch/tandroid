@@ -18,7 +18,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ye8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -153,7 +153,7 @@ public final /* synthetic */ class ye8 implements View.OnClickListener {
                                 J.b(R.drawable.msg_info, ue6.M0(2131754939, null), new n68(photoViewer, d73Var, (byte) 8), false);
                                 if ((photoViewer.l4 instanceof ov1) && !fg7.s1(i2).M3()) {
                                     J.k();
-                                    J.b(R.drawable.msg_cancel, ue6.M0(2131746037, null), new Runnable() { // from class: oe8
+                                    J.b(R.drawable.msg_cancel, ue6.M0(2131746034, null), new Runnable() { // from class: oe8
                                         @Override // java.lang.Runnable
                                         public final void run() {
                                             byte b6 = b4;
@@ -259,14 +259,14 @@ public final /* synthetic */ class ye8 implements View.OnClickListener {
                                         case 0:
                                             Drawable[] drawableArr6 = PhotoViewer.e9;
                                             if (gl.g(photoViewer2.S4.W0)) {
-                                                new p31(a21.a(photoViewer2.F), d73Var2).i(ue6.M0(2131743837, null)).j();
+                                                new p31(a21.a(photoViewer2.F), d73Var2).i(ue6.M0(2131743834, null)).j();
                                                 break;
                                             }
                                             break;
                                         default:
                                             Drawable[] drawableArr7 = PhotoViewer.e9;
                                             if (gl.g(photoViewer2.S4.X0)) {
-                                                new p31(a21.a(photoViewer2.F), d73Var2).i(ue6.M0(2131743837, null)).j();
+                                                new p31(a21.a(photoViewer2.F), d73Var2).i(ue6.M0(2131743834, null)).j();
                                                 break;
                                             }
                                             break;
@@ -297,14 +297,14 @@ public final /* synthetic */ class ye8 implements View.OnClickListener {
                                         case 0:
                                             Drawable[] drawableArr6 = PhotoViewer.e9;
                                             if (gl.g(photoViewer2.S4.W0)) {
-                                                new p31(a21.a(photoViewer2.F), d73Var2).i(ue6.M0(2131743837, null)).j();
+                                                new p31(a21.a(photoViewer2.F), d73Var2).i(ue6.M0(2131743834, null)).j();
                                                 break;
                                             }
                                             break;
                                         default:
                                             Drawable[] drawableArr7 = PhotoViewer.e9;
                                             if (gl.g(photoViewer2.S4.X0)) {
-                                                new p31(a21.a(photoViewer2.F), d73Var2).i(ue6.M0(2131743837, null)).j();
+                                                new p31(a21.a(photoViewer2.F), d73Var2).i(ue6.M0(2131743834, null)).j();
                                                 break;
                                             }
                                             break;
@@ -327,7 +327,7 @@ public final /* synthetic */ class ye8 implements View.OnClickListener {
                             }
                             M.r(view2, vxe.o(i, -2));
                         }
-                        J.b(R.drawable.msg_channel, ue6.M0(2131744895, null), new m10(J, M, (byte) 8), false);
+                        J.b(R.drawable.msg_channel, ue6.M0(2131744892, null), new m10(J, M, (byte) 8), false);
                         if (!dgc.h(i2).p()) {
                             J.b(R.drawable.msg_block2, ue6.M0(2131749069, null), new Runnable() { // from class: oe8
                                 @Override // java.lang.Runnable
@@ -398,11 +398,11 @@ public final /* synthetic */ class ye8 implements View.OnClickListener {
                         while (i8 < X.size()) {
                             okc okcVar = (okc) X.get(i8);
                             qkc a = okcVar.a();
-                            String concat = ue6.a0(str, str, 2131746168, Integer.valueOf(okcVar.b())).concat(okcVar.a ? " (" + ue6.M0(2131746167, str) + ")" : "");
+                            String concat = ue6.a0(str, str, 2131746165, Integer.valueOf(okcVar.b())).concat(okcVar.a ? " (" + ue6.M0(2131746164, str) + ")" : "");
                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                             if (a.b()) {
                                 spannableStringBuilder.append(gl.j0(a.g.size, false, false));
-                                spannableStringBuilder.append(ue6.M0(2131746171, str));
+                                spannableStringBuilder.append(ue6.M0(2131746168, str));
                             } else {
                                 SpannableString spannableString = new SpannableString("s ");
                                 zn2 zn2Var = new zn2(R.drawable.msg_mini_arrow_mediabold, 0);

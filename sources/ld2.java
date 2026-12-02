@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ld2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -37,17 +37,17 @@ public final /* synthetic */ class ld2 implements Runnable {
                 a8 a8Var = (a8) this.e;
                 a8 a8Var2 = (a8) this.f;
                 if (fg7.s1(i2).p2(j, j2, null)) {
-                    a8Var.j(ue6.M0(2131743493, null), R.drawable.msg_unmute, null);
+                    a8Var.j(ue6.M0(2131743490, null), R.drawable.msg_unmute, null);
                     i = etb.x6;
                     a8Var2.setVisibility(8);
                 } else {
-                    a8Var.j(ue6.M0(2131748052, null), R.drawable.msg_mute, null);
+                    a8Var.j(ue6.M0(2131748049, null), R.drawable.msg_mute, null);
                     int i3 = etb.q7;
                     a8Var2.setVisibility(0);
                     if (fg7.s1(i2).q2(j, j2)) {
-                        a8Var2.j(ue6.M0(2131744995, null), R.drawable.msg_tone_off, null);
+                        a8Var2.j(ue6.M0(2131744992, null), R.drawable.msg_tone_off, null);
                     } else {
-                        a8Var2.j(ue6.M0(2131744993, null), R.drawable.msg_tone_on, null);
+                        a8Var2.j(ue6.M0(2131744990, null), R.drawable.msg_tone_on, null);
                     }
                     i = i3;
                 }

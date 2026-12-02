@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f96 implements Runnable {
     public final /* synthetic */ byte a;
@@ -167,7 +167,7 @@ public final /* synthetic */ class f96 implements Runnable {
                     int i8 = zi6Var.F;
                     if (i8 != 4 && i8 != 3 && i8 != 11) {
                         if (i8 == 2) {
-                            yj6Var.setText(ue6.a0(null, null, 2131745014, Integer.valueOf(i6), Integer.valueOf(i7)));
+                            yj6Var.setText(ue6.a0(null, null, 2131745011, Integer.valueOf(i6), Integer.valueOf(i7)));
                             break;
                         }
                     } else {
@@ -181,13 +181,13 @@ public final /* synthetic */ class f96 implements Runnable {
                         yj6Var.setTextSize(1, 15.0f);
                         int i10 = zi6Var.F;
                         if (i10 == 4) {
-                            yj6Var.setText(ue6.M0(2131745894, null));
+                            yj6Var.setText(ue6.M0(2131745891, null));
                         } else if (i10 == 15) {
                             yj6Var.setText(ue6.M0(2131751404, null));
                         } else if (i10 == 11 || i10 == 3) {
-                            yj6Var.setText(ue6.M0(2131745893, null));
+                            yj6Var.setText(ue6.M0(2131745890, null));
                         } else {
-                            yj6Var.setText(gl.F2(ue6.M0(2131745895, null), true, 0.0f, 0.0f));
+                            yj6Var.setText(gl.F2(ue6.M0(2131745892, null), true, 0.0f, 0.0f));
                         }
                         int i11 = etb.P9;
                         cub.X(yj6Var, i11, null);
@@ -230,11 +230,11 @@ public final /* synthetic */ class f96 implements Runnable {
                     if (i17 != 4 && i17 != 3 && i17 != 11) {
                         if (ak6Var2.i0 != 2 || (i17 != 2 && i17 != 17 && i17 != 16)) {
                             if (i17 == 2 || i17 == 17 || i17 == 16) {
-                                yj6Var3.setText(ue6.a0("SmsAvailableIn", null, 2131745015, Integer.valueOf(i15), Integer.valueOf(i16)));
+                                yj6Var3.setText(ue6.a0("SmsAvailableIn", null, 2131745012, Integer.valueOf(i15), Integer.valueOf(i16)));
                                 break;
                             }
                         } else {
-                            yj6Var3.setText(ue6.a0("ResendSmsAvailableIn", null, 2131745836, Integer.valueOf(i15), Integer.valueOf(i16)));
+                            yj6Var3.setText(ue6.a0("ResendSmsAvailableIn", null, 2131745833, Integer.valueOf(i15), Integer.valueOf(i16)));
                             break;
                         }
                     } else {
@@ -246,11 +246,11 @@ public final /* synthetic */ class f96 implements Runnable {
                     int i18 = ak6Var2.j0;
                     if (i18 == 3 || i18 == 4 || i18 == 2 || i18 == 17 || i18 == 16 || i18 == 11) {
                         if (i18 == 4) {
-                            yj6Var3.setText(ue6.M0(2131745894, "RequestCallButton"));
+                            yj6Var3.setText(ue6.M0(2131745891, "RequestCallButton"));
                         } else if (i18 == 11 || i18 == 3) {
-                            yj6Var3.setText(ue6.M0(2131745893, null));
+                            yj6Var3.setText(ue6.M0(2131745890, null));
                         } else {
-                            yj6Var3.setText(ue6.M0(2131745892, "RequestSmsButton"));
+                            yj6Var3.setText(ue6.M0(2131745889, "RequestSmsButton"));
                         }
                         int i19 = etb.P9;
                         cub.X(yj6Var3, i19, null);

@@ -39,7 +39,7 @@ import org.telegram.ui.PopupNotificationActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j95 implements Runnable {
     public final /* synthetic */ byte a;
@@ -563,7 +563,7 @@ public final /* synthetic */ class j95 implements Runnable {
                 cq1Var.setEnabled(cq1Var.a != null);
                 TLRPC.User user = cq1Var.a;
                 if (user != null) {
-                    t96Var.setText(gl.O2(ue6.a0(null, null, 2131748345, rgc.r(user)), -1, 2, new ht((Object) cq1Var, user.id, (byte) 20), null));
+                    t96Var.setText(gl.O2(ue6.a0(null, null, 2131748342, rgc.r(user)), -1, 2, new ht((Object) cq1Var, user.id, (byte) 20), null));
                 }
                 t96Var.animate().alpha(1.0f).setDuration(220L).start();
                 rm4Var.animate().alpha(0.0f).setDuration(220L).setListener(new eh4(rm4Var)).start();
@@ -878,7 +878,7 @@ public final /* synthetic */ class j95 implements Runnable {
                     p31.b0(profileActivity).i(ue6.M0(2131753706, null)).j();
                     return;
                 } else {
-                    p31.b0(profileActivity).i(ue6.M0(2131743837, null)).j();
+                    p31.b0(profileActivity).i(ue6.M0(2131743834, null)).j();
                     return;
                 }
             case 28:

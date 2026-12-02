@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class c4b extends zy0 implements kr7 {
     public final long O1;
@@ -98,9 +98,9 @@ public final class c4b extends zy0 implements kr7 {
         cub.X(t96Var, etb.B6, atbVar);
         cub.G(t96Var, etb.Xc, atbVar);
         if (j3) {
-            t96Var.setText(gl.O2(ue6.M0(2131744614, null), -1, 0, new ona((Object) this, (byte) 19), null));
+            t96Var.setText(gl.O2(ue6.M0(2131744611, null), -1, 0, new ona((Object) this, (byte) 19), null));
         } else {
-            t96Var.setText(gl.T2(ue6.M0(2131744696, null)));
+            t96Var.setText(gl.T2(ue6.M0(2131744693, null)));
         }
         t96Var.setGravity(17);
         t96Var.setMaxWidth(kj5.a(t96Var.getText(), t96Var.getPaint()));
@@ -176,7 +176,7 @@ public final class c4b extends zy0 implements kr7 {
     public final void show() {
         as1 as1Var;
         if (!this.U1) {
-            et2.u(null, 2131747114, new p31(a21.a(getContext()), this.H0), R.raw.stars_topup, 36);
+            et2.u(null, 2131747111, new p31(a21.a(getContext()), this.H0), R.raw.stars_topup, 36);
             return;
         }
         if (j2b.v(this.a, false).m().amount >= this.O1) {

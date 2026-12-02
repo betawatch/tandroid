@@ -32,7 +32,7 @@ import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l89 implements ib9 {
     public final /* synthetic */ byte a;
@@ -111,15 +111,15 @@ public final /* synthetic */ class l89 implements ib9 {
             case 3:
                 eu9 eu9Var = (eu9) this.b;
                 if (i == 1) {
-                    eu9Var.d0(2131745703, new CharSequence[]{"480p", "360p"}, new af8((byte) 25));
+                    eu9Var.d0(2131745700, new CharSequence[]{"480p", "360p"}, new af8((byte) 25));
                     return;
                 }
                 if (i == 2) {
-                    eu9Var.d0(2131745713, new CharSequence[]{ue6.M0(2131745712, null), ue6.M0(2131745710, null), ue6.M0(2131745711, null)}, new af8((byte) 26));
+                    eu9Var.d0(2131745710, new CharSequence[]{ue6.M0(2131745709, null), ue6.M0(2131745707, null), ue6.M0(2131745708, null)}, new af8((byte) 26));
                     return;
                 }
                 if (i == 3) {
-                    eu9Var.d0(2131745706, new CharSequence[]{"30 FPS", "60 FPS"}, new af8((byte) 27));
+                    eu9Var.d0(2131745703, new CharSequence[]{"30 FPS", "60 FPS"}, new af8((byte) 27));
                     return;
                 }
                 if (i != 4) {
@@ -142,7 +142,7 @@ public final /* synthetic */ class l89 implements ib9 {
                 while (true) {
                     int[] iArr = eu9.d;
                     if (b >= 3) {
-                        eu9Var.d0(2131745714, charSequenceArr, new af8((byte) 28));
+                        eu9Var.d0(2131745711, charSequenceArr, new af8((byte) 28));
                         return;
                     } else {
                         charSequenceArr[b] = eu9.b0(iArr[b]);
@@ -445,9 +445,9 @@ public final /* synthetic */ class l89 implements ib9 {
                         ArrayList arrayList4 = new ArrayList();
                         ArrayList arrayList5 = new ArrayList();
                         ArrayList arrayList6 = new ArrayList();
-                        m00.s(null, 2131744509, arrayList4, R.drawable.menu_sticker_add, arrayList6);
+                        m00.s(null, 2131744506, arrayList4, R.drawable.menu_sticker_add, arrayList6);
                         arrayList5.add(0);
-                        arrayList4.add(ue6.M0(2131744516, null));
+                        arrayList4.add(ue6.M0(2131744513, null));
                         arrayList6.add(Integer.valueOf(R.drawable.menu_sticker_select));
                         arrayList5.add(1);
                         m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
@@ -705,7 +705,7 @@ public final /* synthetic */ class l89 implements ib9 {
                             yx0 i21 = zo8.i((Activity) dn2Var.c, false, 1, null);
                             i21.O = ue6.M0(2131752080, null);
                             i21.P = true;
-                            CharSequence[] charSequenceArr2 = {ue6.M0(2131752070, null), ue6.M0(2131745374, null), ue6.M0(2131745381, null), ue6.M0(2131751557, null)};
+                            CharSequence[] charSequenceArr2 = {ue6.M0(2131752070, null), ue6.M0(2131745371, null), ue6.M0(2131745378, null), ue6.M0(2131751557, null)};
                             b30 b30Var = new b30(dn2Var, (byte) 5);
                             i21.L = charSequenceArr2;
                             i21.M = null;
@@ -796,7 +796,7 @@ public final /* synthetic */ class l89 implements ib9 {
                         h2cVar.b.setPadding(0, 0, 0, i24);
                     }
                     if (!hashSet2.isEmpty()) {
-                        h2cVar.c.setText(ue6.a0("LeaveChats", null, 2131748745, ue6.G(hashSet2.size(), "Chats", new Object[0])));
+                        h2cVar.c.setText(ue6.a0("LeaveChats", null, 2131748742, ue6.G(hashSet2.size(), "Chats", new Object[0])));
                     }
                     if (hashSet2.isEmpty()) {
                         return;

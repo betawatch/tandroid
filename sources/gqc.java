@@ -32,7 +32,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class gqc {
     public static long a;
@@ -96,11 +96,11 @@ public abstract class gqc {
                 }
                 if (z6 && !z && (inputPeer instanceof TLRPC.TL_inputPeerUser) && chat != null && (tL_chatAdminRights = chat.admin_rights) != null && tL_chatAdminRights.anonymous && (!ae2.T(chat) || chat.megagroup)) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = ue6.M0(ae2.W(chat) ? 2131743089 : 2131742948, null);
+                    String M0 = ue6.M0(ae2.W(chat) ? 2131743086 : 2131742945, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = ue6.M0(ae2.W(chat) ? 2131743119 : 2131743011, null);
-                    alertDialog$Builder.j(ue6.M0(2131743084, null), new ed() { // from class: aqc
+                    hdVar.U = ue6.M0(ae2.W(chat) ? 2131743116 : 2131743008, null);
+                    alertDialog$Builder.j(ue6.M0(2131743081, null), new ed() { // from class: aqc
                         @Override // ed
                         public final void r(hd hdVar2, int i) {
                             gqc.b(TLRPC.User.this, chat, str, inputPeer, false, z2, z3, z4, activity, eVar, k5Var, false, false, false);
@@ -266,7 +266,7 @@ public abstract class gqc {
                 } else {
                     j = 0;
                 }
-                i = j2 > j ? 2131742909 : 2131742908;
+                i = j2 > j ? 2131742906 : 2131742905;
                 str2 = sb.toString();
             } else {
                 c = 1;
@@ -274,22 +274,22 @@ public abstract class gqc {
                 if (callerId > 0) {
                     TLRPC.User user2 = sharedInstance.getUser();
                     str2 = pw2.m(0, user2.first_name, user2.last_name);
-                    i = j2 > 0 ? 2131742915 : 2131742914;
+                    i = j2 > 0 ? 2131742912 : 2131742911;
                 } else {
                     str2 = sharedInstance.getChat().title;
-                    i = j2 > 0 ? 2131742911 : 2131742912;
+                    i = j2 > 0 ? 2131742908 : 2131742909;
                 }
             }
             String m = user != null ? pw2.m(0, user.first_name, user.last_name) : chat.title;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-            String M0 = ue6.M0(callerId < j ? 2131742910 : 2131742913, null);
+            String M0 = ue6.M0(callerId < j ? 2131742907 : 2131742910, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             Object[] objArr = new Object[2];
             objArr[0] = str2;
             objArr[c] = m;
             hdVar.U = gl.T2(ue6.a0(null, null, i, objArr));
-            alertDialog$Builder.j(ue6.M0(2131747548, null), new zpc(user, chat, str, z, z2, z3, activity, eVar, k5Var2));
+            alertDialog$Builder.j(ue6.M0(2131747545, null), new zpc(user, chat, str, z, z2, z3, activity, eVar, k5Var2));
             zo8.y(null, 2131752562, alertDialog$Builder, null);
         }
     }
@@ -344,10 +344,10 @@ public abstract class gqc {
         boolean z = i == 102;
         if (!activity.shouldShowRequestPermissionRationale("android.permission.RECORD_AUDIO") || (z && !activity.shouldShowRequestPermissionRationale("android.permission.CAMERA"))) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-            SpannableStringBuilder T2 = gl.T2(ue6.M0(z ? 2131742926 : 2131742925, null));
+            SpannableStringBuilder T2 = gl.T2(ue6.M0(z ? 2131742923 : 2131742922, null));
             hd hdVar = alertDialog$Builder.a;
             hdVar.U = T2;
-            alertDialog$Builder.j(ue6.M0(2131745213, null), new ne(activity, (byte) 4));
+            alertDialog$Builder.j(ue6.M0(2131745210, null), new ne(activity, (byte) 4));
             alertDialog$Builder.g(ue6.M0(2131751729, null), null);
             hdVar.setOnDismissListener(new td(runnable, (byte) 3));
             int i2 = z ? R.raw.permission_request_camera : R.raw.permission_request_microphone;
@@ -521,7 +521,7 @@ public abstract class gqc {
         final TextView textView = new TextView(activity);
         textView.setTextSize(2, 16.0f);
         cub.X(textView, etb.j5, null);
-        nm9.p(textView, 17, null, 2131742898);
+        nm9.p(textView, 17, null, 2131742895);
         l.addView(textView);
         final bi0 bi0Var = new bi0(activity);
         bi0Var.c = new Paint();
@@ -549,39 +549,39 @@ public abstract class gqc {
                 vh2Var.setTag(strArr[i3]);
                 switch (i3) {
                     case 0:
-                        M0 = ue6.M0(2131746133, null);
+                        M0 = ue6.M0(2131746130, null);
                         str3 = M0;
                         break;
                     case 1:
-                        M0 = ue6.M0(2131746132, null);
+                        M0 = ue6.M0(2131746129, null);
                         str3 = M0;
                         break;
                     case 2:
-                        M0 = ue6.M0(2131746138, null);
-                        str3 = M0;
-                        break;
-                    case 3:
-                        M0 = ue6.M0(2131746136, null);
-                        str3 = M0;
-                        break;
-                    case 4:
-                        M0 = ue6.M0(2131746137, null);
-                        str3 = M0;
-                        break;
-                    case 5:
-                        M0 = ue6.M0(2131746140, null);
-                        str3 = M0;
-                        break;
-                    case 6:
                         M0 = ue6.M0(2131746135, null);
                         str3 = M0;
                         break;
-                    case 7:
+                    case 3:
+                        M0 = ue6.M0(2131746133, null);
+                        str3 = M0;
+                        break;
+                    case 4:
                         M0 = ue6.M0(2131746134, null);
                         str3 = M0;
                         break;
+                    case 5:
+                        M0 = ue6.M0(2131746137, null);
+                        str3 = M0;
+                        break;
+                    case 6:
+                        M0 = ue6.M0(2131746132, null);
+                        str3 = M0;
+                        break;
+                    case 7:
+                        M0 = ue6.M0(2131746131, null);
+                        str3 = M0;
+                        break;
                     case 8:
-                        M0 = ue6.M0(2131746139, null);
+                        M0 = ue6.M0(2131746136, null);
                         str3 = M0;
                         break;
                     default:
@@ -599,7 +599,7 @@ public abstract class gqc {
         l.addView(linearLayout, vxe.k(-8.0f, 0.0f, -8.0f, 0.0f, -1, -2));
         linearLayout.setVisibility(8);
         final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(activity);
-        editTextBoldCursor.setHint(ue6.M0(2131743049, null));
+        editTextBoldCursor.setHint(ue6.M0(2131743046, null));
         editTextBoldCursor.setInputType(147457);
         cub.X(editTextBoldCursor, etb.j5, null);
         cub.D(editTextBoldCursor, etb.t5, null);
@@ -630,7 +630,7 @@ public abstract class gqc {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
         alertDialog$Builder.a.S = ue6.M0(2131752587, null);
         alertDialog$Builder.n(l);
-        alertDialog$Builder.j(ue6.M0(2131745358, null), new ew9((byte) 27));
+        alertDialog$Builder.j(ue6.M0(2131745355, null), new ew9((byte) 27));
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         alertDialog$Builder.a.setOnDismissListener(new te8(hxbVar, (byte) 16));
         final hd hdVar = alertDialog$Builder.a;
@@ -666,7 +666,7 @@ public abstract class gqc {
                             textView2.setVisibility(0);
                         }
                         linearLayout2.setVisibility(0);
-                        ((TextView) c).setText(ue6.M0(2131745358, null).toUpperCase());
+                        ((TextView) c).setText(ue6.M0(2131745355, null).toUpperCase());
                         return;
                     }
                 }
@@ -728,15 +728,15 @@ public abstract class gqc {
         }
         boolean z2 = Settings.System.getInt(activity.getContentResolver(), "airplane_mode_on", 0) != 0;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        String M0 = ue6.M0(z2 ? 2131742918 : 2131742916, null);
+        String M0 = ue6.M0(z2 ? 2131742915 : 2131742913, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ue6.M0(z2 ? 2131742997 : 2131742998, null);
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        hdVar.U = ue6.M0(z2 ? 2131742994 : 2131742995, null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         if (z2) {
             Intent intent = new Intent("android.settings.AIRPLANE_MODE_SETTINGS");
             if (intent.resolveActivity(activity.getPackageManager()) != null) {
-                alertDialog$Builder.h(ue6.M0(2131742917, null), new dqc(activity, intent, (byte) 1));
+                alertDialog$Builder.h(ue6.M0(2131742914, null), new dqc(activity, intent, (byte) 1));
             }
         }
         try {
@@ -781,15 +781,15 @@ public abstract class gqc {
             }
             boolean z3 = Settings.System.getInt(activity.getContentResolver(), "airplane_mode_on", 0) != 0;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-            String M0 = ue6.M0(z3 ? 2131742918 : 2131742916, null);
+            String M0 = ue6.M0(z3 ? 2131742915 : 2131742913, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(z3 ? 2131742919 : 2131742920, null);
-            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+            hdVar.U = ue6.M0(z3 ? 2131742916 : 2131742917, null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
             if (z3) {
                 Intent intent = new Intent("android.settings.AIRPLANE_MODE_SETTINGS");
                 if (intent.resolveActivity(activity.getPackageManager()) != null) {
-                    alertDialog$Builder.h(ue6.M0(2131742917, null), new dqc(activity, intent, (byte) 0));
+                    alertDialog$Builder.h(ue6.M0(2131742914, null), new dqc(activity, intent, (byte) 0));
                 }
             }
             try {

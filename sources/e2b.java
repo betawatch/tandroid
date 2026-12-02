@@ -6,7 +6,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class e2b {
     public final e a;
@@ -85,7 +85,7 @@ public final class e2b {
         w.g = P;
         f31 f31Var = new f31(eVar.getResourceProvider(), q, true, false);
         this.e = f31Var;
-        f31Var.e(ue6.M0(2131744670, null));
+        f31Var.e(ue6.M0(2131744667, null));
         f31Var.b = new Runnable(this) { // from class: d2b
             public final /* synthetic */ e2b b;
 

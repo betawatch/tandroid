@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.a;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dn1 implements ohc {
     public final /* synthetic */ byte a;
@@ -124,26 +124,26 @@ public final /* synthetic */ class dn1 implements ohc {
                 L.p = new rm1(gz9Var, r10 ? (byte) 1 : (byte) 0);
                 if (j != 0) {
                     if (z) {
-                        i = 2131743203;
+                        i = 2131743200;
                         i2 = R.drawable.msg_channel;
                     } else {
-                        i = 2131745319;
+                        i = 2131745316;
                         i2 = R.drawable.msg_discussion;
                     }
                     L.b(i2, ue6.M0(i, null), new io0(ov1Var2, j, b2), false);
                     str5 = null;
                 }
-                L.b(R.drawable.msg_copy, ue6.M0(2131746395, str5), new an1(ov1Var2, gz9Var, str6, (byte) 3), false);
+                L.b(R.drawable.msg_copy, ue6.M0(2131746392, str5), new an1(ov1Var2, gz9Var, str6, (byte) 3), false);
                 if (bool.booleanValue()) {
                     L.b(R.drawable.outline_gram_24, ue6.M0(2131752626, null), new vl1(ov1Var2, str6, (byte) 11), false);
                 }
                 L.k();
                 if (j != 0) {
                     spannableString = null;
-                    L.n(tLObject, ue6.M0(objArr != false ? 2131743188 : z ? 2131743202 : 2131743195, null), new io0(ov1Var2, j, (byte) 5));
+                    L.n(tLObject, ue6.M0(objArr != false ? 2131743185 : z ? 2131743199 : 2131743192, null), new io0(ov1Var2, j, (byte) 5));
                 } else {
                     spannableString = null;
-                    L.p(13, gl.M(200.0f), ue6.M0(2131747854, null));
+                    L.p(13, gl.M(200.0f), ue6.M0(2131747851, null));
                 }
                 gz9Var.e(L);
                 gz9Var.f(yc2Var, characterStyle, spannableString, false);
@@ -360,23 +360,23 @@ public final /* synthetic */ class dn1 implements ohc {
                     gz9 e = qq7Var.e(L2);
                     if (j2 != 0) {
                         if (z5) {
-                            i3 = 2131743203;
+                            i3 = 2131743200;
                             i4 = R.drawable.msg_channel;
                         } else {
-                            i3 = 2131745319;
+                            i3 = 2131745316;
                             i4 = R.drawable.msg_discussion;
                         }
                         L2.b(i4, ue6.M0(i3, null), new oq7(qq7Var, j2, r10 ? (byte) 1 : (byte) 0), false);
                     }
-                    L2.b(R.drawable.msg_copy, ue6.M0(2131746395, null), new nq7(qq7Var, e, str11, (byte) 1), false);
+                    L2.b(R.drawable.msg_copy, ue6.M0(2131746392, null), new nq7(qq7Var, e, str11, (byte) 1), false);
                     if (bool3.booleanValue()) {
                         L2.b(R.drawable.outline_gram_24, ue6.M0(2131752626, null), new lq7(qq7Var, str11, (byte) 6), false);
                     }
                     L2.k();
                     if (j2 != 0) {
-                        L2.n(tLObject2, ue6.M0(z6 ? 2131743188 : z5 ? 2131743202 : 2131743195, null), new oq7(qq7Var, j2, (byte) 1));
+                        L2.n(tLObject2, ue6.M0(z6 ? 2131743185 : z5 ? 2131743199 : 2131743192, null), new oq7(qq7Var, j2, (byte) 1));
                     } else {
-                        L2.p(13, gl.M(200.0f), ue6.M0(2131747854, null));
+                        L2.p(13, gl.M(200.0f), ue6.M0(2131747851, null));
                     }
                     qq7Var.h(e, L2, t96Var, characterStyle2, null);
                     break;

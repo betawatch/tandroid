@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class b5b {
     public int a;
@@ -179,7 +179,7 @@ public final class b5b {
                 }
                 this.j = j;
                 if (this.p) {
-                    str2 = ue6.M0(2131744695, null);
+                    str2 = ue6.M0(2131744692, null);
                 } else {
                     ImageReceiver imageReceiver = this.k;
                     bc0 bc0Var = this.l;

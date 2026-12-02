@@ -12,7 +12,7 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class x77 {
     public final CharSequence a;
@@ -192,7 +192,7 @@ public final class x77 {
                         i12 = z77Var.D == 0 ? z77Var.z2() ? 7 : 12 : 22;
                         i12 = z77Var.Y4() ? i12 - 8 : i12;
                         if (f5.getLineCount() > i12) {
-                            String M0 = ue6.M0(2131746088, null);
+                            String M0 = ue6.M0(2131746085, null);
                             f = 15.0f;
                             f2 = 32.0f;
                             int ceil2 = (int) Math.ceil(textPaint.measureText("… ".concat(M0)) + gl.M(1.0f));

@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class uta extends FrameLayout {
     public final sl4 E;
@@ -83,9 +83,9 @@ public final class uta extends FrameLayout {
         this.E = sl4Var;
         q53 q53Var = q53.h;
         lm lmVar = new lm(this, 0L, 320L, q53Var);
-        String M0 = ue6.M0(2131744973, null);
+        String M0 = ue6.M0(2131744970, null);
         this.F = M0;
-        this.G = ue6.M0(2131744919, null);
+        this.G = ue6.M0(2131744916, null);
         this.H = M0;
         this.I = new RectF();
         this.J = new RectF();
@@ -305,9 +305,9 @@ public final class uta extends FrameLayout {
                         sn3Var = this.h;
                         if (sn3Var != null) {
                             if (this.b0) {
-                                str = ue6.a0(null, null, 2131744962, Integer.valueOf(Math.round(this.f0 * 100.0f)));
+                                str = ue6.a0(null, null, 2131744959, Integer.valueOf(Math.round(this.f0 * 100.0f)));
                             } else if (this.a0) {
-                                str = ue6.M0(2131744963, null);
+                                str = ue6.M0(2131744960, null);
                             } else if (sn3Var.e > 0) {
                                 str = gl.j0(this.h.e, false, false);
                             }
@@ -317,7 +317,7 @@ public final class uta extends FrameLayout {
                             }
                             sl4Var.t(str, (isAttachedToWindow() || ue6.a0) ? false : true, true);
                             if (z5 && !this.b0 && this.a0 && isAttachedToWindow() && gl.B1()) {
-                                announceForAccessibility(ue6.a0(null, null, 2131744987, this.b));
+                                announceForAccessibility(ue6.a0(null, null, 2131744984, this.b));
                             }
                             z4 = this.a0;
                             if (z4 != (getBackground() != null)) {
@@ -331,7 +331,7 @@ public final class uta extends FrameLayout {
                         }
                         sl4Var2.t(str, (isAttachedToWindow() || ue6.a0) ? false : true, true);
                         if (z5) {
-                            announceForAccessibility(ue6.a0(null, null, 2131744987, this.b));
+                            announceForAccessibility(ue6.a0(null, null, 2131744984, this.b));
                         }
                         z4 = this.a0;
                         if (z4 != (getBackground() != null)) {
@@ -593,13 +593,13 @@ public final class uta extends FrameLayout {
         boolean z = false;
         if (this.b0) {
             sb.append(", ");
-            sb.append(ue6.a0(null, null, 2131744986, Integer.valueOf(Math.round(this.f0 * 100.0f))));
+            sb.append(ue6.a0(null, null, 2131744983, Integer.valueOf(Math.round(this.f0 * 100.0f))));
         } else if (!this.a0) {
             sb.append(", ");
-            sb.append(ue6.M0(2131744985, null));
+            sb.append(ue6.M0(2131744982, null));
         } else if (this.c0) {
             sb.append(", ");
-            sb.append(ue6.M0(2131744984, null));
+            sb.append(ue6.M0(2131744981, null));
         }
         accessibilityNodeInfo.setText(sb);
         accessibilityNodeInfo.setClassName(this.a0 ? "android.widget.CheckBox" : "android.widget.Button");
@@ -617,7 +617,7 @@ public final class uta extends FrameLayout {
         if (this.h0 == null || this.i0 == null) {
             return;
         }
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_speech_variants, ue6.M0(2131744983, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_speech_variants, ue6.M0(2131744980, null)));
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View

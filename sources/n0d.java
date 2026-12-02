@@ -17,14 +17,14 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class n0d extends sec implements kr7 {
     @Override // sec
     public final void Z(ArrayList arrayList, qec qecVar) {
         x75 x75Var = c.D(this.currentAccount).g;
         if (!x75Var.d.isEmpty()) {
-            pp1.o(2131742847, null, arrayList);
+            pp1.o(2131742844, null, arrayList);
         }
         ArrayList arrayList2 = x75Var.d;
         int size = arrayList2.size();
@@ -37,12 +37,12 @@ public final class n0d extends sec implements kr7 {
             L.H = (TL_wallet.tonConnectSession) obj;
             arrayList.add(L);
         }
-        arrayList.add(hdc.D(ue6.M0(2131742796, null)));
+        arrayList.add(hdc.D(ue6.M0(2131742793, null)));
     }
 
     @Override // sec
     public final CharSequence a0() {
-        return ue6.M0(2131742797, null);
+        return ue6.M0(2131742794, null);
     }
 
     @Override // sec
@@ -81,7 +81,7 @@ public final class n0d extends sec implements kr7 {
             textView.setTextSize(1, 20.0f);
             textView.setGravity(17);
             TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
-            textView.setText(tonconnectmanifest2 != null ? tonconnectmanifest2.name : ue6.M0(2131742799, null));
+            textView.setText(tonconnectmanifest2 != null ? tonconnectmanifest2.name : ue6.M0(2131742796, null));
             cub.X(textView, i2, resourceProvider);
             l.addView(textView, vxe.t(-2, -2, 49, 36, 16, 36, 0));
             TL_wallet.tonConnectManifest tonconnectmanifest3 = tonconnectsession.manifest;
@@ -98,12 +98,12 @@ public final class n0d extends sec implements kr7 {
             TextView textView3 = new TextView(parentActivity);
             textView3.setTextSize(1, 14.0f);
             textView3.setGravity(17);
-            textView3.setText(ue6.M0(2131742798, null));
+            textView3.setText(ue6.M0(2131742795, null));
             cub.X(textView3, i2, resourceProvider);
             l.addView(textView3, vxe.t(-2, -2, 49, 36, 16, 36, 28));
             o51 o51Var = new o51(resourceProvider, parentActivity, true);
             o51Var.setRoundRadius(24);
-            o51Var.setText(ue6.M0(2131742771, null));
+            o51Var.setText(ue6.M0(2131742768, null));
             int i3 = etb.q7;
             o51Var.setColor(etb.v0(i3, resourceProvider));
             if (o51Var.getBackground() != null) {

@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class uo0 extends FrameLayout {
     public final /* synthetic */ byte a = 7;
@@ -46,14 +46,14 @@ public final class uo0 extends FrameLayout {
         w69Var.setOnClickListener(new f91(this, (byte) 1));
         TextView textView = new TextView(context);
         this.b = textView;
-        zo8.x(textView, etb.G6, null, null, 2131748445);
+        zo8.x(textView, etb.G6, null, null, 2131748442);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(gl.o());
         textView.setGravity(17);
         addView(textView, vxe.d(-1, -2.0f, 17, 17.0f, 40.0f, 17.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
-        String a0 = ue6.a0(null, null, 2131748444, Integer.valueOf(w91Var.getMessagesController().l4.F3.f()));
+        String a0 = ue6.a0(null, null, 2131748441, Integer.valueOf(w91Var.getMessagesController().l4.F3.f()));
         if (gl.P1() && !gl.O1()) {
             a0 = a0.replace('\n', ' ');
         }

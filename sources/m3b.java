@@ -5,7 +5,7 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class m3b extends ClickableSpan {
     public final /* synthetic */ yx0[] a;
@@ -21,7 +21,7 @@ public final class m3b extends ClickableSpan {
     @Override // android.text.style.ClickableSpan
     public final void onClick(View view) {
         this.a[0].dismiss();
-        y01.u(this.b, ue6.M0(this.c ? 2131744574 : 2131744571, null));
+        y01.u(this.b, ue6.M0(this.c ? 2131744571 : 2131744568, null));
     }
 
     @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle

@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class bw extends FrameLayout {
     public final LinearLayout a;
@@ -52,13 +52,13 @@ public final class bw extends FrameLayout {
         o51 o51Var = new o51(null, context, true);
         this.h = o51Var;
         o51Var.setMinWidth(gl.M(140.0f));
-        o51Var.i(ue6.M0(2131746057, null), false, true);
+        o51Var.i(ue6.M0(2131746054, null), false, true);
         linearLayout.addView(o51Var, vxe.t(-2, 40, 3, 0, 12, 0, 0));
     }
 
     public final void a(String str, String str2) {
-        this.d.setText(ue6.M0(2131742470, null));
-        nm9.q(null, null, 2131742472, new Object[]{str}, this.e);
+        this.d.setText(ue6.M0(2131742467, null));
+        nm9.q(null, null, 2131742469, new Object[]{str}, this.e);
         this.f.setText(str2);
     }
 

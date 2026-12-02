@@ -32,7 +32,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class sq3 implements m19, sh4, kv7, qp4, r9, vm5, zia, fc8, o18, o3a, ek2, klc, nz2, rz8, g54, pi8, g53, td8, xjc, k21, jxb {
     public Object a;
@@ -1593,7 +1593,7 @@ public final class sq3 implements m19, sh4, kv7, qp4, r9, vm5, zia, fc8, o18, o3
             if (arrayList.isEmpty()) {
                 ub6Var.c0();
             } else if (arrayList.size() >= 2) {
-                arrayList.set(1, new ob6(2, 0, 0, 0, mb6.c() <= 0 ? ue6.M0(2131748617, null) : mb6.c() >= 100 ? ue6.M0(2131748616, null) : ue6.a0(null, null, 2131748618, String.format("%d%%", Integer.valueOf(mb6.c())))));
+                arrayList.set(1, new ob6(2, 0, 0, 0, mb6.c() <= 0 ? ue6.M0(2131748614, null) : mb6.c() >= 100 ? ue6.M0(2131748613, null) : ue6.a0(null, null, 2131748615, String.format("%d%%", Integer.valueOf(mb6.c())))));
                 ub6Var.d.g(1);
             }
             if (round <= 0 || round >= 100) {

@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class r43 extends FrameLayout {
     public boolean E;
@@ -146,7 +146,7 @@ public abstract class r43 extends FrameLayout {
         textView3.setTypeface(gl.o());
         textView3.setBackground(etb.f0(-12763843, 0, -1));
         textView3.setTextColor(-15098625);
-        textView3.setText(ue6.M0(2131744332, null));
+        textView3.setText(ue6.M0(2131744329, null));
         textView3.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
         frameLayout2.addView(textView3, vxe.e(-2, -1, or7.B1));
         textView3.setOnClickListener(new View.OnClickListener(this) { // from class: n43

@@ -25,7 +25,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.SaveToGallerySettingsActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zy4 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -87,7 +87,7 @@ public final /* synthetic */ class zy4 implements View.OnClickListener {
                 fo7 fo7Var = (fo7) this.c;
                 atb atbVar2 = (atb) this.d;
                 if (gl.g(jSONObject.optString("text"))) {
-                    new p31(fo7Var.E, atbVar2).i(ue6.M0(2131742630, null)).j();
+                    new p31(fo7Var.E, atbVar2).i(ue6.M0(2131742627, null)).j();
                     break;
                 }
                 break;
@@ -245,7 +245,7 @@ public final /* synthetic */ class zy4 implements View.OnClickListener {
                 a8Var.performHapticFeedback(3);
                 p31 Y = p31.Y();
                 if (Y != null) {
-                    Y.Q(R.raw.ic_save_to_gallery, 36, gl.O2(ue6.M0(2131745651, null), -1, 0, new n68(sa8Var3, ohbVar, b), null)).j();
+                    Y.Q(R.raw.ic_save_to_gallery, 36, gl.O2(ue6.M0(2131745648, null), -1, 0, new n68(sa8Var3, ohbVar, b), null)).j();
                     break;
                 }
                 break;
@@ -258,7 +258,7 @@ public final /* synthetic */ class zy4 implements View.OnClickListener {
                 atb atbVar3 = (atb) this.d;
                 gw4 gw4Var = yh8Var.h;
                 if (gw4Var == null) {
-                    gw4 gw4Var2 = new gw4(context4, atbVar3, ue6.M0(2131743252, null), yh8Var.f);
+                    gw4 gw4Var2 = new gw4(context4, atbVar3, ue6.M0(2131743249, null), yh8Var.f);
                     yh8Var.h = gw4Var2;
                     gw4Var2.n(new f58(yh8Var, (byte) 26));
                     gw4Var = yh8Var.h;
@@ -478,7 +478,7 @@ public final /* synthetic */ class zy4 implements View.OnClickListener {
                 long j = ns1Var.b;
                 gacVar.J(j, true, false);
                 TLRPC.Chat M0 = fg7.s1(ns1Var.a).M0(Long.valueOf(-j));
-                p31.b0(ns1Var.c).K(R.raw.msg_translate, gl.T2(M0 != null ? ae2.V(M0) ? ue6.M0(2131743595, null) : ue6.M0(2131743593, null) : ue6.M0(2131743594, null)), ue6.M0(2131743530, null), new j9c(ns1Var, gacVar, b4)).j();
+                p31.b0(ns1Var.c).K(R.raw.msg_translate, gl.T2(M0 != null ? ae2.V(M0) ? ue6.M0(2131743592, null) : ue6.M0(2131743590, null) : ue6.M0(2131743591, null)), ue6.M0(2131743527, null), new j9c(ns1Var, gacVar, b4)).j();
                 m8Var2.d(true);
                 break;
             case 26:

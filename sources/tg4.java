@@ -28,7 +28,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tg4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -86,7 +86,7 @@ public final /* synthetic */ class tg4 implements Runnable {
                 fh4 fh4Var = (fh4) obj3;
                 dh4 dh4Var = (dh4) obj;
                 if (((TLRPC.TL_error) obj2) != null) {
-                    p31.b0(fh4Var.a).t(ue6.M0(2131743524, null), null).j();
+                    p31.b0(fh4Var.a).t(ue6.M0(2131743521, null), null).j();
                     gl.r(dh4Var);
                     break;
                 }
@@ -393,7 +393,7 @@ public final /* synthetic */ class tg4 implements Runnable {
                 l85.a.remove((qt) obj3);
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    p31.c0(ue6.M0(2131742507, null));
+                    p31.c0(ue6.M0(2131742504, null));
                     i85Var.a();
                     break;
                 }
@@ -416,7 +416,7 @@ public final /* synthetic */ class tg4 implements Runnable {
                     break;
                 } else if (tLObject4 instanceof TLRPC.TL_boolFalse) {
                     o85Var.a.b(false);
-                    psb.y(null, 2131743524, p31.b0(o85Var), null);
+                    psb.y(null, 2131743521, p31.b0(o85Var), null);
                     break;
                 } else {
                     o85Var.finishFragment();

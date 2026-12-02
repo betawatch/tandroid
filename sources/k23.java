@@ -9,7 +9,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class k23 extends tb9 {
     public final /* synthetic */ l23 c;
@@ -49,7 +49,7 @@ public final class k23 extends tb9 {
         if (i2 != 3) {
             if (i2 != 2) {
                 if (i2 == 1) {
-                    ((nqb) view).setText(gl.F2(gl.O2(ue6.M0(2131743072, null), etb.L6, 0, new od2(this, (byte) 21), null), true, gl.M(1.0f), gl.M(1.0f)));
+                    ((nqb) view).setText(gl.F2(gl.O2(ue6.M0(2131743069, null), etb.L6, 0, new od2(this, (byte) 21), null), true, gl.M(1.0f), gl.M(1.0f)));
                     return;
                 }
                 return;
@@ -57,7 +57,7 @@ public final class k23 extends tb9 {
                 li5 li5Var = (li5) view;
                 li5Var.setTextSize(15.0f);
                 li5Var.setPadding(0, 0, 0, gl.M(2.0f));
-                li5Var.setText(ue6.M0(2131743085, null).replace(":", ""));
+                li5Var.setText(ue6.M0(2131743082, null).replace(":", ""));
                 return;
             }
         }
@@ -67,7 +67,7 @@ public final class k23 extends tb9 {
         int i3 = l23Var.a;
         if (B1 > 0) {
             M0 = fg7.s1(i3).X1(Long.valueOf(B1));
-            str = ue6.M0(2131742991, null);
+            str = ue6.M0(2131742988, null);
         } else {
             M0 = fg7.s1(i3).M0(Long.valueOf(-B1));
             str = null;
@@ -103,7 +103,7 @@ public final class k23 extends tb9 {
             u1Var.addView(w69Var, vxe.t(or7.w1, or7.w1, 49, 0, 24, 0, 0));
             TextView textView = new TextView(context);
             textView.setTypeface(gl.o());
-            textView.setText(z ? ue6.a0(null, null, 2131744550, new Object[0]) : ue6.a0(null, null, 2131744547, new Object[0]));
+            textView.setText(z ? ue6.a0(null, null, 2131744547, new Object[0]) : ue6.a0(null, null, 2131744544, new Object[0]));
             textView.setTextSize(1, 20.0f);
             cub.X(textView, etb.G6, null);
             u1Var.addView(textView, vxe.t(-2, -2, 1, 0, 14, 0, 7));
@@ -111,7 +111,7 @@ public final class k23 extends tb9 {
             textView2.setTextSize(1, 14.0f);
             textView2.setGravity(1);
             cub.X(textView2, etb.j5, null);
-            textView2.setText(z ? ue6.a0(null, null, 2131743100, new Object[0]) : ue6.a0(null, null, 2131742975, new Object[0]));
+            textView2.setText(z ? ue6.a0(null, null, 2131743097, new Object[0]) : ue6.a0(null, null, 2131742972, new Object[0]));
             textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
             u1Var.addView(textView2, vxe.t(-2, -2, 1, 28, 0, 28, 17));
             frameLayout = u1Var;

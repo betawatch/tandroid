@@ -31,7 +31,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class bq9 {
     public int A;
@@ -1317,7 +1317,7 @@ public final class bq9 {
             canvas.restore();
             int v0 = etb.v0(D() ? etb.Ob : etb.Bd, this.D);
             if (this.I == null) {
-                this.I = new upb(ue6.M0(2131745057, null), 16.0f, gl.o());
+                this.I = new upb(ue6.M0(2131745054, null), 16.0f, gl.o());
             }
             h51 h51Var = this.G;
             if (h51Var == null) {

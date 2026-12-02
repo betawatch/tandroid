@@ -8,7 +8,7 @@ import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class p88 extends FrameLayout implements xsb {
     public vf7 E;
@@ -111,7 +111,7 @@ public class p88 extends FrameLayout implements xsb {
                 if (V2) {
                     eraVar3.l(ue6.M0(t0 ? 2131752280 : 2131752291, null).toLowerCase(), false);
                 } else {
-                    eraVar3.l(ue6.M0(t0 ? 2131748384 : 2131748387, null).toLowerCase(), false);
+                    eraVar3.l(ue6.M0(t0 ? 2131748381 : 2131748384, null).toLowerCase(), false);
                 }
             } else {
                 boolean V3 = ae2.V(M02);
@@ -124,7 +124,7 @@ public class p88 extends FrameLayout implements xsb {
                 }
             }
         } else {
-            this.h.l(ue6.M0(2131747543, null), false);
+            this.h.l(ue6.M0(2131747540, null), false);
         }
         setWillNotDraw(false);
     }

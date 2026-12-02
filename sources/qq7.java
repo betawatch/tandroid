@@ -30,7 +30,7 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class qq7 {
     public final hq7 a;
@@ -60,7 +60,7 @@ public final class qq7 {
             }
         }
         kdcVar.a();
-        p31.b0(this.a).i(ue6.M0(2131743837, null)).j();
+        p31.b0(this.a).i(ue6.M0(2131743834, null)).j();
     }
 
     public final boolean c(z77 z77Var, CharacterStyle characterStyle) {
@@ -295,9 +295,9 @@ public final class qq7 {
         String A = ue6.A(tL_messageEntityFormattedDate, System.currentTimeMillis(), Locale.getDefault(), true);
         hx5 L = hx5.L(hq7Var, t96Var);
         gz9 e2 = e(L);
-        L.b(R.drawable.msg_copy, ue6.M0(2131746049, null), new nq7(this, e2, A, (byte) 3), false);
-        L.b(R.drawable.msg_calendar2, ue6.M0(2131746050, null), new jc7((Object) this, (Object) L, (Object) z77Var, A, (TLObject) tL_messageEntityFormattedDate, (Object) e2, (byte) 22), false);
-        L.b(R.drawable.msg_notifications, ue6.M0(2131746048, null), new bn1((Object) this, (Object) L, e, (Object) tL_messageEntityFormattedDate, (Object) arrayList2, (Object) e2, (byte) 3), false);
+        L.b(R.drawable.msg_copy, ue6.M0(2131746046, null), new nq7(this, e2, A, (byte) 3), false);
+        L.b(R.drawable.msg_calendar2, ue6.M0(2131746047, null), new jc7((Object) this, (Object) L, (Object) z77Var, A, (TLObject) tL_messageEntityFormattedDate, (Object) e2, (byte) 22), false);
+        L.b(R.drawable.msg_notifications, ue6.M0(2131746045, null), new bn1((Object) this, (Object) L, e, (Object) tL_messageEntityFormattedDate, (Object) arrayList2, (Object) e2, (byte) 3), false);
         SpannableString spannableString = new SpannableString(A);
         spannableString.setSpan(characterStyle, 0, spannableString.length(), 33);
         h(e2, L, t96Var, characterStyle, spannableString);
@@ -345,7 +345,7 @@ public final class qq7 {
             i = R.drawable.msg_openin;
         } else {
             int i2 = (!z || z3) ? R.drawable.msg_openin : R.drawable.menu_website;
-            String M0 = ue6.M0((!z || z3) ? 2131747534 : 2131747508, null);
+            String M0 = ue6.M0((!z || z3) ? 2131747531 : 2131747505, null);
             boolean z4 = z3;
             characterStyle2 = characterStyle;
             hq7Var = hq7Var2;
@@ -359,7 +359,7 @@ public final class qq7 {
         }
         if ((z2 && !z3) || startsWith) {
             final byte b = 0;
-            L.b(i, ue6.M0(2131747510, null), new Runnable(this) { // from class: pq7
+            L.b(i, ue6.M0(2131747507, null), new Runnable(this) { // from class: pq7
                 public final /* synthetic */ qq7 b;
 
                 {
@@ -403,7 +403,7 @@ public final class qq7 {
             }, false);
         } else if (!startsWith && !z3 && !g && !T2) {
             final byte b2 = 1;
-            L.b(R.drawable.menu_website, ue6.M0(2131747508, null), new Runnable(this) { // from class: pq7
+            L.b(R.drawable.menu_website, ue6.M0(2131747505, null), new Runnable(this) { // from class: pq7
                 public final /* synthetic */ qq7 b;
 
                 {
@@ -453,7 +453,7 @@ public final class qq7 {
             spannableString = null;
         } else {
             spannableString = null;
-            L.b(R.drawable.outline_saved_24, ue6.M0(2131742489, null), new lq7(this, str, b3), false);
+            L.b(R.drawable.outline_saved_24, ue6.M0(2131742486, null), new lq7(this, str, b3), false);
         }
         if (startsWith) {
             spannableString3 = new SpannableString(str.substring(7));

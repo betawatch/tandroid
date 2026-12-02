@@ -14,7 +14,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class g70 extends e implements kr7 {
     public f70 a;
@@ -166,11 +166,11 @@ public final class g70 extends e implements kr7 {
         cub.h(etb.d6, null, this.f);
         u1Var.addView(this.f, vxe.o(-1, -2));
         li5 li5Var = new li5(getParentActivity());
-        li5Var.setText(ue6.M0(2131748333, null));
+        li5Var.setText(ue6.M0(2131748330, null));
         this.f.addView(li5Var);
         f70 f70Var = new f70(getParentActivity(), null);
         this.a = f70Var;
-        f70Var.c(ue6.M0(2131745079, null), false, true);
+        f70Var.c(ue6.M0(2131745076, null), false, true);
         f70 f70Var2 = this.a;
         f70Var2.e = 0;
         this.f.addView(f70Var2);
@@ -194,7 +194,7 @@ public final class g70 extends e implements kr7 {
         this.f.addView(f70Var8);
         f70 f70Var9 = new f70(getParentActivity(), null);
         this.e = f70Var9;
-        f70Var9.c(ue6.M0(2131745252, null), false, false);
+        f70Var9.c(ue6.M0(2131745249, null), false, false);
         this.e.b.setVisibility(8);
         this.f.addView(this.e);
         f70 f70Var10 = this.a;

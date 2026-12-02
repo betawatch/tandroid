@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class msc extends FrameLayout {
     public final roc a;
@@ -154,7 +154,7 @@ public final class msc extends FrameLayout {
                 this.b.a(i, z, (this.c == 0 || z2) ? false : true);
             }
             int F2 = zo8.F(i);
-            M0 = F2 == 0 ? F2 != 1 ? F2 != 2 ? F2 != 3 ? F2 != 4 ? "" : ue6.M0(2131742881, null) : ue6.M0(2131743145, null) : z ? ue6.M0(2131742880, null) : ue6.M0(2131742879, null) : ue6.M0(2131743048, null) : z ? ue6.M0(2131742872, null) : ue6.M0(2131742935, null);
+            M0 = F2 == 0 ? F2 != 1 ? F2 != 2 ? F2 != 3 ? F2 != 4 ? "" : ue6.M0(2131742878, null) : ue6.M0(2131743142, null) : z ? ue6.M0(2131742877, null) : ue6.M0(2131742876, null) : ue6.M0(2131743045, null) : z ? ue6.M0(2131742869, null) : ue6.M0(2131742932, null);
             setContentDescription(M0);
             textView = this.d;
             visibility = textView.getVisibility();

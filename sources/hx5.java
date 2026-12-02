@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class hx5 {
     public int A;
@@ -221,7 +221,7 @@ public final class hx5 {
             int i = etb.E8;
             a8Var.c(i, etb.F8);
             a8Var.h(0.12f, i);
-            a8Var.j(ue6.M0(2131744432, null), R.drawable.menu_album_add, null);
+            a8Var.j(ue6.M0(2131744429, null), R.drawable.menu_album_add, null);
             a8Var.setOnClickListener(new im3(runnable, (byte) 3));
             linearLayout.addView(a8Var, vxe.o(-1, -2));
         }
@@ -1494,7 +1494,7 @@ public final class hx5 {
             TLRPC.User user = (TLRPC.User) tLObject;
             a8Var.setText(rgc.r(user));
             if (user.id == dgc.h(dgc.t0).e()) {
-                a8Var.setSubtext(ue6.M0(2131742991, null));
+                a8Var.setSubtext(ue6.M0(2131742988, null));
             } else if (rgc.v(user)) {
                 a8Var.setSubtext(ue6.M0(2131753141, null));
             }
@@ -1674,7 +1674,7 @@ public final class hx5 {
 
     public final void j(int i, long j, Runnable runnable) {
         TLObject b2 = fg7.s1(i).b2(j);
-        n(b2, ue6.M0(b2 instanceof TLRPC.User ? 2131743188 : (b2 instanceof TLRPC.Chat) && ae2.V((TLRPC.Chat) b2) ? 2131743202 : 2131743195, null), runnable);
+        n(b2, ue6.M0(b2 instanceof TLRPC.User ? 2131743185 : (b2 instanceof TLRPC.Chat) && ae2.V((TLRPC.Chat) b2) ? 2131743199 : 2131743192, null), runnable);
     }
 
     public final void k() {

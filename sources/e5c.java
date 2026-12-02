@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class e5c extends e {
     public c5c a;
@@ -74,7 +74,7 @@ public final class e5c extends e {
         this.fragmentView = frameLayout;
         this.simpleActionBar.setBackButtonDrawable(new qd0(false));
         this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 22));
-        this.simpleActionBar.setTitle(ue6.M0(2131747629, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131747626, null));
         ub9 ub9Var = new ub9(context, null);
         this.b = ub9Var;
         ub9Var.x1();

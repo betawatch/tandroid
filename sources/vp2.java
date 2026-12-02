@@ -5,7 +5,7 @@ import android.text.SpannableStringBuilder;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class vp2 extends yp2 {
     public final ne0 h;
@@ -63,7 +63,7 @@ public final class vp2 extends yp2 {
             spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
             o51Var.setText(spannableStringBuilder);
         } else {
-            o51Var.setText(ue6.M0(2131747548, null));
+            o51Var.setText(ue6.M0(2131747545, null));
         }
         aq2Var.n1 = o51Var;
         o51Var.setOnClickListener(new f91(this, (byte) 20));

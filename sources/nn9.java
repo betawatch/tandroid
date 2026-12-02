@@ -18,7 +18,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class nn9 extends FrameLayout implements xsb {
     public final LinearLayout E;
@@ -635,7 +635,7 @@ public final class nn9 extends FrameLayout implements xsb {
         nl9 nl9Var = new nl9(R.drawable.iv_quote, atbVar, context);
         this.T = nl9Var;
         nl9Var.c(i2);
-        nl9Var.setContentDescription(ue6.M0(2131746157, null));
+        nl9Var.setContentDescription(ue6.M0(2131746154, null));
         final byte b6 = 0;
         nl9Var.setOnClickListener(new View.OnClickListener() { // from class: jn9
             @Override // android.view.View.OnClickListener
@@ -710,7 +710,7 @@ public final class nn9 extends FrameLayout implements xsb {
         nl9 nl9Var2 = new nl9(R.drawable.iv_button, atbVar, context);
         this.Q = nl9Var2;
         nl9Var2.c(i2);
-        nl9Var2.setContentDescription(ue6.M0(2131745728, null));
+        nl9Var2.setContentDescription(ue6.M0(2131745725, null));
         final byte b7 = 1;
         nl9Var2.setOnClickListener(new View.OnClickListener() { // from class: jn9
             @Override // android.view.View.OnClickListener

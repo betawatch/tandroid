@@ -13,7 +13,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x65 implements ohc {
     public final /* synthetic */ byte a;
@@ -146,13 +146,13 @@ public final /* synthetic */ class x65 implements ohc {
                         iArr[0] = 1;
                         SpannableStringBuilder r = c.r(wallettransaction.fee, true);
                         CharSequence q = cVar2.q(wallettransaction.fee, true);
-                        textView.setText(TextUtils.isEmpty(q) ? ue6.V(null, null, 2131742760, r) : ue6.V(null, null, 2131742759, r, q));
+                        textView.setText(TextUtils.isEmpty(q) ? ue6.V(null, null, 2131742757, r) : ue6.V(null, null, 2131742756, r, q));
                     } else if (cVar2.A() < w75Var.c) {
                         iArr[0] = 2;
-                        textView.setText(ue6.M0(2131742706, null));
+                        textView.setText(ue6.M0(2131742703, null));
                     } else {
                         iArr[0] = 3;
-                        textView.setText(ue6.M0(2131742548, null));
+                        textView.setText(ue6.M0(2131742545, null));
                         if (str9 != null) {
                             x75.m("widget preview", str9);
                         }

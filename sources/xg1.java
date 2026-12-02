@@ -10,7 +10,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class xg1 extends gdc {
     public static final /* synthetic */ int b = 0;
@@ -50,7 +50,7 @@ public final class xg1 extends gdc {
                 }
                 int i2 = starrefprogram.duration_months;
                 if (i2 == 0) {
-                    spannableStringBuilder.append((CharSequence) ue6.M0(2131748732, null));
+                    spannableStringBuilder.append((CharSequence) ue6.M0(2131748729, null));
                 } else if (i2 < 12 || i2 % 12 != 0) {
                     spannableStringBuilder.append((CharSequence) ue6.G(i2, "Months", new Object[0]));
                 } else {
@@ -97,7 +97,7 @@ public final class xg1 extends gdc {
         }
         int i4 = connectedbotstarref.duration_months;
         if (i4 == 0) {
-            spannableStringBuilder2.append((CharSequence) ue6.M0(2131748732, null));
+            spannableStringBuilder2.append((CharSequence) ue6.M0(2131748729, null));
         } else if (i4 < 12 || i4 % 12 != 0) {
             spannableStringBuilder2.append((CharSequence) ue6.G(i4, "Months", new Object[0]));
         } else {

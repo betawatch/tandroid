@@ -32,7 +32,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class mb4 extends FrameLayout implements gx5 {
     public static final /* synthetic */ int p0 = 0;
@@ -373,7 +373,7 @@ public final class mb4 extends FrameLayout implements gx5 {
         TextView textView4 = new TextView(context);
         q(textView4, 15, i5);
         this.s = textView4;
-        textView4.setText(ue6.M0(2131745057, null));
+        textView4.setText(ue6.M0(2131745054, null));
         textView4.setSingleLine(true);
         addView(textView4);
         yc ycVar = new yc((byte) 20, context, (Object) this);
@@ -671,7 +671,7 @@ public final class mb4 extends FrameLayout implements gx5 {
             this.k0 = mutate;
             mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         }
-        String M0 = ue6.M0(2131747989, null);
+        String M0 = ue6.M0(2131747986, null);
         float min = Math.min(1.0f, f4 / gl.M(88.0f));
         if (z) {
             f3 = 2.0f;

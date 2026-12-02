@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class aq2 extends yx0 implements kr7, y94, pg3 {
     public static final /* synthetic */ int L1 = 0;
@@ -94,7 +94,7 @@ public final class aq2 extends yx0 implements kr7, y94, pg3 {
         ps4Var.setCloseButtonVisible(true);
         ps4Var.y = true;
         ps4Var.updateColors();
-        String M0 = ue6.M0(2131745554, null);
+        String M0 = ue6.M0(2131745551, null);
         l7 l7Var = ps4Var.r;
         l7Var.setHint(M0);
         l7Var.addTextChangedListener(new sp2(this, b2));
@@ -104,7 +104,7 @@ public final class aq2 extends yx0 implements kr7, y94, pg3 {
         ps4Var2.setCloseButtonVisible(true);
         ps4Var2.y = true;
         ps4Var2.updateColors();
-        String M02 = ue6.M0(2131745554, null);
+        String M02 = ue6.M0(2131745551, null);
         l7 l7Var2 = ps4Var2.r;
         l7Var2.setHint(M02);
         l7Var2.addTextChangedListener(new sp2(this, b));

@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s5b implements kb9, y94 {
     public final /* synthetic */ w6b a;
@@ -41,7 +41,7 @@ public final /* synthetic */ class s5b implements kb9, y94 {
             final z77 z77Var = ((t6b) w6bVar.z0.get(i - i2)).b;
             if (!z77Var.w4()) {
                 hx5 K = hx5.K(w6bVar, view);
-                K.b(R.drawable.msg_stats, ue6.M0(2131743191, null), new Runnable() { // from class: r5b
+                K.b(R.drawable.msg_stats, ue6.M0(2131743188, null), new Runnable() { // from class: r5b
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b3 = b;
@@ -61,7 +61,7 @@ public final /* synthetic */ class s5b implements kb9, y94 {
                         }
                     }
                 }, false);
-                K.b(R.drawable.msg_msgbubble3, ue6.M0(2131743192, null), new Runnable() { // from class: r5b
+                K.b(R.drawable.msg_msgbubble3, ue6.M0(2131743189, null), new Runnable() { // from class: r5b
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b3 = b2;

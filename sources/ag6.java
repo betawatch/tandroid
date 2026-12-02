@@ -60,7 +60,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class ag6 extends e implements kr7 {
     public Location A0;
@@ -923,8 +923,8 @@ public class ag6 extends e implements kr7 {
         sqa a = F.a(0, R.drawable.msg_map_type);
         this.d = a;
         final byte b4 = 2;
-        a.e(2, R.drawable.msg_map, ue6.M0(2131748436, null));
-        this.d.e(3, R.drawable.msg_satellite, ue6.M0(2131745666, null));
+        a.e(2, R.drawable.msg_map, ue6.M0(2131748433, null));
+        this.d.e(3, R.drawable.msg_satellite, ue6.M0(2131745663, null));
         this.d.e(4, R.drawable.msg_hybrid, ue6.M0(2131749021, null));
         this.d.setContentDescription(ue6.M0(2131754834, null));
         TLRPC.TL_channelLocation tL_channelLocation = this.H0;
@@ -934,14 +934,14 @@ public class ag6 extends e implements kr7 {
         } else {
             z77 z77Var3 = this.J0;
             if (z77Var3 == null) {
-                this.simpleActionBar.setTitle(ue6.M0(2131745174, null));
+                this.simpleActionBar.setTitle(ue6.M0(2131745171, null));
                 if (b5 != 4) {
                     sqa a2 = F.a(0, R.drawable.outline_header_search);
                     a2.N();
                     a2.E0 = new b20(this, (byte) 15);
                     this.r = a2;
-                    a2.setSearchFieldHint(ue6.M0(2131745554, null));
-                    this.r.setContentDescription(ue6.M0(2131745554, null));
+                    a2.setSearchFieldHint(ue6.M0(2131745551, null));
+                    this.r.setContentDescription(ue6.M0(2131745551, null));
                 }
             } else if (z77Var3.C3()) {
                 this.simpleActionBar.setTitle(ue6.M0(2131753951, null));
@@ -954,15 +954,15 @@ public class ag6 extends e implements kr7 {
                     if (str == null || str.length() <= 0) {
                         this.simpleActionBar.setTitle(ue6.M0(2131752177, null));
                     } else {
-                        this.simpleActionBar.setTitle(ue6.M0(2131745122, null));
+                        this.simpleActionBar.setTitle(ue6.M0(2131745119, null));
                     }
                 }
                 if (b5 != 3) {
                     sqa a4 = F.a(0, R.drawable.ic_ab_other);
                     this.W = a4;
-                    a4.e(1, R.drawable.msg_openin, ue6.M0(2131747513, null));
+                    a4.e(1, R.drawable.msg_openin, ue6.M0(2131747510, null));
                     if (!getLocationController().i(this.m0) && this.V0) {
-                        this.W.e(5, R.drawable.msg_location, ue6.M0(2131745330, null));
+                        this.W.e(5, R.drawable.msg_location, ue6.M0(2131745327, null));
                     }
                     this.W.setContentDescription(ue6.M0(2131754834, null));
                 }
@@ -992,7 +992,7 @@ public class ag6 extends e implements kr7 {
             textView.setGravity(17);
             textView.setPadding(gl.M(24.0f), 0, gl.M(24.0f), 0);
             this.simpleActionBar.addView(textView, vxe.e(-2, 58, 1));
-            textView.setText(ue6.M0(2131747512, null));
+            textView.setText(ue6.M0(2131747509, null));
             textView.setOnClickListener(new View.OnClickListener(this) { // from class: ef6
                 public final /* synthetic */ ag6 b;
 
@@ -1106,7 +1106,7 @@ public class ag6 extends e implements kr7 {
                                     FrameLayout frameLayout2 = new FrameLayout(parentActivity);
                                     r19Var.addView(frameLayout2, vxe.t(-1, -2, 51, 22, 0, 0, 4));
                                     TextView textView2 = new TextView(parentActivity);
-                                    textView2.setText(ue6.M0(2131748502, null));
+                                    textView2.setText(ue6.M0(2131748499, null));
                                     nf4.x(textView2, etb.j5, null, 1, 20.0f);
                                     frameLayout2.addView(textView2, vxe.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                                     textView2.setOnTouchListener(new q02((byte) 22));
@@ -1209,11 +1209,11 @@ public class ag6 extends e implements kr7 {
                                     int i4 = etb.L5;
                                     alertDialog$Builder.l(R.raw.permission_request_location, 72, ag6Var.getThemedColor(i4), null);
                                     alertDialog$Builder.m(i4, ag6Var.getResourceProvider());
-                                    SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747021, null));
+                                    SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747018, null));
                                     hd hdVar = alertDialog$Builder.a;
                                     hdVar.U = T2;
-                                    alertDialog$Builder.g(ue6.M0(2131747017, null), new if6(ag6Var, b7));
-                                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                    alertDialog$Builder.g(ue6.M0(2131747014, null), new if6(ag6Var, b7));
+                                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                     ag6Var.showDialog(hdVar);
                                     break;
                                 }
@@ -1381,7 +1381,7 @@ public class ag6 extends e implements kr7 {
                                 FrameLayout frameLayout2 = new FrameLayout(parentActivity);
                                 r19Var.addView(frameLayout2, vxe.t(-1, -2, 51, 22, 0, 0, 4));
                                 TextView textView2 = new TextView(parentActivity);
-                                textView2.setText(ue6.M0(2131748502, null));
+                                textView2.setText(ue6.M0(2131748499, null));
                                 nf4.x(textView2, etb.j5, null, 1, 20.0f);
                                 frameLayout2.addView(textView2, vxe.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                                 textView2.setOnTouchListener(new q02((byte) 22));
@@ -1484,11 +1484,11 @@ public class ag6 extends e implements kr7 {
                                 int i4 = etb.L5;
                                 alertDialog$Builder.l(R.raw.permission_request_location, 72, ag6Var.getThemedColor(i4), null);
                                 alertDialog$Builder.m(i4, ag6Var.getResourceProvider());
-                                SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747021, null));
+                                SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747018, null));
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.U = T2;
-                                alertDialog$Builder.g(ue6.M0(2131747017, null), new if6(ag6Var, b7));
-                                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                alertDialog$Builder.g(ue6.M0(2131747014, null), new if6(ag6Var, b7));
+                                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                 ag6Var.showDialog(hdVar);
                                 break;
                             }
@@ -1521,7 +1521,7 @@ public class ag6 extends e implements kr7 {
         cub.X(this.b, etb.Fi, this.resourceProvider);
         this.b.setTypeface(gl.o());
         this.b.setPadding(gl.M(22.0f), 0, gl.M(22.0f), 0);
-        this.b.setText(ue6.M0(2131748490, null));
+        this.b.setText(ue6.M0(2131748487, null));
         this.Y.addView(this.b, vxe.e(-2, 58, 81));
         this.b.setOnClickListener(new View.OnClickListener(this) { // from class: ef6
             public final /* synthetic */ ag6 b;
@@ -1636,7 +1636,7 @@ public class ag6 extends e implements kr7 {
                                 FrameLayout frameLayout2 = new FrameLayout(parentActivity);
                                 r19Var.addView(frameLayout2, vxe.t(-1, -2, 51, 22, 0, 0, 4));
                                 TextView textView22 = new TextView(parentActivity);
-                                textView22.setText(ue6.M0(2131748502, null));
+                                textView22.setText(ue6.M0(2131748499, null));
                                 nf4.x(textView22, etb.j5, null, 1, 20.0f);
                                 frameLayout2.addView(textView22, vxe.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                                 textView22.setOnTouchListener(new q02((byte) 22));
@@ -1739,11 +1739,11 @@ public class ag6 extends e implements kr7 {
                                 int i4 = etb.L5;
                                 alertDialog$Builder.l(R.raw.permission_request_location, 72, ag6Var.getThemedColor(i4), null);
                                 alertDialog$Builder.m(i4, ag6Var.getResourceProvider());
-                                SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747021, null));
+                                SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747018, null));
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.U = T2;
-                                alertDialog$Builder.g(ue6.M0(2131747017, null), new if6(ag6Var, b7));
-                                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                alertDialog$Builder.g(ue6.M0(2131747014, null), new if6(ag6Var, b7));
+                                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                 ag6Var.showDialog(hdVar);
                                 break;
                             }
@@ -1889,7 +1889,7 @@ public class ag6 extends e implements kr7 {
                                 FrameLayout frameLayout2 = new FrameLayout(parentActivity);
                                 r19Var.addView(frameLayout2, vxe.t(-1, -2, 51, 22, 0, 0, 4));
                                 TextView textView22 = new TextView(parentActivity);
-                                textView22.setText(ue6.M0(2131748502, null));
+                                textView22.setText(ue6.M0(2131748499, null));
                                 nf4.x(textView22, etb.j5, null, 1, 20.0f);
                                 frameLayout2.addView(textView22, vxe.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                                 textView22.setOnTouchListener(new q02((byte) 22));
@@ -1992,11 +1992,11 @@ public class ag6 extends e implements kr7 {
                                 int i4 = etb.L5;
                                 alertDialog$Builder.l(R.raw.permission_request_location, 72, ag6Var.getThemedColor(i4), null);
                                 alertDialog$Builder.m(i4, ag6Var.getResourceProvider());
-                                SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747021, null));
+                                SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747018, null));
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.U = T2;
-                                alertDialog$Builder.g(ue6.M0(2131747017, null), new if6(ag6Var, b7));
-                                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                alertDialog$Builder.g(ue6.M0(2131747014, null), new if6(ag6Var, b7));
+                                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                 ag6Var.showDialog(hdVar);
                                 break;
                             }
@@ -2069,7 +2069,7 @@ public class ag6 extends e implements kr7 {
                 this.h.setGravity(17);
                 this.h.setTypeface(gl.o());
                 this.h.setTextSize(1, 17.0f);
-                this.h.setText(ue6.M0(2131747900, null));
+                this.h.setText(ue6.M0(2131747897, null));
                 TextView m = zo8.m(this.e, this.h, vxe.t(-2, -2, 17, 0, 11, 0, 0), context);
                 this.n = m;
                 cub.X(m, i4, getResourceProvider());
@@ -2491,7 +2491,7 @@ public class ag6 extends e implements kr7 {
         this.h.setGravity(17);
         this.h.setTypeface(gl.o());
         this.h.setTextSize(1, 17.0f);
-        this.h.setText(ue6.M0(2131747900, null));
+        this.h.setText(ue6.M0(2131747897, null));
         TextView m2 = zo8.m(this.e, this.h, vxe.t(-2, -2, 17, 0, 11, 0, 0), context);
         this.n = m2;
         cub.X(m2, i42, getResourceProvider());
@@ -3716,9 +3716,9 @@ public class ag6 extends e implements kr7 {
         }
         e1.edit().putInt("proximityhint", i + 1).commit();
         if (bh3.D(this.m0)) {
-            this.s.u(ue6.a0("ProximityTooltioUser", null, 2131746329, rgc.k(getMessagesController().X1(Long.valueOf(this.m0)), true)));
+            this.s.u(ue6.a0("ProximityTooltioUser", null, 2131746326, rgc.k(getMessagesController().X1(Long.valueOf(this.m0)), true)));
         } else {
-            this.s.u(ue6.M0(2131746330, null));
+            this.s.u(ue6.M0(2131746327, null));
         }
         this.s.w();
     }

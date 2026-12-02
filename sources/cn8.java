@@ -36,7 +36,7 @@ import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cn8 implements ohc {
     public final /* synthetic */ byte a;
@@ -580,7 +580,7 @@ public final /* synthetic */ class cn8 implements ohc {
         y3b y3bVar = (y3b) this.b;
         ArrayList arrayList = (ArrayList) obj;
         arrayList.add(hdc.k(y3bVar.O1));
-        arrayList.add(hdc.v(ue6.M0(2131743857, null)));
+        arrayList.add(hdc.v(ue6.M0(2131743854, null)));
         ArrayList r = j2b.v(y3bVar.a, false).r();
         if (r == null || r.isEmpty()) {
             arrayList.add(hdc.p(31));
@@ -610,7 +610,7 @@ public final /* synthetic */ class cn8 implements ohc {
             }
             boolean z = y3bVar.T1;
             if (!z && i > 0) {
-                String M0 = ue6.M0(z ? 2131747562 : 2131747553, null);
+                String M0 = ue6.M0(z ? 2131747559 : 2131747550, null);
                 boolean z2 = !y3bVar.T1;
                 int i6 = v3b.b;
                 hdc L2 = hdc.L(v3b.class);
@@ -632,7 +632,7 @@ public final /* synthetic */ class cn8 implements ohc {
         arrayList.add(hdc.m(or0Var));
         boolean z = c4bVar.U1;
         if (z) {
-            pp1.o(2131743857, null, arrayList);
+            pp1.o(2131743854, null, arrayList);
         }
         ArrayList w = j2b.v(c4bVar.a, false).w();
         if (z) {
@@ -661,7 +661,7 @@ public final /* synthetic */ class cn8 implements ohc {
                 if (i < 3) {
                     arrayList.clear();
                     arrayList.add(hdc.k(or0Var));
-                    arrayList.add(hdc.v(ue6.M0(2131743857, null)));
+                    arrayList.add(hdc.v(ue6.M0(2131743854, null)));
                     int i5 = 0;
                     for (int i6 = 0; i6 < w.size(); i6++) {
                         TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) w.get(i6);
@@ -680,7 +680,7 @@ public final /* synthetic */ class cn8 implements ohc {
                         }
                         boolean z3 = c4bVar.W1;
                         if (!z3 && i2 > 0) {
-                            String M0 = ue6.M0(z3 ? 2131747562 : 2131747553, null);
+                            String M0 = ue6.M0(z3 ? 2131747559 : 2131747550, null);
                             boolean z4 = !c4bVar.W1;
                             int i8 = v3b.b;
                             hdc L = hdc.L(v3b.class);
@@ -696,7 +696,7 @@ public final /* synthetic */ class cn8 implements ohc {
                 } else if (i > 0) {
                     boolean z5 = c4bVar.W1;
                     if (!z5 && i2 > 0) {
-                        String M02 = ue6.M0(z5 ? 2131747562 : 2131747553, null);
+                        String M02 = ue6.M0(z5 ? 2131747559 : 2131747550, null);
                         boolean z6 = !c4bVar.W1;
                         int i9 = v3b.b;
                         hdc L2 = hdc.L(v3b.class);
@@ -722,7 +722,7 @@ public final /* synthetic */ class cn8 implements ohc {
     private final void j(Object obj, Object obj2) {
         d4b d4bVar = (d4b) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        pp1.o(2131743857, null, arrayList);
+        pp1.o(2131743854, null, arrayList);
         ArrayList w = j2b.v(d4bVar.a, false).w();
         if (w == null || w.isEmpty()) {
             arrayList.add(hdc.p(31));
@@ -744,7 +744,7 @@ public final /* synthetic */ class cn8 implements ohc {
             }
             boolean z = d4bVar.Q1;
             if (!z && i > 0) {
-                String M0 = ue6.M0(z ? 2131747562 : 2131747553, null);
+                String M0 = ue6.M0(z ? 2131747559 : 2131747550, null);
                 boolean z2 = !d4bVar.Q1;
                 int i4 = v3b.b;
                 hdc L = hdc.L(v3b.class);
@@ -785,7 +785,7 @@ public final /* synthetic */ class cn8 implements ohc {
                 arrayList2.add(i3);
                 arrayList2.add(hdc.C(2, null));
                 if (zn8Var.n) {
-                    pp1.o(2131746594, null, arrayList2);
+                    pp1.o(2131746591, null, arrayList2);
                     int[] a = bsa.a(new int[]{0, 10, 50, 100, or7.d3, or7.Y3, 400, 500, 1000, 2500, 5000, 7500, 9000, 10000}, (int) zn8Var.getMessagesController().l4.Q1.f());
                     af8 af8Var = new af8((byte) 4);
                     asa asaVar = new asa();
@@ -819,7 +819,7 @@ public final /* synthetic */ class cn8 implements ohc {
                     boolean isEmpty = TextUtils.isEmpty(do8Var.x);
                     if (isEmpty) {
                         if (!arrayList4.isEmpty()) {
-                            arrayList3.add(hdc.s(ue6.M0(2131745440, null)));
+                            arrayList3.add(hdc.s(ue6.M0(2131745437, null)));
                         }
                         int size = arrayList4.size();
                         int i4 = 0;
@@ -832,7 +832,7 @@ public final /* synthetic */ class cn8 implements ohc {
                         }
                     } else {
                         if (!arrayList5.isEmpty()) {
-                            arrayList3.add(hdc.s(ue6.M0(2131745441, null)));
+                            arrayList3.add(hdc.s(ue6.M0(2131745438, null)));
                         }
                         int size2 = arrayList5.size();
                         int i5 = 0;
@@ -929,7 +929,7 @@ public final /* synthetic */ class cn8 implements ohc {
                         if (claVar.c == dgc.h(ty8Var.b).e()) {
                             int i10 = etb.z6;
                             int v0 = etb.v0(i10, atbVar);
-                            String M03 = ue6.M0(2131746388, null);
+                            String M03 = ue6.M0(2131746385, null);
                             int M = gl.M(24.0f);
                             int i11 = uy8.b;
                             hdc L2 = hdc.L(uy8.class);
@@ -1067,24 +1067,24 @@ public final /* synthetic */ class cn8 implements ohc {
                             hg9Var.n = gg9Var;
                             gg9Var.setShowLimitWhenNear(100);
                         }
-                        hg9Var.n.d.setHint(ue6.M0(hg9Var.d.optional ? 2131745953 : 2131745959, null));
+                        hg9Var.n.d.setHint(ue6.M0(hg9Var.d.optional ? 2131745950 : 2131745956, null));
                         hdc k2 = hdc.k(hg9Var.n);
                         k2.d = -3;
                         arrayList10.add(k2);
                         long j = ig9Var.p1;
                         if (arrayList11 != null && !arrayList11.isEmpty()) {
-                            arrayList10.add(hdc.D(ue6.M0(arrayList11.size() > 1 ? 2131745955 : 2131745958, null)));
+                            arrayList10.add(hdc.D(ue6.M0(arrayList11.size() > 1 ? 2131745952 : 2131745955, null)));
                         } else if (bh3.D(j)) {
-                            arrayList10.add(hdc.D(ue6.M0(2131745954, null)));
+                            arrayList10.add(hdc.D(ue6.M0(2131745951, null)));
                         } else if (ae2.V(fg7.s1(ig9Var.a).M0(Long.valueOf(-j)))) {
-                            arrayList10.add(hdc.D(ue6.M0(2131745957, null)));
+                            arrayList10.add(hdc.D(ue6.M0(2131745954, null)));
                         } else {
-                            arrayList10.add(hdc.D(ue6.M0(2131745956, null)));
+                            arrayList10.add(hdc.D(ue6.M0(2131745953, null)));
                         }
                         if (hg9Var.r == null) {
                             o51 o51Var = new o51(ig9Var.H0, hg9Var.getContext(), true);
                             hg9Var.s = o51Var;
-                            o51Var.i(ue6.M0(2131745952, null), false, true);
+                            o51Var.i(ue6.M0(2131745949, null), false, true);
                             FrameLayout frameLayout = new FrameLayout(hg9Var.getContext());
                             hg9Var.r = frameLayout;
                             cub.h(etb.h5, ig9Var.H0, frameLayout);
@@ -1112,7 +1112,7 @@ public final /* synthetic */ class cn8 implements ohc {
                         frameLayout2.setBackground(co2Var);
                         t96 t96Var = new t96(hg9Var.getContext(), null);
                         t96Var.setTextSize(1, 14.0f);
-                        t96Var.setText(gl.I2(ue6.M0(2131745950, null), ig9Var.H0, null));
+                        t96Var.setText(gl.I2(ue6.M0(2131745947, null), ig9Var.H0, null));
                         cub.X(t96Var, etb.A6, ig9Var.H0);
                         t96Var.setGravity(17);
                         frameLayout2.addView(t96Var, vxe.d(-1, -2.0f, 17, 16.0f, 16.0f, 16.0f, 16.0f));

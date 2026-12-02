@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public abstract class s58 {
     public static void a(final int i, final whc whcVar, final zu0 zu0Var, final TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, final r58 r58Var, final qhc qhcVar, final boolean z, final boolean z2, final k44 k44Var) {
@@ -154,7 +154,7 @@ public abstract class s58 {
                                     cub.X(textView, i5, null);
                                     textView.setTextSize(1, 16.0f);
                                     textView.setGravity((ue6.a0 ? 5 : 3) | 48);
-                                    textView.setText(gl.T2(ue6.M0(2131742412, null)));
+                                    textView.setText(gl.T2(ue6.M0(2131742409, null)));
                                     linearLayout.addView(textView, vxe.o(-1, -2));
                                     LinearLayout linearLayout2 = new LinearLayout(activity3);
                                     linearLayout2.setOrientation(0);
@@ -205,7 +205,7 @@ public abstract class s58 {
                                         textView4.setTextSize(1, 16.0f);
                                         nm9.p(textView4, (ue6.a0 ? 5 : 3) | 48, null, 2131751255);
                                         linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                        alertDialog$Builder.g(ue6.M0(2131747548, null), null);
+                                        alertDialog$Builder.g(ue6.M0(2131747545, null), null);
                                     }
                                     r58 r58Var5 = r58Var3;
                                     if (r58Var5 != null) {

@@ -56,7 +56,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class tg3 extends tf0 implements jbb, xsb {
     public boolean A0;
@@ -3750,8 +3750,8 @@ public class tg3 extends tf0 implements jbb, xsb {
                     if (this.n1) {
                         v0 = etb.v0(etb.d9, atbVar5);
                         v02 = etb.v0(etb.c9, atbVar5);
-                        i = 2131743528;
-                        L0 = ue6.L0(2131743528);
+                        i = 2131743525;
+                        L0 = ue6.L0(2131743525);
                         t69Var = etb.y1;
                         this.z1 = t69Var;
                     } else {
@@ -3765,21 +3765,21 @@ public class tg3 extends tf0 implements jbb, xsb {
                 } else if (this.Q2) {
                     v0 = etb.v0(etb.c9, atbVar5);
                     v02 = etb.v0(etb.d9, atbVar5);
-                    i = 2131746316;
-                    L0 = ue6.L0(2131746316);
+                    i = 2131746313;
+                    L0 = ue6.L0(2131746313);
                     t69Var = etb.z1;
                     this.z1 = t69Var;
                 } else if (this.l1 == 0) {
                     v0 = etb.v0(etb.c9, atbVar5);
                     v02 = etb.v0(etb.d9, atbVar5);
                     if (ae2.Y(this.h2)) {
-                        String L02 = ue6.L0(2131743947);
+                        String L02 = ue6.L0(2131743944);
                         v0 = etb.v0(etb.Y5, atbVar5);
                         t69 t69Var5 = etb.K1;
                         this.z1 = t69Var5;
                         str = L02;
                         t69Var2 = t69Var5;
-                        i2 = 2131743947;
+                        i2 = 2131743944;
                         i3 = v0;
                         if (this.x || (t69Var3 = this.s) == null) {
                             this.s = t69Var2;
@@ -3913,31 +3913,31 @@ public class tg3 extends tf0 implements jbb, xsb {
                         int i21 = this.G0;
                         if (wja.m(i21) == 3) {
                             if (this.a1) {
-                                i = 2131743946;
-                                L0 = ue6.L0(2131743946);
+                                i = 2131743943;
+                                L0 = ue6.L0(2131743943);
                                 t69Var = etb.I1;
                                 this.z1 = t69Var;
                             } else {
-                                i = 2131743964;
-                                L0 = ue6.L0(2131743964);
+                                i = 2131743961;
+                                L0 = ue6.L0(2131743961);
                                 t69Var = etb.H1;
                                 this.z1 = t69Var;
                             }
                         } else if (wja.m(i21) == 4) {
-                            i = 2131743967;
-                            L0 = ue6.L0(2131743967);
+                            i = 2131743964;
+                            L0 = ue6.L0(2131743964);
                             v0 = etb.v0(etb.Y5, atbVar5);
                             t69Var = etb.J1;
                             this.z1 = t69Var;
                         } else if (wja.m(i21) == 1) {
                             if (this.T0 > 0 || this.U0) {
-                                i = 2131743966;
-                                L0 = ue6.L0(2131743966);
+                                i = 2131743963;
+                                L0 = ue6.L0(2131743963);
                                 t69Var = etb.L1;
                                 this.z1 = t69Var;
                             } else {
-                                i = 2131743965;
-                                L0 = ue6.L0(2131743965);
+                                i = 2131743962;
+                                L0 = ue6.L0(2131743962);
                                 t69Var = etb.M1;
                                 this.z1 = t69Var;
                             }
@@ -3947,13 +3947,13 @@ public class tg3 extends tf0 implements jbb, xsb {
                             t69Var = etb.v1;
                             this.z1 = t69Var;
                         } else if (getIsPinned()) {
-                            i = 2131743945;
-                            L0 = ue6.L0(2131743945);
+                            i = 2131743942;
+                            L0 = ue6.L0(2131743942);
                             t69Var = etb.O1;
                             this.z1 = t69Var;
                         } else {
-                            i = 2131743963;
-                            L0 = ue6.L0(2131743963);
+                            i = 2131743960;
+                            L0 = ue6.L0(2131743960);
                             t69Var = etb.N1;
                             this.z1 = t69Var;
                         }
@@ -3961,8 +3961,8 @@ public class tg3 extends tf0 implements jbb, xsb {
                 } else {
                     v0 = etb.v0(etb.d9, atbVar5);
                     v02 = etb.v0(etb.c9, atbVar5);
-                    i = 2131743560;
-                    L0 = ue6.L0(2131743560);
+                    i = 2131743557;
+                    L0 = ue6.L0(2131743557);
                     t69Var = etb.w1;
                     this.z1 = t69Var;
                 }
@@ -5891,7 +5891,7 @@ public class tg3 extends tf0 implements jbb, xsb {
                 TLRPC.User user = this.g2;
                 if (user != null) {
                     if (rgc.B(user)) {
-                        sb.append(ue6.M0(2131745983, null));
+                        sb.append(ue6.M0(2131745980, null));
                     } else if (rgc.u(this.g2)) {
                         sb.append(ue6.M0(2131754237, null));
                     } else {
@@ -5901,7 +5901,7 @@ public class tg3 extends tf0 implements jbb, xsb {
                         }
                         TLRPC.User user2 = this.g2;
                         if (user2.self) {
-                            sb.append(ue6.M0(2131745619, null));
+                            sb.append(ue6.M0(2131745616, null));
                         } else {
                             sb.append(pw2.m(0, user2.first_name, user2.last_name));
                         }
@@ -7134,9 +7134,9 @@ public class tg3 extends tf0 implements jbb, xsb {
                                                                 String str32 = d.f;
                                                                 z6 = true;
                                                                 if (str32 != null) {
-                                                                    str4 = ue6.Z(2131746120, str32);
+                                                                    str4 = ue6.Z(2131746117, str32);
                                                                 } else {
-                                                                    String Z2 = ue6.Z(2131746120, "**reaction**");
+                                                                    String Z2 = ue6.Z(2131746117, "**reaction**");
                                                                     int indexOf = Z2.indexOf("**reaction**");
                                                                     ?? spannableStringBuilder3 = new SpannableStringBuilder(Z2.replace("**reaction**", "d"));
                                                                     long j5 = d.g;
@@ -7161,7 +7161,7 @@ public class tg3 extends tf0 implements jbb, xsb {
                                                                             }
                                                                             TLRPC.Chat chat7 = this.h2;
                                                                             int i22 = chat7.participants_count;
-                                                                            str11 = i22 != 0 ? ue6.I(i22, "Members") : chat7.has_geo ? ue6.L0(2131748388) : !ae2.t0(chat7) ? ue6.L0(2131748387).toLowerCase() : ue6.L0(2131748384).toLowerCase();
+                                                                            str11 = i22 != 0 ? ue6.I(i22, "Members") : chat7.has_geo ? ue6.L0(2131748385) : !ae2.t0(chat7) ? ue6.L0(2131748384).toLowerCase() : ue6.L0(2131748381).toLowerCase();
                                                                         } else {
                                                                             str11 = "";
                                                                         }
@@ -7169,7 +7169,7 @@ public class tg3 extends tf0 implements jbb, xsb {
                                                                         str9 = str11;
                                                                     } else if (i20 == 3 && rgc.D(this.g2)) {
                                                                         yk3 yk3Var = this.E4;
-                                                                        str9 = ue6.L0((yk3Var == null || !yk3Var.P0) ? 2131745614 : 2131745613);
+                                                                        str9 = ue6.L0((yk3Var == null || !yk3Var.P0) ? 2131745611 : 2131745610);
                                                                     } else {
                                                                         boolean z23 = this.s2;
                                                                         if (!z23 && !wja.l1 && this.L0 != 0) {
@@ -7351,9 +7351,9 @@ public class tg3 extends tf0 implements jbb, xsb {
                                                                                                                 }
                                                                                                                 Object[] objArr2 = new Object[1];
                                                                                                                 objArr2[c2] = str6;
-                                                                                                                charSequence10 = ue6.Z(2131744083, objArr2);
+                                                                                                                charSequence10 = ue6.Z(2131744080, objArr2);
                                                                                                             } else {
-                                                                                                                charSequence10 = ue6.L0(2131744260);
+                                                                                                                charSequence10 = ue6.L0(2131744257);
                                                                                                             }
                                                                                                             z77 z77Var20 = this.g1;
                                                                                                             if (z77Var20.k.media == null || z77Var20.F3()) {
@@ -7886,7 +7886,7 @@ public class tg3 extends tf0 implements jbb, xsb {
                                                     }
                                                 } else if (this.k1 == 3 && rgc.D(this.g2)) {
                                                     yk3 yk3Var2 = this.E4;
-                                                    int i26 = (yk3Var2 == null || !yk3Var2.P0) ? 2131745614 : 2131745613;
+                                                    int i26 = (yk3Var2 == null || !yk3Var2.P0) ? 2131745611 : 2131745610;
                                                     charSequence4 = charSequence2;
                                                     charSequence5 = ue6.L0(i26);
                                                     z16 = z3;
@@ -8083,11 +8083,11 @@ public class tg3 extends tf0 implements jbb, xsb {
                                         this.Q2 = true;
                                         i8 = s1.t2;
                                         if (i8 != 0) {
-                                            str13 = ue6.L0(2131743426);
+                                            str13 = ue6.L0(2131743423);
                                         } else if (i8 == 1) {
                                             str13 = ue6.N0("PsaType_" + s1.v2);
                                             if (TextUtils.isEmpty(str13)) {
-                                                str13 = ue6.L0(2131746310);
+                                                str13 = ue6.L0(2131746307);
                                             }
                                             if (!TextUtils.isEmpty(s1.u2)) {
                                                 charSequence5 = s1.u2;
@@ -8148,9 +8148,9 @@ public class tg3 extends tf0 implements jbb, xsb {
                                                             ?? spannableStringBuilder12 = new SpannableStringBuilder(gl.V(M02.title));
                                                             spannableStringBuilder12.append(" ");
                                                             int length4 = spannableStringBuilder12.length();
-                                                            spannableStringBuilder12.append(ue6.L0(2131748093));
+                                                            spannableStringBuilder12.append(ue6.L0(2131748090));
                                                             str18 = L0;
-                                                            spannableStringBuilder12.setSpan(new kh4(ue6.L0(2131748093), etb.y6, this.K4), length4, spannableStringBuilder12.length(), 33);
+                                                            spannableStringBuilder12.setSpan(new kh4(ue6.L0(2131748090), etb.y6, this.K4), length4, spannableStringBuilder12.length(), 33);
                                                             str21 = spannableStringBuilder12;
                                                         } else {
                                                             str18 = L0;
@@ -8187,7 +8187,7 @@ public class tg3 extends tf0 implements jbb, xsb {
                                                 TLRPC.User user6 = this.g2;
                                                 if (user6 != null) {
                                                     if (rgc.B(user6)) {
-                                                        V2 = ue6.L0(2131745983);
+                                                        V2 = ue6.L0(2131745980);
                                                     } else if (rgc.u(this.g2)) {
                                                         V2 = ue6.L0(2131754237);
                                                     } else if (!rgc.D(this.g2) || this.r0) {
@@ -8207,14 +8207,14 @@ public class tg3 extends tf0 implements jbb, xsb {
                                                             V2 = gl.V(rgc.r(this.g2));
                                                         }
                                                     } else if (this.s0) {
-                                                        V2 = ue6.L0(2131748049);
+                                                        V2 = ue6.L0(2131748046);
                                                     } else if (this.v2) {
                                                         V2 = ue6.L0(2131750456);
                                                     } else {
                                                         if (this.k1 == 3) {
                                                             this.A3 = true;
                                                         }
-                                                        V2 = ue6.L0(2131745619);
+                                                        V2 = ue6.L0(2131745616);
                                                     }
                                                     if (V2 != null) {
                                                     }

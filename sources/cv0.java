@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class cv0 extends e {
     public final /* synthetic */ byte a;
@@ -34,11 +34,11 @@ public final class cv0 extends e {
                 this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
                 a aVar = this.actionBar;
                 x37 x37Var = (x37) this.b;
-                aVar.setTitle(ue6.M0(x37Var.a ? 2131744079 : 2131748381, null));
+                aVar.setTitle(ue6.M0(x37Var.a ? 2131744076 : 2131748378, null));
                 r7 a = this.actionBar.x().a(0, R.drawable.outline_header_search);
                 a.N();
                 a.I = new b20(this, (byte) 16);
-                a.setSearchFieldHint(ue6.M0(2131745554, null));
+                a.setSearchFieldHint(ue6.M0(2131745551, null));
                 a.setVisibility(8);
                 e eVar = x37Var.g;
                 if (x37Var.m == null) {

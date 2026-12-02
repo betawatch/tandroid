@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class l86 extends LinearLayout {
     public boolean E;
@@ -79,9 +79,9 @@ public class l86 extends LinearLayout {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append((CharSequence) "..").setSpan(new zn2(0, context.getDrawable(R.drawable.msg_copy_filled)), 0, 1, 0);
         spannableStringBuilder.setSpan(new rg3(gl.M(6.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131748672, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131748669, null));
         textView2.setText(spannableStringBuilder);
-        textView2.setContentDescription(ue6.M0(2131748672, null));
+        textView2.setContentDescription(ue6.M0(2131748669, null));
         textView2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(gl.o());
@@ -93,9 +93,9 @@ public class l86 extends LinearLayout {
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
         spannableStringBuilder2.append((CharSequence) "..").setSpan(new zn2(0, context.getDrawable(R.drawable.msg_share_filled)), 0, 1, 0);
         spannableStringBuilder2.setSpan(new rg3(gl.M(6.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) ue6.M0(2131748671, null));
+        spannableStringBuilder2.append((CharSequence) ue6.M0(2131748668, null));
         m.setText(spannableStringBuilder2);
-        m.setContentDescription(ue6.M0(2131748671, null));
+        m.setContentDescription(ue6.M0(2131748668, null));
         m.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
         m.setTextSize(1, 14.0f);
         m.setTypeface(gl.o());
@@ -385,7 +385,7 @@ public class l86 extends LinearLayout {
         this.b = str;
         TextView textView = this.a;
         if (str == null) {
-            textView.setText(ue6.M0(2131748525, null));
+            textView.setText(ue6.M0(2131748522, null));
         } else if (str.startsWith("https://")) {
             textView.setText(str.substring(8));
         } else {

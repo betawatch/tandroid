@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class g05 extends FrameLayout implements xsb {
     public static final int[] w0 = {-2781403, -3635939};
@@ -986,7 +986,7 @@ public class g05 extends FrameLayout implements xsb {
         if (this.P != z) {
             this.P = z;
             if (getUniqueStarGift() != null) {
-                String M0 = z ? ue6.M0(2131742744, null) : "#".concat(ue6.E(r2.num, ','));
+                String M0 = z ? ue6.M0(2131742741, null) : "#".concat(ue6.E(r2.num, ','));
                 h05 h05Var = this.f;
                 if (!z2) {
                     h05Var.b(M0, true);

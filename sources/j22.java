@@ -62,7 +62,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class j22 extends jy implements kr7, tx0, y94 {
     public final hn A0;
@@ -482,7 +482,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
         b2.Y(false, false);
         sqa a2 = lqaVar.getMenu().a(-102, R.drawable.outline_header_search);
         this.n2 = a2;
-        a2.setContentDescription(ue6.M0(2131745554, null));
+        a2.setContentDescription(ue6.M0(2131745551, null));
         a2.Y(false, false);
         sqa a3 = lqaVar.getMenu().a(-103, R.drawable.ic_ab_other);
         this.o2 = a3;
@@ -602,7 +602,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
                             }
                             kj5 kj5Var2 = new kj5(j22Var.getContext(), 1);
                             j22Var.t2 = kj5Var2;
-                            kj5Var2.u(gl.T2(ue6.M0(!h0 ? 2131748578 : 2131748579, null)));
+                            kj5Var2.u(gl.T2(ue6.M0(!h0 ? 2131748575 : 2131748576, null)));
                             j22Var.t2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
                             j22Var.t2.p(1.0f, -((j22Var.d.getWidth() - ((sqaVar.getWidth() / 2.0f) + (sqaVar.getX() + (lqaVar2.getMenu().getTranslationX() + lqaVar2.getMenu().getX())))) - gl.M(14.0f)));
                             j22Var.t2.setTranslationY(((lqaVar2.getTranslationY() + j22Var.f3.f) + j22Var.N0()) - gl.M(54.0f));
@@ -622,7 +622,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
             this.u2 = r7Var3;
             r7Var3.setLongClickEnabled(false);
             r7Var3.setIcon(R.drawable.outline_header_search);
-            r7Var3.setContentDescription(ue6.M0(2131745554, null));
+            r7Var3.setContentDescription(ue6.M0(2131745551, null));
             r7Var3.setVisibility(4);
             r7Var3.setAlpha(0.0f);
             r7Var3.setTranslationX(-gl.M(42.0f));
@@ -645,7 +645,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
         r7Var4.setBackground(f04);
         cub.j(r7Var4, f04, null, M6, atbVar);
         final byte b4 = 0;
-        r7Var4.e(1, R.drawable.msg_addbot, ue6.M0(2131744524, null)).setOnClickListener(new View.OnClickListener(this) { // from class: o02
+        r7Var4.e(1, R.drawable.msg_addbot, ue6.M0(2131744521, null)).setOnClickListener(new View.OnClickListener(this) { // from class: o02
             public final /* synthetic */ j22 b;
 
             {
@@ -923,7 +923,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
                             }
                             kj5 kj5Var2 = new kj5(j22Var.getContext(), 1);
                             j22Var.t2 = kj5Var2;
-                            kj5Var2.u(gl.T2(ue6.M0(!h0 ? 2131748578 : 2131748579, null)));
+                            kj5Var2.u(gl.T2(ue6.M0(!h0 ? 2131748575 : 2131748576, null)));
                             j22Var.t2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
                             j22Var.t2.p(1.0f, -((j22Var.d.getWidth() - ((sqaVar.getWidth() / 2.0f) + (sqaVar.getX() + (lqaVar2.getMenu().getTranslationX() + lqaVar2.getMenu().getX())))) - gl.M(14.0f)));
                             j22Var.t2.setTranslationY(((lqaVar2.getTranslationY() + j22Var.f3.f) + j22Var.N0()) - gl.M(54.0f));
@@ -1035,7 +1035,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
                             }
                             kj5 kj5Var2 = new kj5(j22Var.getContext(), 1);
                             j22Var.t2 = kj5Var2;
-                            kj5Var2.u(gl.T2(ue6.M0(!h0 ? 2131748578 : 2131748579, null)));
+                            kj5Var2.u(gl.T2(ue6.M0(!h0 ? 2131748575 : 2131748576, null)));
                             j22Var.t2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
                             j22Var.t2.p(1.0f, -((j22Var.d.getWidth() - ((sqaVar.getWidth() / 2.0f) + (sqaVar.getX() + (lqaVar2.getMenu().getTranslationX() + lqaVar2.getMenu().getX())))) - gl.M(14.0f)));
                             j22Var.t2.setTranslationY(((lqaVar2.getTranslationY() + j22Var.f3.f) + j22Var.N0()) - gl.M(54.0f));
@@ -1358,7 +1358,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
                             }
                             kj5 kj5Var2 = new kj5(j22Var.getContext(), 1);
                             j22Var.t2 = kj5Var2;
-                            kj5Var2.u(gl.T2(ue6.M0(!h0 ? 2131748578 : 2131748579, null)));
+                            kj5Var2.u(gl.T2(ue6.M0(!h0 ? 2131748575 : 2131748576, null)));
                             j22Var.t2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
                             j22Var.t2.p(1.0f, -((j22Var.d.getWidth() - ((sqaVar.getWidth() / 2.0f) + (sqaVar.getX() + (lqaVar2.getMenu().getTranslationX() + lqaVar2.getMenu().getX())))) - gl.M(14.0f)));
                             j22Var.t2.setTranslationY(((lqaVar2.getTranslationY() + j22Var.f3.f) + j22Var.N0()) - gl.M(54.0f));
@@ -1621,7 +1621,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
                             }
                             kj5 kj5Var2 = new kj5(j22Var.getContext(), 1);
                             j22Var.t2 = kj5Var2;
-                            kj5Var2.u(gl.T2(ue6.M0(!h0 ? 2131748578 : 2131748579, null)));
+                            kj5Var2.u(gl.T2(ue6.M0(!h0 ? 2131748575 : 2131748576, null)));
                             j22Var.t2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
                             j22Var.t2.p(1.0f, -((j22Var.d.getWidth() - ((sqaVar.getWidth() / 2.0f) + (sqaVar.getX() + (lqaVar2.getMenu().getTranslationX() + lqaVar2.getMenu().getX())))) - gl.M(14.0f)));
                             j22Var.t2.setTranslationY(((lqaVar2.getTranslationY() + j22Var.f3.f) + j22Var.N0()) - gl.M(54.0f));
@@ -1885,7 +1885,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
             a0 = ue6.a0("BotRemoveInlineFromMenu", null, 2131752973, r);
         }
         hdVar.U = gl.T2(a0);
-        alertDialog$Builder.j(ue6.M0(2131747548, "OK"), new he((Object) this, (Object) tL_attachMenuBot, (Object) user, (byte) 20));
+        alertDialog$Builder.j(ue6.M0(2131747545, "OK"), new he((Object) this, (Object) tL_attachMenuBot, (Object) user, (byte) 20));
         zo8.y("Cancel", 2131752562, alertDialog$Builder, null);
     }
 
@@ -5363,7 +5363,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
                 jw4 jw4Var = chatAttachAlertPhotoLayout3.i1;
                 chatAttachAlertPhotoLayout3.g1 = jw4Var != null ? jw4Var.e : null;
                 if (chatAttachAlertPhotoLayout3.H0) {
-                    j44Var.setText(ue6.M0(2131747901, null));
+                    j44Var.setText(ue6.M0(2131747898, null));
                     j44Var.a(0, 0, 0);
                 } else {
                     TLRPC.Chat h0 = j22Var.h0();

@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hr implements ib9 {
     public final /* synthetic */ byte a;
@@ -142,7 +142,7 @@ public final /* synthetic */ class hr implements ib9 {
                                         y3bVar.show();
                                         break;
                                     } else if (rgc.b(user3.id)) {
-                                        m00.v(ue6.a0(null, null, 2131743387, bh3.s(user3.id)), new p31(px0Var, pz4Var.H0), R.raw.error, 36);
+                                        m00.v(ue6.a0(null, null, 2131743384, bh3.s(user3.id)), new p31(px0Var, pz4Var.H0), R.raw.error, 36);
                                         break;
                                     } else {
                                         m05 m05Var = new m05(pz4Var.getContext(), pz4Var.a, user3.id, zn0.d(zn0.c(1, pz4Var.d2)), new fz4(pz4Var, false ? (byte) 1 : (byte) 0));
@@ -169,9 +169,9 @@ public final /* synthetic */ class hr implements ib9 {
                 nc6 nc6Var = (nc6) view;
                 sc6 sc6Var = nc6Var.L;
                 hx5 I = hx5.I((dhb) obj, new d73(), view);
-                I.p(15, -1, ue6.a0(null, null, 2131748554, ue6.x(sc6Var.d, true)));
+                I.p(15, -1, ue6.a0(null, null, 2131748551, ue6.x(sc6Var.d, true)));
                 I.k();
-                I.b(R.drawable.msg_openprofile, ue6.M0(2131747503, null), new c96((ohb) obj2, sc6Var, b2), false);
+                I.b(R.drawable.msg_openprofile, ue6.M0(2131747500, null), new c96((ohb) obj2, sc6Var, b2), false);
                 I.l(R.drawable.msg_copy, ue6.M0(2131751724, null), new c96(l98Var, nc6Var, b3), !sc6Var.e);
                 I.l(R.drawable.msg_delete, ue6.M0(2131751555, null), new c96(l98Var, sc6Var, (byte) 7), l98Var.N == dgc.h(l98Var.O).e() || l98Var.e());
                 I.c0();

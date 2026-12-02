@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class hu0 {
     /* JADX WARN: Multi-variable type inference failed */
@@ -65,7 +65,7 @@ public abstract class hu0 {
         hdVar.U = ue6.M0(j2 >= 0 ? 2131752971 : 2131752972, null);
         alertDialog$Builder.n(frameLayout);
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        alertDialog$Builder.j(ue6.M0(2131746038, null), new fu0(zArr, i, j, j2, cu0Var));
+        alertDialog$Builder.j(ue6.M0(2131746035, null), new fu0(zArr, i, j, j2, cu0Var));
         alertDialog$Builder.c(-1);
         alertDialog$Builder.o();
     }

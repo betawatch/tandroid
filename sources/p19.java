@@ -2,7 +2,7 @@
 
 import java.util.Locale;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p19 implements lu7, nu7 {
     public final /* synthetic */ byte a;
@@ -19,16 +19,16 @@ public final /* synthetic */ class p19 implements lu7, nu7 {
         u19 u19Var = this.b;
         switch (b) {
             case 0:
-                return u19Var.P ? ue6.a0("MilesShort", null, 2131748173, Integer.valueOf(i)) : ue6.a0("KMetersShort", null, 2131748807, Integer.valueOf(i));
+                return u19Var.P ? ue6.a0("MilesShort", null, 2131748170, Integer.valueOf(i)) : ue6.a0("KMetersShort", null, 2131748807, Integer.valueOf(i));
             default:
                 if (!u19Var.P) {
                     if (i == 1) {
-                        return ue6.a0("MetersShort", null, 2131748188, 50);
+                        return ue6.a0("MetersShort", null, 2131748185, 50);
                     }
                     if (i > 1) {
                         i--;
                     }
-                    return ue6.a0("MetersShort", null, 2131748188, Integer.valueOf(i * 100));
+                    return ue6.a0("MetersShort", null, 2131748185, Integer.valueOf(i * 100));
                 }
                 if (i == 1) {
                     return ue6.a0("FootsShort", null, 2131750553, Integer.valueOf(or7.Y3));

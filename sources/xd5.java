@@ -17,7 +17,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class xd5 extends FrameLayout implements kr7, VoIPService.StateListener {
     public float E;
@@ -482,10 +482,10 @@ public final class xd5 extends FrameLayout implements kr7, VoIPService.StateList
                 this.E = f;
             }
             VoIPService sharedInstance = VoIPService.getSharedInstance();
-            String M0 = (sharedInstance == null || !ae2.W(sharedInstance.getChat())) ? ue6.M0(2131742948, null) : ue6.M0(2131743089, null);
+            String M0 = (sharedInstance == null || !ae2.W(sharedInstance.getChat())) ? ue6.M0(2131742945, null) : ue6.M0(2131743086, null);
             if (i == 0) {
                 StringBuilder l = m00.l(M0, ", ");
-                l.append(ue6.M0(2131742875, null));
+                l.append(ue6.M0(2131742872, null));
                 M0 = l.toString();
             } else if (i == 2) {
                 StringBuilder l2 = m00.l(M0, ", ");
@@ -493,7 +493,7 @@ public final class xd5 extends FrameLayout implements kr7, VoIPService.StateList
                 M0 = l2.toString();
             } else if (i == 3) {
                 StringBuilder l3 = m00.l(M0, ", ");
-                l3.append(ue6.M0(2131742934, null));
+                l3.append(ue6.M0(2131742931, null));
                 M0 = l3.toString();
             }
             setContentDescription(M0);

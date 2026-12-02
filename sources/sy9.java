@@ -9,7 +9,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class sy9 extends Drawable {
     public final RectF a = new RectF();
@@ -32,13 +32,13 @@ public final class sy9 extends Drawable {
         nm9.o(textPaint, gl.M(11.0f));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(gl.M(1.0f));
-        this.e = i != 0 ? i != 2 ? ue6.M0(2131750800, null) : ue6.M0(2131744990, null) : ue6.M0(2131745580, null);
+        this.e = i != 0 ? i != 2 ? ue6.M0(2131750800, null) : ue6.M0(2131744987, null) : ue6.M0(2131745577, null);
         this.d = (int) Math.ceil(textPaint.measureText(r4));
     }
 
     public final void a() {
         int i = this.f;
-        String M0 = i != 0 ? i != 2 ? ue6.M0(2131750800, null) : ue6.M0(2131744990, null) : ue6.M0(2131745580, null);
+        String M0 = i != 0 ? i != 2 ? ue6.M0(2131750800, null) : ue6.M0(2131744987, null) : ue6.M0(2131745577, null);
         if (M0.equals(this.e)) {
             return;
         }

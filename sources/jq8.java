@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class jq8 extends LinearLayout {
     public final TextView a;
@@ -204,11 +204,11 @@ public final class jq8 extends LinearLayout {
         TextView textView = this.a;
         TextView textView2 = this.b;
         if (!z3) {
-            textView.setText(ue6.M0(premiumPreviewFragment.q0 ? 2131743871 : 2131743874, null));
-            textView2.setText(gl.T2(ue6.M0((premiumPreviewFragment.getUserConfig().p() || premiumPreviewFragment.q0) ? 2131743872 : 2131743870, null)));
+            textView.setText(ue6.M0(premiumPreviewFragment.q0 ? 2131743868 : 2131743871, null));
+            textView2.setText(gl.T2(ue6.M0((premiumPreviewFragment.getUserConfig().p() || premiumPreviewFragment.q0) ? 2131743869 : 2131743867, null)));
         } else if (z3) {
-            textView.setText(ue6.M0(premiumPreviewFragment.q0 ? 2131743871 : 2131743895, null));
-            textView2.setText(gl.T2(ue6.M0((premiumPreviewFragment.getUserConfig().p() || premiumPreviewFragment.q0) ? 2131743893 : 2131743890, null)));
+            textView.setText(ue6.M0(premiumPreviewFragment.q0 ? 2131743868 : 2131743892, null));
+            textView2.setText(gl.T2(ue6.M0((premiumPreviewFragment.getUserConfig().p() || premiumPreviewFragment.q0) ? 2131743890 : 2131743887, null)));
         }
         textView2.getLayoutParams().width = Math.min(gl.q.x - gl.M(42.0f), kj5.a(textView2.getText(), textView2.getPaint()));
         if (!premiumPreviewFragment.q0) {

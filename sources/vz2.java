@@ -21,7 +21,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class vz2 extends zy0 implements y94 {
     public static final /* synthetic */ int i2 = 0;
@@ -72,12 +72,12 @@ public final class vz2 extends zy0 implements y94 {
         this.V1 = o51Var;
         o51Var.f();
         o51Var.setCountFilled(true);
-        o51Var.setText(ue6.M0(2131745664, null));
+        o51Var.setText(ue6.M0(2131745661, null));
         o51Var.setOnClickListener(new pz2(this, (byte) 0));
         t8 t8Var = new t8(this, context);
         this.W1 = t8Var;
         cub.X(t8Var, etb.Ji, atbVar);
-        t8Var.setText(ue6.M0(2131745664, null));
+        t8Var.setText(ue6.M0(2131745661, null));
         t8Var.setTypeface(gl.o());
         t8Var.setTextSize(1, 14.0f);
         t8Var.setGravity(17);
@@ -87,7 +87,7 @@ public final class vz2 extends zy0 implements y94 {
         this.k1.x().addView(t8Var, vxe.t(-2, 48, 16, 12, 0, 12, 0));
         t8Var.setOnClickListener(new pz2(this, (byte) 1));
         ps4 ps4Var = new ps4(context, atbVar);
-        String M0 = ue6.M0(2131746844, null);
+        String M0 = ue6.M0(2131746841, null);
         l7 l7Var = ps4Var.r;
         l7Var.setHint(M0);
         l7Var.addTextChangedListener(new b7(this, (byte) 16));
@@ -103,7 +103,7 @@ public final class vz2 extends zy0 implements y94 {
         m85 m85Var = new m85(18, atbVar, context);
         this.Z1 = m85Var;
         m85Var.setTranslationY(gl.M(48.0f));
-        m85Var.b(ue6.M0(2131745528, null), ue6.M0(2131751414, null), new pz2(this, (byte) 2));
+        m85Var.b(ue6.M0(2131745525, null), ue6.M0(2131751414, null), new pz2(this, (byte) 2));
         uo0Var.addView(m85Var, vxe.e(-1, 32, 48));
         this.b.addView(uo0Var, vxe.e(-1, or7.s3, 48));
         FrameLayout frameLayout = new FrameLayout(context);

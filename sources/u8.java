@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class u8 extends e {
     public z86 E;
@@ -230,8 +230,8 @@ public final class u8 extends e {
                                 break;
                             } else if (b5 == 3) {
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(u8Var.getParentActivity());
-                                alertDialog$Builder.a.S = ue6.M0(2131747004, null);
-                                alertDialog$Builder.a.U = ue6.M0(2131747006, null);
+                                alertDialog$Builder.a.S = ue6.M0(2131747001, null);
+                                alertDialog$Builder.a.U = ue6.M0(2131747003, null);
                                 alertDialog$Builder.j(ue6.M0(2131752525, null), new o8(u8Var, (byte) 1));
                                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                                 u8Var.showDialog(alertDialog$Builder.a);
@@ -310,8 +310,8 @@ public final class u8 extends e {
                                     break;
                                 } else if (b5 == 3) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(u8Var.getParentActivity());
-                                    alertDialog$Builder.a.S = ue6.M0(2131747004, null);
-                                    alertDialog$Builder.a.U = ue6.M0(2131747006, null);
+                                    alertDialog$Builder.a.S = ue6.M0(2131747001, null);
+                                    alertDialog$Builder.a.U = ue6.M0(2131747003, null);
                                     alertDialog$Builder.j(ue6.M0(2131752525, null), new o8(u8Var, (byte) 1));
                                     alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                                     u8Var.showDialog(alertDialog$Builder.a);
@@ -363,7 +363,7 @@ public final class u8 extends e {
                 X1 = userConfig.f();
             }
             if (X1 != null) {
-                this.d.setText(ue6.a0("PhoneNumberKeepButton", null, 2131747001, psb.l(new StringBuilder("+"), X1.phone, pb8.f())));
+                this.d.setText(ue6.a0("PhoneNumberKeepButton", null, 2131746998, psb.l(new StringBuilder("+"), X1.phone, pb8.f())));
             }
             final byte b5 = 3;
             this.d.setOnClickListener(new View.OnClickListener(this) { // from class: q8
@@ -386,8 +386,8 @@ public final class u8 extends e {
                                     break;
                                 } else if (b52 == 3) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(u8Var.getParentActivity());
-                                    alertDialog$Builder.a.S = ue6.M0(2131747004, null);
-                                    alertDialog$Builder.a.U = ue6.M0(2131747006, null);
+                                    alertDialog$Builder.a.S = ue6.M0(2131747001, null);
+                                    alertDialog$Builder.a.U = ue6.M0(2131747003, null);
                                     alertDialog$Builder.j(ue6.M0(2131752525, null), new o8(u8Var, (byte) 1));
                                     alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                                     u8Var.showDialog(alertDialog$Builder.a);
@@ -433,9 +433,9 @@ public final class u8 extends e {
                     }
                 }
             });
-            this.e.setText(ue6.M0(2131747005, null));
-            this.f.setText(gl.T2(ue6.M0(2131747002, null)));
-            this.c.setText(ue6.M0(2131747005, null));
+            this.e.setText(ue6.M0(2131747002, null));
+            this.f.setText(gl.T2(ue6.M0(2131746999, null)));
+            this.c.setText(ue6.M0(2131747002, null));
             this.a.d();
             this.x = true;
         } else if (b3 == 5) {
@@ -470,8 +470,8 @@ public final class u8 extends e {
                                     break;
                                 } else if (b52 == 3) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(u8Var.getParentActivity());
-                                    alertDialog$Builder.a.S = ue6.M0(2131747004, null);
-                                    alertDialog$Builder.a.U = ue6.M0(2131747006, null);
+                                    alertDialog$Builder.a.S = ue6.M0(2131747001, null);
+                                    alertDialog$Builder.a.U = ue6.M0(2131747003, null);
                                     alertDialog$Builder.j(ue6.M0(2131752525, null), new o8(u8Var, (byte) 1));
                                     alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                                     u8Var.showDialog(alertDialog$Builder.a);
@@ -517,7 +517,7 @@ public final class u8 extends e {
                     }
                 }
             });
-            this.e.setText(ue6.M0(2131747374, null));
+            this.e.setText(ue6.M0(2131747371, null));
             this.f.setText(ue6.M0(2131752515, null));
             this.c.setText(ue6.M0(2131751112, null));
             this.a.d();
@@ -610,8 +610,8 @@ public final class u8 extends e {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746220, null));
-        alertDialog$Builder.j(ue6.M0(2131747017, null), new o8(this, b));
+        alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746217, null));
+        alertDialog$Builder.j(ue6.M0(2131747014, null), new o8(this, b));
         alertDialog$Builder.g(ue6.M0(2131751729, null), null);
         int i2 = etb.L5;
         alertDialog$Builder.l(R.raw.permission_request_camera, 72, etb.w0(null, i2, false), null);

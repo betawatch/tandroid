@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class jp6 extends e implements yna, cn4, kr7 {
     public boolean E;
@@ -162,7 +162,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
             this.s = a;
             a.setContentDescription(ue6.M0(2131754834, null));
             this.s.Y(false, false);
-            a8 e = this.s.e(8, R.drawable.msg_zoomin, ue6.M0(2131748396, null));
+            a8 e = this.s.e(8, R.drawable.msg_zoomin, ue6.M0(2131748393, null));
             this.I = e;
             e.setOnClickListener(new View.OnClickListener(this) { // from class: fp6
                 public final /* synthetic */ jp6 b;
@@ -298,14 +298,14 @@ public final class jp6 extends e implements yna, cn4, kr7 {
                                 byte b4 = 28;
                                 jp6Var2.R = new kd7(jp6Var2, arrayList, z9, b4);
                                 e95 e95Var = new e95(jp6Var2, zArr2, arrayList, zArr, (byte) 22);
-                                (z9 ? p31.b0(jp6Var2).L(R.raw.contact_check, ue6.G(i2, "StorySavedTitle", new Object[0]), ue6.M0(2131744128, null), ue6.M0(2131743532, null), e95Var).j() : p31.b0(jp6Var2).J(R.raw.chats_archived, ue6.G(i2, "StoryArchived", new Object[0]), ue6.M0(2131743532, null), 5000, false, e95Var).j()).w = new c96(jp6Var2, zArr2, b4);
+                                (z9 ? p31.b0(jp6Var2).L(R.raw.contact_check, ue6.G(i2, "StorySavedTitle", new Object[0]), ue6.M0(2131744125, null), ue6.M0(2131743529, null), e95Var).j() : p31.b0(jp6Var2).J(R.raw.chats_archived, ue6.G(i2, "StoryArchived", new Object[0]), ue6.M0(2131743529, null), 5000, false, e95Var).j()).w = new c96(jp6Var2, zArr2, b4);
                                 break;
                             }
                             break;
                     }
                 }
             });
-            a8 e2 = this.s.e(9, R.drawable.msg_zoomout, ue6.M0(2131748395, null));
+            a8 e2 = this.s.e(9, R.drawable.msg_zoomout, ue6.M0(2131748392, null));
             this.J = e2;
             e2.setOnClickListener(new View.OnClickListener(this) { // from class: fp6
                 public final /* synthetic */ jp6 b;
@@ -441,7 +441,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
                                 byte b4 = 28;
                                 jp6Var2.R = new kd7(jp6Var2, arrayList, z9, b4);
                                 e95 e95Var = new e95(jp6Var2, zArr2, arrayList, zArr, (byte) 22);
-                                (z9 ? p31.b0(jp6Var2).L(R.raw.contact_check, ue6.G(i2, "StorySavedTitle", new Object[0]), ue6.M0(2131744128, null), ue6.M0(2131743532, null), e95Var).j() : p31.b0(jp6Var2).J(R.raw.chats_archived, ue6.G(i2, "StoryArchived", new Object[0]), ue6.M0(2131743532, null), 5000, false, e95Var).j()).w = new c96(jp6Var2, zArr2, b4);
+                                (z9 ? p31.b0(jp6Var2).L(R.raw.contact_check, ue6.G(i2, "StorySavedTitle", new Object[0]), ue6.M0(2131744125, null), ue6.M0(2131743529, null), e95Var).j() : p31.b0(jp6Var2).J(R.raw.chats_archived, ue6.G(i2, "StoryArchived", new Object[0]), ue6.M0(2131743529, null), 5000, false, e95Var).j()).w = new c96(jp6Var2, zArr2, b4);
                                 break;
                             }
                             break;
@@ -454,7 +454,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
             this.H.setAlpha(0.5f);
             this.s.a(-1);
             sqa sqaVar = this.s;
-            a8 d = sqaVar.d(6, 0, null, ue6.M0(2131748399, null), true, true, sqaVar.n0);
+            a8 d = sqaVar.d(6, 0, null, ue6.M0(2131748396, null), true, true, sqaVar.n0);
             this.x = d;
             d.setChecked(this.E);
             final byte b3 = 2;
@@ -592,7 +592,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
                                 byte b4 = 28;
                                 jp6Var2.R = new kd7(jp6Var2, arrayList, z9, b4);
                                 e95 e95Var = new e95(jp6Var2, zArr2, arrayList, zArr, (byte) 22);
-                                (z9 ? p31.b0(jp6Var2).L(R.raw.contact_check, ue6.G(i2, "StorySavedTitle", new Object[0]), ue6.M0(2131744128, null), ue6.M0(2131743532, null), e95Var).j() : p31.b0(jp6Var2).J(R.raw.chats_archived, ue6.G(i2, "StoryArchived", new Object[0]), ue6.M0(2131743532, null), 5000, false, e95Var).j()).w = new c96(jp6Var2, zArr2, b4);
+                                (z9 ? p31.b0(jp6Var2).L(R.raw.contact_check, ue6.G(i2, "StorySavedTitle", new Object[0]), ue6.M0(2131744125, null), ue6.M0(2131743529, null), e95Var).j() : p31.b0(jp6Var2).J(R.raw.chats_archived, ue6.G(i2, "StoryArchived", new Object[0]), ue6.M0(2131743529, null), 5000, false, e95Var).j()).w = new c96(jp6Var2, zArr2, b4);
                                 break;
                             }
                             break;
@@ -600,7 +600,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
                 }
             });
             sqa sqaVar2 = this.s;
-            a8 d2 = sqaVar2.d(7, 0, null, ue6.M0(2131748398, null), true, true, sqaVar2.n0);
+            a8 d2 = sqaVar2.d(7, 0, null, ue6.M0(2131748395, null), true, true, sqaVar2.n0);
             this.y = d2;
             d2.setChecked(this.F);
             this.y.setOnClickListener(new View.OnClickListener(this) { // from class: fp6
@@ -737,7 +737,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
                                 byte b4 = 28;
                                 jp6Var2.R = new kd7(jp6Var2, arrayList, z9, b4);
                                 e95 e95Var = new e95(jp6Var2, zArr2, arrayList, zArr, (byte) 22);
-                                (z9 ? p31.b0(jp6Var2).L(R.raw.contact_check, ue6.G(i2, "StorySavedTitle", new Object[0]), ue6.M0(2131744128, null), ue6.M0(2131743532, null), e95Var).j() : p31.b0(jp6Var2).J(R.raw.chats_archived, ue6.G(i2, "StoryArchived", new Object[0]), ue6.M0(2131743532, null), 5000, false, e95Var).j()).w = new c96(jp6Var2, zArr2, b4);
+                                (z9 ? p31.b0(jp6Var2).L(R.raw.contact_check, ue6.G(i2, "StorySavedTitle", new Object[0]), ue6.M0(2131744125, null), ue6.M0(2131743529, null), e95Var).j() : p31.b0(jp6Var2).J(R.raw.chats_archived, ue6.G(i2, "StoryArchived", new Object[0]), ue6.M0(2131743529, null), 5000, false, e95Var).j()).w = new c96(jp6Var2, zArr2, b4);
                                 break;
                             }
                             break;
@@ -752,8 +752,8 @@ public final class jp6 extends e implements yna, cn4, kr7 {
             this.K = nm6Var;
             nm6Var.setClipChildren(false);
             this.K.setPadding(gl.M(12.0f), gl.M(12.0f), gl.M(12.0f), gl.M(12.0f));
-            j25VarArr[0] = j25.c(context, getResourceProvider(), i25.S, 2131746368);
-            j25VarArr[1] = j25.c(context, getResourceProvider(), i25.T, 2131746344);
+            j25VarArr[0] = j25.c(context, getResourceProvider(), i25.S, 2131746365);
+            j25VarArr[1] = j25.c(context, getResourceProvider(), i25.T, 2131746341);
             for (int i3 = 0; i3 < j25VarArr.length; i3++) {
                 j25VarArr[i3].setOnClickListener(new w0(this, i3, (byte) 11));
                 this.K.addView(j25VarArr[i3]);
@@ -769,7 +769,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
             frameLayout.setPadding(gl.M(16.0f), gl.M(8.0f), gl.M(16.0f), gl.M(8.0f));
             o51 o51Var = new o51(getResourceProvider(), context, true);
             this.O = o51Var;
-            o51Var.i(ue6.M0(2131745627, null), false, true);
+            o51Var.i(ue6.M0(2131745624, null), false, true);
             this.O.setShowZero(true);
             this.O.c(0, false);
             this.O.setEnabled(false);
@@ -908,7 +908,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
                                 byte b42 = 28;
                                 jp6Var2.R = new kd7(jp6Var2, arrayList, z9, b42);
                                 e95 e95Var = new e95(jp6Var2, zArr2, arrayList, zArr, (byte) 22);
-                                (z9 ? p31.b0(jp6Var2).L(R.raw.contact_check, ue6.G(i22, "StorySavedTitle", new Object[0]), ue6.M0(2131744128, null), ue6.M0(2131743532, null), e95Var).j() : p31.b0(jp6Var2).J(R.raw.chats_archived, ue6.G(i22, "StoryArchived", new Object[0]), ue6.M0(2131743532, null), 5000, false, e95Var).j()).w = new c96(jp6Var2, zArr2, b42);
+                                (z9 ? p31.b0(jp6Var2).L(R.raw.contact_check, ue6.G(i22, "StorySavedTitle", new Object[0]), ue6.M0(2131744125, null), ue6.M0(2131743529, null), e95Var).j() : p31.b0(jp6Var2).J(R.raw.chats_archived, ue6.G(i22, "StoryArchived", new Object[0]), ue6.M0(2131743529, null), 5000, false, e95Var).j()).w = new c96(jp6Var2, zArr2, b42);
                                 break;
                             }
                             break;
@@ -1021,7 +1021,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
                         SparseArray sparseArray = this.w;
                         o51Var.i(ue6.G(sparseArray == null ? 0 : sparseArray.size(), "ArchiveStories", new Object[0]), z2, true);
                     } else {
-                        o51Var.i(ue6.M0(2131745627, null), z2, true);
+                        o51Var.i(ue6.M0(2131745624, null), z2, true);
                     }
                     this.V = closestTab;
                 }
@@ -1091,19 +1091,19 @@ public final class jp6 extends e implements yna, cn4, kr7 {
             str = this.h;
         } else {
             if (i == 2) {
-                str = ue6.M0(2131746351, null);
+                str = ue6.M0(2131746348, null);
             } else if (i == 1) {
                 ip6 ip6Var = this.S;
                 if (ip6Var != null && ip6Var.getClosestTab() != 9) {
                     z2 = false;
                 }
-                str = ue6.M0(z2 ? 2131746351 : 2131746372, null);
+                str = ue6.M0(z2 ? 2131746348 : 2131746369, null);
             } else {
                 long j = (this.f == 0 || this.e != getUserConfig().e()) ? this.e : this.f;
                 if (j == 2666000) {
                     str = ue6.M0(2131754237, null);
                 } else if (this.f != 0 && j == getUserConfig().e()) {
-                    str = ue6.M0(2131748049, null);
+                    str = ue6.M0(2131748046, null);
                 } else if (bh3.B(j)) {
                     TLRPC.EncryptedChat a1 = getMessagesController().a1(Integer.valueOf((int) (j & 4294967295L)));
                     TLRPC.User X1 = a1 != null ? getMessagesController().X1(Long.valueOf(a1.user_id)) : null;
@@ -1114,7 +1114,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
                 } else if (bh3.D(j)) {
                     TLRPC.User X12 = getMessagesController().X1(Long.valueOf(j));
                     if (X12 != null) {
-                        str = X12.self ? ue6.M0(2131745619, null) : pw2.m(0, X12.first_name, X12.last_name);
+                        str = X12.self ? ue6.M0(2131745616, null) : pw2.m(0, X12.first_name, X12.last_name);
                     }
                     str = null;
                 } else {
@@ -1125,7 +1125,7 @@ public final class jp6 extends e implements yna, cn4, kr7 {
                     str = null;
                 }
                 if (TextUtils.isEmpty(str)) {
-                    str = ue6.M0(2131745133, null);
+                    str = ue6.M0(2131745130, null);
                 }
             }
         }

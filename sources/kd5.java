@@ -33,7 +33,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class kd5 extends FrameLayout implements qe5 {
     public kd7 A0;
@@ -138,13 +138,13 @@ public final class kd5 extends FrameLayout implements qe5 {
         textPaint2.setTypeface(gl.o());
         textPaint2.setTextSize(gl.M(15.0f));
         textPaint2.setColor(-1);
-        String M0 = ue6.M0(2131742866, null);
-        String M02 = ue6.M0(2131742863, null);
+        String M0 = ue6.M0(2131742863, null);
+        String M02 = ue6.M0(2131742860, null);
         int M3 = gl.M(400.0f);
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
         StaticLayout staticLayout = new StaticLayout(M02, textPaint, M3, alignment, 1.0f, 0.0f, false);
-        StaticLayout staticLayout2 = new StaticLayout(ue6.a0("VoipVideoNotAvailable", null, 2131742868, ue6.G(fg7.s1(i).l4.V0.f(), "Participants", new Object[0])), textPaint, gl.M(400.0f), alignment, 1.0f, 0.0f, false);
-        String M03 = ue6.M0(2131742864, null);
+        StaticLayout staticLayout2 = new StaticLayout(ue6.a0("VoipVideoNotAvailable", null, 2131742865, ue6.G(fg7.s1(i).l4.V0.f(), "Participants", new Object[0])), textPaint, gl.M(400.0f), alignment, 1.0f, 0.0f, false);
+        String M03 = ue6.M0(2131742861, null);
         gd5 gd5Var = new gd5(this, me5Var.getContext(), yd2Var, me5Var, textPaint, staticLayout2, textPaint2, M03, textPaint2.measureText(M03), staticLayout, jc5Var, M0, textPaint.measureText(M0));
         this.a = gd5Var;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
@@ -195,7 +195,7 @@ public final class kd5 extends FrameLayout implements qe5 {
         rf0 i0 = etb.i0(M4, M4, M4, M4, 0, o, o);
         qx0 qx0Var = new qx0((byte) 4, me5Var.getContext(), this);
         this.O = qx0Var;
-        qx0Var.setText(ue6.M0(2131742862, null));
+        qx0Var.setText(ue6.M0(2131742859, null));
         qx0Var.setTextSize(1, 15.0f);
         qx0Var.setTypeface(gl.o());
         qx0Var.setPadding(gl.M(21.0f), 0, gl.M(21.0f), 0);

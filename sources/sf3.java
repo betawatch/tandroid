@@ -22,7 +22,7 @@ import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class sf3 extends zy0 {
     public qec O1;
@@ -610,9 +610,9 @@ public final class sf3 extends zy0 {
         boolean isEmpty = TextUtils.isEmpty(G);
         e eVar = this.n1;
         if (isEmpty) {
-            et2.u(null, z6 ? 2131746098 : 2131748206, p31.b0(eVar), i7, 36);
+            et2.u(null, z6 ? 2131746095 : 2131748203, p31.b0(eVar), i7, 36);
         } else {
-            p31.b0(eVar).I(i7, ue6.M0(z6 ? 2131746098 : 2131748206, null), G).j();
+            p31.b0(eVar).I(i7, ue6.M0(z6 ? 2131746095 : 2131748203, null), G).j();
         }
         if (j == 0 || !this.g2) {
             b = 0;

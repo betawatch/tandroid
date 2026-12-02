@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class lz5 extends yx0 {
     public static final /* synthetic */ int p1 = 0;
@@ -184,7 +184,7 @@ public final class lz5 extends yx0 {
                             i2 = 20;
                         } else {
                             i2 = 20;
-                            lowerCase = ue6.M0(2131748387, null).toLowerCase();
+                            lowerCase = ue6.M0(2131748384, null).toLowerCase();
                         }
                         textView.setText(lowerCase);
                         linearLayout.addView(textView, vxe.t(-2, -2, 49, 10, 0, 10, !isEmpty ? 0 : i2));
@@ -221,7 +221,7 @@ public final class lz5 extends yx0 {
                             textView3.setEllipsize(truncateAt);
                             textView3.setGravity(17);
                             textView3.setSingleLine(true);
-                            textView3.setText(ue6.M0(z4 ? 2131745891 : 2131745887, null));
+                            textView3.setText(ue6.M0(z4 ? 2131745888 : 2131745884, null));
                             cub.X(textView3, etb.Ji, atbVar);
                             textView3.setTextSize(1, 14.0f);
                             textView3.setTypeface(gl.o());
@@ -284,7 +284,7 @@ public final class lz5 extends yx0 {
                             TextView textView4 = new TextView(getContext());
                             textView4.setGravity(17);
                             textView4.setTextSize(1, 14.0f);
-                            textView4.setText(ue6.M0(z4 ? 2131745889 : 2131745885, null));
+                            textView4.setText(ue6.M0(z4 ? 2131745886 : 2131745882, null));
                             cub.X(textView4, i4, atbVar);
                             linearLayout.addView(textView4, vxe.t(-1, -2, 48, 24, 17, 24, 15));
                         }
@@ -314,11 +314,11 @@ public final class lz5 extends yx0 {
                             } else {
                                 z5 = false;
                                 if (min == 2) {
-                                    format = ue6.a0("RequestToJoinMembersTwo", null, 2131745879, y0(textView5, this.k1, 0), y0(textView5, this.k1, 1));
+                                    format = ue6.a0("RequestToJoinMembersTwo", null, 2131745876, y0(textView5, this.k1, 0), y0(textView5, this.k1, 1));
                                 } else {
                                     if (i == 3) {
                                         f = 24.0f;
-                                        format = ue6.a0("RequestToJoinMembersThree", null, 2131745880, y0(textView5, this.k1, 0), y0(textView5, this.k1, 1), y0(textView5, this.k1, 2));
+                                        format = ue6.a0("RequestToJoinMembersThree", null, 2131745877, y0(textView5, this.k1, 0), y0(textView5, this.k1, 1), y0(textView5, this.k1, 2));
                                         z5 = false;
                                     } else {
                                         f = 24.0f;
@@ -353,7 +353,7 @@ public final class lz5 extends yx0 {
                         textView6.setEllipsize(TextUtils.TruncateAt.END);
                         textView6.setGravity(17);
                         textView6.setSingleLine(true);
-                        textView6.setText(ue6.M0(z5 ? 2131746379 : 2131746378, null));
+                        textView6.setText(ue6.M0(z5 ? 2131746376 : 2131746375, null));
                         nf4.x(textView6, etb.Ji, atbVar, 1, 14.0f);
                         linearLayout.addView(textView6, vxe.t(-1, 48, 8388611, 14, 0, 14, 14));
                         textView6.setOnClickListener(new xy(this, j, b));
@@ -405,7 +405,7 @@ public final class lz5 extends yx0 {
                 textView32.setEllipsize(truncateAt2);
                 textView32.setGravity(17);
                 textView32.setSingleLine(true);
-                textView32.setText(ue6.M0(z4 ? 2131745891 : 2131745887, null));
+                textView32.setText(ue6.M0(z4 ? 2131745888 : 2131745884, null));
                 cub.X(textView32, etb.Ji, atbVar);
                 textView32.setTextSize(1, 14.0f);
                 textView32.setTypeface(gl.o());
@@ -468,7 +468,7 @@ public final class lz5 extends yx0 {
                 TextView textView42 = new TextView(getContext());
                 textView42.setGravity(17);
                 textView42.setTextSize(1, 14.0f);
-                textView42.setText(ue6.M0(z4 ? 2131745889 : 2131745885, null));
+                textView42.setText(ue6.M0(z4 ? 2131745886 : 2131745882, null));
                 cub.X(textView42, i42, atbVar);
                 linearLayout.addView(textView42, vxe.t(-1, -2, 48, 24, 17, 24, 15));
             }
@@ -555,7 +555,7 @@ public final class lz5 extends yx0 {
         textView322.setEllipsize(truncateAt22);
         textView322.setGravity(17);
         textView322.setSingleLine(true);
-        textView322.setText(ue6.M0(z4 ? 2131745891 : 2131745887, null));
+        textView322.setText(ue6.M0(z4 ? 2131745888 : 2131745884, null));
         cub.X(textView322, etb.Ji, atbVar);
         textView322.setTextSize(1, 14.0f);
         textView322.setTypeface(gl.o());
@@ -618,7 +618,7 @@ public final class lz5 extends yx0 {
         TextView textView422 = new TextView(getContext());
         textView422.setGravity(17);
         textView422.setTextSize(1, 14.0f);
-        textView422.setText(ue6.M0(z4 ? 2131745889 : 2131745885, null));
+        textView422.setText(ue6.M0(z4 ? 2131745886 : 2131745882, null));
         cub.X(textView422, i422, atbVar);
         linearLayout2.addView(textView422, vxe.t(-1, -2, 48, 24, 17, 24, 15));
     }
@@ -644,8 +644,8 @@ public final class lz5 extends yx0 {
         }
         e31 e31Var = new e31(context, eVar.getResourceProvider());
         e31Var.a.f(R.raw.timer_3, 28, 28, null);
-        e31Var.b.setText(ue6.M0(2131745878, null));
-        e31Var.c.setText(z ? ue6.M0(2131745888, null) : ue6.M0(2131745884, null));
+        e31Var.b.setText(ue6.M0(2131745875, null));
+        e31Var.c.setText(z ? ue6.M0(2131745885, null) : ue6.M0(2131745881, null));
         p31Var.b(e31Var, 2750).j();
     }
 

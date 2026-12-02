@@ -46,7 +46,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jc7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -419,7 +419,7 @@ public final /* synthetic */ class jc7 implements Runnable {
                     i = i2;
                     if (ae2.x(chat, channelParticipant, 6) || ae2.x(chat, channelParticipant, 7)) {
                         str = null;
-                        m00.s(null, 2131745780, arrayList8, R.drawable.msg_block2, arrayList9);
+                        m00.s(null, 2131745777, arrayList8, R.drawable.msg_block2, arrayList9);
                         arrayList10.add(Integer.valueOf(i));
                     } else {
                         str = null;
@@ -524,7 +524,7 @@ public final /* synthetic */ class jc7 implements Runnable {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, m05Var.H0, m05Var.getContext());
                 alertDialog$Builder.a.S = ue6.M0(2131749689, null);
                 alertDialog$Builder.a.U = z77.h0(((TL_stars.checkCanSendGiftResultFail) tLObject4).reason, false);
-                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                 final hd o = alertDialog$Builder.o();
                 final dw3 dw3Var = o.n;
                 if (dw3Var != null) {
@@ -628,7 +628,7 @@ public final /* synthetic */ class jc7 implements Runnable {
                 iArr2[0] = 0;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
                 spannableStringBuilder.setSpan(new de6(gl.M(80.0f), textView), 0, spannableStringBuilder.length(), 33);
-                textView.setText(ue6.V(null, null, 2131742760, spannableStringBuilder));
+                textView.setText(ue6.V(null, null, 2131742757, spannableStringBuilder));
                 po1Var.run();
                 WalletEngine2 walletEngine2 = cVar4.b;
                 if (walletEngine2 != null) {
@@ -636,7 +636,7 @@ public final /* synthetic */ class jc7 implements Runnable {
                     return;
                 }
                 iArr2[0] = 3;
-                textView.setText(ue6.M0(2131742548, null));
+                textView.setText(ue6.M0(2131742545, null));
                 po1Var.run();
                 return;
             case 17:
@@ -794,7 +794,7 @@ public final /* synthetic */ class jc7 implements Runnable {
                 }
                 o51Var.setLoading(false);
                 c71Var.dismiss();
-                et2.u(null, 2131746672, new p31(a21.a(context), atbVar3), R.raw.chats_infotip, 36);
+                et2.u(null, 2131746669, new p31(a21.a(context), atbVar3), R.raw.chats_infotip, 36);
                 runnable.run();
                 return;
             case 21:

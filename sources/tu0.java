@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tu0 implements vhc {
     public final /* synthetic */ byte a;
@@ -96,14 +96,14 @@ public final /* synthetic */ class tu0 implements vhc {
                 }
                 if (user == null) {
                     L.b(R.drawable.menu_invit_telegram, ue6.M0(2131748853, null), new vl1(ov1Var, str4, (byte) 8), false);
-                    L.b(R.drawable.msg_calls_regular, ue6.M0(2131743164, null), new vl1(ov1Var, str4, (byte) 9), false);
+                    L.b(R.drawable.msg_calls_regular, ue6.M0(2131743161, null), new vl1(ov1Var, str4, (byte) 9), false);
                     L.b(R.drawable.msg_copy, ue6.M0(2131751717, null), new vl1(ov1Var, str4, (byte) 10), false);
                     L.k();
-                    L.p(13, -1, ue6.M0(2131747550, null));
+                    L.p(13, -1, ue6.M0(2131747547, null));
                 } else {
-                    L.b(R.drawable.msg_discussion, ue6.M0(2131745319, null), new ko1(ov1Var, user, objArr2 == true ? 1 : 0), false);
+                    L.b(R.drawable.msg_discussion, ue6.M0(2131745316, null), new ko1(ov1Var, user, objArr2 == true ? 1 : 0), false);
                     if (!rgc.D(user)) {
-                        String M0 = ue6.M0(2131743163, null);
+                        String M0 = ue6.M0(2131743160, null);
                         final Object[] objArr4 = objArr == true ? 1 : 0;
                         L.b(R.drawable.msg_calls, M0, new Runnable() { // from class: io1
                             @Override // java.lang.Runnable
@@ -123,7 +123,7 @@ public final /* synthetic */ class tu0 implements vhc {
                             }
                         }, false);
                         final byte b4 = 1;
-                        L.b(R.drawable.msg_videocall, ue6.M0(2131743253, null), new Runnable() { // from class: io1
+                        L.b(R.drawable.msg_videocall, ue6.M0(2131743250, null), new Runnable() { // from class: io1
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b42 = b4;
@@ -141,10 +141,10 @@ public final /* synthetic */ class tu0 implements vhc {
                             }
                         }, false);
                     }
-                    L.b(R.drawable.msg_calls_regular, ue6.M0(2131743164, null), new vl1(ov1Var, str4, (byte) 6), false);
+                    L.b(R.drawable.msg_calls_regular, ue6.M0(2131743161, null), new vl1(ov1Var, str4, (byte) 6), false);
                     L.b(R.drawable.msg_copy, ue6.M0(2131751717, null), new vl1(ov1Var, str4, (byte) 7), false);
                     L.k();
-                    L.n(user, ue6.M0(2131743188, null), new co1(ov1Var, gz9Var, user, (byte) 1));
+                    L.n(user, ue6.M0(2131743185, null), new co1(ov1Var, gz9Var, user, (byte) 1));
                 }
                 gz9Var.e(L);
                 if (characterStyle instanceof ndc) {

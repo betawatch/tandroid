@@ -6,7 +6,7 @@ import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class cz5 extends tb9 {
     public final Context c;
@@ -41,7 +41,7 @@ public final class cz5 extends tb9 {
         int i2 = dz5Var.a;
         if (B1 > 0) {
             M0 = fg7.s1(i2).X1(Long.valueOf(B1));
-            str = ue6.M0(2131742991, null);
+            str = ue6.M0(2131742988, null);
         } else {
             M0 = fg7.s1(i2).M0(Long.valueOf(-B1));
             str = null;

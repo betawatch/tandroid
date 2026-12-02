@@ -38,7 +38,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class x75 {
     public final int a;
@@ -65,7 +65,7 @@ public final class x75 {
 
     public static String C(String str) {
         if (TextUtils.isEmpty(str)) {
-            return ue6.M0(2131742534, null);
+            return ue6.M0(2131742531, null);
         }
         if (str.length() <= 10) {
             return str;
@@ -135,12 +135,12 @@ public final class x75 {
                 if (z) {
                     TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
                     if (tonconnectmanifest2 != null) {
-                        textView2.setText(ue6.V(null, null, 2131742801, tonconnectmanifest2.name));
+                        textView2.setText(ue6.V(null, null, 2131742798, tonconnectmanifest2.name));
                     } else {
-                        textView2.setText(ue6.M0(2131742800, null));
+                        textView2.setText(ue6.M0(2131742797, null));
                     }
                 } else {
-                    textView2.setText(ue6.V(null, null, 2131742801, rgc.r(tL_urlAuthResultRequest.bot)));
+                    textView2.setText(ue6.V(null, null, 2131742798, rgc.r(tL_urlAuthResultRequest.bot)));
                 }
                 cub.X(textView2, i5, atbVar);
                 i3.addView(textView2, vxe.t(-2, -2, 49, 36, 16, 36, 0));
@@ -154,7 +154,7 @@ public final class x75 {
                 if (!z) {
                     D.g.getClass();
                     if (!w(s75Var)) {
-                        M0 = ue6.M0(2131742804, null);
+                        M0 = ue6.M0(2131742801, null);
                         textView3.setText(M0);
                         cub.X(textView3, i5, atbVar);
                         i3.addView(textView3, vxe.t(-2, -2, 49, 36, 16, 36, 28));
@@ -181,7 +181,7 @@ public final class x75 {
                         frameLayout2.addView(pwcVar);
                         TextView textView4 = new TextView(context);
                         textView4.setTextSize(1, 14.0f);
-                        nm9.p(textView4, 17, null, 2131742803);
+                        nm9.p(textView4, 17, null, 2131742800);
                         cub.X(textView4, etb.z6, atbVar);
                         i3.addView(textView4, vxe.t(-2, -2, 49, 36, 16, 36, 28));
                         LinearLayout linearLayout = new LinearLayout(context);
@@ -191,10 +191,10 @@ public final class x75 {
                         final o51 o51Var = new o51(atbVar, context, true);
                         o51Var.setRoundRadius(24);
                         o51Var.e();
-                        o51Var.setText(ue6.M0(2131742820, null));
+                        o51Var.setText(ue6.M0(2131742817, null));
                         linearLayout.addView(o51Var, vxe.m(1.0f, 0, 44, 0, 6, 0));
                         final o51 i7 = psb.i(24, atbVar, context, true);
-                        i7.setText(ue6.M0(2131742805, null));
+                        i7.setText(ue6.M0(2131742802, null));
                         linearLayout.addView(i7, vxe.m(1.0f, 0, 44, 6, 0, 0));
                         final wo7 wo7Var = new wo7(context, i3, atbVar);
                         wo7Var.x0 = new q75(i7);
@@ -284,7 +284,7 @@ public final class x75 {
                         return wo7Var;
                     }
                 }
-                M0 = ue6.M0(2131742802, null);
+                M0 = ue6.M0(2131742799, null);
                 textView3.setText(M0);
                 cub.X(textView3, i5, atbVar);
                 i3.addView(textView3, vxe.t(-2, -2, 49, 36, 16, 36, 28));
@@ -305,7 +305,7 @@ public final class x75 {
                 frameLayout22.addView(pwcVar);
                 TextView textView42 = new TextView(context);
                 textView42.setTextSize(1, 14.0f);
-                nm9.p(textView42, 17, null, 2131742803);
+                nm9.p(textView42, 17, null, 2131742800);
                 cub.X(textView42, etb.z6, atbVar);
                 i3.addView(textView42, vxe.t(-2, -2, 49, 36, 16, 36, 28));
                 LinearLayout linearLayout2 = new LinearLayout(context);
@@ -315,10 +315,10 @@ public final class x75 {
                 final o51 o51Var2 = new o51(atbVar, context, true);
                 o51Var2.setRoundRadius(24);
                 o51Var2.e();
-                o51Var2.setText(ue6.M0(2131742820, null));
+                o51Var2.setText(ue6.M0(2131742817, null));
                 linearLayout2.addView(o51Var2, vxe.m(1.0f, 0, 44, 0, 6, 0));
                 final o51 i72 = psb.i(24, atbVar, context, true);
-                i72.setText(ue6.M0(2131742805, null));
+                i72.setText(ue6.M0(2131742802, null));
                 linearLayout2.addView(i72, vxe.m(1.0f, 0, 44, 6, 0, 0));
                 final wo7 wo7Var2 = new wo7(context, i3, atbVar);
                 wo7Var2.x0 = new q75(i72);
@@ -429,7 +429,7 @@ public final class x75 {
         textView32.setGravity(17);
         if (!z) {
         }
-        M0 = ue6.M0(2131742802, null);
+        M0 = ue6.M0(2131742799, null);
         textView32.setText(M0);
         cub.X(textView32, i5, atbVar);
         i3.addView(textView32, vxe.t(-2, -2, 49, 36, 16, 36, 28));
@@ -449,7 +449,7 @@ public final class x75 {
         frameLayout222.addView(pwcVar);
         TextView textView422 = new TextView(context);
         textView422.setTextSize(1, 14.0f);
-        nm9.p(textView422, 17, null, 2131742803);
+        nm9.p(textView422, 17, null, 2131742800);
         cub.X(textView422, etb.z6, atbVar);
         i3.addView(textView422, vxe.t(-2, -2, 49, 36, 16, 36, 28));
         LinearLayout linearLayout22 = new LinearLayout(context);
@@ -459,10 +459,10 @@ public final class x75 {
         final o51 o51Var22 = new o51(atbVar, context, true);
         o51Var22.setRoundRadius(24);
         o51Var22.e();
-        o51Var22.setText(ue6.M0(2131742820, null));
+        o51Var22.setText(ue6.M0(2131742817, null));
         linearLayout22.addView(o51Var22, vxe.m(1.0f, 0, 44, 0, 6, 0));
         final o51 i722 = psb.i(24, atbVar, context, true);
-        i722.setText(ue6.M0(2131742805, null));
+        i722.setText(ue6.M0(2131742802, null));
         linearLayout22.addView(i722, vxe.m(1.0f, 0, 44, 6, 0, 0));
         final wo7 wo7Var22 = new wo7(context, i3, atbVar);
         wo7Var22.x0 = new q75(i722);

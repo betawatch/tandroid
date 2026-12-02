@@ -33,7 +33,7 @@ import org.telegram.ui.f0;
 import org.telegram.ui.g0;
 import org.telegram.utils.twidget.w;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class u1a implements ed, kv6, QuickAckDelegate, mi7, jb9, ru2, kb9, lm8, rz8, lb9, vlb, OnSuccessListener, g6d {
     public final /* synthetic */ byte a;
@@ -116,10 +116,10 @@ public final /* synthetic */ class u1a implements ed, kv6, QuickAckDelegate, mi7
                     ctb ctbVar = (ctb) g0Var.e.get(i);
                     if (ctbVar.a >= 100 && !ctbVar.z) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                        String M0 = ue6.M0(2131747514, "OpenInEditor");
-                        String M02 = ue6.M0(2131745144, "ShareTheme");
+                        String M0 = ue6.M0(2131747511, "OpenInEditor");
+                        String M02 = ue6.M0(2131745141, "ShareTheme");
                         TLRPC.TL_theme tL_theme = ctbVar.r;
-                        CharSequence[] charSequenceArr = {M0, M02, (tL_theme == null || !tL_theme.creator) ? null : ue6.M0(2131743788, "ThemeSetUrl"), ue6.M0(2131751443, "DeleteTheme")};
+                        CharSequence[] charSequenceArr = {M0, M02, (tL_theme == null || !tL_theme.creator) ? null : ue6.M0(2131743785, "ThemeSetUrl"), ue6.M0(2131751443, "DeleteTheme")};
                         int[] iArr = {R.drawable.msg_edit, R.drawable.msg_share, R.drawable.msg_link, R.drawable.msg_delete};
                         tq5 tq5Var = new tq5(f0Var, ctbVar, g0Var, b2);
                         hd hdVar = alertDialog$Builder.a;
@@ -213,7 +213,7 @@ public final /* synthetic */ class u1a implements ed, kv6, QuickAckDelegate, mi7
                                         long m = inputPeer2 != null ? bh3.m(inputPeer2) : dgc.h(zebVar.a).e();
                                         int i5 = zeb.T1;
                                         hx5 I = hx5.I(uebVar, zebVar.H0, view);
-                                        I.b(R.drawable.msg_addfolder, ue6.M0(2131744432, null), new ova(uebVar, m, b3), false);
+                                        I.b(R.drawable.msg_addfolder, ue6.M0(2131744429, null), new ova(uebVar, m, b3), false);
                                         I.k();
                                         hx5.e(I, fg7.s1(zebVar.a).O1().A(m, true), zebVar.q1, false, null, new zv9(uebVar, I, (byte) 14));
                                         I.c0();
@@ -245,11 +245,11 @@ public final /* synthetic */ class u1a implements ed, kv6, QuickAckDelegate, mi7
                                     boolean z = zebVar.i1 instanceof TLRPC.TL_inputPeerChannel;
                                     atb atbVar = zebVar.H0;
                                     if (d) {
-                                        h31 G = new p31(px0Var, atbVar).G(R.raw.msg_story_keep, 4, ue6.M0(z ? 2131744351 : 2131744315, null));
+                                        h31 G = new p31(px0Var, atbVar).G(R.raw.msg_story_keep, 4, ue6.M0(z ? 2131744348 : 2131744312, null));
                                         G.j = 5000;
                                         G.k(true);
                                     } else {
-                                        h31 G2 = new p31(px0Var, atbVar).G(R.raw.fire_on, 4, ue6.M0(z ? 2131744352 : 2131744329, null));
+                                        h31 G2 = new p31(px0Var, atbVar).G(R.raw.fire_on, 4, ue6.M0(z ? 2131744349 : 2131744326, null));
                                         G2.j = 5000;
                                         G2.k(true);
                                     }
@@ -262,12 +262,12 @@ public final /* synthetic */ class u1a implements ed, kv6, QuickAckDelegate, mi7
                                 r11 = zebVar.D1 == 4 ? (byte) 1 : (byte) 0;
                                 atb atbVar2 = zebVar.H0;
                                 if (!d2) {
-                                    h31 G3 = new p31(px0Var, atbVar2).G(R.raw.passcode_lock_close, 4, ue6.M0(r11 != 0 ? 2131744327 : 2131744328, null));
+                                    h31 G3 = new p31(px0Var, atbVar2).G(R.raw.passcode_lock_close, 4, ue6.M0(r11 != 0 ? 2131744324 : 2131744325, null));
                                     G3.j = 5000;
                                     G3.k(true);
                                     break;
                                 } else {
-                                    h31 G4 = new p31(px0Var, atbVar2).G(R.raw.ic_save_to_gallery, 4, ue6.M0(r11 != 0 ? 2131744313 : 2131744314, null));
+                                    h31 G4 = new p31(px0Var, atbVar2).G(R.raw.ic_save_to_gallery, 4, ue6.M0(r11 != 0 ? 2131744310 : 2131744311, null));
                                     G4.j = 5000;
                                     G4.k(true);
                                     break;
@@ -300,7 +300,7 @@ public final /* synthetic */ class u1a implements ed, kv6, QuickAckDelegate, mi7
                                                     hd hdVar2 = alertDialog$Builder.a;
                                                     hdVar2.S = M0;
                                                     hdVar2.U = ue6.M0(2131749139, null);
-                                                    m00.u(null, 2131747548, alertDialog$Builder, null);
+                                                    m00.u(null, 2131747545, alertDialog$Builder, null);
                                                 } else if (hashMap.containsKey(Long.valueOf(j))) {
                                                     ArrayList arrayList4 = (ArrayList) hashMap.get(Long.valueOf(j));
                                                     if (arrayList4 != null) {

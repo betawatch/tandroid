@@ -10,7 +10,7 @@ import java.util.Arrays;
 import org.telegram.tgnet.TLParseException;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class pbb implements Runnable {
     public final /* synthetic */ byte a;
@@ -117,7 +117,7 @@ public final /* synthetic */ class pbb implements Runnable {
                 agb agbVar = (agb) obj;
                 vgb vgbVar2 = agbVar.c0;
                 if (!vgbVar2.R1 && !vgbVar2.Q1 && vgbVar2.C0 != null && vgbVar2.g0 == 0 && vgbVar2.n1 != null) {
-                    String M0 = ue6.M0(agbVar.isFrontface() ? 2131744357 : 2131744356, null);
+                    String M0 = ue6.M0(agbVar.isFrontface() ? 2131744354 : 2131744353, null);
                     kj5 kj5Var2 = vgbVar2.n1;
                     kj5Var2.h = kj5.a(M0, kj5Var2.getTextPaint());
                     vgbVar2.n1.u(M0);

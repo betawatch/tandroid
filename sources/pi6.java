@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class pi6 extends csa {
     public boolean E;
@@ -60,7 +60,7 @@ public final class pi6 extends csa {
         float f2 = 2.0f;
         textView.setLineSpacing(gl.M(2.0f), 1.0f);
         textView.setGravity(49);
-        textView.setText(ue6.M0(2131745240, null));
+        textView.setText(ue6.M0(2131745237, null));
         addView(textView, vxe.t(-2, -2, 1, 8, gl.N1() ? 16 : 72, 8, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
@@ -73,7 +73,7 @@ public final class pi6 extends csa {
         while (i3 < this.b.length) {
             sy7 sy7Var = new sy7(context, null);
             this.a[i3] = sy7Var;
-            sy7Var.setText(ue6.M0(i == 0 ? i3 == 0 ? 2131746927 : 2131746925 : 2131747159, null));
+            sy7Var.setText(ue6.M0(i == 0 ? i3 == 0 ? 2131746924 : 2131746922 : 2131747156, null));
             this.b[i3] = new EditTextBoldCursor(context);
             this.b[i3].setCursorSize(gl.M(20.0f));
             this.b[i3].setCursorWidth(1.5f);
@@ -171,9 +171,9 @@ public final class pi6 extends csa {
         float f4 = f2;
         TextView textView3 = this.d;
         if (i == 0) {
-            textView3.setText(ue6.M0(2131746926, "PleaseEnterNewFirstPasswordLogin"));
+            textView3.setText(ue6.M0(2131746923, "PleaseEnterNewFirstPasswordLogin"));
         } else {
-            textView3.setText(ue6.M0(2131747157, "PasswordHintTextLogin"));
+            textView3.setText(ue6.M0(2131747154, "PasswordHintTextLogin"));
         }
         TextView textView4 = new TextView(context);
         this.e = textView4;
@@ -181,7 +181,7 @@ public final class pi6 extends csa {
         textView4.setTextSize(1, 15.0f);
         textView4.setLineSpacing(gl.M(f4), 1.0f);
         textView4.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        textView4.setText(ue6.M0(2131742365, null));
+        textView4.setText(ue6.M0(2131742362, null));
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.addView(textView4, vxe.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
         addView(frameLayout, vxe.r(-1, -1, 80));
@@ -244,7 +244,7 @@ public final class pi6 extends csa {
 
     @Override // csa
     public String getHeaderName() {
-        return ue6.M0(2131748012, "NewPassword");
+        return ue6.M0(2131748009, "NewPassword");
     }
 
     @Override // csa

@@ -8,7 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ep8 extends FrameLayout {
     public final /* synthetic */ byte a = 1;
@@ -22,11 +22,11 @@ public final class ep8 extends FrameLayout {
         TextView textView = new TextView(context);
         cub.Y(textView, cub.g(etb.G6, 100), atbVar);
         textView.setTextSize(1, 13.0f);
-        nm9.p(textView, 17, null, 2131743501);
+        nm9.p(textView, 17, null, 2131743498);
         linearLayout.addView(textView, vxe.t(-1, -2, 0, 16, 17, 17, 16));
         fp8 fp8Var = new fp8(atbVar, context, false);
         this.b = fp8Var;
-        String M0 = ue6.M0(2131743502, null);
+        String M0 = ue6.M0(2131743499, null);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append((CharSequence) "d ").setSpan(new zn2(0, context.getDrawable(R.drawable.msg_premium_normal)), 0, 1, 0);
         spannableStringBuilder.append((CharSequence) M0);

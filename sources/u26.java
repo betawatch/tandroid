@@ -10,7 +10,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class u26 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class u26 implements Runnable {
                 launchActivity.getClass();
                 o21 o21Var = new o21(launchActivity, null);
                 o21Var.h(R.raw.email_check_inbox, new String[0]);
-                o21Var.b.setText(ue6.M0(2131742359, null));
+                o21Var.b.setText(ue6.M0(2131742356, null));
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     h31.g(Q, o21Var, 1500).j();

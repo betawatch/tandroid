@@ -21,7 +21,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class j2a extends boc implements yi4, kr7, yl5 {
     public g2a A0;
@@ -143,7 +143,7 @@ public abstract class j2a extends boc implements yi4, kr7, yl5 {
         rm4Var.setViewType(1);
         w1a w1aVar = new w1a(fk3Var, activity, rm4Var, b3);
         this.c0 = w1aVar;
-        w1aVar.d.setText(ue6.M0(2131747888, null));
+        w1aVar.d.setText(ue6.M0(2131747885, null));
         w1aVar.e.setVisibility(8);
         w1aVar.setVisibility(8);
         w1aVar.addView(rm4Var, 0);
@@ -179,7 +179,7 @@ public abstract class j2a extends boc implements yi4, kr7, yl5 {
         rm4Var2.setViewType(1);
         w1a w1aVar2 = new w1a(fk3Var, activity, rm4Var2, (byte) 3);
         this.j0 = w1aVar2;
-        w1aVar2.d.setText(ue6.M0(2131747888, null));
+        w1aVar2.d.setText(ue6.M0(2131747885, null));
         w1aVar2.e.setVisibility(8);
         w1aVar2.setVisibility(8);
         w1aVar2.addView(rm4Var2, 0);
@@ -216,7 +216,7 @@ public abstract class j2a extends boc implements yi4, kr7, yl5 {
         rm4Var3.setViewType(1);
         w1a w1aVar3 = new w1a(fk3Var, activity, rm4Var3, b);
         this.o0 = w1aVar3;
-        w1aVar3.d.setText(ue6.M0(2131747888, null));
+        w1aVar3.d.setText(ue6.M0(2131747885, null));
         w1aVar3.e.setVisibility(8);
         w1aVar3.setVisibility(8);
         w1aVar3.addView(rm4Var3, 0);
@@ -254,7 +254,7 @@ public abstract class j2a extends boc implements yi4, kr7, yl5 {
         rm4Var4.setViewType(1);
         w1a w1aVar4 = new w1a(fk3Var, activity, rm4Var4, b5);
         this.v0 = w1aVar4;
-        w1aVar4.d.setText(ue6.M0(2131747888, null));
+        w1aVar4.d.setText(ue6.M0(2131747885, null));
         w1aVar4.e.setVisibility(8);
         w1aVar4.setVisibility(8);
         w1aVar4.addView(rm4Var4, 0);
@@ -382,7 +382,7 @@ public abstract class j2a extends boc implements yi4, kr7, yl5 {
             w1aVar2.e.setVisibility(8);
         } else {
             w1aVar2.e.setVisibility(0);
-            w1aVar2.e.setText(ue6.a0(null, null, 2131747886, str));
+            w1aVar2.e.setText(ue6.a0(null, null, 2131747883, str));
         }
         c2a c2aVar = this.e0;
         hk3 hk3Var = c2aVar.V;

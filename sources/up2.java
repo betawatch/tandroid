@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class up2 extends yp2 {
     public final /* synthetic */ byte h;
@@ -155,7 +155,7 @@ public final class up2 extends yp2 {
                 o51 o51Var3 = new o51(aq2Var.H0, getContext(), true);
                 aq2Var.o1 = o51Var3;
                 o51Var3.f();
-                aq2Var.o1.setText(ue6.M0(2131747548, null));
+                aq2Var.o1.setText(ue6.M0(2131747545, null));
                 aq2Var.o1.setOnClickListener(new f91(this, (byte) 19));
                 if (z) {
                     aq2Var.o1.setVisibility(8);

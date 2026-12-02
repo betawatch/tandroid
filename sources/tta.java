@@ -7,7 +7,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tta implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -40,21 +40,21 @@ public final /* synthetic */ class tta implements View.OnClickListener {
                 textView.setTextColor(etb.v0(i2, resourceProvider));
                 textView.setTypeface(gl.o());
                 textView.setGravity(1);
-                textView.setText(ue6.M0(2131744932, null));
+                textView.setText(ue6.M0(2131744929, null));
                 u1Var.addView(textView, vxe.t(-1, -2, 1, 32, 0, 32, 9));
                 TextView textView2 = new TextView(parentActivity);
                 textView2.setTextSize(1, 14.0f);
                 textView2.setTextColor(etb.v0(etb.z6, resourceProvider));
                 textView2.setGravity(1);
-                textView2.setText(ue6.M0(2131744933, null));
+                textView2.setText(ue6.M0(2131744930, null));
                 u1Var.addView(textView2, vxe.t(-1, -2, 1, 32, 0, 32, 25));
                 int v0 = etb.v0(i2, resourceProvider);
-                u1Var.addView(y4f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_lock, v0, ue6.M0(2131744943, null), ue6.M0(2131744942, null)), vxe.t(-1, -2, 7, 32, 0, 32, 16));
-                u1Var.addView(y4f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_cube, v0, ue6.M0(2131744939, null), ue6.M0(2131744938, null)), vxe.t(-1, -2, 7, 32, 0, 32, 16));
-                u1Var.addView(y4f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_download, v0, ue6.M0(2131744941, null), ue6.M0(2131744940, null)), vxe.t(-1, -2, 7, 32, 0, 32, 16));
+                u1Var.addView(y4f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_lock, v0, ue6.M0(2131744940, null), ue6.M0(2131744939, null)), vxe.t(-1, -2, 7, 32, 0, 32, 16));
+                u1Var.addView(y4f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_cube, v0, ue6.M0(2131744936, null), ue6.M0(2131744935, null)), vxe.t(-1, -2, 7, 32, 0, 32, 16));
+                u1Var.addView(y4f.a(parentActivity, resourceProvider, R.drawable.speech_privacy_download, v0, ue6.M0(2131744938, null), ue6.M0(2131744937, null)), vxe.t(-1, -2, 7, 32, 0, 32, 16));
                 o51 o51Var = new o51(resourceProvider, parentActivity, true);
                 o51Var.setRoundRadius(24);
-                o51Var.i(xza.f2(ue6.M0(2131743533, null)), false, true);
+                o51Var.i(xza.f2(ue6.M0(2131743530, null)), false, true);
                 o51Var.setOnClickListener(new g5(r1, (byte) 3));
                 u1Var.addView(o51Var, vxe.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
                 FrameLayout frameLayout = new FrameLayout(parentActivity);

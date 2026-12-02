@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class ueb extends FrameLayout implements View.OnClickListener, kr7 {
     public final m85 E;
@@ -323,7 +323,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
             Context context = getContext();
             int i5 = zeb.T1;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zebVar.H0, context);
-            alertDialog$Builder.a.U = ue6.M0(2131744182, null);
+            alertDialog$Builder.a.U = ue6.M0(2131744179, null);
             zo8.y(null, 2131752562, alertDialog$Builder, null);
             return;
         }
@@ -346,13 +346,13 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
             o51Var2.setEnabled(true);
             o51Var2.c(0, z);
             if (zebVar.B1) {
-                o51Var2.i(ue6.M0(2131744198, null), z, true);
+                o51Var2.i(ue6.M0(2131744195, null), z, true);
             } else if (zebVar.P1) {
-                o51Var2.i(ue6.M0(2131744198, null), z, true);
+                o51Var2.i(ue6.M0(2131744195, null), z, true);
             } else {
                 int i3 = zebVar.y1;
                 if (i3 == 1) {
-                    o51Var2.i(ue6.M0(zebVar.A1 ? 2131744263 : 2131744202, null), z, true);
+                    o51Var2.i(ue6.M0(zebVar.A1 ? 2131744260 : 2131744199, null), z, true);
                 } else {
                     o51Var2.i(ue6.H(',', "StoryPrivacyButtonPostMultiple", i3), z, true);
                 }
@@ -364,7 +364,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
         if (i == 1) {
             o51Var2.setShowZero(false);
             o51Var2.setEnabled(true);
-            o51Var2.i(ue6.M0(2131744197, null), z, true);
+            o51Var2.i(ue6.M0(2131744194, null), z, true);
             o51Var2.c(arrayList.size(), z);
             o51Var.setVisibility(8);
             return;
@@ -373,7 +373,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
         if (i == 3) {
             int size = zeb.H0(arrayList, this.d).size();
             zebVar.p1 = size;
-            o51Var2.i(ue6.M0(2131744198, null), z, true);
+            o51Var2.i(ue6.M0(2131744195, null), z, true);
             o51Var2.setShowZero(false);
             sebVar.a(size <= 0, z);
             o51Var2.c(size, z);
@@ -385,10 +385,10 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
             o51Var2.setShowZero(false);
             o51Var2.setEnabled(true);
             if (arrayList.isEmpty()) {
-                o51Var2.i(ue6.M0(2131744198, null), z, true);
+                o51Var2.i(ue6.M0(2131744195, null), z, true);
                 o51Var2.c(0, z);
             } else {
-                o51Var2.i(ue6.M0(2131744203, null), z, true);
+                o51Var2.i(ue6.M0(2131744200, null), z, true);
                 o51Var2.c(arrayList.size(), z);
             }
             o51Var.setVisibility(8);
@@ -405,7 +405,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
             if (i == 4) {
                 int size2 = zeb.H0(zebVar.j1, zebVar.k1).size();
                 zebVar.l1 = size2;
-                o51Var2.i(ue6.M0(2131744198, null), z, true);
+                o51Var2.i(ue6.M0(2131744195, null), z, true);
                 o51Var2.setShowZero(false);
                 sebVar.a(false, z);
                 o51Var2.c(size2, z);
@@ -417,7 +417,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
         }
         o51Var2.setShowZero(false);
         o51Var2.setEnabled(true);
-        o51Var2.i(ue6.M0(2131744197, null), z, true);
+        o51Var2.i(ue6.M0(2131744194, null), z, true);
         int i4 = zeb.T1;
         ebb O1 = fg7.s1(zebVar.a).O1();
         if (!O1.O) {
@@ -587,71 +587,6 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
         if (i3 != 0) {
             j38 j38Var = this.F;
             if (i3 == 1) {
-                j38Var.e(ue6.M0(2131744217, null));
-                j38Var.d(true);
-                ((qd0) j38Var.e).c(false, 0.0f);
-                arrayList4.add(jeb.d());
-                arrayList4.add(jeb.c());
-                arrayList4.size();
-                arrayList4.add(jeb.e());
-                arrayList4.add(jeb.f());
-                M2 = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
-                m85Var.setText(ue6.M0(2131744218, null));
-                i(z);
-                this.G = true;
-            } else if (i3 == 2) {
-                j38Var.e(ue6.M0(2131744212, null));
-                j38Var.d(true);
-                ((qd0) j38Var.e).c(false, 0.0f);
-                arrayList4.add(jeb.d());
-                arrayList4.add(jeb.c());
-                arrayList4.size();
-                arrayList4.add(jeb.e());
-                arrayList4.add(jeb.f());
-                M2 = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
-                m85Var.setText(ue6.M0(2131744213, null));
-                i(z);
-                this.G = true;
-            } else if (i3 == 3) {
-                j38Var.e(ue6.M0(2131744210, null));
-                j38Var.d(true);
-                ((qd0) j38Var.e).c(false, 0.0f);
-                arrayList4.add(jeb.d());
-                arrayList4.add(jeb.c());
-                arrayList4.size();
-                arrayList4.add(jeb.e());
-                arrayList4.add(jeb.f());
-                M2 = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
-                m85Var.setText(ue6.M0(2131744211, null));
-                i(z);
-                this.G = true;
-            } else if (i3 == 5) {
-                j38Var.e(ue6.M0(2131744221, null));
-                j38Var.d(zebVar.E1);
-                ((qd0) j38Var.e).c(false, 0.0f);
-                arrayList4.add(jeb.d());
-                arrayList4.add(jeb.c());
-                arrayList4.size();
-                arrayList4.add(jeb.e());
-                arrayList4.add(jeb.f());
-                M2 = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
-                m85Var.setText(ue6.M0(2131744222, null));
-                i(z);
-                this.G = true;
-            } else if (i3 == 6) {
-                j38Var.e(ue6.M0(2131744219, null));
-                j38Var.d(true);
-                ((qd0) j38Var.e).c(false, 0.0f);
-                arrayList4.add(jeb.d());
-                arrayList4.add(jeb.c());
-                arrayList4.size();
-                arrayList4.add(jeb.e());
-                arrayList4.add(jeb.f());
-                M2 = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
-                m85Var.setText(ue6.M0(2131744220, null));
-                i(z);
-                this.G = true;
-            } else if (i3 == 4) {
                 j38Var.e(ue6.M0(2131744214, null));
                 j38Var.d(true);
                 ((qd0) j38Var.e).c(false, 0.0f);
@@ -660,8 +595,73 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                 arrayList4.size();
                 arrayList4.add(jeb.e());
                 arrayList4.add(jeb.f());
-                M = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
+                M2 = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
                 m85Var.setText(ue6.M0(2131744215, null));
+                i(z);
+                this.G = true;
+            } else if (i3 == 2) {
+                j38Var.e(ue6.M0(2131744209, null));
+                j38Var.d(true);
+                ((qd0) j38Var.e).c(false, 0.0f);
+                arrayList4.add(jeb.d());
+                arrayList4.add(jeb.c());
+                arrayList4.size();
+                arrayList4.add(jeb.e());
+                arrayList4.add(jeb.f());
+                M2 = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
+                m85Var.setText(ue6.M0(2131744210, null));
+                i(z);
+                this.G = true;
+            } else if (i3 == 3) {
+                j38Var.e(ue6.M0(2131744207, null));
+                j38Var.d(true);
+                ((qd0) j38Var.e).c(false, 0.0f);
+                arrayList4.add(jeb.d());
+                arrayList4.add(jeb.c());
+                arrayList4.size();
+                arrayList4.add(jeb.e());
+                arrayList4.add(jeb.f());
+                M2 = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
+                m85Var.setText(ue6.M0(2131744208, null));
+                i(z);
+                this.G = true;
+            } else if (i3 == 5) {
+                j38Var.e(ue6.M0(2131744218, null));
+                j38Var.d(zebVar.E1);
+                ((qd0) j38Var.e).c(false, 0.0f);
+                arrayList4.add(jeb.d());
+                arrayList4.add(jeb.c());
+                arrayList4.size();
+                arrayList4.add(jeb.e());
+                arrayList4.add(jeb.f());
+                M2 = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
+                m85Var.setText(ue6.M0(2131744219, null));
+                i(z);
+                this.G = true;
+            } else if (i3 == 6) {
+                j38Var.e(ue6.M0(2131744216, null));
+                j38Var.d(true);
+                ((qd0) j38Var.e).c(false, 0.0f);
+                arrayList4.add(jeb.d());
+                arrayList4.add(jeb.c());
+                arrayList4.size();
+                arrayList4.add(jeb.e());
+                arrayList4.add(jeb.f());
+                M2 = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
+                m85Var.setText(ue6.M0(2131744217, null));
+                i(z);
+                this.G = true;
+            } else if (i3 == 4) {
+                j38Var.e(ue6.M0(2131744211, null));
+                j38Var.d(true);
+                ((qd0) j38Var.e).c(false, 0.0f);
+                arrayList4.add(jeb.d());
+                arrayList4.add(jeb.c());
+                arrayList4.size();
+                arrayList4.add(jeb.e());
+                arrayList4.add(jeb.f());
+                M = gl.M(56.0f) + 0.0f + gl.M(150.0f) + gl.M(32.0f);
+                m85Var.setText(ue6.M0(2131744212, null));
                 i(z);
                 this.G = true;
                 boolean isEmpty = TextUtils.isEmpty(this.J);
@@ -885,18 +885,18 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
         jebVar4.o = 24;
         arrayList4.add(jebVar4);
         if (zebVar.B1) {
-            String M03 = ue6.M0(2131748535, null);
+            String M03 = ue6.M0(2131748532, null);
             jeb jebVar5 = new jeb(11, false);
             jebVar5.e = M03;
             arrayList4.add(jebVar5);
             jebVar4.o = gl.M(72.0f) + jebVar4.o;
         } else if (zebVar.v1 && (zebVar.P1 || arrayList13 == null || arrayList13.size() <= 1)) {
-            String M04 = zebVar.P1 ? ue6.M0(2131744216, null) : ue6.M0(zebVar.A1 ? 2131744264 : 2131744205, null);
+            String M04 = zebVar.P1 ? ue6.M0(2131744213, null) : ue6.M0(zebVar.A1 ? 2131744261 : 2131744202, null);
             if (zebVar.A1) {
-                G = ue6.M0(2131744265, null);
+                G = ue6.M0(2131744262, null);
             } else {
                 int i24 = zebVar.G1;
-                G = i24 != Integer.MAX_VALUE ? ue6.G(i24 / 3600, "StoryPrivacyAlertSubtitle", new Object[0]) : ue6.M0(2131744208, null);
+                G = i24 != Integer.MAX_VALUE ? ue6.G(i24 / 3600, "StoryPrivacyAlertSubtitle", new Object[0]) : ue6.M0(2131744205, null);
             }
             jeb jebVar6 = new jeb(4, false);
             jebVar6.e = M04;
@@ -904,7 +904,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
             arrayList4.add(jebVar6);
             jebVar4.o = gl.M(72.0f) + jebVar4.o;
         } else {
-            String M05 = ue6.M0(zebVar.A1 ? 2131744262 : 2131744162, null);
+            String M05 = ue6.M0(zebVar.A1 ? 2131744259 : 2131744159, null);
             jeb jebVar7 = new jeb(8, false);
             jebVar7.e = M05;
             arrayList4.add(jebVar7);
@@ -947,7 +947,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                 arrayList4.add(g);
                 jebVar4.o = gl.M(12.0f) + jebVar4.o;
                 if (z4) {
-                    String M08 = ue6.M0(zebVar.A1 ? 2131744261 : 2131744157, null);
+                    String M08 = ue6.M0(zebVar.A1 ? 2131744258 : 2131744154, null);
                     jeb jebVar10 = new jeb(8, false);
                     jebVar10.e = M08;
                     arrayList4.add(jebVar10);
@@ -1012,27 +1012,27 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                     }
                     int i27 = fg7.s1(zebVar.a).O1().N;
                     boolean z12 = zebVar.A1;
-                    arrayList4.add(jeb.g(gl.O2(i27 <= 0 ? ue6.M0(z12 ? 2131744272 : 2131744363, null) : ue6.G(i27, z12 ? "StoryLiveBlockList" : "StoryBlockList", new Object[0]), etb.Xc, 0, new keb(this, (byte) 3), zebVar.H0)));
+                    arrayList4.add(jeb.g(gl.O2(i27 <= 0 ? ue6.M0(z12 ? 2131744269 : 2131744360, null) : ue6.G(i27, z12 ? "StoryLiveBlockList" : "StoryBlockList", new Object[0]), etb.Xc, 0, new keb(this, (byte) 3), zebVar.H0)));
                     jebVar4.o = gl.M(80.0f) + jebVar4.o;
                 }
                 if (!zebVar.P1) {
                     if (zebVar.A1 && !zebVar.B1) {
                         if (zebVar.w1) {
-                            arrayList4.add(jeb.b(ue6.M0(2131748543, null), "", 5));
+                            arrayList4.add(jeb.b(ue6.M0(2131748540, null), "", 5));
                             jebVar4.o = gl.M(50.0f) + jebVar4.o;
-                            arrayList4.add(jeb.b(ue6.M0(2131748549, null), "", 6));
+                            arrayList4.add(jeb.b(ue6.M0(2131748546, null), "", 6));
                             jebVar4.o = gl.M(50.0f) + jebVar4.o;
                             arrayList4.add(jeb.g(null));
                             jebVar4.o = gl.M(12.0f) + jebVar4.o;
                         } else {
-                            arrayList4.add(jeb.b(ue6.M0(2131748548, null), "", 5));
+                            arrayList4.add(jeb.b(ue6.M0(2131748545, null), "", 5));
                             jebVar4.o = gl.M(50.0f) + jebVar4.o;
-                            arrayList4.add(jeb.g(ue6.M0(2131748547, null)));
+                            arrayList4.add(jeb.g(ue6.M0(2131748544, null)));
                             jebVar4.o = gl.M(30.0f) + jebVar4.o;
                         }
                     }
                     if (zebVar.A1) {
-                        String M09 = ue6.M0(2131744274, null);
+                        String M09 = ue6.M0(2131744271, null);
                         boolean z13 = zebVar.r1;
                         jeb jebVar11 = new jeb(7, false);
                         jebVar11.c = (byte) 2;
@@ -1042,7 +1042,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                         jebVar4.o = gl.M(50.0f) + jebVar4.o;
                     }
                     if (!zebVar.B1) {
-                        String M010 = ue6.M0(2131744376, null);
+                        String M010 = ue6.M0(2131744373, null);
                         boolean z14 = zebVar.s1;
                         jeb jebVar12 = new jeb(7, false);
                         jebVar12.c = (byte) 0;
@@ -1052,7 +1052,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                         jebVar4.o = gl.M(50.0f) + jebVar4.o;
                     }
                     if (!zebVar.A1 && !zebVar.B1) {
-                        String M011 = ue6.M0(z4 ? 2131744302 : z5 ? 2131744301 : 2131744296, null);
+                        String M011 = ue6.M0(z4 ? 2131744299 : z5 ? 2131744298 : 2131744293, null);
                         boolean z15 = zebVar.t1;
                         jeb jebVar13 = new jeb(7, false);
                         jebVar13.c = (byte) 1;
@@ -1069,7 +1069,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                     jebVar4.o = gl.M(12.0f) + jebVar4.o;
                 } else if (!zebVar.P1 && zebVar.u1 && zebVar.S1 != null) {
                     if (z6) {
-                        G3 = ue6.M0(z4 ? 2131744267 : z5 ? 2131744269 : 2131744268, null);
+                        G3 = ue6.M0(z4 ? 2131744264 : z5 ? 2131744266 : 2131744265, null);
                     } else {
                         String str2 = z4 ? "StoryKeepInfo" : z5 ? "StoryKeepChannelInfo" : "StoryKeepGroupInfo";
                         int i28 = zebVar.G1;
@@ -1089,7 +1089,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                     fg7.s1(zebVar.a).O1().A(m, true);
                     StringBuilder sb = new StringBuilder();
                     if (hashSet.isEmpty()) {
-                        sb.append(ue6.M0(2131744433, null));
+                        sb.append(ue6.M0(2131744430, null));
                         z7 = z5;
                     } else {
                         z7 = z5;
@@ -1110,7 +1110,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                             sb.append(ue6.G(hashSet.size(), "StoriesAlbumCount", new Object[0]));
                         }
                     }
-                    arrayList4.add(jeb.b(ue6.M0(2131744455, null), sb, 1));
+                    arrayList4.add(jeb.b(ue6.M0(2131744452, null), sb, 1));
                     jebVar4.o = gl.M(50.0f) + jebVar4.o;
                 }
                 if (!zebVar.P1 && ((!zebVar.u1 || zebVar.S1 == null) && !(z8 = zebVar.A1) && !zebVar.B1)) {
@@ -1123,13 +1123,13 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                         int i29 = zebVar.G1;
                         G2 = ue6.G((i29 == Integer.MAX_VALUE ? 86400 : i29) / 3600, str, new Object[0]);
                     } else {
-                        G2 = ue6.M0(z4 ? 2131744267 : z7 ? 2131744269 : 2131744268, null);
+                        G2 = ue6.M0(z4 ? 2131744264 : z7 ? 2131744266 : 2131744265, null);
                     }
                     arrayList4.add(jeb.g(G2));
                     jebVar4.o = gl.M(f2) + jebVar4.o;
                 }
                 if (zebVar.t1 && zebVar.u1 && zebVar.S1 != null) {
-                    String M012 = ue6.M0(2131744320, null);
+                    String M012 = ue6.M0(2131744317, null);
                     BitmapDrawable bitmapDrawable = zebVar.R1;
                     jeb jebVar14 = new jeb(9, false);
                     jebVar14.e = M012;
@@ -1137,17 +1137,17 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                     jebVar14.q = (byte) 0;
                     arrayList4.add(jebVar14);
                     jebVar4.o = gl.M(50.0f) + jebVar4.o;
-                    arrayList4.add(jeb.g(ue6.M0(2131744319, null)));
+                    arrayList4.add(jeb.g(ue6.M0(2131744316, null)));
                     jebVar4.o = gl.M(72.0f) + jebVar4.o;
                 }
                 if (zebVar.B1) {
-                    arrayList4.add(jeb.b(ue6.M0(2131748543, null), "", 5));
+                    arrayList4.add(jeb.b(ue6.M0(2131748540, null), "", 5));
                     jebVar4.o = gl.M(50.0f) + jebVar4.o;
                     arrayList4.add(jeb.g(null));
                     jebVar4.o = gl.M(52.0f) + jebVar4.o;
                 }
                 if (zebVar.A1 && zebVar.r1) {
-                    String M013 = ue6.M0(2131748552, null);
+                    String M013 = ue6.M0(2131748549, null);
                     jeb jebVar15 = new jeb(8, false);
                     jebVar15.e = M013;
                     arrayList4.add(jebVar15);
@@ -1156,7 +1156,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                     jebVar16.q = (byte) 8;
                     arrayList4.add(jebVar16);
                     jebVar4.o = gl.M(75.0f) + jebVar4.o;
-                    arrayList4.add(jeb.g(ue6.M0(2131748550, null)));
+                    arrayList4.add(jeb.g(ue6.M0(2131748547, null)));
                     jebVar4.o = gl.M(50.0f) + jebVar4.o;
                 }
             }
@@ -1189,7 +1189,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                 jebVar4.o = gl.M(f2) + jebVar4.o;
             }
             if (zebVar.t1) {
-                String M0122 = ue6.M0(2131744320, null);
+                String M0122 = ue6.M0(2131744317, null);
                 BitmapDrawable bitmapDrawable2 = zebVar.R1;
                 jeb jebVar142 = new jeb(9, false);
                 jebVar142.e = M0122;
@@ -1197,13 +1197,13 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                 jebVar142.q = (byte) 0;
                 arrayList4.add(jebVar142);
                 jebVar4.o = gl.M(50.0f) + jebVar4.o;
-                arrayList4.add(jeb.g(ue6.M0(2131744319, null)));
+                arrayList4.add(jeb.g(ue6.M0(2131744316, null)));
                 jebVar4.o = gl.M(72.0f) + jebVar4.o;
             }
             if (zebVar.B1) {
             }
             if (zebVar.A1) {
-                String M0132 = ue6.M0(2131748552, null);
+                String M0132 = ue6.M0(2131748549, null);
                 jeb jebVar152 = new jeb(8, false);
                 jebVar152.e = M0132;
                 arrayList4.add(jebVar152);
@@ -1212,7 +1212,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
                 jebVar162.q = (byte) 8;
                 arrayList4.add(jebVar162);
                 jebVar4.o = gl.M(75.0f) + jebVar4.o;
-                arrayList4.add(jeb.g(ue6.M0(2131748550, null)));
+                arrayList4.add(jeb.g(ue6.M0(2131748547, null)));
                 jebVar4.o = gl.M(50.0f) + jebVar4.o;
             }
         }
@@ -1259,7 +1259,7 @@ public final class ueb extends FrameLayout implements View.OnClickListener, kr7 
         }
         byte b = 0;
         if (zeb.H0(this.c, this.d).size() > 0) {
-            m85Var.a(ue6.M0(2131743275, null), new meb(this, b));
+            m85Var.a(ue6.M0(2131743272, null), new meb(this, b));
             return;
         }
         if (z) {

@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oy8 implements thc, uhc {
     public final /* synthetic */ ty8 a;
@@ -227,7 +227,7 @@ public final /* synthetic */ class oy8 implements thc, uhc {
                         }
                         L.l(R.drawable.msg_link2, ue6.M0(2131751719, str), new yr8(ty8Var2, str2, (byte) 23), str2 != null ? z2 ? 1 : 0 : false);
                         boolean z7 = str2 != null ? z2 ? 1 : 0 : false;
-                        String M02 = ue6.M0(2131745177, str);
+                        String M02 = ue6.M0(2131745174, str);
                         final byte b4 = z2 ? (byte) 1 : (byte) 0;
                         L.l(R.drawable.msg_share, M02, new Runnable() { // from class: ky8
                             @Override // java.lang.Runnable

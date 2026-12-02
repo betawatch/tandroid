@@ -21,7 +21,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wu0 implements vhc {
     public final /* synthetic */ byte a;
@@ -259,7 +259,7 @@ public final /* synthetic */ class wu0 implements vhc {
                         break;
                     }
                 } else {
-                    h31 Q3 = new p31(ha8Var.z0.S0, d73Var).Q(R.raw.story_bomb2, 36, ue6.M0(2131744250, null));
+                    h31 Q3 = new p31(ha8Var.z0.S0, d73Var).Q(R.raw.story_bomb2, 36, ue6.M0(2131744247, null));
                     Q3.a = 3;
                     Q3.k(true);
                     break;
@@ -274,7 +274,7 @@ public final /* synthetic */ class wu0 implements vhc {
                 ebb ebbVar = ya8Var2.I1;
                 if (contains) {
                     ebbVar.b(yabVar.a, ya8Var2.r1, storyItem2);
-                    a0 = ue6.a0(null, null, 2131744378, yabVar.b);
+                    a0 = ue6.a0(null, null, 2131744375, yabVar.b);
                 } else {
                     long j2 = ya8Var2.r1;
                     int i3 = yabVar.a;
@@ -282,7 +282,7 @@ public final /* synthetic */ class wu0 implements vhc {
                     ArrayList arrayList4 = new ArrayList(1);
                     arrayList4.add(storyItem2);
                     ebbVar.e0(i3, j2, arrayList4);
-                    a0 = ue6.a0(null, null, 2131744138, yabVar.b);
+                    a0 = ue6.a0(null, null, 2131744135, yabVar.b);
                 }
                 m00.v(a0, new p31(ya8Var2.S0, d73Var2), R.raw.contact_check, 36);
                 sa8 sa8Var = ya8Var2.j1;

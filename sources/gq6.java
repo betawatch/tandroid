@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.PriorityQueue;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class gq6 extends vp6 {
     public static final int[] V1 = {1920, 1600, 1440, 1280, 960, 854, 640, 540, 480};
@@ -1668,7 +1668,7 @@ public class gq6 extends vp6 {
             if (!L02.isEmpty()) {
                 HashMap hashMap = bq6.a;
                 ArrayList arrayList = new ArrayList(L02);
-                Collections.sort(arrayList, new vz0(new wp6(context, jq4Var, b), (byte) 5));
+                Collections.sort(arrayList, new vz0(new wp6(context, jq4Var, b), (byte) 6));
                 sp6 sp6Var3 = (sp6) arrayList.get(0);
                 if (sp6Var3.e(context, jq4Var) && sp6Var3.f(jq4Var)) {
                     b = 32;
@@ -2075,7 +2075,7 @@ public class gq6 extends vp6 {
         List L0 = L0(context, jq4Var, z, z2);
         HashMap hashMap = bq6.a;
         ArrayList arrayList = new ArrayList(L0);
-        Collections.sort(arrayList, new vz0(new wp6(context, jq4Var, (byte) 0), (byte) 5));
+        Collections.sort(arrayList, new vz0(new wp6(context, jq4Var, (byte) 0), (byte) 6));
         return arrayList;
     }
 

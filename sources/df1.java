@@ -9,7 +9,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class df1 extends FrameLayout implements xsb {
     public final EditTextBoldCursor a;
@@ -37,7 +37,7 @@ public final class df1 extends FrameLayout implements xsb {
         editTextBoldCursor.setGravity((ue6.a0 ? 5 : 3) | 48);
         editTextBoldCursor.setInputType(180224);
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(ue6.M0(2131743293, null));
+        editTextBoldCursor.setHint(ue6.M0(2131743290, null));
         cub.l(editTextBoldCursor, 30, i, null);
         editTextBoldCursor.setCursorSize(gl.M(19.0f));
         editTextBoldCursor.setCursorWidth(1.5f);

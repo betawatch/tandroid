@@ -3,7 +3,7 @@
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class h98 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -22,8 +22,8 @@ public final /* synthetic */ class h98 implements View.OnLongClickListener {
             case 0:
                 if (!ya8Var.v0(true)) {
                     hx5 I = hx5.I(ya8Var.z0.w, ya8Var.r0, view);
-                    I.b(R.drawable.msg_edit, ue6.M0(2131748556, null), new e98(ya8Var, (byte) 6), false);
-                    I.l(R.drawable.menu_delete_paid, ue6.M0(2131748555, null), new e98(ya8Var, (byte) 7), ya8Var.A3 > 0);
+                    I.b(R.drawable.msg_edit, ue6.M0(2131748553, null), new e98(ya8Var, (byte) 6), false);
+                    I.l(R.drawable.menu_delete_paid, ue6.M0(2131748552, null), new e98(ya8Var, (byte) 7), ya8Var.A3 > 0);
                     I.Y(5);
                     I.f0 = true;
                     I.c0();

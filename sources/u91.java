@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class u91 extends gdc {
     public static final /* synthetic */ int b = 0;
@@ -21,7 +21,7 @@ public final class u91 extends gdc {
         v91Var.c = chat;
         n09 n09Var = v91Var.b;
         n09Var.setTag(Long.valueOf(chat.id));
-        v91Var.a.y(chat, null, null, (!ae2.T(chat) || chat.megagroup) ? chat.has_geo ? ue6.M0(2131748388, null) : !ae2.t0(chat) ? ue6.M0(2131748387, null).toLowerCase() : ue6.M0(2131748384, null).toLowerCase() : !ae2.t0(chat) ? ue6.M0(2131752291, null).toLowerCase() : ue6.M0(2131752280, null).toLowerCase(), false, false);
+        v91Var.a.y(chat, null, null, (!ae2.T(chat) || chat.megagroup) ? chat.has_geo ? ue6.M0(2131748385, null) : !ae2.t0(chat) ? ue6.M0(2131748384, null).toLowerCase() : ue6.M0(2131748381, null).toLowerCase() : !ae2.t0(chat) ? ue6.M0(2131752291, null).toLowerCase() : ue6.M0(2131752280, null).toLowerCase(), false, false);
         n09Var.setOnClickListener(onClickListener);
     }
 

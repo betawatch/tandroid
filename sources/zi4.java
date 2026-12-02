@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class zi4 extends FrameLayout implements xsb, kr7, y94 {
     public static final SpannableStringBuilder[] t0 = new SpannableStringBuilder[3];
@@ -157,7 +157,7 @@ public final class zi4 extends FrameLayout implements xsb, kr7, y94 {
         }
         CharSequence charSequence = null;
         if (z77Var.q4()) {
-            return z77Var.b1 ? ue6.M0(2131744905, null) : z77Var.U0 ? ue6.M0(2131744906, null) : ue6.M0(2131744907, null);
+            return z77Var.b1 ? ue6.M0(2131744902, null) : z77Var.U0 ? ue6.M0(2131744903, null) : ue6.M0(2131744904, null);
         }
         SpannableStringBuilder[] spannableStringBuilderArr = t0;
         if (spannableStringBuilderArr[i] == null) {
@@ -737,9 +737,9 @@ public final class zi4 extends FrameLayout implements xsb, kr7, y94 {
                                 if (tL_error != null) {
                                     sua suaVar = a8bVar2.d;
                                     t96 t96Var = a8bVar2.e;
-                                    suaVar.setText(ue6.M0(2131745518, null));
+                                    suaVar.setText(ue6.M0(2131745515, null));
                                     t96Var.setVisibility(0);
-                                    t96Var.setText(ue6.M0(2131745525, null));
+                                    t96Var.setText(ue6.M0(2131745522, null));
                                     a8bVar2.e(false, true);
                                     return;
                                 }
@@ -830,21 +830,21 @@ public final class zi4 extends FrameLayout implements xsb, kr7, y94 {
                                     if (TextUtils.isEmpty(zi4Var3.R)) {
                                         str8 = str9;
                                         if (j12 == 0 && j13 == 0) {
-                                            suaVar2.setText(ue6.M0(2131745519, null));
+                                            suaVar2.setText(ue6.M0(2131745516, null));
                                             byte b2 = qj4Var4.d;
-                                            String M0 = b2 == 1 ? ue6.M0(2131745524, null) : b2 == 0 ? ue6.M0(2131745522, null) : b2 == 2 ? ue6.M0(2131745523, null) : b2 == 3 ? ue6.M0(2131745521, null) : ue6.M0(2131745520, null);
+                                            String M0 = b2 == 1 ? ue6.M0(2131745521, null) : b2 == 0 ? ue6.M0(2131745519, null) : b2 == 2 ? ue6.M0(2131745520, null) : b2 == 3 ? ue6.M0(2131745518, null) : ue6.M0(2131745517, null);
                                             t96Var2.setVisibility(0);
                                             t96Var2.setText(M0);
                                         }
                                     } else {
                                         str8 = str9;
                                     }
-                                    suaVar2.setText(ue6.M0(2131745518, null));
+                                    suaVar2.setText(ue6.M0(2131745515, null));
                                     t96Var2.setVisibility(0);
-                                    t96Var2.setText(ue6.M0(2131745525, null));
+                                    t96Var2.setText(ue6.M0(2131745522, null));
                                 } else {
                                     str8 = str9;
-                                    suaVar2.setText(ue6.M0(2131745518, null));
+                                    suaVar2.setText(ue6.M0(2131745515, null));
                                     t96Var2.setVisibility(8);
                                 }
                                 if (qj4Var4 != null) {
@@ -881,7 +881,7 @@ public final class zi4 extends FrameLayout implements xsb, kr7, y94 {
                                     if (arrayList23 != null) {
                                         arrayList17.addAll(arrayList23);
                                     }
-                                    if (str8 != null && str8.length() >= 3 && (ue6.M0(2131745619, null).toLowerCase().startsWith(str8) || "saved messages".startsWith(str8))) {
+                                    if (str8 != null && str8.length() >= 3 && (ue6.M0(2131745616, null).toLowerCase().startsWith(str8) || "saved messages".startsWith(str8))) {
                                         for (int i18 = 0; i18 < arrayList17.size(); i18++) {
                                             if (!(arrayList17.get(i18) instanceof TLRPC.User) || dgc.h(dgc.t0).f().id != ((TLRPC.User) arrayList17.get(i18)).id) {
                                             }

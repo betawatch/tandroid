@@ -8,7 +8,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class f31 extends b21 implements xsb {
     public final atb a;
@@ -32,7 +32,7 @@ public final class f31 extends b21 implements xsb {
             textView.setBackground(etb.f0((i2 & 16777215) | 419430400, 7, -1));
             this.h = textView.getBackground();
             et2.s(textView, 1, 14.0f);
-            zo8.x(textView, i, atbVar, null, 2131743530);
+            zo8.x(textView, i, atbVar, null, 2131743527);
             textView.setGravity(16);
             float f2 = z2 ? 34.0f : 12.0f;
             if (ue6.a0) {

@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class j44 extends FrameLayout {
     public final atb a;
@@ -42,7 +42,7 @@ public final class j44 extends FrameLayout {
         this.b = textView;
         textView.setTextSize(1, 20.0f);
         cub.X(textView, etb.c7, atbVar);
-        nm9.p(textView, 1, null, 2131747888);
+        nm9.p(textView, 1, null, 2131747885);
         linearLayout.addView(textView, vxe.r(-2, -2, 17));
         addView(linearLayout, vxe.c(-2.0f, -2));
         gl.U3(textView, false, 2.0f, true, false);

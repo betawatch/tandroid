@@ -29,7 +29,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d75 implements ohc {
     public final /* synthetic */ byte a = 0;
@@ -116,7 +116,7 @@ public final /* synthetic */ class d75 implements ohc {
                             z = equals;
                         }
                         linearLayout2.addView(ne0Var, vxe.t(76, 76, 1, 0, 24, 0, 0));
-                        TextView v = x75.v(context, ue6.V(null, null, z ? 2131742837 : 2131742836, tonconnectsession2.manifest.name), 20, atbVar);
+                        TextView v = x75.v(context, ue6.V(null, null, z ? 2131742834 : 2131742833, tonconnectsession2.manifest.name), 20, atbVar);
                         v.setTypeface(gl.o());
                         linearLayout2.addView(v, vxe.k(24.0f, 12.0f, 24.0f, 0.0f, -1, -2));
                         String K0 = gl.K0(tonconnectsession2.manifest.url, false);
@@ -202,7 +202,7 @@ public final /* synthetic */ class d75 implements ohc {
                         cub.X(textView, i13, atbVar);
                         textView.setTextSize(1, 18.0f);
                         linearLayout3.addView(textView, vxe.o(-1, -2));
-                        textView.setText(ue6.M0(2131742808, null));
+                        textView.setText(ue6.M0(2131742805, null));
                         if (TextUtils.isEmpty(K0)) {
                             i2 = 1;
                         } else {
@@ -248,7 +248,7 @@ public final /* synthetic */ class d75 implements ohc {
                         });
                         LinearLayout linearLayout4 = new LinearLayout(context);
                         linearLayout4.setOrientation(i2);
-                        LinearLayout F = x75.F(context, ue6.M0(2131742672, null), atbVar);
+                        LinearLayout F = x75.F(context, ue6.M0(2131742669, null), atbVar);
                         String C = x75.C(((v75) list.get(0)).a);
                         SpannableStringBuilder w = c.w(j, i2);
                         if (list.size() > i2) {
@@ -256,24 +256,24 @@ public final /* synthetic */ class d75 implements ohc {
                             Object[] objArr = new Object[2];
                             objArr[0] = C;
                             objArr[i2] = valueOf;
-                            V = ue6.V(null, null, 2131742537, objArr);
+                            V = ue6.V(null, null, 2131742534, objArr);
                         } else {
                             Object[] objArr2 = new Object[i2];
                             objArr2[0] = C;
-                            V = ue6.V(null, null, 2131742538, objArr2);
+                            V = ue6.V(null, null, 2131742535, objArr2);
                         }
                         F.addView(x75.b(context, w, V, null, null, atbVar), vxe.o(-1, -2));
                         linearLayout4.addView(F, vxe.k(12.0f, 4.0f, 12.0f, 6.0f, -1, -2));
-                        LinearLayout F2 = x75.F(context, ue6.M0(2131742848, null), atbVar);
+                        LinearLayout F2 = x75.F(context, ue6.M0(2131742845, null), atbVar);
                         for (v75 v75Var : list) {
                             if (v75Var.b == null || v75Var.d != null) {
                                 str = null;
-                                i3 = 2131742543;
+                                i3 = 2131742540;
                             } else {
-                                i3 = 2131742794;
+                                i3 = 2131742791;
                                 str = null;
                             }
-                            F2.addView(x75.b(context, ue6.M0(i3, str), ue6.V(str, str, 2131742538, x75.C(v75Var.a)), x75.a(-v75Var.e), v75Var.d, atbVar), vxe.o(-1, -2));
+                            F2.addView(x75.b(context, ue6.M0(i3, str), ue6.V(str, str, 2131742535, x75.C(v75Var.a)), x75.a(-v75Var.e), v75Var.d, atbVar), vxe.o(-1, -2));
                         }
                         linearLayout4.addView(F2, vxe.k(12.0f, 6.0f, 12.0f, 12.0f, -1, -2));
                         yj3 yj3Var = new yj3(context, (byte) 2);
@@ -288,7 +288,7 @@ public final /* synthetic */ class d75 implements ohc {
                         TextView v2 = x75.v(context, null, 14, atbVar);
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
                         spannableStringBuilder.setSpan(new de6(gl.M(80.0f), v2), 0, spannableStringBuilder.length(), 33);
-                        v2.setText(ue6.V(null, null, 2131742760, spannableStringBuilder));
+                        v2.setText(ue6.V(null, null, 2131742757, spannableStringBuilder));
                         v2.setVisibility(z ? 8 : 0);
                         cub.X(v2, etb.z6, atbVar);
                         i14.addView(v2, vxe.k(20.0f, 16.0f, 20.0f, 16.0f, -1, -2));
@@ -297,10 +297,10 @@ public final /* synthetic */ class d75 implements ohc {
                         o51 o51Var = new o51(atbVar, context, true);
                         o51Var.setRoundRadius(24);
                         o51Var.e();
-                        o51Var.setText(ue6.M0(2131742784, null));
+                        o51Var.setText(ue6.M0(2131742781, null));
                         linearLayout6.addView(o51Var, vxe.m(1.0f, 0, 44, 0, 6, 0));
                         o51 i15 = psb.i(24, atbVar, context, true);
-                        i15.setText(ue6.M0(z ? 2131742633 : 2131742809, null));
+                        i15.setText(ue6.M0(z ? 2131742630 : 2131742806, null));
                         i15.setEnabled(false);
                         linearLayout6.addView(i15, vxe.m(1.0f, 0, 44, 6, 0, 0));
                         i14.addView(linearLayout6);
@@ -429,7 +429,7 @@ public final /* synthetic */ class d75 implements ohc {
                             linearLayout8.addView(ne0Var3, vxe.q(44, 44, 0.0f, 16, 0, 0, 12, 0));
                             LinearLayout linearLayout9 = new LinearLayout(context);
                             linearLayout9.setOrientation(1);
-                            TextView v3 = x75.v(context, ue6.M0(2131742632, null), 18, atbVar);
+                            TextView v3 = x75.v(context, ue6.M0(2131742629, null), 18, atbVar);
                             v3.setTypeface(gl.o());
                             v3.setGravity(3);
                             linearLayout9.addView(v3, vxe.o(-1, -2));
@@ -455,14 +455,14 @@ public final /* synthetic */ class d75 implements ohc {
                                 M0 = jSONObject.optString("text");
                                 i4 = 14;
                             } else {
-                                M0 = ue6.M0(2131742824, null);
+                                M0 = ue6.M0(2131742821, null);
                                 i4 = 16;
                             }
                             TextView v5 = x75.v(context, M0, i4, atbVar);
                             v5.setGravity(3);
                             v5.setTextIsSelectable(equals2);
                             if (equals2) {
-                                TextView v6 = x75.v(context, ue6.M0(2131742631, null), 14, atbVar);
+                                TextView v6 = x75.v(context, ue6.M0(2131742628, null), 14, atbVar);
                                 v6.setGravity(3);
                                 v6.setTypeface(gl.o());
                                 cub.X(v6, etb.L6, atbVar);
@@ -483,7 +483,7 @@ public final /* synthetic */ class d75 implements ohc {
                                 v7.setBackground(b02);
                                 cub.j(v7, b02, M6, null, atbVar);
                                 linearLayout11.addView(v7, vxe.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
-                                TextView v8 = x75.v(context, ue6.M0(2131742825, null), 14, atbVar);
+                                TextView v8 = x75.v(context, ue6.M0(2131742822, null), 14, atbVar);
                                 v8.setGravity(3);
                                 v8.setTypeface(gl.o());
                                 i5 = -1;
@@ -503,7 +503,7 @@ public final /* synthetic */ class d75 implements ohc {
                             fo7Var2.y0(eo7Var3);
                             LinearLayout i20 = nm9.i(context, 1);
                             if (equals2) {
-                                TextView v9 = x75.v(context, ue6.M0(2131742650, null), 14, atbVar);
+                                TextView v9 = x75.v(context, ue6.M0(2131742647, null), 14, atbVar);
                                 v9.setGravity(3);
                                 cub.X(v9, i17, atbVar);
                                 i20.addView(v9, vxe.k(36.0f, 12.0f, 36.0f, 0.0f, -1, -2));
@@ -515,7 +515,7 @@ public final /* synthetic */ class d75 implements ohc {
                             o51Var2.e();
                             o51Var2.setText(ue6.M0(2131752562, null));
                             o51 i21 = psb.i(24, atbVar, context, true);
-                            i21.setText(ue6.M0(2131742633, null));
+                            i21.setText(ue6.M0(2131742630, null));
                             i21.setEnabled(false);
                             linearLayout12.addView(o51Var2, vxe.m(1.0f, 0, 44, 0, 6, 0));
                             linearLayout12.addView(i21, vxe.m(1.0f, 0, 44, 6, 0, 0));
@@ -670,7 +670,7 @@ public final /* synthetic */ class d75 implements ohc {
                         } else {
                             i96Var.c();
                             if (i96Var.a()) {
-                                p31.c0(ue6.M0(2131742555, null));
+                                p31.c0(ue6.M0(2131742552, null));
                                 break;
                             }
                         }

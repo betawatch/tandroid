@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class h2c extends e {
     public ValueAnimator E;
@@ -129,13 +129,13 @@ public final class h2c extends e {
         this.H = this.arguments.getInt(TeXSymbolParser.TYPE_ATTR, 0);
         this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(ue6.M0(2131748724, null));
+        this.actionBar.setTitle(ue6.M0(2131748721, null));
         this.actionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 21));
         r7 a = this.actionBar.x().a(0, R.drawable.outline_header_search);
         a.N();
         a.I = new c2c(this);
-        a.setContentDescription(ue6.M0(2131745554, null));
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setContentDescription(ue6.M0(2131745551, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         ub9 ub9Var = new ub9(context, null);
@@ -165,7 +165,7 @@ public final class h2c extends e {
         j44 j44Var = new j44(context, null);
         this.r = j44Var;
         j44Var.setShowAtCenter(true);
-        this.r.setText(ue6.M0(2131747888, null));
+        this.r.setText(ue6.M0(2131747885, null));
         this.r.c();
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.G = radialProgressView;

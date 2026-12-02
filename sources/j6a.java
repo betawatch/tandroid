@@ -6,7 +6,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class j6a implements ohc {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class j6a implements ohc {
                 if (!m6aVar.Q1) {
                     if (TextUtils.isEmpty(m6aVar.h2) && !m6aVar.Y1) {
                         qecVar.V();
-                        hdc c = hdc.c(1, R.drawable.msg2_folder, ue6.M0(2131744253, null));
+                        hdc c = hdc.c(1, R.drawable.msg2_folder, ue6.M0(2131744250, null));
                         c.r = true;
                         arrayList.add(c);
                         qecVar.U();
@@ -48,9 +48,9 @@ public final /* synthetic */ class j6a implements ohc {
                 }
                 if (arrayList.size() <= ((m6aVar.Q1 || !TextUtils.isEmpty(m6aVar.h2) || m6aVar.Y1) ? 1 : 2)) {
                     if (TextUtils.isEmpty(m6aVar.h2)) {
-                        arrayList.add(r22.i(ue6.M0(2131747965, null), ue6.M0(2131747964, null)));
+                        arrayList.add(r22.i(ue6.M0(2131747962, null), ue6.M0(2131747961, null)));
                     } else {
-                        arrayList.add(r22.i(gl.T2(ue6.a0(null, null, m6aVar.h2.length() >= 3 ? 2131747962 : 2131747963, m6aVar.h2)), ue6.M0(2131747964, null)));
+                        arrayList.add(r22.i(gl.T2(ue6.a0(null, null, m6aVar.h2.length() >= 3 ? 2131747959 : 2131747960, m6aVar.h2)), ue6.M0(2131747961, null)));
                     }
                 }
                 arrayList.add(hdc.D(null));

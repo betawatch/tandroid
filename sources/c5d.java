@@ -23,7 +23,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class c5d extends e {
     public WebView a;
@@ -122,7 +122,7 @@ public final class c5d extends e {
         this.actionBar.setActionBarMenuOnItemClick(new a5d(this));
         r6 x = this.actionBar.x();
         this.b = x.g(1, R.drawable.share, gl.M(54.0f));
-        x.a(0, R.drawable.ic_ab_other).e(2, R.drawable.msg_openin, ue6.M0(2131747513, null));
+        x.a(0, R.drawable.ic_ab_other).e(2, R.drawable.msg_openin, ue6.M0(2131747510, null));
         this.actionBar.setTitle(this.f);
         this.actionBar.setSubtitle("@" + this.e);
         ay2 ay2Var = new ay2(context, 1);

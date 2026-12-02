@@ -30,7 +30,7 @@ import org.telegram.ui.p;
 import org.telegram.ui.s;
 import org.telegram.ui.v;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class n68 implements Runnable {
     public final /* synthetic */ byte a;
@@ -171,14 +171,14 @@ public final /* synthetic */ class n68 implements Runnable {
                     }
                     long e0 = pVar2.e0();
                     int i2 = !z2 ? (z3 || z4) ? R.raw.stars_send : R.raw.stars_topup : R.raw.payment_success;
-                    String M03 = z2 ? null : ue6.M0(z4 ? 2131744739 : z3 ? 2131744747 : 2131744806, null);
+                    String M03 = z2 ? null : ue6.M0(z4 ? 2131744736 : z3 ? 2131744744 : 2131744803, null);
                     if (z2) {
                         String str2 = pVar2.S0[r12];
                         String str3 = pVar2.r0;
                         Object[] objArr2 = new Object[2];
                         objArr2[r12] = str2;
                         objArr2[1] = str3;
-                        a0 = ue6.a0(null, null, 2131747118, objArr2);
+                        a0 = ue6.a0(null, null, 2131747115, objArr2);
                     } else if (z4) {
                         a0 = ue6.H(',', "StarsGiveawaySentPopupInfo", (int) e0);
                     } else {
@@ -195,7 +195,7 @@ public final /* synthetic */ class n68 implements Runnable {
                             String str5 = M03;
                             I = str5 != null ? b0.I(i2, str5, T2) : b0.Q(i2, 36, T2);
                         } else {
-                            I = b0.L(i2, M03, T2, ue6.M0(2131743194, null), new w27(b2, f0));
+                            I = b0.L(i2, M03, T2, ue6.M0(2131743191, null), new w27(b2, f0));
                         }
                         boolean z5 = r12;
                         h31 h31Var = I;

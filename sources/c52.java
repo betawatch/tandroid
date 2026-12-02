@@ -34,7 +34,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class c52 extends x12 implements kr7 {
     public final o51 A0;
@@ -138,8 +138,8 @@ public final class c52 extends x12 implements kr7 {
         r7 a = this.d.g2.x().a(31, R.drawable.ic_ab_other);
         this.N = a;
         a.setContentDescription(ue6.M0(2131754834, null));
-        a.e(2, R.drawable.msg_addbot, ue6.M0(2131742778, null));
-        a.e(3, R.drawable.menu_comments, ue6.M0(2131742846, null));
+        a.e(2, R.drawable.msg_addbot, ue6.M0(2131742775, null));
+        a.e(3, R.drawable.menu_comments, ue6.M0(2131742843, null));
         a.setVisibility(8);
         r7 r7Var = new r7(context, null, 0, etb.v0(etb.G6, this.c), false, atbVar);
         this.O = r7Var;
@@ -364,7 +364,7 @@ public final class c52 extends x12 implements kr7 {
         textView.setTextSize(1, 14.0f);
         cub.X(textView, i4, atbVar);
         textView.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
-        nm9.p(textView, 17, null, 2131742569);
+        nm9.p(textView, 17, null, 2131742566);
         frameLayout3.addView(textView, vxe.d(-2, 28.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
         g4f.a(textView);
         final byte b6 = 0;
@@ -505,12 +505,12 @@ public final class c52 extends x12 implements kr7 {
         textView4.setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
         textView4.setVisibility(8);
         frameLayout5.addView(textView4, vxe.d(-1, -2.0f, 55, 0.0f, 24.0f, 0.0f, 0.0f));
-        SpannableString spannableString3 = new SpannableString(ue6.M0(2131748525, null));
+        SpannableString spannableString3 = new SpannableString(ue6.M0(2131748522, null));
         this.n0 = spannableString3;
         spannableString3.setSpan(new de6(gl.M(80.0f), textView4), 0, spannableString3.length(), 33);
         o51 i6 = psb.i(24, atbVar, context, true);
         this.A0 = i6;
-        i6.setText(ue6.M0(2131742641, null));
+        i6.setText(ue6.M0(2131742638, null));
         i6.setEnabled(false);
         final byte b7 = 2;
         i6.setOnClickListener(new View.OnClickListener(this) { // from class: s42
@@ -947,7 +947,7 @@ public final class c52 extends x12 implements kr7 {
         xycVar.setTranslationY(0.0f);
         xycVar.setAlpha(1.0f);
         this.O0 = false;
-        j22Var.g2.setTitle(ue6.M0(2131742637, null));
+        j22Var.g2.setTitle(ue6.M0(2131742634, null));
         j22Var.g2.setDrawGlassTitle(false);
         this.N.setVisibility(0);
         editTextBoldCursor.clearFocus();
@@ -1460,10 +1460,10 @@ public final class c52 extends x12 implements kr7 {
         t96 t96Var = this.k0;
         if (z) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131742724, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131742721, null));
             spannableStringBuilder.append((CharSequence) " ");
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131742778, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131742775, null));
             spannableStringBuilder.append((CharSequence) " >");
             zn2 zn2Var = new zn2(R.drawable.settings_arrow, 0);
             zn2Var.y = etb.v0(etb.Fi, this.c);
@@ -1600,7 +1600,7 @@ public final class c52 extends x12 implements kr7 {
         boolean z3 = this.S == null && this.U;
         o51 o51Var = this.A0;
         o51Var.setLoading(z3);
-        o51Var.i(TextUtils.isEmpty(gramsText) ? ue6.M0(2131742641, null) : ue6.V(null, null, 2131742642, c.x(gramsText)), true, true);
+        o51Var.i(TextUtils.isEmpty(gramsText) ? ue6.M0(2131742638, null) : ue6.V(null, null, 2131742639, c.x(gramsText)), true, true);
         boolean isEmpty = TextUtils.isEmpty(editTextBoldCursor.getText());
         boolean z4 = !isEmpty;
         if (!isEmpty && z2 && !this.V) {
@@ -1635,7 +1635,7 @@ public final class c52 extends x12 implements kr7 {
     public final void x0() {
         int i = this.J;
         c D = c.D(i);
-        this.l0.setText(ue6.V(null, null, 2131742826, c.x(c.t(D.A(), true))));
+        this.l0.setText(ue6.V(null, null, 2131742823, c.x(c.t(D.A(), true))));
         this.t0 = !D.O() && D.A() >= fg7.s1(i).l4.x0.f();
         boolean z = this.p0 | (!TextUtils.isEmpty(this.h0.getText()));
         this.p0 = z;
@@ -1662,9 +1662,9 @@ public final class c52 extends x12 implements kr7 {
         long j = this.s0;
         TextView textView = this.m0;
         if (j >= 0) {
-            textView.setText(ue6.V(null, null, 2131742712, c.w(j, false)));
+            textView.setText(ue6.V(null, null, 2131742709, c.w(j, false)));
         } else {
-            textView.setText(ue6.V(null, null, 2131742712, this.n0));
+            textView.setText(ue6.V(null, null, 2131742709, this.n0));
         }
     }
 

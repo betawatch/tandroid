@@ -11,7 +11,7 @@ import java.util.Iterator;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ona implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,23 +22,21 @@ public final /* synthetic */ class ona implements Runnable {
         this.b = ay3Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:100:0x02f3 A[ADDED_TO_REGION, LOOP:1: B:100:0x02f3->B:101:0x02f5, LOOP_START, PHI: r8
-      0x02f3: PHI (r8v3 int) = (r8v0 int), (r8v4 int) binds: [B:99:0x02f1, B:101:0x02f5] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Removed duplicated region for block: B:100:0x02f5 A[ADDED_TO_REGION, LOOP:1: B:100:0x02f5->B:101:0x02f7, LOOP_START, PHI: r8
+      0x02f5: PHI (r8v3 int) = (r8v0 int), (r8v4 int) binds: [B:99:0x02f3, B:101:0x02f7] A[DONT_GENERATE, DONT_INLINE]] */
     /* JADX WARN: Removed duplicated region for block: B:106:0x0323  */
     /* JADX WARN: Removed duplicated region for block: B:108:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x02f0  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x02ed  */
+    /* JADX WARN: Removed duplicated region for block: B:109:0x02f2  */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x02ef  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        boolean z;
-        boolean z2;
         char c;
         char c2;
+        char c3;
         int i;
-        boolean z3 = true;
         int i2 = 0;
         switch (this.a) {
             case 0:
@@ -134,18 +132,17 @@ public final /* synthetic */ class ona implements Runnable {
                         } else {
                             int F = zo8.F(((oya) pyaVar.b.get(i - 1)).a);
                             if (F == 1 || F == 2) {
-                                char c3 = 2;
-                                z = true;
+                                c = 2;
+                                c2 = 1;
                                 qyaVar2.a();
                                 int i4 = pyaVar.f - 1;
                                 pyaVar.f = i4;
-                                c2 = c3;
                                 if (i4 <= 0) {
                                     pyaVar.b();
-                                    c2 = c3;
                                 }
                             } else if (F == 3) {
-                                char c4 = 2;
+                                c = 2;
+                                char c4 = 1;
                                 float pow = 1.0f - ((float) Math.pow(1.0f - (1.0f - (pyaVar.f / pyaVar.g)), 3.0d));
                                 float f = 1.0f - pow;
                                 if (Math.abs(pyaVar.j * f) > 1.0E-4f || Math.abs(pyaVar.k * f) > 1.0E-4f) {
@@ -164,22 +161,22 @@ public final /* synthetic */ class ona implements Runnable {
                                     float f3 = fArr[i5];
                                     fArr4[i5] = nf4.A(fArr3[i5], f3, pow, f3);
                                     i5++;
-                                    z3 = z3;
+                                    c4 = c4;
                                 }
-                                z = z3;
+                                c2 = c4;
                                 float f4 = fArr4[0];
-                                float f5 = fArr4[z ? 1 : 0];
+                                float f5 = fArr4[c2];
                                 float f6 = fArr4[2];
                                 float[] fArr5 = new float[3];
                                 fArr5[0] = f4;
-                                fArr5[z ? 1 : 0] = f5;
+                                fArr5[c2] = f5;
                                 fArr5[2] = f6;
                                 float f7 = fArr4[4];
                                 float f8 = fArr4[5];
                                 float f9 = fArr4[6];
                                 float[] fArr6 = new float[3];
                                 fArr6[0] = f7;
-                                fArr6[z ? 1 : 0] = f8;
+                                fArr6[c2] = f8;
                                 fArr6[2] = f9;
                                 float[] fArr7 = new float[3];
                                 qya.e(fArr5);
@@ -187,42 +184,39 @@ public final /* synthetic */ class ona implements Runnable {
                                 qya.e(fArr7);
                                 qya.c(fArr7, fArr5, fArr6);
                                 fArr4[0] = fArr5[0];
-                                fArr4[z ? 1 : 0] = fArr5[z ? 1 : 0];
+                                fArr4[c2] = fArr5[c2];
                                 fArr4[2] = fArr5[2];
                                 fArr4[4] = fArr6[0];
-                                fArr4[5] = fArr6[z ? 1 : 0];
+                                fArr4[5] = fArr6[c2];
                                 fArr4[6] = fArr6[2];
                                 fArr4[8] = fArr7[0];
-                                fArr4[9] = fArr7[z ? 1 : 0];
+                                fArr4[9] = fArr7[c2];
                                 fArr4[10] = fArr7[2];
                                 int i6 = pyaVar.f - 1;
                                 pyaVar.f = i6;
-                                c2 = c4;
                                 if (i6 <= 0) {
                                     System.arraycopy(pyaVar.i, 0, qyaVar2.c, 0, 16);
                                     qyaVar2.d = 0.0f;
                                     qyaVar2.e = 0.0f;
                                     pyaVar.b();
-                                    c2 = c4;
                                 }
                             }
                         }
                     }
-                    c2 = 2;
-                    z = true;
+                    c = 2;
+                    c2 = 1;
                 } else {
-                    char c5 = 2;
-                    z = true;
+                    c = 2;
+                    c2 = 1;
                     if (Math.abs(qyaVar.d) <= 1.0E-4f && Math.abs(qyaVar.e) <= 1.0E-4f) {
-                        z2 = false;
-                        c = c5;
-                        if (qyaVar.H == null ? z : z2) {
+                        c3 = 0;
+                        if ((qyaVar.H == null ? c2 : c3) != 0) {
                             while (i2 < 6) {
                                 Matrix.multiplyMV(qyaVar.n, 0, qyaVar.c, 0, qyaVar.h[i2], 0);
                                 qyaVar.r[i2] = qyaVar.n[c];
                                 i2++;
                             }
-                            Arrays.sort(qyaVar.s, new vz0(qyaVar, (byte) 7));
+                            Arrays.sort(qyaVar.s, new vz0(qyaVar, (byte) 8));
                             qyaVar.invalidate();
                         }
                         if (qyaVar.isAttachedToWindow()) {
@@ -232,11 +226,9 @@ public final /* synthetic */ class ona implements Runnable {
                         return;
                     }
                     qyaVar.a();
-                    c2 = c5;
                 }
-                z2 = z ? 1 : 0;
-                c = c2;
-                if (qyaVar.H == null ? z : z2) {
+                c3 = c2;
+                if ((qyaVar.H == null ? c2 : c3) != 0) {
                 }
                 if (qyaVar.isAttachedToWindow()) {
                 }
@@ -305,10 +297,10 @@ public final /* synthetic */ class ona implements Runnable {
                 ((d9a[]) this.b)[0].dismiss();
                 return;
             case 19:
-                y01.u(((c4b) this.b).getContext(), ue6.M0(2131744613, null));
+                y01.u(((c4b) this.b).getContext(), ue6.M0(2131744610, null));
                 return;
             case 20:
-                y01.u(((d4b) this.b).getContext(), ue6.M0(2131744613, null));
+                y01.u(((d4b) this.b).getContext(), ue6.M0(2131744610, null));
                 return;
             case 21:
                 w6b w6bVar = (w6b) this.b;

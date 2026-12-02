@@ -26,7 +26,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class ys8 extends FrameLayout implements VoIPService.StateListener {
     public float E;
@@ -117,7 +117,7 @@ public abstract class ys8 extends FrameLayout implements VoIPService.StateListen
         ws8Var.setGravity(17);
         ws8Var.setTypeface(gl.o());
         ws8Var.getPaint().setTextAlign(Paint.Align.CENTER);
-        ws8Var.setContentDescription(ue6.M0(2131742882, null));
+        ws8Var.setContentDescription(ue6.M0(2131742879, null));
         int M = gl.M(8.0f);
         int o = yn2.o(etb.w0(null, i, false), 76);
         ws8Var.setForeground(etb.i0(M, M, M, M, 0, o, o));
@@ -130,7 +130,7 @@ public abstract class ys8 extends FrameLayout implements VoIPService.StateListen
         addView(stbVar, vxe.e(-1, 64, 80));
         int i2 = 0;
         while (i2 < this.e.length) {
-            String M0 = i2 == 0 ? ue6.M0(2131742901, null) : i2 == 1 ? ue6.M0(2131743047, null) : ue6.M0(2131743135, null);
+            String M0 = i2 == 0 ? ue6.M0(2131742898, null) : i2 == 1 ? ue6.M0(2131743044, null) : ue6.M0(2131743132, null);
             this.e[i2] = new zrc(context, M0);
             this.e[i2].setContentDescription(M0);
             this.e[i2].setPadding(gl.M(16.0f), 0, gl.M(10.0f), 0);
@@ -153,7 +153,7 @@ public abstract class ys8 extends FrameLayout implements VoIPService.StateListen
         imageView.setImageResource(R.drawable.screencast_big);
         frameLayout.addView(imageView, vxe.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
         TextView textView = new TextView(getContext());
-        textView.setText(ue6.M0(2131742865, null));
+        textView.setText(ue6.M0(2131742862, null));
         textView.setGravity(17);
         textView.setLineSpacing(gl.M(2.0f), 1.0f);
         textView.setTextColor(-1);

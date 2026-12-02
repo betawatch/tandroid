@@ -30,7 +30,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class w91 extends e implements kr7, km6 {
     public boolean E;
@@ -198,11 +198,11 @@ public final class w91 extends e implements kr7, km6 {
                 switch (b2) {
                     case 0:
                         gl.g(strArr2[0]);
-                        new p31(yx0Var2.E, atbVar2).i(ue6.M0(2131748667, null)).j();
+                        new p31(yx0Var2.E, atbVar2).i(ue6.M0(2131748664, null)).j();
                         break;
                     default:
                         gl.g(strArr2[0]);
-                        new p31(yx0Var2.E, atbVar2).i(ue6.M0(2131748667, null)).j();
+                        new p31(yx0Var2.E, atbVar2).i(ue6.M0(2131748664, null)).j();
                         break;
                 }
             }
@@ -218,11 +218,11 @@ public final class w91 extends e implements kr7, km6 {
                 switch (b22) {
                     case 0:
                         gl.g(strArr2[0]);
-                        new p31(yx0Var2.E, atbVar2).i(ue6.M0(2131748667, null)).j();
+                        new p31(yx0Var2.E, atbVar2).i(ue6.M0(2131748664, null)).j();
                         break;
                     default:
                         gl.g(strArr2[0]);
-                        new p31(yx0Var2.E, atbVar2).i(ue6.M0(2131748667, null)).j();
+                        new p31(yx0Var2.E, atbVar2).i(ue6.M0(2131748664, null)).j();
                         break;
                 }
             }
@@ -239,7 +239,7 @@ public final class w91 extends e implements kr7, km6 {
                 String[] strArr2 = strArr;
                 I.b(R.drawable.msg_copy, M0, new fv0(strArr2, yx0Var2, atbVar2, (byte) 14), false);
                 I.b(R.drawable.msg_qrcode, ue6.M0(2131750425, null), new l31(context, strArr2, (byte) 5), false);
-                I.m(R.drawable.msg_delete, qtVar, ue6.M0(2131745740, null), z2, true);
+                I.m(R.drawable.msg_delete, qtVar, ue6.M0(2131745737, null), z2, true);
                 I.c0();
             }
         });
@@ -983,7 +983,7 @@ public final class w91 extends e implements kr7, km6 {
         byte b = 0;
         if (i == 2) {
             l0(true);
-            h31 J = p31.b0(this).J(R.raw.contact_check, gl.T2(ue6.M0(2131749204, null)), ue6.M0(2131743530, null), 5000, true, new z81(this, (byte) 0));
+            h31 J = p31.b0(this).J(R.raw.contact_check, gl.T2(ue6.M0(2131749204, null)), ue6.M0(2131743527, null), 5000, true, new z81(this, (byte) 0));
             J.j = 5000;
             J.j();
             return;

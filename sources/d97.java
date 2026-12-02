@@ -19,7 +19,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class d97 extends FrameLayout {
     public final int E;
@@ -122,17 +122,17 @@ public final class d97 extends FrameLayout {
         int i4 = etb.j5;
         cub.X(textView, i4, atbVar);
         textView.setTextSize(1, 20.0f);
-        textView.setText(ue6.M0(z ? 2131746764 : 2131746674, null));
+        textView.setText(ue6.M0(z ? 2131746761 : 2131746671, null));
         i2.addView(textView, vxe.t(-1, -2, 1, 12, 0, 12, 0));
         TextView textView2 = new TextView(context);
         textView2.setGravity(17);
         cub.X(textView2, i4, atbVar);
         textView2.setTextSize(1, 14.0f);
         String k = j > 0 ? rgc.k(fg7.s1(i).X1(Long.valueOf(j)), true) : "";
-        nm9.q(null, null, z ? M3 ? 2131746760 : 2131746761 : M3 ? 2131746670 : 2131746671, new Object[]{k}, textView2);
+        nm9.q(null, null, z ? M3 ? 2131746757 : 2131746758 : M3 ? 2131746667 : 2131746668, new Object[]{k}, textView2);
         i2.addView(textView2, vxe.t(-1, -2, 1, 32, 9, 32, 19));
         o51 i5 = psb.i(24, atbVar, context, true);
-        i5.i(ue6.M0(z ? 2131746766 : 2131746676, null), false, true);
+        i5.i(ue6.M0(z ? 2131746763 : 2131746673, null), false, true);
         i2.addView(i5, vxe.r(-1, 48, 1));
         i5.setOnClickListener(new co3(i5, z, i, c71Var, runnable2, context, atbVar));
         if (!M3) {
@@ -140,7 +140,7 @@ public final class d97 extends FrameLayout {
             c97Var.setGravity(17);
             c97Var.setAlignment(Layout.Alignment.ALIGN_CENTER);
             cub.W(c97Var, etb.z6, atbVar);
-            c97Var.l(" " + ue6.M0(2131746748, null) + " ", false);
+            c97Var.l(" " + ue6.M0(2131746745, null) + " ", false);
             c97Var.setTextSize(14);
             i2.addView(c97Var, vxe.t(or7.s4, -2, 1, 12, 17, 12, 17));
             TextView textView3 = new TextView(context);
@@ -148,17 +148,17 @@ public final class d97 extends FrameLayout {
             textView3.setGravity(17);
             cub.X(textView3, i4, atbVar);
             textView3.setTextSize(1, 20.0f);
-            textView3.setText(ue6.M0(z ? 2131746763 : 2131746673, null));
+            textView3.setText(ue6.M0(z ? 2131746760 : 2131746670, null));
             i2.addView(textView3, vxe.t(-1, -2, 1, 12, 0, 12, 0));
             TextView textView4 = new TextView(context);
             textView4.setGravity(17);
             cub.X(textView4, i4, atbVar);
             textView4.setTextSize(1, 14.0f);
-            nm9.q(null, null, z ? 2131746759 : 2131746669, new Object[]{k}, textView4);
+            nm9.q(null, null, z ? 2131746756 : 2131746666, new Object[]{k}, textView4);
             i2.addView(textView4, vxe.t(-1, -2, 1, 32, 9, 32, 19));
             fp8 fp8Var = new fp8(atbVar, context, true);
             fp8Var.setOnClickListener(new lx2(z, c71Var, runnable, b));
-            fp8Var.c(ue6.M0(z ? 2131746765 : 2131746675, null), false, false);
+            fp8Var.c(ue6.M0(z ? 2131746762 : 2131746672, null), false, false);
             i2.addView(fp8Var, vxe.t(-1, 48, 1, 0, 0, 0, 4));
         }
         c71Var.N = i2;
@@ -183,7 +183,7 @@ public final class d97 extends FrameLayout {
                     calendar.setTimeInMillis(j);
                     int i3 = calendar.get(6);
                     int i4 = calendar.get(1);
-                    str = (i3 == i && i2 == i4) ? ue6.a0(null, null, 2131746907, ue6.D0().o0().format(new Date(j))) : (i3 + 1 == i && i2 == i4) ? ue6.a0(null, null, 2131746906, ue6.D0().o0().format(new Date(j))) : Math.abs(System.currentTimeMillis() - j) < 31536000000L ? ue6.a0(null, null, 2131746908, ue6.D0().p0().format(new Date(j)), ue6.D0().o0().format(new Date(j))) : ue6.a0(null, null, 2131746908, ue6.D0().B0().format(new Date(j)), ue6.D0().o0().format(new Date(j)));
+                    str = (i3 == i && i2 == i4) ? ue6.a0(null, null, 2131746904, ue6.D0().o0().format(new Date(j))) : (i3 + 1 == i && i2 == i4) ? ue6.a0(null, null, 2131746903, ue6.D0().o0().format(new Date(j))) : Math.abs(System.currentTimeMillis() - j) < 31536000000L ? ue6.a0(null, null, 2131746905, ue6.D0().p0().format(new Date(j)), ue6.D0().o0().format(new Date(j))) : ue6.a0(null, null, 2131746905, ue6.D0().B0().format(new Date(j)), ue6.D0().o0().format(new Date(j)));
                 } catch (Exception e) {
                     zd4.g(e, true);
                 }
@@ -216,7 +216,7 @@ public final class d97 extends FrameLayout {
             calendar2.setTimeInMillis(j2);
             int i7 = calendar2.get(6);
             int i8 = calendar2.get(1);
-            str = (i7 == i5 && i6 == i8) ? ue6.a0(null, null, 2131746916, ue6.D0().o0().format(new Date(j2))) : (i7 + 1 == i5 && i6 == i8) ? ue6.a0(null, null, 2131746915, ue6.D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? ue6.a0(null, null, 2131746917, ue6.D0().p0().format(new Date(j2)), ue6.D0().o0().format(new Date(j2))) : ue6.a0(null, null, 2131746917, ue6.D0().B0().format(new Date(j2)), ue6.D0().o0().format(new Date(j2)));
+            str = (i7 == i5 && i6 == i8) ? ue6.a0(null, null, 2131746913, ue6.D0().o0().format(new Date(j2))) : (i7 + 1 == i5 && i6 == i8) ? ue6.a0(null, null, 2131746912, ue6.D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? ue6.a0(null, null, 2131746914, ue6.D0().p0().format(new Date(j2)), ue6.D0().o0().format(new Date(j2))) : ue6.a0(null, null, 2131746914, ue6.D0().B0().format(new Date(j2)), ue6.D0().o0().format(new Date(j2)));
         } catch (Exception e2) {
             zd4.g(e2, true);
         }
@@ -250,24 +250,24 @@ public final class d97 extends FrameLayout {
                 long currentTimeMillis = System.currentTimeMillis();
                 float max = Math.max(this.G, gl.M(144.0f));
                 this.G = max;
-                float max2 = Math.max(max, textView.getPaint().measureText(ue6.M0(2131746910, null)) + gl.M(48.0f));
+                float max2 = Math.max(max, textView.getPaint().measureText(ue6.M0(2131746907, null)) + gl.M(48.0f));
                 this.G = max2;
-                float max3 = Math.max(max2, textView.getPaint().measureText(ue6.M0(2131746914, null) + this.f.getPaint().measureText(ue6.M0(2131746912, null))) + gl.M(64.0f));
+                float max3 = Math.max(max2, textView.getPaint().measureText(ue6.M0(2131746911, null) + this.f.getPaint().measureText(ue6.M0(2131746909, null))) + gl.M(64.0f));
                 this.G = max3;
-                float max4 = Math.max(max3, textView.getPaint().measureText(ue6.a0(null, null, 2131746911, ue6.D0().o0().format(new Date(currentTimeMillis)))) + ((float) gl.M(48.0f)));
+                float max4 = Math.max(max3, textView.getPaint().measureText(ue6.a0(null, null, 2131746908, ue6.D0().o0().format(new Date(currentTimeMillis)))) + ((float) gl.M(48.0f)));
                 this.G = max4;
                 int i3 = this.E;
                 if (i3 > 86400) {
                     f = 48.0f;
-                    max4 = Math.max(max4, textView.getPaint().measureText(ue6.a0(null, null, 2131746909, ue6.D0().o0().format(new Date(currentTimeMillis)))) + gl.M(48.0f));
+                    max4 = Math.max(max4, textView.getPaint().measureText(ue6.a0(null, null, 2131746906, ue6.D0().o0().format(new Date(currentTimeMillis)))) + gl.M(48.0f));
                     this.G = max4;
                 } else {
                     f = 48.0f;
                 }
                 if (i3 > 172800) {
-                    float max5 = Math.max(max4, textView.getPaint().measureText(ue6.a0(null, null, 2131746913, ue6.D0().p0().format(new Date(currentTimeMillis)), ue6.D0().o0().format(new Date(currentTimeMillis)))) + gl.M(f));
+                    float max5 = Math.max(max4, textView.getPaint().measureText(ue6.a0(null, null, 2131746910, ue6.D0().p0().format(new Date(currentTimeMillis)), ue6.D0().o0().format(new Date(currentTimeMillis)))) + gl.M(f));
                     this.G = max5;
-                    this.G = Math.max(max5, textView.getPaint().measureText(ue6.a0(null, null, 2131746913, ue6.D0().B0().format(new Date(currentTimeMillis)), ue6.D0().o0().format(new Date(currentTimeMillis)))) + gl.M(f));
+                    this.G = Math.max(max5, textView.getPaint().measureText(ue6.a0(null, null, 2131746910, ue6.D0().B0().format(new Date(currentTimeMillis)), ue6.D0().o0().format(new Date(currentTimeMillis)))) + gl.M(f));
                 }
             }
         }

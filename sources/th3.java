@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class th3 extends FrameLayout {
     public era E;
@@ -647,7 +647,7 @@ public final class th3 extends FrameLayout {
                     gl.e3(nj3Var.l0, 500L);
                     this.V = false;
                     this.E.setTextSize(10);
-                    this.E.l(ue6.M0(2131748047, null), false);
+                    this.E.l(ue6.M0(2131748044, null), false);
                     return;
                 }
                 TLRPC.User user = this.f;

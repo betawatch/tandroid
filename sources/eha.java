@@ -6,7 +6,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class eha extends LinearLayout {
     public TextView a;
@@ -30,11 +30,11 @@ public abstract class eha extends LinearLayout {
         this.e = i;
         if (i != 0) {
             if (i == 1) {
-                textView2.setText(ue6.M0(2131742351, null));
-                t96Var.setText(ue6.M0(2131742350, null));
-                textView.setText(ue6.M0(2131742348, null));
+                textView2.setText(ue6.M0(2131742348, null));
+                t96Var.setText(ue6.M0(2131742347, null));
+                textView.setText(ue6.M0(2131742345, null));
                 textView3.setVisibility(0);
-                textView3.setText(ue6.M0(2131742349, null));
+                textView3.setText(ue6.M0(2131742346, null));
                 return;
             }
             if (i == 2) {

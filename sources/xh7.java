@@ -29,7 +29,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SessionsActivity;
 import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xh7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -125,22 +125,22 @@ public final /* synthetic */ class xh7 implements Runnable {
                     if (i8 != 5) {
                         if (i8 != 150) {
                             if (i8 == 100) {
-                                textView2.setText(ue6.M0(2131742379, null));
+                                textView2.setText(ue6.M0(2131742376, null));
                                 break;
                             } else if (i8 != 101) {
                             }
                         }
-                        textView2.setText(ue6.M0(2131742380, null));
-                        textView.setText(ue6.M0(2131742378, null));
+                        textView2.setText(ue6.M0(2131742377, null));
+                        textView.setText(ue6.M0(2131742375, null));
                         textView.setVisibility(0);
                         textView.setOnClickListener(new yu7(ci8Var, (byte) 17));
                         break;
                     } else {
-                        textView2.setText(ue6.M0(2131742382, null));
+                        textView2.setText(ue6.M0(2131742379, null));
                         break;
                     }
                 } else {
-                    textView2.setText(ue6.M0(2131742381, null));
+                    textView2.setText(ue6.M0(2131742378, null));
                     break;
                 }
             case 8:
@@ -148,8 +148,8 @@ public final /* synthetic */ class xh7 implements Runnable {
                 int i9 = this.b;
                 RectF rectF = ProfileActivity.Z6;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
-                alertDialog$Builder.a.S = ue6.M0(2131746364, null);
-                alertDialog$Builder.a.U = ue6.M0(2131746365, null);
+                alertDialog$Builder.a.S = ue6.M0(2131746361, null);
+                alertDialog$Builder.a.U = ue6.M0(2131746362, null);
                 alertDialog$Builder.j(ue6.M0(2131751555, null), new vg((Object) profileActivity, i9, (byte) 19));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.c(-1);
@@ -249,7 +249,7 @@ public final /* synthetic */ class xh7 implements Runnable {
                 k5 k5Var = (k5) this.c;
                 try {
                     if (i16 == 1) {
-                        or7.e().k(or7.S4, 1, ue6.M0(2131743478, null));
+                        or7.e().k(or7.S4, 1, ue6.M0(2131743475, null));
                     } else if (i16 == 2) {
                         or7.f(k5Var.a).k(or7.l5, 6);
                     }
@@ -436,7 +436,7 @@ public final /* synthetic */ class xh7 implements Runnable {
                         } else if (btcVar.h != null && btcVar.c == 2) {
                             String[] I = DictationAsr.I();
                             ArrayList arrayList3 = new ArrayList();
-                            arrayList3.add(ue6.M0(2131744980, null));
+                            arrayList3.add(ue6.M0(2131744977, null));
                             boolean y = DictationAsr.y();
                             int i25 = y ? 0 : -1;
                             for (int i26 = 0; i26 < I.length; i26++) {

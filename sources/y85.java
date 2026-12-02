@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y85 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -62,9 +62,9 @@ public final /* synthetic */ class y85 implements View.OnClickListener {
                 boolean W = ae2.W(jc5Var.O2);
                 v95 v95Var = jc5Var.T2;
                 if (W) {
-                    v95Var.b(ue6.M0(2131743089, null), true);
+                    v95Var.b(ue6.M0(2131743086, null), true);
                 } else {
-                    v95Var.b(ue6.M0(2131742948, null), true);
+                    v95Var.b(ue6.M0(2131742945, null), true);
                 }
                 Calendar calendar = Calendar.getInstance();
                 boolean g = ij.g(null, null, 0L, 604800L, 3, pu7Var, ta5Var, ua5Var);

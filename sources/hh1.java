@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class hh1 extends FrameLayout {
     public int E;
@@ -91,14 +91,14 @@ public final class hh1 extends FrameLayout {
         int i2 = etb.Fj;
         cub.X(textView, i2, null);
         textView.setTag(Integer.valueOf(i2));
-        textView.setText(ue6.M0(2131748523, null));
+        textView.setText(ue6.M0(2131748520, null));
         textView.setGravity(1);
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 15.0f);
         int i3 = etb.Gj;
         cub.X(textView2, i3, null);
         textView2.setTag(Integer.valueOf(i3));
-        textView2.setText(ue6.M0(2131748522, null));
+        textView2.setText(ue6.M0(2131748519, null));
         textView2.setGravity(1);
         this.I.addView(w69Var, vxe.t(or7.E1, or7.E1, 1, 0, 0, 0, 20));
         this.I.addView(textView, vxe.t(-2, -2, 1, 0, 0, 0, 10));
@@ -148,7 +148,7 @@ public final class hh1 extends FrameLayout {
         this.y.clear();
         if (this.d != null) {
             this.y.add(new gh1(4, false));
-            this.y.add(new gh1(1, ue6.M0(2131744542, null)));
+            this.y.add(new gh1(1, ue6.M0(2131744539, null)));
             this.y.add(new gh1(0, false));
             this.y.add(new gh1(2, false));
             if (this.d.prepaid_giveaways.size() > 0) {
@@ -204,7 +204,7 @@ public final class hh1 extends FrameLayout {
                 }
                 this.y.add(new gh1(6, ue6.M0(ae2.V(this.J) ? 2131753590 : 2131753589, null)));
             }
-            this.y.add(new gh1(1, ue6.M0(2131748660, null)));
+            this.y.add(new gh1(1, ue6.M0(2131748657, null)));
             this.y.add(new gh1(3, this.d.boost_url));
             if (fg7.s1(this.b).l4.X1.f && ae2.N(this.J)) {
                 this.y.add(new gh1(6, ue6.M0(ae2.V(this.J) ? 2131753254 : 2131753253, null)));

@@ -33,7 +33,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cp7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -273,7 +273,7 @@ public final /* synthetic */ class cp7 implements Runnable {
                 y28 y28Var = (y28) this.b;
                 a8 a8Var = (a8) this.c;
                 PasscodeActivity passcodeActivity2 = (PasscodeActivity) y28Var.c;
-                a8Var.setText(ue6.M0(!passcodeActivity2.E ? 2131747370 : 2131747371, null));
+                a8Var.setText(ue6.M0(!passcodeActivity2.E ? 2131747367 : 2131747368, null));
                 a8Var.setIcon(!passcodeActivity2.E ? R.drawable.msg_permissions : R.drawable.msg_pin_code);
                 passcodeActivity2.x0();
                 if (passcodeActivity2.q0()) {
@@ -372,10 +372,10 @@ public final /* synthetic */ class cp7 implements Runnable {
                 if (i9 != 0) {
                     if (i9 == 1) {
                         l58Var.x = "male";
-                        l58Var.Z[4].setText(ue6.M0(2131747225, null));
+                        l58Var.Z[4].setText(ue6.M0(2131747222, null));
                     } else if (i9 == 2) {
                         l58Var.x = "female";
-                        l58Var.Z[4].setText(ue6.M0(2131747286, null));
+                        l58Var.Z[4].setText(ue6.M0(2131747283, null));
                     }
                 }
                 if (!TextUtils.isEmpty(rl7Var.m)) {
@@ -403,7 +403,7 @@ public final /* synthetic */ class cp7 implements Runnable {
                     iArr[2] = 0;
                     iArr[1] = 0;
                     iArr[0] = 0;
-                    l58Var.Z[8].setText(ue6.M0(2131747211, null));
+                    l58Var.Z[8].setText(ue6.M0(2131747208, null));
                     break;
                 } else {
                     iArr[0] = i2;
@@ -431,7 +431,7 @@ public final /* synthetic */ class cp7 implements Runnable {
                             break;
                         }
                     } else {
-                        ij.u0(l58Var2.getParentActivity(), ue6.M0(2131743465, null), true);
+                        ij.u0(l58Var2.getParentActivity(), ue6.M0(2131743462, null), true);
                         break;
                     }
                 }
@@ -447,7 +447,7 @@ public final /* synthetic */ class cp7 implements Runnable {
                 } else {
                     l58Var3.Q1(false, false);
                     if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                        ij.u0(l58Var3.getParentActivity(), ue6.M0(2131743465, null), true);
+                        ij.u0(l58Var3.getParentActivity(), ue6.M0(2131743462, null), true);
                         break;
                     } else {
                         l58Var3.P1(ue6.M0(R.string.AppName, null), tL_error.text);

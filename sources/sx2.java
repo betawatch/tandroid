@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class sx2 extends tb9 {
     public final /* synthetic */ ArrayList c;
@@ -35,7 +35,7 @@ public final class sx2 extends tb9 {
         boolean z = stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered;
         era eraVar = ux2Var.b;
         if (z) {
-            eraVar.l(ue6.M0(2131748008, null), false);
+            eraVar.l(ue6.M0(2131748005, null), false);
             ne0Var.setImageResource(R.drawable.msg_addbot);
             return;
         }

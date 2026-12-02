@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class vf5 extends tb9 {
     public final Context c;
@@ -103,7 +103,7 @@ public final class vf5 extends tb9 {
             case 4:
                 xpb xpbVar = (xpb) view;
                 int i3 = xf5Var.X;
-                String M0 = i3 == 0 ? ue6.M0(2131747156, null) : ue6.c0(i3);
+                String M0 = i3 == 0 ? ue6.M0(2131747153, null) : ue6.c0(i3);
                 String M02 = ue6.M0(2131753835, null);
                 z = ((e) xf5Var).fragmentBeginToShow;
                 xpbVar.u(M02, M0, z, R.drawable.msg_autodelete, false);

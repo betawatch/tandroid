@@ -34,7 +34,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class i6a extends FrameLayout implements kr7, xsb {
     public static String[] c2;
@@ -443,15 +443,15 @@ public abstract class i6a extends FrameLayout implements kr7, xsb {
                 }
                 TextView textView = new TextView(context);
                 if (i8 != 4) {
-                    textView.setText(ue6.M0(2131747933, null));
+                    textView.setText(ue6.M0(2131747930, null));
                 } else if (i8 == 0 || i8 == 13 || i8 == 12 || i8 == 11 || i8 == 9 || i8 == 10) {
-                    textView.setText(ue6.M0(2131747934, null));
+                    textView.setText(ue6.M0(2131747931, null));
                 } else if (i8 == 1 || i8 == 2) {
-                    textView.setText(ue6.M0(2131747895, null));
+                    textView.setText(ue6.M0(2131747892, null));
                 } else if (i8 == i9) {
-                    textView.setText(ue6.M0(2131747935, null));
+                    textView.setText(ue6.M0(2131747932, null));
                 } else {
-                    textView.setText(ue6.M0(2131747924, null));
+                    textView.setText(ue6.M0(2131747921, null));
                 }
                 textView.setTextSize(1, 14.0f);
                 cub.X(textView, etb.Df, atbVar4);

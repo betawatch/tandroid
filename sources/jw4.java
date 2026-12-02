@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class jw4 {
     public static final jw4 l = b(new kv4[0], new kv4[0], Collections.EMPTY_MAP, null, new iw4("", "", "", "", null), null);
@@ -85,7 +85,7 @@ public final class jw4 {
                             } else {
                                 String f = Build.VERSION.SDK_INT >= 24 ? vh0.f(file) : null;
                                 if (f == null || f.isEmpty()) {
-                                    f = ue6.M0(2131745558, null);
+                                    f = ue6.M0(2131745555, null);
                                 }
                                 str3 = f;
                             }

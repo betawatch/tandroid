@@ -22,7 +22,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class xy8 extends FrameLayout implements kr7 {
     public static final HashMap V = new HashMap();
@@ -170,14 +170,14 @@ public abstract class xy8 extends FrameLayout implements kr7 {
         boolean z = j3 < 0 || !(X1 == null || rgc.D(X1) || rgc.v(X1));
         if (!z) {
             str = null;
-            i2 = 2131746385;
+            i2 = 2131746382;
         } else {
             if (j3 >= 0) {
-                str2 = ue6.a0(null, null, 2131746383, bh3.s(j3));
+                str2 = ue6.a0(null, null, 2131746380, bh3.s(j3));
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("G ".concat(str2));
                 spannableStringBuilder.setSpan(new zn2(R.drawable.filled_gift_simple, 0), 0, 1, 33);
                 this.s = spannableStringBuilder;
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("+ ".concat(ue6.M0(2131746392, null)));
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("+ ".concat(ue6.M0(2131746389, null)));
                 spannableStringBuilder2.setSpan(new zn2(R.drawable.filled_add_album, 0), 0, 1, 33);
                 this.w = spannableStringBuilder2;
                 o51 o51Var = new o51(atbVar, context, true);
@@ -196,14 +196,14 @@ public abstract class xy8 extends FrameLayout implements kr7 {
                 m();
                 o();
             }
-            i2 = 2131746384;
+            i2 = 2131746381;
             str = null;
         }
         str2 = ue6.M0(i2, str);
         SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder("G ".concat(str2));
         spannableStringBuilder3.setSpan(new zn2(R.drawable.filled_gift_simple, 0), 0, 1, 33);
         this.s = spannableStringBuilder3;
-        SpannableStringBuilder spannableStringBuilder22 = new SpannableStringBuilder("+ ".concat(ue6.M0(2131746392, null)));
+        SpannableStringBuilder spannableStringBuilder22 = new SpannableStringBuilder("+ ".concat(ue6.M0(2131746389, null)));
         spannableStringBuilder22.setSpan(new zn2(R.drawable.filled_add_album, 0), 0, 1, 33);
         this.w = spannableStringBuilder22;
         o51 o51Var2 = new o51(atbVar, context, true);

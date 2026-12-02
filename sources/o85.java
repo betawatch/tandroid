@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class o85 extends e implements kr7 {
     public oqa a;
@@ -176,7 +176,7 @@ public final class o85 extends e implements kr7 {
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.simpleActionBar.setTitle(ue6.M0(2131752748, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 22));
-        this.a = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.a = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         Z(false);
         FrameLayout frameLayout = new FrameLayout(context);
         g51 g51Var = new g51(this, new lj4(this, (byte) 29));
@@ -261,12 +261,12 @@ public final class o85 extends e implements kr7 {
                 return false;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131743480, null);
+            String M0 = ue6.M0(2131743477, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             hdVar.U = ue6.M0(2131752741, null);
             alertDialog$Builder.j(ue6.M0(2131754201, null), new n85(this, b));
-            alertDialog$Builder.g(ue6.M0(2131747297, null), new n85(this, (byte) 1));
+            alertDialog$Builder.g(ue6.M0(2131747294, null), new n85(this, (byte) 1));
             showDialog(hdVar);
         }
         return false;

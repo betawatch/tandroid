@@ -20,7 +20,7 @@ import org.telegram.ui.Components.f;
 import org.telegram.ui.Components.l;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sy1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -205,7 +205,7 @@ public final /* synthetic */ class sy1 implements Runnable {
                 j22Var5.k1.presentFragment(ov1.ga(user.id));
                 break;
             case 17:
-                et2.u(null, 2131742842, new p31((c52) this.b, (atb) this.c), R.raw.copy, 36);
+                et2.u(null, 2131742839, new p31((c52) this.b, (atb) this.c), R.raw.copy, 36);
                 break;
             case 18:
                 p52 p52Var = (p52) this.b;

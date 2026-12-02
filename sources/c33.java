@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class c33 extends zy0 {
     public final boolean O1;
@@ -39,7 +39,7 @@ public final class c33 extends zy0 {
         textView.setSingleLine(true);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(gl.o());
-        textView.setText(ue6.M0(2131743098, null));
+        textView.setText(ue6.M0(2131743095, null));
         cub.X(textView, etb.Ji, this.H0);
         int M = gl.M(8.0f);
         int i = etb.Fi;
@@ -58,7 +58,7 @@ public final class c33 extends zy0 {
             o51 o51Var = new o51(this.H0, context, false);
             o51Var.setColor(etb.w0(null, etb.r7, false));
             o51Var.d.x(gl.o());
-            o51Var.i(ue6.M0(2131748546, null), false, true);
+            o51Var.i(ue6.M0(2131748543, null), false, true);
             o51Var.setOnClickListener(new jo0(this, context, o51Var, j, (byte) 1));
             this.b.addView(o51Var, vxe.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 12.0f));
         }
@@ -88,7 +88,7 @@ public final class c33 extends zy0 {
 
     @Override // zy0
     public final CharSequence E0() {
-        return ue6.M0(2131744081, null);
+        return ue6.M0(2131744078, null);
     }
 
     @Override // yx0
@@ -118,14 +118,14 @@ public final class c33 extends zy0 {
         if (zv9Var != null) {
             zy0Var.W1 = true;
             o51 o51Var = new o51(d73Var, context, true);
-            o51Var.i(ue6.M0(2131748548, null), false, true);
+            o51Var.i(ue6.M0(2131748545, null), false, true);
             zy0Var.b.addView(o51Var, vxe.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, (z ? 52 : 0) + 12));
             o51Var.setOnClickListener(new f91(zy0Var, zv9Var, o51Var));
             if (z) {
                 o51 o51Var2 = new o51(d73Var, context, false);
                 o51Var2.setColor(etb.w0(null, etb.r7, false));
                 o51Var2.d.x(gl.o());
-                o51Var2.i(ue6.M0(2131748546, null), false, true);
+                o51Var2.i(ue6.M0(2131748543, null), false, true);
                 zy0Var = this;
                 o51Var2.setOnClickListener(new ae(this, context, d73Var, i, o51Var2, getgroupcallstreamrtmpurl, (byte) 3));
                 zy0Var.b.addView(o51Var2, vxe.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 12.0f));

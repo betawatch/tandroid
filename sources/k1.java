@@ -14,7 +14,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -70,11 +70,11 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
             case 5:
                 eb ebVar = (eb) obj;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ebVar.getContext());
-                String M0 = ue6.M0(2131742462, null);
+                String M0 = ue6.M0(2131742459, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131742463, null);
-                alertDialog$Builder.j(ue6.M0(2131747548, null), new ta(ebVar));
+                hdVar.U = ue6.M0(2131742460, null);
+                alertDialog$Builder.j(ue6.M0(2131747545, null), new ta(ebVar));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.o();
                 break;
@@ -132,7 +132,7 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                     int i = ((f70) view).e;
                     if (g70Var.Z() == 0 && i > 0) {
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(g70Var.getParentActivity());
-                        String M02 = ue6.M0(2131748333, null);
+                        String M02 = ue6.M0(2131748330, null);
                         hd hdVar2 = alertDialog$Builder2.a;
                         hdVar2.S = M02;
                         hdVar2.U = ue6.a0("AutoDeleteConfirmMessage", null, 2131753850, ue6.c0(i * 60));
@@ -251,7 +251,7 @@ public final /* synthetic */ class k1 implements View.OnClickListener {
                 String concat = M03.concat(str);
                 hd hdVar3 = alertDialog$Builder3.a;
                 hdVar3.S = concat;
-                hdVar3.U = ue6.M0(2131744461, null);
+                hdVar3.U = ue6.M0(2131744458, null);
                 alertDialog$Builder3.j(d71Var.b.i, new ng0(d71Var, (byte) 23));
                 alertDialog$Builder3.g(ue6.M0(2131752562, null), null);
                 d71Var.d.showDialog(hdVar3);

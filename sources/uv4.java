@@ -26,7 +26,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class uv4 extends FrameLayout {
     public static int e0;
@@ -337,9 +337,9 @@ public final class uv4 extends FrameLayout {
             }
             g((ddbVar == null || !ddbVar.K) ? null : gl.h0((int) Math.max(0.0f, ((ddbVar.a0 - ddbVar.Z) * ddbVar.h0) / 1000.0f), false, false));
             if (ddbVar == null || !ddbVar.K) {
-                this.P = ue6.M0(2131744326, null);
+                this.P = ue6.M0(2131744323, null);
             } else {
-                this.P = ue6.M0(2131744326, null) + ", " + ue6.z((int) Math.max(0.0f, ((ddbVar.a0 - ddbVar.Z) * ddbVar.h0) / 1000.0f));
+                this.P = ue6.M0(2131744323, null) + ", " + ue6.z((int) Math.max(0.0f, ((ddbVar.a0 - ddbVar.Z) * ddbVar.h0) / 1000.0f));
             }
         }
         b(ddbVar);

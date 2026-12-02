@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class na2 extends d6 {
     public final /* synthetic */ Context a;
@@ -31,10 +31,10 @@ public final class na2 extends d6 {
                     return;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wa2Var.getResourceProvider(), this.a);
-                String M0 = ue6.M0(wa2Var.b0 ? 2131748448 : 2131748446, null);
+                String M0 = ue6.M0(wa2Var.b0 ? 2131748445 : 2131748443, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = gl.T2(ue6.a0(null, null, wa2Var.b0 ? 2131748449 : 2131748447, rw6.p(wa2Var.getMessagesController().N2, "/", K, new StringBuilder())));
+                hdVar.U = gl.T2(ue6.a0(null, null, wa2Var.b0 ? 2131748446 : 2131748444, rw6.p(wa2Var.getMessagesController().N2, "/", K, new StringBuilder())));
                 alertDialog$Builder.j(ue6.M0(2131751728, null), new fe1(this, (byte) 22));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 wa2Var.showDialog(hdVar);

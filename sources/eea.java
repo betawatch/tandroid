@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class eea extends FrameLayout {
     public boolean a;
@@ -199,9 +199,9 @@ public final class eea extends FrameLayout {
             ne0Var.setRoundRadius(gl.M(21.0f));
             ne0Var.g(X1, bc0Var);
             textView4.setText(rgc.r(X1));
-            textView3.setText(ue6.M0(2131745278, null));
+            textView3.setText(ue6.M0(2131745275, null));
             if (TLObject.hasFlag(tL_connectedBot.flags, 2)) {
-                textView2.setText(ue6.a0(null, null, 2131745276, ue6.x(tL_connectedBot.date, false)));
+                textView2.setText(ue6.a0(null, null, 2131745273, ue6.x(tL_connectedBot.date, false)));
                 return;
             }
             return;
@@ -227,7 +227,7 @@ public final class eea extends FrameLayout {
             textView4.setText(sb);
             if ((tL_authorization.flags & 1) != 0) {
                 setTag(Integer.valueOf(etb.I6));
-                e1 = ue6.M0(2131747543, null);
+                e1 = ue6.M0(2131747540, null);
             } else {
                 setTag(Integer.valueOf(etb.A6));
                 e1 = ue6.e1(tL_authorization.date_active);

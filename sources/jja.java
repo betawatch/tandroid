@@ -40,7 +40,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class jja extends yx0 implements kr7 {
     public static final /* synthetic */ int P2 = 0;
@@ -308,7 +308,7 @@ public class jja extends yx0 implements kr7 {
         pia piaVar = new pia(this, b2);
         l7 l7Var = ps4Var.r;
         l7Var.addTextChangedListener(piaVar);
-        l7Var.setHint(ue6.M0(2131745158, null));
+        l7Var.setHint(ue6.M0(2131745155, null));
         l7Var.setOnEditorActionListener(new j(this, (byte) 24));
         ps4Var.setCloseButtonOnClickListener(new eia(this, b4));
         frameLayout.addView(ps4Var, vxe.d(-1, 40.0f, 83, 11.0f, 7.0f, 11.0f, 11.0f));
@@ -867,7 +867,7 @@ public class jja extends yx0 implements kr7 {
         if (z5) {
             cub.X(suaVar, etb.eh, this.H0);
         }
-        suaVar.setText(ue6.M0(2131747888, null));
+        suaVar.setText(ue6.M0(2131747885, null));
         jiaVar4.setEmptyView(a8bVar);
         jiaVar4.setHideIfEmpty(false);
         jiaVar4.X1 = true;
@@ -1032,7 +1032,7 @@ public class jja extends yx0 implements kr7 {
                 if (!this.Y1 || this.f2[1] == null) {
                     textView3.setText(ue6.M0(2131751719, null).toUpperCase());
                 } else {
-                    textView3.setText(ue6.M0(2131743029, null).toUpperCase());
+                    textView3.setText(ue6.M0(2131743026, null).toUpperCase());
                 }
                 textView3.setOnClickListener(new cia(this, (byte) 6));
                 frameLayout5.addView(textView3, vxe.e(-1, -1, or7.D1));
@@ -1136,7 +1136,7 @@ public class jja extends yx0 implements kr7 {
             editText.setTextColor(etb.v0(i14, this.H0));
             oiaVar.getEditText().setCursorColor(etb.v0(i14, this.H0));
         }
-        oiaVar.setHint(ue6.M0(2131745180, null));
+        oiaVar.setHint(ue6.M0(2131745177, null));
         oiaVar.v();
         oiaVar.setPadding(0, 0, gl.M(84.0f), 0);
         miaVar.addView(oiaVar, vxe.e(-1, -2, 51));
@@ -1194,7 +1194,7 @@ public class jja extends yx0 implements kr7 {
             TextView textView5 = new TextView(context);
             cub.X(textView5, i8, this.H0);
             textView5.setTextSize(1, 14.0f);
-            textView5.setText(ue6.Z(2131743223, gl.h0(num.intValue(), false, false)));
+            textView5.setText(ue6.Z(2131743220, gl.h0(num.intValue(), false, false)));
             linearLayout5.addView(textView5, vxe.t(-2, -2, 16, 9, 0, 0, 0));
             g4f.b(linearLayout5, 0.025f, 1.5f);
             linearLayout5.setOnClickListener(new cia(this, (byte) 1));
@@ -1468,7 +1468,7 @@ public class jja extends yx0 implements kr7 {
                 TLRPC.Chat M02 = fg7.s1(this.a).M0(Long.valueOf(-dialog.id));
                 if ((!ae2.n(M02) && !M02.megagroup) || b == 2 || b == 3) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M03 = ue6.M0(2131745314, null);
+                    String M03 = ue6.M0(2131745311, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M03;
                     if (b == 3) {
@@ -1480,29 +1480,29 @@ public class jja extends yx0 implements kr7 {
                     } else if (b != 2) {
                         hdVar.U = ue6.M0(2131752406, null);
                     } else if (this.e2) {
-                        hdVar.U = ue6.M0(2131746304, null);
+                        hdVar.U = ue6.M0(2131746301, null);
                     } else if (ae2.P(10, M0)) {
                         hdVar.U = ue6.M0(2131751049, null);
                     } else {
                         hdVar.U = ue6.M0(2131751050, null);
                     }
-                    zo8.y(null, 2131747548, alertDialog$Builder, null);
+                    zo8.y(null, 2131747545, alertDialog$Builder, null);
                     return;
                 }
             }
         } else if (bh3.B(dialog.id) && b != 0) {
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(activity);
-            String M04 = ue6.M0(2131745314, null);
+            String M04 = ue6.M0(2131745311, null);
             hd hdVar2 = alertDialog$Builder2.a;
             hdVar2.S = M04;
             if (b == 3) {
-                hdVar2.U = ue6.M0(2131743733, null);
+                hdVar2.U = ue6.M0(2131743730, null);
             } else if (b != 0) {
-                hdVar2.U = ue6.M0(2131746893, null);
+                hdVar2.U = ue6.M0(2131746890, null);
             } else {
                 hdVar2.U = ue6.M0(2131748850, null);
             }
-            zo8.y(null, 2131747548, alertDialog$Builder2, null);
+            zo8.y(null, 2131747545, alertDialog$Builder2, null);
             return;
         }
         long j = dialog.id;
@@ -2031,7 +2031,7 @@ public class jja extends yx0 implements kr7 {
         atb atbVar = this.H0;
         byte b = 1;
         FrameLayout frameLayout = this.r1;
-        (M3 ? new p31(frameLayout, atbVar).Q(R.raw.star_premium_2, 36, gl.T2(ue6.a0(null, null, 2131743405, r))) : new p31(frameLayout, atbVar).K(R.raw.star_premium_2, gl.T2(ue6.a0(null, null, 2131743405, r)), ue6.M0(2131743404, null), new eia(this, b))).j();
+        (M3 ? new p31(frameLayout, atbVar).Q(R.raw.star_premium_2, 36, gl.T2(ue6.a0(null, null, 2131743402, r))) : new p31(frameLayout, atbVar).K(R.raw.star_premium_2, gl.T2(ue6.a0(null, null, 2131743402, r)), ue6.M0(2131743401, null), new eia(this, b))).j();
     }
 
     public final void O0() {

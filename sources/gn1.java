@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gn1 implements vhc {
     public final /* synthetic */ byte a;
@@ -44,8 +44,8 @@ public final /* synthetic */ class gn1 implements vhc {
                 ov1 ov1Var = cr1Var.b;
                 if (ov1Var.getParentActivity() != null) {
                     Activity parentActivity = ov1Var.getParentActivity();
-                    String M0 = ue6.M0(2131746008, null);
-                    int i2 = ae2.p0(ov1Var.e) ? 2131746012 : 2131746013;
+                    String M0 = ue6.M0(2131746005, null);
+                    int i2 = ae2.p0(ov1Var.e) ? 2131746009 : 2131746010;
                     long j = this.b;
                     SpannableStringBuilder T2 = gl.T2(ue6.a0(null, null, i2, bh3.s(j)));
                     String H = l.longValue() > 0 ? ue6.H(',', "RemoveMessageFeeRefund", (int) l.longValue()) : null;

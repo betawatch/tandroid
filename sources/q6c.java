@@ -23,7 +23,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class q6c extends FrameLayout implements kr7, y94, xsb {
     public final p6c E;
@@ -1921,20 +1921,20 @@ public final class q6c extends FrameLayout implements kr7, y94, xsb {
             jd2 jd2Var = new jd2(L, currentAccount, j5, j4, ov1Var, resourceProvider);
             hx5 M = L.M();
             M.b(R.drawable.msg_arrow_back, ue6.M0(2131753741, null), new jo1(L, (byte) 0), false);
-            M.b(R.drawable.msg_tone_on, ue6.M0(2131744993, null), new rd7(L, currentAccount, j5, j4, M, ov1Var, resourceProvider), false);
+            M.b(R.drawable.msg_tone_on, ue6.M0(2131744990, null), new rd7(L, currentAccount, j5, j4, M, ov1Var, resourceProvider), false);
             a8 B2 = M.B();
-            M.b(R.drawable.msg_mute_period, ue6.M0(2131748054, null), new ks6((Object) L, (Object) resourceProvider, currentAccount, (Object) jd2Var, (byte) 16), false);
-            M.b(R.drawable.msg_customize, ue6.M0(2131747634, null), new vx4((Object) L, j5, j4, (Object) ov1Var, (Object) resourceProvider, (byte) 3), false);
+            M.b(R.drawable.msg_mute_period, ue6.M0(2131748051, null), new ks6((Object) L, (Object) resourceProvider, currentAccount, (Object) jd2Var, (byte) 16), false);
+            M.b(R.drawable.msg_customize, ue6.M0(2131747631, null), new vx4((Object) L, j5, j4, (Object) ov1Var, (Object) resourceProvider, (byte) 3), false);
             M.b(0, "", new kd2(L, currentAccount, j5, j4, ov1Var, resourceProvider), false);
             new ld2(currentAccount, j5, j4, M.B(), B2).run();
             long j6 = tL_forumTopic2.id;
             long j7 = q6cVar.f;
             fg7 fg7Var2 = fg7Var;
             if (fg7Var2.p2(j7, j6, null)) {
-                M0 = ue6.M0(2131743494, null);
+                M0 = ue6.M0(2131743491, null);
                 i4 = R.drawable.msg_unmute;
             } else {
-                M0 = ue6.M0(2131748060, null);
+                M0 = ue6.M0(2131748057, null);
                 i4 = R.drawable.msg_mute;
             }
             int i7 = i4;
@@ -1947,7 +1947,7 @@ public final class q6c extends FrameLayout implements kr7, y94, xsb {
                 b = 1;
             } else {
                 if (tL_forumTopic.closed) {
-                    M02 = ue6.M0(2131745801, null);
+                    M02 = ue6.M0(2131745798, null);
                     i5 = R.drawable.msg_topic_restart;
                 } else {
                     M02 = ue6.M0(2131751996, null);

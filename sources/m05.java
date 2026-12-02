@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class m05 extends zy0 implements kr7 {
     public boolean A2;
@@ -155,7 +155,7 @@ public final class m05 extends zy0 implements kr7 {
         t96Var.setLineSpacing(gl.M(2.33f), 1.0f);
         linearLayout.addView(t96Var, vxe.t(-1, -2, 1, 4, 4, 4, 12));
         textView.setText(ue6.M0(2131750025, null));
-        t96Var.setText(TextUtils.concat(gl.T2(ue6.a0(null, null, 2131750024, str)), " ", gl.E2(gl.j2(ue6.M0(2131750023, null), new on3((byte) 9)), true)));
+        t96Var.setText(TextUtils.concat(gl.T2(ue6.a0(null, null, 2131750024, str)), " ", gl.E2(gl.j2(ue6.M0(2131750023, null), new nn3((byte) 9)), true)));
         t96Var.setMaxWidth(kj5.a(t96Var.getText(), t96Var.getPaint()));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.X1 = linearLayout2;
@@ -361,7 +361,7 @@ public final class m05 extends zy0 implements kr7 {
                                 }
                                 i10.addView(lobVar, vxe.k(0.0f, 17.0f, 0.0f, 12.0f, -1, -2));
                                 o51 o51Var = new o51(atbVar, context2, true);
-                                o51Var.i(ue6.M0(2131747548, null), false, true);
+                                o51Var.i(ue6.M0(2131747545, null), false, true);
                                 i10.addView(o51Var, vxe.o(-1, 48));
                                 h.N = i10;
                                 yx0[] yx0VarArr = {h};
@@ -604,7 +604,7 @@ public final class m05 extends zy0 implements kr7 {
                         }
                         i102.addView(lobVar, vxe.k(0.0f, 17.0f, 0.0f, 12.0f, -1, -2));
                         o51 o51Var = new o51(atbVar, context2, true);
-                        o51Var.i(ue6.M0(2131747548, null), false, true);
+                        o51Var.i(ue6.M0(2131747545, null), false, true);
                         i102.addView(o51Var, vxe.o(-1, 48));
                         h.N = i102;
                         yx0[] yx0VarArr = {h};
@@ -1136,7 +1136,7 @@ public final class m05 extends zy0 implements kr7 {
                 dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    m00.v(ue6.a0(null, null, 2131743387, bh3.s(j)), p31.b0(S), R.raw.error, 36);
+                    m00.v(ue6.a0(null, null, 2131743384, bh3.s(j)), p31.b0(S), R.raw.error, 36);
                     return;
                 }
                 return;
@@ -1190,7 +1190,7 @@ public final class m05 extends zy0 implements kr7 {
         }
         e S = LaunchActivity.S();
         if (S != null) {
-            m00.v(ue6.a0(null, null, 2131743387, bh3.s(this.S1)), p31.b0(S), R.raw.error, 36);
+            m00.v(ue6.a0(null, null, 2131743384, bh3.s(this.S1)), p31.b0(S), R.raw.error, 36);
         }
     }
 

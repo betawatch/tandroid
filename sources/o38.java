@@ -28,7 +28,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class o38 extends FrameLayout implements kr7 {
     public static final int[] j0 = {R.id.passcode_btn_0, R.id.passcode_btn_1, R.id.passcode_btn_2, R.id.passcode_btn_3, R.id.passcode_btn_4, R.id.passcode_btn_5, R.id.passcode_btn_6, R.id.passcode_btn_7, R.id.passcode_btn_8, R.id.passcode_btn_9, R.id.passcode_btn_backspace, R.id.passcode_btn_fingerprint};
@@ -79,7 +79,7 @@ public class o38 extends FrameLayout implements kr7 {
     public o38(Context context) {
         super(context);
         int i;
-        String M0 = ue6.M0(2131743495, null);
+        String M0 = ue6.M0(2131743492, null);
         int i2 = 0;
         this.H = 0;
         c25 c25Var = new c25();
@@ -1183,8 +1183,8 @@ public class o38 extends FrameLayout implements kr7 {
             if (new qj0(new pj0(getContext())).a(15) == 0 && fre.d() && !fre.a()) {
                 sed sedVar = new sed(LaunchActivity.H1, qr.g(getContext()), new dp0(this, b));
                 tj0 tj0Var = new tj0();
-                tj0Var.a = ue6.M0(2131743495, null);
-                tj0Var.c = ue6.M0(2131743437, null);
+                tj0Var.a = ue6.M0(2131743492, null);
+                tj0Var.c = ue6.M0(2131743434, null);
                 tj0Var.d = (byte) 15;
                 sedVar.E0(tj0Var.a(), null);
                 o(false);
@@ -1237,7 +1237,7 @@ public class o38 extends FrameLayout implements kr7 {
         }
         int max = Math.max(1, (int) Math.ceil(j2 / 1000.0d));
         if (max != this.e0) {
-            textView.setText(ue6.a0(null, null, 2131743680, ue6.G(max, "Seconds", new Object[0])));
+            textView.setText(ue6.a0(null, null, 2131743677, ue6.G(max, "Seconds", new Object[0])));
             this.e0 = max;
         }
         if (textView.getVisibility() != 0) {

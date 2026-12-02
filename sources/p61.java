@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class p61 extends e {
     public n61 a;
@@ -67,7 +67,7 @@ public class p61 extends e {
         this.fragmentView = frameLayout;
         this.simpleActionBar.setBackButtonDrawable(new qd0(false));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 13));
-        this.simpleActionBar.setTitle(ue6.M0(2131747629, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131747626, null));
         ub9 ub9Var = new ub9(context, null);
         this.b = ub9Var;
         ub9Var.x1();

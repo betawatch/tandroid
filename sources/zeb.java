@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class zeb extends yx0 implements kr7 {
     public static final /* synthetic */ int T1 = 0;
@@ -279,11 +279,11 @@ public final class zeb extends yx0 implements kr7 {
             spannableStringBuilder.append((CharSequence) spannableString);
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
-        String M0 = ue6.M0(2131744133, null);
+        String M0 = ue6.M0(2131744130, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = gl.H2(ue6.M0(2131744132, null), spannableStringBuilder, "%s");
-        alertDialog$Builder.j(ue6.M0(2131746462, null), new y88((Object) this, (Object) xebVar, (Object) runnable, (byte) 16));
+        hdVar.U = gl.H2(ue6.M0(2131744129, null), spannableStringBuilder, "%s");
+        alertDialog$Builder.j(ue6.M0(2131746459, null), new y88((Object) this, (Object) xebVar, (Object) runnable, (byte) 16));
         zo8.y(null, 2131752562, alertDialog$Builder, null);
     }
 

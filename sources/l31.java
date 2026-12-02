@@ -22,7 +22,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l31 implements Runnable {
     public final /* synthetic */ byte a;
@@ -113,7 +113,7 @@ public final /* synthetic */ class l31 implements Runnable {
                 ((l71) obj2).p0((hd) obj);
                 break;
             case 5:
-                d39 d39Var = new d39((Context) obj2, ue6.M0(2131748916, null), ((String[]) obj)[0], ue6.M0(2131746226, null), false);
+                d39 d39Var = new d39((Context) obj2, ue6.M0(2131748916, null), ((String[]) obj)[0], ue6.M0(2131746223, null), false);
                 d39Var.y0();
                 d39Var.show();
                 break;
@@ -241,7 +241,7 @@ public final /* synthetic */ class l31 implements Runnable {
             case 18:
                 kg1 kg1Var = (kg1) obj2;
                 kg1Var.getClass();
-                p31.b0(kg1Var).Q(R.raw.ic_ban, 36, gl.T2(ue6.a0(null, null, 2131745774, rgc.k((TLRPC.User) obj, true)))).k(false);
+                p31.b0(kg1Var).Q(R.raw.ic_ban, 36, gl.T2(ue6.a0(null, null, 2131745771, rgc.k((TLRPC.User) obj, true)))).k(false);
                 kg1Var.Z0();
                 break;
             case 19:
@@ -252,7 +252,7 @@ public final /* synthetic */ class l31 implements Runnable {
                     et2.u(null, 2131752433, p31.b0(kg1Var2), R.raw.msg_antispam, 36);
                     break;
                 } else {
-                    et2.u(null, 2131743524, tLObject2 instanceof TLRPC.TL_boolFalse ? p31.b0(kg1Var2) : p31.b0(kg1Var2), R.raw.error, 36);
+                    et2.u(null, 2131743521, tLObject2 instanceof TLRPC.TL_boolFalse ? p31.b0(kg1Var2) : p31.b0(kg1Var2), R.raw.error, 36);
                     break;
                 }
             case 20:

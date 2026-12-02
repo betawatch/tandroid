@@ -42,7 +42,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hxa implements Runnable {
     public final /* synthetic */ byte a;
@@ -85,10 +85,10 @@ public final /* synthetic */ class hxa implements Runnable {
         }
         if (w8cVar.K1) {
             w8cVar.dismiss();
-            or7.e().k(or7.S4, 1, ue6.M0(2131743591, null));
+            or7.e().k(or7.S4, 1, ue6.M0(2131743588, null));
             return;
         }
-        psb.y(null, 2131743591, new p31((FrameLayout) w8cVar.b, w8cVar.H0), null);
+        psb.y(null, 2131743588, new p31((FrameLayout) w8cVar.b, w8cVar.H0), null);
         r8c r8cVar = w8cVar.s1.e;
         String str = w8cVar.r1;
         w8cVar.q1 = str;
@@ -133,10 +133,10 @@ public final /* synthetic */ class hxa implements Runnable {
         if (tL_error == null || tL_error.text.startsWith("CODE_INVALID")) {
             uccVar.D0();
         } else if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-            uccVar.L0(ue6.M0(2131743576, null), tL_error.text);
+            uccVar.L0(ue6.M0(2131743573, null), tL_error.text);
         } else {
             int intValue = Utilities.z(tL_error.text).intValue();
-            uccVar.L0(ue6.M0(2131743576, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
+            uccVar.L0(ue6.M0(2131743573, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
         }
     }
 
@@ -937,7 +937,7 @@ public final /* synthetic */ class hxa implements Runnable {
                     hd hdVar2 = alertDialog$Builder.a;
                     hdVar2.S = M02;
                     hdVar2.U = M0;
-                    m00.u(null, 2131747548, alertDialog$Builder, null);
+                    m00.u(null, 2131747545, alertDialog$Builder, null);
                     return;
                 }
                 return;

@@ -21,7 +21,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class tz3 extends yx0 implements kr7 {
     public static Pattern L1;
@@ -148,7 +148,7 @@ public class tz3 extends yx0 implements kr7 {
         frameLayout.addView(l, vxe.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 19.0f));
         fp8 fp8Var = new fp8(this.H0, context, false);
         this.s1 = fp8Var;
-        fp8Var.b(ue6.M0(2131743510, null), new ri3(this, (byte) 5), false);
+        fp8Var.b(ue6.M0(2131743507, null), new ri3(this, (byte) 5), false);
         fp8Var.setIcon(R.raw.unlock_icon);
         fp8Var.w.setClickable(true);
         frameLayout.addView(fp8Var, vxe.d(-1, 48.0f, 80, 12.0f, 10.0f, 12.0f, 10.0f));

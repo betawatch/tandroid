@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class yq5 implements kr7 {
     public z77 E;
@@ -158,9 +158,9 @@ public final class yq5 implements kr7 {
         qx0 qx0Var2 = j22Var.v2;
         byte b3 = this.V;
         if (b3 == 1) {
-            qx0Var2.setText(ue6.a0("SetPhotoFor", null, 2131745236, this.M.first_name));
+            qx0Var2.setText(ue6.a0("SetPhotoFor", null, 2131745233, this.M.first_name));
         } else if (b3 == 2) {
-            qx0Var2.setText(ue6.a0("SuggestPhotoFor", null, 2131744049, this.M.first_name));
+            qx0Var2.setText(ue6.a0("SuggestPhotoFor", null, 2131744046, this.M.first_name));
         }
     }
 
@@ -550,10 +550,10 @@ public final class yq5 implements kr7 {
         }
         yx0 i2 = zo8.i(eVar2.getParentActivity(), false, 1, null);
         if (i == 1) {
-            i2.O = ue6.a0("SetPhotoFor", null, 2131745236, this.M.first_name);
+            i2.O = ue6.a0("SetPhotoFor", null, 2131745233, this.M.first_name);
             i2.P = true;
         } else if (i == 2) {
-            i2.O = ue6.a0("SuggestPhotoFor", null, 2131744049, this.M.first_name);
+            i2.O = ue6.a0("SuggestPhotoFor", null, 2131744046, this.M.first_name);
             i2.P = true;
         } else {
             i2.O = ue6.M0(2131752080, null);

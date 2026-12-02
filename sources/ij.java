@@ -64,36 +64,36 @@ import org.telegram.ui.Components.ThemeEditorView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class ij {
     public static final Pattern a = Pattern.compile("^([a-zA-Z][a-zA-Z0-9+\\-.]*://)?([a-zA-Z0-9\\-]+\\.)+[a-zA-Z]{2,}(:\\d+)?(/[^\\s]*)?$");
 
     public static hd A(Activity activity) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747021, null));
+        SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747018, null));
         hd hdVar = alertDialog$Builder.a;
         hdVar.U = T2;
         int i = etb.L5;
         alertDialog$Builder.l(R.raw.permission_request_location, 72, etb.w0(null, i, false), null);
         alertDialog$Builder.m(i, null);
-        alertDialog$Builder.j(ue6.M0(2131747017, null), new ne(activity, (byte) 0));
+        alertDialog$Builder.j(ue6.M0(2131747014, null), new ne(activity, (byte) 0));
         alertDialog$Builder.g(ue6.M0(2131751729, null), null);
         return hdVar;
     }
 
     public static hd B(Activity activity, boolean z, TLRPC.User user, oi7 oi7Var, atb atbVar) {
         int[] iArr = new int[1];
-        String[] strArr = {ue6.M0(2131745335, null), ue6.M0(2131745334, null), ue6.M0(2131745333, null), ue6.M0(2131745332, null)};
+        String[] strArr = {ue6.M0(2131745332, null), ue6.M0(2131745331, null), ue6.M0(2131745330, null), ue6.M0(2131745329, null)};
         LinearLayout l = nf4.l(activity, 1);
         l.setPadding(0, 0, 0, gl.M(4.0f));
         TextView textView = new TextView(activity);
         if (z) {
-            textView.setText(ue6.M0(2131748590, null));
+            textView.setText(ue6.M0(2131748587, null));
         } else if (user != null) {
-            textView.setText(ue6.a0(null, null, 2131748587, rgc.k(user, true)));
+            textView.setText(ue6.a0(null, null, 2131748584, rgc.k(user, true)));
         } else {
-            textView.setText(ue6.M0(2131748588, null));
+            textView.setText(ue6.M0(2131748585, null));
         }
         cub.X(textView, etb.j5, atbVar);
         textView.setTextSize(1, 16.0f);
@@ -114,7 +114,7 @@ public abstract class ij {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, activity);
         hd hdVar = alertDialog$Builder.a;
         if (z) {
-            hdVar.S = ue6.M0(2131748589, null);
+            hdVar.S = ue6.M0(2131748586, null);
         } else {
             int i2 = etb.L5;
             int g = atbVar != null ? atbVar.g(i2) : etb.w0(null, i2, false);
@@ -126,7 +126,7 @@ public abstract class ij {
             }
         }
         alertDialog$Builder.n(l);
-        alertDialog$Builder.j(ue6.M0(2131745177, null), new o(iArr, oi7Var, (byte) 7));
+        alertDialog$Builder.j(ue6.M0(2131745174, null), new o(iArr, oi7Var, (byte) 7));
         alertDialog$Builder.h(ue6.M0(2131752562, null), null);
         return hdVar;
     }
@@ -136,9 +136,9 @@ public abstract class ij {
             return null;
         }
         yx0 i = zo8.i(eVar.getParentActivity(), false, 1, atbVar);
-        i.O = ue6.M0(2131747641, null);
+        i.O = ue6.M0(2131747638, null);
         i.P = true;
-        CharSequence[] charSequenceArr = {ue6.a0("MuteFor", null, 2131748058, ue6.G(1, "Hours", new Object[0])), ue6.a0("MuteFor", null, 2131748058, ue6.G(8, "Hours", new Object[0])), ue6.a0("MuteFor", null, 2131748058, ue6.G(2, "Days", new Object[0])), ue6.M0(2131748059, null)};
+        CharSequence[] charSequenceArr = {ue6.a0("MuteFor", null, 2131748055, ue6.G(1, "Hours", new Object[0])), ue6.a0("MuteFor", null, 2131748055, ue6.G(8, "Hours", new Object[0])), ue6.a0("MuteFor", null, 2131748055, ue6.G(2, "Days", new Object[0])), ue6.M0(2131748056, null)};
         DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() { // from class: sg
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i2) {
@@ -217,7 +217,7 @@ public abstract class ij {
         FrameLayout frameLayout = new FrameLayout(context);
         qiVar.addView(frameLayout, vxe.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(2131748056, null));
+        textView.setText(ue6.M0(2131748053, null));
         textView.setTextColor(w0);
         et2.s(textView, 1, 20.0f);
         frameLayout.addView(textView, vxe.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
@@ -287,7 +287,7 @@ public abstract class ij {
             } else {
                 iArr[0] = 4;
             }
-            charSequenceArr = new String[]{ue6.M0(2131747597, null), ue6.M0(2131747599, null), ue6.M0(2131747598, null), ue6.M0(2131747600, null), ue6.M0(2131747596, null)};
+            charSequenceArr = new String[]{ue6.M0(2131747594, null), ue6.M0(2131747596, null), ue6.M0(2131747595, null), ue6.M0(2131747597, null), ue6.M0(2131747593, null)};
             i2 = 1;
         } else {
             i2 = 1;
@@ -316,18 +316,18 @@ public abstract class ij {
                     iArr[0] = 3;
                 }
                 CharSequence[] charSequenceArr2 = new String[4];
-                charSequenceArr2[0] = ue6.M0(2131747599, null);
-                charSequenceArr2[1] = ue6.M0(2131747598, null);
-                charSequenceArr2[c] = ue6.M0(2131747600, null);
-                charSequenceArr2[3] = ue6.M0(2131747596, null);
+                charSequenceArr2[0] = ue6.M0(2131747596, null);
+                charSequenceArr2[1] = ue6.M0(2131747595, null);
+                charSequenceArr2[c] = ue6.M0(2131747597, null);
+                charSequenceArr2[3] = ue6.M0(2131747593, null);
                 charSequenceArr = charSequenceArr2;
             }
             c = 2;
             CharSequence[] charSequenceArr22 = new String[4];
-            charSequenceArr22[0] = ue6.M0(2131747599, null);
-            charSequenceArr22[1] = ue6.M0(2131747598, null);
-            charSequenceArr22[c] = ue6.M0(2131747600, null);
-            charSequenceArr22[3] = ue6.M0(2131747596, null);
+            charSequenceArr22[0] = ue6.M0(2131747596, null);
+            charSequenceArr22[1] = ue6.M0(2131747595, null);
+            charSequenceArr22[c] = ue6.M0(2131747597, null);
+            charSequenceArr22[3] = ue6.M0(2131747593, null);
             charSequenceArr = charSequenceArr22;
         }
         LinearLayout l = nf4.l(activity, i2);
@@ -396,7 +396,7 @@ public abstract class ij {
             i4 = i;
             i7 = i7;
         }
-        String M0 = ue6.M0(2131747623, null);
+        String M0 = ue6.M0(2131747620, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         alertDialog$Builder.n(l);
@@ -409,9 +409,9 @@ public abstract class ij {
             mg mgVar = new mg(i, j, d73Var, context, photo);
             yx0 yx0Var = new yx0(1, (atb) d73Var, context, true);
             yx0Var.G();
-            yx0Var.O = ue6.M0(2131745929, null);
+            yx0Var.O = ue6.M0(2131745926, null);
             yx0Var.P = true;
-            CharSequence[] charSequenceArr = {ue6.M0(2131745938, null), ue6.M0(2131745944, null), ue6.M0(2131745937, null), ue6.M0(2131745946, null), ue6.M0(2131745943, null), ue6.M0(2131745941, null), ue6.M0(2131745940, null), ue6.M0(2131745942, null)};
+            CharSequence[] charSequenceArr = {ue6.M0(2131745935, null), ue6.M0(2131745941, null), ue6.M0(2131745934, null), ue6.M0(2131745943, null), ue6.M0(2131745940, null), ue6.M0(2131745938, null), ue6.M0(2131745937, null), ue6.M0(2131745939, null)};
             int[] iArr = {R.drawable.msg_clearcache, R.drawable.msg_report_fake, R.drawable.msg_report_violence, R.drawable.msg_block2, R.drawable.msg_report_drugs, R.drawable.msg_report_personal, R.drawable.msg_report_xxx, R.drawable.msg_report_other};
             ng ngVar = new ng(new int[]{0, 6, 1, 2, 3, 4, 5, 100}, context, d73Var, mgVar, (byte) 0);
             yx0Var.L = charSequenceArr;
@@ -504,10 +504,10 @@ public abstract class ij {
         TextView textView4 = new TextView(context);
         if (j == e) {
             r22 = 0;
-            textView4.setText(ue6.M0(2131745232, null));
+            textView4.setText(ue6.M0(2131745229, null));
         } else {
             r22 = 0;
-            textView4.setText(ue6.M0(2131745577, null));
+            textView4.setText(ue6.M0(2131745574, null));
         }
         textView4.setTextColor(i6);
         textView4.setTextSize(1, 20.0f);
@@ -549,7 +549,7 @@ public abstract class ij {
             r7Var4.setBackground(etb.f0(i7, 1, -1));
             viewGroup = frameLayout4;
             viewGroup.addView(r7Var4, vxe.d(40, 40.0f, 53, 0.0f, 8.0f, 5.0f, 0.0f));
-            r7Var4.g(1, ue6.a0(null, null, 2131745568, str));
+            r7Var4.g(1, ue6.a0(null, null, 2131745565, str));
             r7Var4.setContentDescription(ue6.M0(2131754834, null));
             r7Var = r7Var4;
         }
@@ -627,12 +627,12 @@ public abstract class ij {
         g(wbVar, null, 0L, 0L, j4 == j ? 1 : 0, pu7Var3, ciVar, diVar);
         if (ConnectionsManager.getInstance(dgc.t0).isTestBackend()) {
             iArr = new int[]{0, 60, or7.W4, 86400, 604800, 1209600, 2592000, 7862400, 15724800, 31536000};
-            strArr = new String[]{ue6.M0(2131748246, null), "Every minute", "Every 5 minutes", ue6.M0(2131748248, null), ue6.M0(2131748245, null), ue6.M0(2131748249, null), ue6.M0(2131748247, null), ue6.M0(2131748251, null), ue6.M0(2131748250, null), ue6.M0(2131748244, null)};
+            strArr = new String[]{ue6.M0(2131748243, null), "Every minute", "Every 5 minutes", ue6.M0(2131748245, null), ue6.M0(2131748242, null), ue6.M0(2131748246, null), ue6.M0(2131748244, null), ue6.M0(2131748248, null), ue6.M0(2131748247, null), ue6.M0(2131748241, null)};
             textView = null;
         } else {
             iArr = new int[]{0, 86400, 604800, 1209600, 2592000, 7862400, 15724800, 31536000};
             textView = null;
-            strArr = new String[]{ue6.M0(2131748246, null), ue6.M0(2131748248, null), ue6.M0(2131748245, null), ue6.M0(2131748249, null), ue6.M0(2131748247, null), ue6.M0(2131748251, null), ue6.M0(2131748250, null), ue6.M0(2131748244, null)};
+            strArr = new String[]{ue6.M0(2131748243, null), ue6.M0(2131748245, null), ue6.M0(2131748242, null), ue6.M0(2131748246, null), ue6.M0(2131748244, null), ue6.M0(2131748248, null), ue6.M0(2131748247, null), ue6.M0(2131748241, null)};
         }
         if (z) {
             calendar = calendar2;
@@ -774,13 +774,13 @@ public abstract class ij {
                 kj5Var2.r(20.0f);
                 kj5Var2.t(gl.M(12.0f), gl.M(4.0f), etb.p1(0.25f, -16777216));
                 if (ae2.V(M02)) {
-                    M0 = ue6.M0(zArr8[0] ? 2131745572 : 2131745576, null);
-                } else if (M02 != null || X12 == null) {
-                    M0 = ue6.M0(zArr8[0] ? 2131745570 : 2131745574, null);
-                } else if (j6 == j4) {
                     M0 = ue6.M0(zArr8[0] ? 2131745569 : 2131745573, null);
+                } else if (M02 != null || X12 == null) {
+                    M0 = ue6.M0(zArr8[0] ? 2131745567 : 2131745571, null);
+                } else if (j6 == j4) {
+                    M0 = ue6.M0(zArr8[0] ? 2131745566 : 2131745570, null);
                 } else {
-                    M0 = ue6.a0(null, null, zArr8[0] ? 2131745571 : 2131745575, rgc.l(X12));
+                    M0 = ue6.a0(null, null, zArr8[0] ? 2131745568 : 2131745572, rgc.l(X12));
                 }
                 kj5Var2.u(M0);
                 kj5Var2.d = 5000L;
@@ -820,7 +820,7 @@ public abstract class ij {
         hdVar.S = str;
         hdVar.U = str2;
         if (str3 == null) {
-            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
             return alertDialog$Builder;
         }
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
@@ -919,7 +919,7 @@ public abstract class ij {
     }
 
     public static void P(Context context, e eVar, atb atbVar, ti7 ti7Var) {
-        O(context, eVar, ue6.M0(2131744446, null), ue6.M0(2131744453, null), ue6.M0(2131744427, null), null, 12, ue6.M0(2131751710, null), atbVar, ti7Var);
+        O(context, eVar, ue6.M0(2131744443, null), ue6.M0(2131744450, null), ue6.M0(2131744424, null), null, 12, ue6.M0(2131751710, null), atbVar, ti7Var);
     }
 
     public static sed Q(Context context, long j, final gj gjVar, atb atbVar, int i) {
@@ -962,14 +962,14 @@ public abstract class ij {
         LinearLayout i5 = nm9.i(context, 1);
         zhVar.addView(i5, vxe.t(-1, -2, 51, 22, 0, 22, 4));
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(i == 1 ? 2131744017 : 2131746812, null));
+        textView.setText(ue6.M0(i == 1 ? 2131744014 : 2131746809, null));
         textView.setTextColor(w0);
         et2.s(textView, 1, 20.0f);
         i5.addView(textView, vxe.t(-2, -2, 51, 0, 12, 0, 0));
         textView.setOnTouchListener(new p8((byte) 2));
         TextView textView2 = new TextView(context);
         cub.X(textView2, etb.z6, atbVar);
-        et2.q(14.0f, 1, 2131746811, textView2, null);
+        et2.q(14.0f, 1, 2131746808, textView2, null);
         i5.addView(textView2, vxe.t(-2, -2, 51, 0, 2, 0, 0));
         textView2.setOnTouchListener(new p8((byte) 3));
         LinearLayout linearLayout = new LinearLayout(context);
@@ -1066,7 +1066,7 @@ public abstract class ij {
         wb wbVar2 = new wb(context, (byte) 9);
         wbVar2.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
         wbVar2.setGravity(17);
-        wbVar2.setText(ue6.M0(i == 1 ? 2131748217 : 2131746809, null));
+        wbVar2.setText(ue6.M0(i == 1 ? 2131748214 : 2131746806, null));
         wbVar2.setTextColor(w04);
         wbVar2.setTextSize(1, 14.0f);
         int M = gl.M(8.0f);
@@ -1122,7 +1122,7 @@ public abstract class ij {
 
     public static AlertDialog$Builder S(Context context, TLRPC.EncryptedChat encryptedChat, atb atbVar) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-        alertDialog$Builder.a.S = ue6.M0(2131748333, null);
+        alertDialog$Builder.a.S = ue6.M0(2131748330, null);
         pu7 pu7Var = new pu7(context, null);
         pu7Var.setMinValue(0);
         pu7Var.setMaxValue(20);
@@ -1161,7 +1161,7 @@ public abstract class ij {
         hjVar.setBackground(null);
         cub.F(hjVar, etb.u5, etb.v5, etb.q7, null);
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(parentActivity);
-        alertDialog$Builder.a.S = ue6.M0(2131748004, null);
+        alertDialog$Builder.a.S = ue6.M0(2131748001, null);
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         alertDialog$Builder.j(ue6.M0(2131751710, null), new ew9((byte) 27));
         LinearLayout linearLayout = new LinearLayout(parentActivity);
@@ -1372,7 +1372,7 @@ public abstract class ij {
         biVar.addView(zhVar, vxe.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         o51 o51Var = new o51(null, activity, true);
         o51Var.setRoundRadius(24);
-        o51Var.i(ue6.M0(2131745390, null), false, true);
+        o51Var.i(ue6.M0(2131745387, null), false, true);
         o51Var.setOnClickListener(new g5(r1, b2));
         biVar.addView(o51Var, vxe.t(-1, 48, 0, 16, 12, 16, 12));
         i4.N = biVar;
@@ -1397,7 +1397,7 @@ public abstract class ij {
             } else if (i == 2) {
                 iArr[0] = 3;
             }
-            strArr = new String[]{ue6.M0(2131743258, null), ue6.M0(2131745084, null), ue6.M0(2131748469, null), ue6.M0(2131743257, null)};
+            strArr = new String[]{ue6.M0(2131743255, null), ue6.M0(2131745081, null), ue6.M0(2131748466, null), ue6.M0(2131743254, null)};
         } else {
             int i2 = sharedPreferences.getInt(str2, 0);
             iArr[0] = i2;
@@ -1408,7 +1408,7 @@ public abstract class ij {
             } else if (i2 == 2) {
                 iArr[0] = 0;
             }
-            strArr = new String[]{ue6.M0(2131743257, null), ue6.M0(2131743258, null), ue6.M0(2131745084, null), ue6.M0(2131748469, null), ue6.M0(2131747538, null)};
+            strArr = new String[]{ue6.M0(2131743254, null), ue6.M0(2131743255, null), ue6.M0(2131745081, null), ue6.M0(2131748466, null), ue6.M0(2131747535, null)};
         }
         String[] strArr2 = strArr;
         LinearLayout l = nf4.l(activity, 1);
@@ -1478,7 +1478,7 @@ public abstract class ij {
             str2 = str;
             z = true;
         }
-        String M0 = ue6.M0(2131743259, null);
+        String M0 = ue6.M0(2131743256, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         alertDialog$Builder.n(l);
@@ -1513,7 +1513,7 @@ public abstract class ij {
         SpannableStringBuilder T2 = gl.T2(str);
         hd hdVar = alertDialog$Builder.a;
         hdVar.U = T2;
-        alertDialog$Builder.j(ue6.M0(z ? 2131747017 : 2131752882, null), new zf(z, (Object) context, (Object) atomicBoolean, (Object) su2Var, (byte) 0));
+        alertDialog$Builder.j(ue6.M0(z ? 2131747014 : 2131752882, null), new zf(z, (Object) context, (Object) atomicBoolean, (Object) su2Var, (byte) 0));
         alertDialog$Builder.g(ue6.M0(2131752877, null), new o(atomicBoolean, su2Var, (byte) 6));
         hdVar.setOnDismissListener(new ff(atomicBoolean, su2Var, b));
         return hdVar;
@@ -1570,7 +1570,7 @@ public abstract class ij {
                 spannableStringBuilder.append((CharSequence) " ");
                 if (i2 != 1) {
                 }
-                f0(activity, ue6.M0(2131748300, null), spannableStringBuilder, ue6.M0(2131748313, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new vhc() { // from class: le
+                f0(activity, ue6.M0(2131748297, null), spannableStringBuilder, ue6.M0(2131748310, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new vhc() { // from class: le
                     @Override // vhc
                     public final void a(Object obj) {
                         if (((Boolean) obj).booleanValue()) {
@@ -1610,7 +1610,7 @@ public abstract class ij {
                             spannableStringBuilder2.append((CharSequence) " ");
                             spannableStringBuilder2.append((CharSequence) gl.T2(ue6.H(',', "MessageLockedStarsConfirmMessage2Many2", i2)));
                         }
-                        f0(activity, ue6.M0(2131748300, null), spannableStringBuilder2, ue6.M0(2131748313, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new vhc() { // from class: le
+                        f0(activity, ue6.M0(2131748297, null), spannableStringBuilder2, ue6.M0(2131748310, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new vhc() { // from class: le
                             @Override // vhc
                             public final void a(Object obj) {
                                 if (((Boolean) obj).booleanValue()) {
@@ -1636,7 +1636,7 @@ public abstract class ij {
                 spannableStringBuilder22.append((CharSequence) " ");
                 if (i2 != 1) {
                 }
-                f0(activity, ue6.M0(2131748300, null), spannableStringBuilder22, ue6.M0(2131748313, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new vhc() { // from class: le
+                f0(activity, ue6.M0(2131748297, null), spannableStringBuilder22, ue6.M0(2131748310, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new vhc() { // from class: le
                     @Override // vhc
                     public final void a(Object obj) {
                         if (((Boolean) obj).booleanValue()) {
@@ -1667,7 +1667,7 @@ public abstract class ij {
         spannableStringBuilder222.append((CharSequence) " ");
         if (i2 != 1) {
         }
-        f0(activity, ue6.M0(2131748300, null), spannableStringBuilder222, ue6.M0(2131748313, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new vhc() { // from class: le
+        f0(activity, ue6.M0(2131748297, null), spannableStringBuilder222, ue6.M0(2131748310, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new vhc() { // from class: le
             @Override // vhc
             public final void a(Object obj) {
                 if (((Boolean) obj).booleanValue()) {
@@ -1735,7 +1735,7 @@ public abstract class ij {
                 spannableStringBuilder.append((CharSequence) gl.T2(ue6.H(',', "MessageLockedStarsConfirmMessageMulti1", i6)));
                 spannableStringBuilder.append((CharSequence) " ");
                 spannableStringBuilder.append((CharSequence) gl.T2(ue6.K("MessageLockedStarsConfirmMessageMulti2", (int) max, ',', ue6.H(',', "MessageLockedStarsConfirmMessageMulti2Messages", Math.max(1, i6) * i2))));
-                f0(v0, ue6.M0(2131748300, null), spannableStringBuilder, ue6.M0(2131748313, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new ke(i, max, atbVar, vhcVar, v0, arrayList, hashMap), atbVar, true);
+                f0(v0, ue6.M0(2131748297, null), spannableStringBuilder, ue6.M0(2131748310, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new ke(i, max, atbVar, vhcVar, v0, arrayList, hashMap), atbVar, true);
                 return true;
             }
             if (!S.hasShownSheet()) {
@@ -1745,7 +1745,7 @@ public abstract class ij {
                 spannableStringBuilder2.append((CharSequence) gl.T2(ue6.H(',', "MessageLockedStarsConfirmMessageMulti1", i6)));
                 spannableStringBuilder2.append((CharSequence) " ");
                 spannableStringBuilder2.append((CharSequence) gl.T2(ue6.K("MessageLockedStarsConfirmMessageMulti2", (int) max, ',', ue6.H(',', "MessageLockedStarsConfirmMessageMulti2Messages", Math.max(1, i6) * i2))));
-                f0(v0, ue6.M0(2131748300, null), spannableStringBuilder2, ue6.M0(2131748313, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new ke(i, max, atbVar, vhcVar, v0, arrayList, hashMap), atbVar, true);
+                f0(v0, ue6.M0(2131748297, null), spannableStringBuilder2, ue6.M0(2131748310, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new ke(i, max, atbVar, vhcVar, v0, arrayList, hashMap), atbVar, true);
                 return true;
             }
         }
@@ -1755,7 +1755,7 @@ public abstract class ij {
         spannableStringBuilder22.append((CharSequence) gl.T2(ue6.H(',', "MessageLockedStarsConfirmMessageMulti1", i6)));
         spannableStringBuilder22.append((CharSequence) " ");
         spannableStringBuilder22.append((CharSequence) gl.T2(ue6.K("MessageLockedStarsConfirmMessageMulti2", (int) max, ',', ue6.H(',', "MessageLockedStarsConfirmMessageMulti2Messages", Math.max(1, i6) * i2))));
-        f0(v0, ue6.M0(2131748300, null), spannableStringBuilder22, ue6.M0(2131748313, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new ke(i, max, atbVar, vhcVar, v0, arrayList, hashMap), atbVar, true);
+        f0(v0, ue6.M0(2131748297, null), spannableStringBuilder22, ue6.M0(2131748310, null), ue6.H(',', "MessageLockedStarsConfirmMessagePay", i2), new ke(i, max, atbVar, vhcVar, v0, arrayList, hashMap), atbVar, true);
         return true;
     }
 
@@ -1937,7 +1937,7 @@ public abstract class ij {
                         TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-m2));
                         str2 = M0 != null ? M0.title : "";
                     }
-                    r0(eVar == null ? LaunchActivity.Q() : eVar, ue6.M0(2131748285, null), ue6.a0(null, null, 2131748286, str2), null);
+                    r0(eVar == null ? LaunchActivity.Q() : eVar, ue6.M0(2131748282, null), ue6.a0(null, null, 2131748283, str2), null);
                     fg7.s1(i).k2(0, m2);
                     return null;
                 }
@@ -1998,7 +1998,7 @@ public abstract class ij {
                             return null;
                         }
                         if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                            u0(Q2.getParentActivity(), ue6.M0(2131743465, null), true);
+                            u0(Q2.getParentActivity(), ue6.M0(2131743462, null), true);
                             return null;
                         }
                         r0(Q2, null, ue6.M0(2131751062, null) + "\n" + tL_error.text, null);
@@ -2089,7 +2089,7 @@ public abstract class ij {
                                             or7.f(i).k(i2, 0);
                                             break;
                                         case "SCHEDULE_TOO_MUCH":
-                                            t0(ue6.M0(2131748275, null), eVar);
+                                            t0(ue6.M0(2131748272, null), eVar);
                                             break;
                                     }
                                     return null;
@@ -2285,16 +2285,16 @@ public abstract class ij {
                                 final hd[] hdVarArr = new hd[1];
                                 byte b = 0;
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-                                String M0 = ue6.M0(2131746870, null);
+                                String M0 = ue6.M0(2131746867, null);
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.S = M0;
-                                hdVar.U = ue6.M0(2131746871, null);
+                                hdVar.U = ue6.M0(2131746868, null);
                                 final mi miVar = new mi(context);
                                 miVar.setTextSize(1, 16.0f);
                                 int i = etb.j5;
                                 cub.X(miVar, i, atbVar);
                                 cub.D(miVar, etb.Oi, atbVar);
-                                miVar.setHint(ue6.M0(2131746869, null));
+                                miVar.setHint(ue6.M0(2131746866, null));
                                 miVar.setInputType(17);
                                 miVar.setImeOptions(6);
                                 miVar.setMaxLines(10);
@@ -2377,7 +2377,7 @@ public abstract class ij {
                                 int i = timeInMillis / 86400;
                                 int i2 = (timeInMillis % 86400) / 3600;
                                 int i3 = (timeInMillis % 3600) / 60;
-                                textView.setText(ue6.a0(null, null, 2131746891, ue6.a0(null, null, 2131746890, i > 0 ? ue6.G(i, "Days", new Object[0]) : "", i2 > 0 ? ue6.G(i2, "Hours", new Object[0]) : "", i3 > 0 ? ue6.G(i3, "Minutes", new Object[0]) : "").trim()));
+                                textView.setText(ue6.a0(null, null, 2131746888, ue6.a0(null, null, 2131746887, i > 0 ? ue6.G(i, "Days", new Object[0]) : "", i2 > 0 ? ue6.G(i2, "Hours", new Object[0]) : "", i3 > 0 ? ue6.G(i3, "Minutes", new Object[0]) : "").trim()));
                             }
 
                             public static void e0(TLRPC.TL_error tL_error, e eVar, boolean z, boolean z2, TLObject tLObject) {
@@ -2396,10 +2396,10 @@ public abstract class ij {
                                 b = 2;
                                 switch (str) {
                                     case "CHANNELS_ADMIN_LOCATED_TOO_MUCH":
-                                        hdVar.U = ue6.M0(2131748504, null);
+                                        hdVar.U = ue6.M0(2131748501, null);
                                         break;
                                     case "CHANNELS_ADMIN_PUBLIC_TOO_MUCH":
-                                        hdVar.U = ue6.M0(2131746309, null);
+                                        hdVar.U = ue6.M0(2131746306, null);
                                         break;
                                     case "USERS_TOO_FEW":
                                         hdVar.U = ue6.M0(2131751705, null);
@@ -2415,11 +2415,11 @@ public abstract class ij {
                                             break;
                                         }
                                     case "USER_RESTRICTED":
-                                        hdVar.U = ue6.M0(2131743373, null);
+                                        hdVar.U = ue6.M0(2131743370, null);
                                         break;
                                     case "PEER_FLOOD":
-                                        hdVar.U = ue6.M0(2131747847, null);
-                                        alertDialog$Builder.g(ue6.M0(2131748077, null), new h6(eVar, b));
+                                        hdVar.U = ue6.M0(2131747844, null);
+                                        alertDialog$Builder.g(ue6.M0(2131748074, null), new h6(eVar, b));
                                         break;
                                     case "BOTS_TOO_MUCH":
                                         if (!z) {
@@ -2439,7 +2439,7 @@ public abstract class ij {
                                             break;
                                         }
                                     case "YOU_BLOCKED_USER":
-                                        hdVar.U = ue6.M0(2131742390, null);
+                                        hdVar.U = ue6.M0(2131742387, null);
                                         break;
                                     case "USER_ADMIN_INVALID":
                                         hdVar.U = ue6.M0(2131754458, null);
@@ -2471,7 +2471,7 @@ public abstract class ij {
                                         }
                                     case "USER_CHANNELS_TOO_MUCH":
                                         hdVar.S = ue6.M0(2131752240, null);
-                                        hdVar.U = ue6.M0(2131743402, null);
+                                        hdVar.U = ue6.M0(2131743399, null);
                                         break;
                                     case "USER_NOT_MUTUAL_CONTACT":
                                         if (!z) {
@@ -2498,14 +2498,14 @@ public abstract class ij {
                                             break;
                                         }
                                     case "USER_ALREADY_PARTICIPANT":
-                                        hdVar.S = ue6.M0(2131742948, null);
-                                        hdVar.U = ue6.M0(2131743018, null);
+                                        hdVar.S = ue6.M0(2131742945, null);
+                                        hdVar.U = ue6.M0(2131743015, null);
                                         break;
                                     default:
                                         hdVar.U = ue6.M0(2131751062, null) + "\n" + tL_error.text;
                                         break;
                                 }
-                                m00.u(null, 2131747548, alertDialog$Builder, null);
+                                m00.u(null, 2131747545, alertDialog$Builder, null);
                             }
 
                             public static void f(int i, TLRPC.Chat chat, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers) {
@@ -2706,12 +2706,12 @@ public abstract class ij {
                                         z = true;
                                         Object[] objArr = new Object[1];
                                         objArr[z2 ? 1 : 0] = G;
-                                        textView2.setText(ue6.a0("VoipChannelScheduleInfo", null, 2131743105, objArr));
+                                        textView2.setText(ue6.a0("VoipChannelScheduleInfo", null, 2131743102, objArr));
                                     } else {
                                         z = true;
                                         Object[] objArr2 = new Object[1];
                                         objArr2[z2 ? 1 : 0] = G;
-                                        textView2.setText(ue6.a0("VoipGroupScheduleInfo", null, 2131742984, objArr2));
+                                        textView2.setText(ue6.a0("VoipGroupScheduleInfo", null, 2131742981, objArr2));
                                     }
                                 } else {
                                     z = true;
@@ -2810,25 +2810,25 @@ public abstract class ij {
                                             if (chat == null || !z) {
                                                 str = null;
                                                 str = null;
-                                                hdVar.S = ue6.M0(2131745917, null);
+                                                hdVar.S = ue6.M0(2131745914, null);
                                                 if (!ae2.T(chat) || chat.megagroup) {
-                                                    hdVar.U = ue6.M0(2131745921, null);
+                                                    hdVar.U = ue6.M0(2131745918, null);
                                                 } else {
-                                                    hdVar.U = ue6.M0(2131745922, null);
+                                                    hdVar.U = ue6.M0(2131745919, null);
                                                 }
                                             } else {
-                                                hdVar.S = ue6.M0(2131745906, null);
+                                                hdVar.S = ue6.M0(2131745903, null);
                                                 if (chatFull != null) {
                                                     TLRPC.ChannelLocation channelLocation = chatFull.location;
                                                     if (channelLocation instanceof TLRPC.TL_channelLocation) {
                                                         str = null;
-                                                        hdVar.U = gl.T2(ue6.a0("ReportUnrelatedGroupText", null, 2131745905, ((TLRPC.TL_channelLocation) channelLocation).address));
+                                                        hdVar.U = gl.T2(ue6.a0("ReportUnrelatedGroupText", null, 2131745902, ((TLRPC.TL_channelLocation) channelLocation).address));
                                                     }
                                                 }
                                                 str = null;
-                                                hdVar.U = ue6.M0(2131745904, null);
+                                                hdVar.U = ue6.M0(2131745901, null);
                                             }
-                                            M0 = ue6.M0(2131745947, str);
+                                            M0 = ue6.M0(2131745944, str);
                                             r9 = str;
                                             r14 = str;
                                         }
@@ -2938,7 +2938,7 @@ public abstract class ij {
                                 if (!z) {
                                     return false;
                                 }
-                                K(context, M0.title, ue6.M0(2131745020, null)).o();
+                                K(context, M0.title, ue6.M0(2131745017, null)).o();
                                 return true;
                             }
 
@@ -2995,7 +2995,7 @@ public abstract class ij {
                                 while (true) {
                                     byte b = 4;
                                     if (i >= 4) {
-                                        hdVar.S = ue6.M0(2131745389, null);
+                                        hdVar.S = ue6.M0(2131745386, null);
                                         alertDialog$Builder.n(l);
                                         alertDialog$Builder.j(ue6.M0(2131752562, null), null);
                                         hdVarArr[0] = hdVar;
@@ -3071,7 +3071,7 @@ public abstract class ij {
                                 int i = etb.L5;
                                 alertDialog$Builder.l(R.raw.permission_request_apk, 72, etb.w0(null, i, false), null);
                                 alertDialog$Builder.m(i, null);
-                                alertDialog$Builder.j(ue6.M0(2131747017, null), new pg(context, (byte) 0));
+                                alertDialog$Builder.j(ue6.M0(2131747014, null), new pg(context, (byte) 0));
                                 alertDialog$Builder.g(ue6.M0(2131751729, null), null);
                                 return hdVar;
                             }
@@ -3087,7 +3087,7 @@ public abstract class ij {
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.S = M0;
                                 hdVar.U = ue6.a0("FloodWaitTime", null, 2131750638, G);
-                                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                 eVar.showDialog(hdVar, true, null);
                             }
 
@@ -3321,7 +3321,7 @@ public abstract class ij {
                                     final hd[] hdVarArr = new hd[1];
                                     final byte b2 = 0;
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-                                    String M0 = ue6.M0(2131747496, null);
+                                    String M0 = ue6.M0(2131747493, null);
                                     hd hdVar = alertDialog$Builder.a;
                                     hdVar.S = M0;
                                     TextView textView = new TextView(context);
@@ -3351,7 +3351,7 @@ public abstract class ij {
                                     linearLayout.addView(vh2Var, vxe.t(-1, -2, 3, 8, 6, 8, 4));
                                     alertDialog$Builder.n(linearLayout);
                                     hdVar.a = Math.min(gl.M(320.0f), (gl.q.x * 85) / 100);
-                                    alertDialog$Builder.j(ue6.M0(2131747534, null), new ed() { // from class: qd
+                                    alertDialog$Builder.j(ue6.M0(2131747531, null), new ed() { // from class: qd
                                         @Override // ed
                                         public final void r(hd hdVar2, int i2) {
                                             byte b3 = b2;
@@ -3491,7 +3491,7 @@ public abstract class ij {
                                     textView.setGravity((!ue6.a0 ? 5 : 3) | 16);
                                     textView.setEllipsize(TextUtils.TruncateAt.END);
                                     textView.setOnClickListener(new rd(user, eVar, alertDialog$Builder, b));
-                                    SpannableString valueOf = SpannableString.valueOf(ue6.M0(2131748081, null).concat("  "));
+                                    SpannableString valueOf = SpannableString.valueOf(ue6.M0(2131748078, null).concat("  "));
                                     zn2 zn2Var = new zn2(R.drawable.attach_arrow_right, 0);
                                     zn2Var.n = 1;
                                     zn2Var.c(gl.M(10.0f));
@@ -3512,7 +3512,7 @@ public abstract class ij {
                                         hf1Var.setSingleLine(false);
                                     }
                                     vh2VarArr[0].setBackgroundDrawable(etb.L0(false));
-                                    vh2VarArr[0].e(gl.T2(ue6.a0(null, null, 2131747497, rgc.r(user))), "", true, false, false);
+                                    vh2VarArr[0].e(gl.T2(ue6.a0(null, null, 2131747494, rgc.r(user))), "", true, false, false);
                                     vh2VarArr[0].setPadding(!ue6.a0 ? gl.M(16.0f) : gl.M(8.0f), 0, !ue6.a0 ? gl.M(8.0f) : gl.M(16.0f), 0);
                                     vh2VarArr[0].c(true, false);
                                     djVar.addView(vh2VarArr[0], vxe.d(-1, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
@@ -3529,7 +3529,7 @@ public abstract class ij {
                                         r8 = 0;
                                         ne0Var.n(null, null, bc0Var, user);
                                     }
-                                    alertDialog$Builder.j(ue6.M0(2131744562, r8), new sd(runnable, (byte) 2));
+                                    alertDialog$Builder.j(ue6.M0(2131744559, r8), new sd(runnable, (byte) 2));
                                     alertDialog$Builder.g(ue6.M0(2131752562, r8), r8);
                                     eVar.showDialog(hdVar);
                                     cjVar.setText(gl.O2(ue6.M0(2131752869, r8), -1, 0, new ud(hdVar, context, (byte) 1), r8));
@@ -3543,7 +3543,7 @@ public abstract class ij {
                                 textView2.setGravity((!ue6.a0 ? 5 : 3) | 16);
                                 textView2.setEllipsize(TextUtils.TruncateAt.END);
                                 textView2.setOnClickListener(new rd(user, eVar, alertDialog$Builder, b2));
-                                SpannableString valueOf2 = SpannableString.valueOf(ue6.M0(2131748081, null).concat("  "));
+                                SpannableString valueOf2 = SpannableString.valueOf(ue6.M0(2131748078, null).concat("  "));
                                 zn2 zn2Var2 = new zn2(R.drawable.attach_arrow_right, 0);
                                 zn2Var2.n = 1;
                                 zn2Var2.c(gl.M(10.0f));
@@ -3560,14 +3560,14 @@ public abstract class ij {
                                 if (!vh2Var.I) {
                                 }
                                 vh2VarArr[0].setBackgroundDrawable(etb.L0(false));
-                                vh2VarArr[0].e(gl.T2(ue6.a0(null, null, 2131747497, rgc.r(user))), "", true, false, false);
+                                vh2VarArr[0].e(gl.T2(ue6.a0(null, null, 2131747494, rgc.r(user))), "", true, false, false);
                                 vh2VarArr[0].setPadding(!ue6.a0 ? gl.M(16.0f) : gl.M(8.0f), 0, !ue6.a0 ? gl.M(8.0f) : gl.M(16.0f), 0);
                                 vh2VarArr[0].c(true, false);
                                 djVar.addView(vh2VarArr[0], vxe.d(-1, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
                                 vh2VarArr[0].setOnClickListener(new k1(atomicBoolean, (byte) 8));
                                 if (rgc.B(user)) {
                                 }
-                                alertDialog$Builder.j(ue6.M0(2131744562, r8), new sd(runnable, (byte) 2));
+                                alertDialog$Builder.j(ue6.M0(2131744559, r8), new sd(runnable, (byte) 2));
                                 alertDialog$Builder.g(ue6.M0(2131752562, r8), r8);
                                 eVar.showDialog(hdVar);
                                 cjVar.setText(gl.O2(ue6.M0(2131752869, r8), -1, 0, new ud(hdVar, context, (byte) 1), r8));
@@ -3583,7 +3583,7 @@ public abstract class ij {
                                     String d = y01.d(str, z);
                                     uf2 uf2Var = new uf2(context, str, j, z2, x01Var);
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-                                    String M0 = ue6.M0(2131747496, null);
+                                    String M0 = ue6.M0(2131747493, null);
                                     hd hdVar = alertDialog$Builder.a;
                                     hdVar.S = M0;
                                     TextView textView = new TextView(context);
@@ -3609,7 +3609,7 @@ public abstract class ij {
                                     }
                                     alertDialog$Builder.n(i2);
                                     hdVar.a = Math.min(gl.M(320.0f), (gl.q.x * 85) / 100);
-                                    alertDialog$Builder.j(ue6.M0(2131747534, null), new m0(uf2Var, (byte) 16));
+                                    alertDialog$Builder.j(ue6.M0(2131747531, null), new m0(uf2Var, (byte) 16));
                                     alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                                     alertDialog$Builder.o();
                                 }
@@ -3665,7 +3665,7 @@ public abstract class ij {
                                 textView.setGravity((ue6.a0 ? 5 : 3) | 16);
                                 textView.setEllipsize(TextUtils.TruncateAt.END);
                                 textView.setOnClickListener(new rd(user, eVar, alertDialog$Builder, (byte) 0));
-                                SpannableString valueOf = SpannableString.valueOf(ue6.M0(2131748081, null).concat("  "));
+                                SpannableString valueOf = SpannableString.valueOf(ue6.M0(2131748078, null).concat("  "));
                                 zn2 zn2Var = new zn2(R.drawable.attach_arrow_right, 0);
                                 zn2Var.n = 1;
                                 zn2Var.c(gl.M(10.0f));
@@ -3689,7 +3689,7 @@ public abstract class ij {
                                     ne0Var.g(user, bc0Var);
                                 }
                                 byte b = 0;
-                                alertDialog$Builder.j(ue6.M0(2131744562, r5), new sd(runnable, b));
+                                alertDialog$Builder.j(ue6.M0(2131744559, r5), new sd(runnable, b));
                                 alertDialog$Builder.g(ue6.M0(2131752562, r5), r5);
                                 eVar.showDialog(hdVar, false, new td(runnable2, b));
                                 yiVar.setText(gl.O2(ue6.M0(2131752869, r5), -1, 0, new ud(hdVar, context, b), r5));
@@ -3797,8 +3797,8 @@ public abstract class ij {
                                 FrameLayout frameLayout = new FrameLayout(parentActivity);
                                 byte b = 0;
                                 if (z) {
-                                    M0 = ue6.M0(2131743254, null);
-                                    a0 = ue6.a0("VideoCallAlert", null, 2131743255, rgc.r(user));
+                                    M0 = ue6.M0(2131743251, null);
+                                    a0 = ue6.a0("VideoCallAlert", null, 2131743252, rgc.r(user));
                                 } else {
                                     M0 = ue6.M0(2131752604, null);
                                     a0 = ue6.a0("CallAlert", null, 2131752605, rgc.r(user));
@@ -3841,19 +3841,19 @@ public abstract class ij {
                                 ArrayList arrayList2 = new ArrayList();
                                 int i2 = fg7.s1(i).g3;
                                 if ((i2 & 1) != 0) {
-                                    m00.s(null, 2131748432, arrayList, 0, arrayList2);
+                                    m00.s(null, 2131748429, arrayList, 0, arrayList2);
                                 }
                                 if ((i2 & 2) != 0) {
-                                    m00.s(null, 2131748434, arrayList, 1, arrayList2);
+                                    m00.s(null, 2131748431, arrayList, 1, arrayList2);
                                 }
                                 if ((i2 & 4) != 0) {
-                                    m00.s(null, 2131748430, arrayList, 3, arrayList2);
+                                    m00.s(null, 2131748427, arrayList, 3, arrayList2);
                                 }
-                                arrayList.add(ue6.M0(2131748433, null));
+                                arrayList.add(ue6.M0(2131748430, null));
                                 byte b = 2;
                                 arrayList2.add(2);
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, activity);
-                                alertDialog$Builder.a.S = ue6.M0(2131748431, null);
+                                alertDialog$Builder.a.S = ue6.M0(2131748428, null);
                                 LinearLayout linearLayout = new LinearLayout(activity);
                                 linearLayout.setOrientation(1);
                                 alertDialog$Builder.n(linearLayout);
@@ -4034,7 +4034,7 @@ public abstract class ij {
                                     return;
                                 }
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, eVar.getParentActivity());
-                                String M0 = ue6.M0(2131743561, null);
+                                String M0 = ue6.M0(2131743558, null);
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.S = M0;
                                 if (i == 1) {
@@ -4082,7 +4082,7 @@ public abstract class ij {
                                 } else if (i == 22) {
                                     hdVar.U = ue6.M0(2131751042, null);
                                 }
-                                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                 eVar.showDialog(hdVar, true, null);
                             }
 
@@ -4190,13 +4190,13 @@ public abstract class ij {
                                 } else if (ae2.Y(chat)) {
                                     hnVar.setText(ue6.M0(2131751891, null));
                                 } else if (!ae2.T(chat)) {
-                                    hnVar.setText(ue6.M0(2131748737, null));
+                                    hnVar.setText(ue6.M0(2131748734, null));
                                 } else if (chat.monoforum) {
-                                    hnVar.setText(ue6.M0(2131748741, null));
+                                    hnVar.setText(ue6.M0(2131748738, null));
                                 } else if (chat.megagroup) {
-                                    hnVar.setText(ue6.M0(2131748737, null));
+                                    hnVar.setText(ue6.M0(2131748734, null));
                                 } else {
-                                    hnVar.setText(ue6.M0(2131748750, null));
+                                    hnVar.setText(ue6.M0(2131748747, null));
                                 }
                                 boolean z12 = ue6.a0;
                                 phVar.addView(hnVar, vxe.d(-1, 24.0f, (z12 ? 5 : 3) | 48, z12 ? 22 : 65, 7.66f, z12 ? 65 : 22, 0.0f));
@@ -4280,9 +4280,9 @@ public abstract class ij {
                                                             ohVar3.setText(gl.T2(ue6.a0(null, null, 2131754073, rgc.r(user))));
                                                         }
                                                     } else if (ae2.T(chat)) {
-                                                        String a0 = chat2 != null ? ue6.a0(null, null, 2131748092, chat2.title) : chat.title;
+                                                        String a0 = chat2 != null ? ue6.a0(null, null, 2131748089, chat2.title) : chat.title;
                                                         if (chat.megagroup) {
-                                                            ohVar3.setText(gl.T2(ue6.a0(null, null, 2131748389, a0)));
+                                                            ohVar3.setText(gl.T2(ue6.a0(null, null, 2131748386, a0)));
                                                         } else {
                                                             ohVar3.setText(gl.T2(ue6.a0(null, null, 2131752353, a0)));
                                                         }
@@ -4290,7 +4290,7 @@ public abstract class ij {
                                                         ohVar3.setText(gl.T2(ue6.a0(null, null, 2131754089, chat.title)));
                                                     }
                                                 } else if (user == null) {
-                                                    String a02 = chat2 != null ? ue6.a0(null, null, 2131748092, chat2.title) : chat.title;
+                                                    String a02 = chat2 != null ? ue6.a0(null, null, 2131748089, chat2.title) : chat.title;
                                                     if (!ae2.T(chat) || (chat.megagroup && !ae2.t0(chat))) {
                                                         str = null;
                                                         ohVar3.setText(gl.T2(ue6.a0(null, null, 2131754094, a02)));
@@ -4332,7 +4332,7 @@ public abstract class ij {
                                             } else if (z9 && zArr[0]) {
                                                 M0 = ue6.M0(ae2.V(chat) ? 2131752388 : 2131751487, str);
                                             } else {
-                                                M0 = ae2.T(chat) ? chat.monoforum ? ue6.M0(2131748741, str) : chat.megagroup ? ue6.M0(2131748736, str) : ue6.M0(2131748748, str) : ue6.M0(2131751510, str);
+                                                M0 = ae2.T(chat) ? chat.monoforum ? ue6.M0(2131748738, str) : chat.megagroup ? ue6.M0(2131748733, str) : ue6.M0(2131748745, str) : ue6.M0(2131751510, str);
                                             }
                                             hd hdVar3 = hdVar;
                                             alertDialog$Builder.j(M0, new ed() { // from class: lg
@@ -4432,11 +4432,11 @@ public abstract class ij {
                                                                     hd hdVar5 = alertDialog$Builder2.a;
                                                                     hdVar5.P0 = -1.0f;
                                                                     hdVar5.W = frameLayout;
-                                                                    hdVar5.S = ue6.M0(V ? 2131748746 : 2131748738, null);
-                                                                    hdVar5.U = gl.T2(ue6.a0(null, null, V ? 2131748747 : 2131748739, rgc.r(user4), chat4.title));
+                                                                    hdVar5.S = ue6.M0(V ? 2131748743 : 2131748735, null);
+                                                                    hdVar5.U = gl.T2(ue6.a0(null, null, V ? 2131748744 : 2131748736, rgc.r(user4), chat4.title));
                                                                     alertDialog$Builder2.g(ue6.M0(2131754195, null), new m0(seVar, (byte) 11));
                                                                     alertDialog$Builder2.h(ue6.M0(2131752562, null), null);
-                                                                    alertDialog$Builder2.j(ue6.M0(V ? 2131748750 : 2131748736, null), new m0(teVar, (byte) 12));
+                                                                    alertDialog$Builder2.j(ue6.M0(V ? 2131748747 : 2131748733, null), new m0(teVar, (byte) 12));
                                                                     hdVar5.show();
                                                                     View c = hdVar5.c(-1);
                                                                     if (c instanceof TextView) {
@@ -4573,11 +4573,11 @@ public abstract class ij {
                                                                         hd hdVar5 = alertDialog$Builder2.a;
                                                                         hdVar5.P0 = -1.0f;
                                                                         hdVar5.W = frameLayout;
-                                                                        hdVar5.S = ue6.M0(V ? 2131748746 : 2131748738, null);
-                                                                        hdVar5.U = gl.T2(ue6.a0(null, null, V ? 2131748747 : 2131748739, rgc.r(user4), chat4.title));
+                                                                        hdVar5.S = ue6.M0(V ? 2131748743 : 2131748735, null);
+                                                                        hdVar5.U = gl.T2(ue6.a0(null, null, V ? 2131748744 : 2131748736, rgc.r(user4), chat4.title));
                                                                         alertDialog$Builder2.g(ue6.M0(2131754195, null), new m0(seVar, (byte) 11));
                                                                         alertDialog$Builder2.h(ue6.M0(2131752562, null), null);
-                                                                        alertDialog$Builder2.j(ue6.M0(V ? 2131748750 : 2131748736, null), new m0(teVar, (byte) 12));
+                                                                        alertDialog$Builder2.j(ue6.M0(V ? 2131748747 : 2131748733, null), new m0(teVar, (byte) 12));
                                                                         hdVar5.show();
                                                                         View c = hdVar5.c(-1);
                                                                         if (c instanceof TextView) {
@@ -4738,11 +4738,11 @@ public abstract class ij {
                                                                 hd hdVar5 = alertDialog$Builder2.a;
                                                                 hdVar5.P0 = -1.0f;
                                                                 hdVar5.W = frameLayout;
-                                                                hdVar5.S = ue6.M0(V ? 2131748746 : 2131748738, null);
-                                                                hdVar5.U = gl.T2(ue6.a0(null, null, V ? 2131748747 : 2131748739, rgc.r(user4), chat4.title));
+                                                                hdVar5.S = ue6.M0(V ? 2131748743 : 2131748735, null);
+                                                                hdVar5.U = gl.T2(ue6.a0(null, null, V ? 2131748744 : 2131748736, rgc.r(user4), chat4.title));
                                                                 alertDialog$Builder2.g(ue6.M0(2131754195, null), new m0(seVar, (byte) 11));
                                                                 alertDialog$Builder2.h(ue6.M0(2131752562, null), null);
-                                                                alertDialog$Builder2.j(ue6.M0(V ? 2131748750 : 2131748736, null), new m0(teVar, (byte) 12));
+                                                                alertDialog$Builder2.j(ue6.M0(V ? 2131748747 : 2131748733, null), new m0(teVar, (byte) 12));
                                                                 hdVar5.show();
                                                                 View c = hdVar5.c(-1);
                                                                 if (c instanceof TextView) {
@@ -4899,11 +4899,11 @@ public abstract class ij {
                                                         hd hdVar5 = alertDialog$Builder2.a;
                                                         hdVar5.P0 = -1.0f;
                                                         hdVar5.W = frameLayout;
-                                                        hdVar5.S = ue6.M0(V ? 2131748746 : 2131748738, null);
-                                                        hdVar5.U = gl.T2(ue6.a0(null, null, V ? 2131748747 : 2131748739, rgc.r(user4), chat4.title));
+                                                        hdVar5.S = ue6.M0(V ? 2131748743 : 2131748735, null);
+                                                        hdVar5.U = gl.T2(ue6.a0(null, null, V ? 2131748744 : 2131748736, rgc.r(user4), chat4.title));
                                                         alertDialog$Builder2.g(ue6.M0(2131754195, null), new m0(seVar, (byte) 11));
                                                         alertDialog$Builder2.h(ue6.M0(2131752562, null), null);
-                                                        alertDialog$Builder2.j(ue6.M0(V ? 2131748750 : 2131748736, null), new m0(teVar, (byte) 12));
+                                                        alertDialog$Builder2.j(ue6.M0(V ? 2131748747 : 2131748733, null), new m0(teVar, (byte) 12));
                                                         hdVar5.show();
                                                         View c = hdVar5.c(-1);
                                                         if (c instanceof TextView) {
@@ -4963,11 +4963,11 @@ public abstract class ij {
                                     b79Var.setOnClickListener(new mf(l, iArr));
                                 }
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, activity);
-                                String M0 = ue6.M0(2131748735, null);
+                                String M0 = ue6.M0(2131748732, null);
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.S = M0;
                                 alertDialog$Builder.n(l);
-                                alertDialog$Builder.j(ue6.M0(2131745268, null), new ed() { // from class: nf
+                                alertDialog$Builder.j(ue6.M0(2131745265, null), new ed() { // from class: nf
                                     @Override // ed
                                     public final void r(hd hdVar2, int i5) {
                                         SharedPreferences.Editor edit = fg7.s1(dgc.t0).X3.edit();
@@ -4995,7 +4995,7 @@ public abstract class ij {
                                         runnable.run();
                                     }
                                 });
-                                alertDialog$Builder.h(ue6.M0(2131748734, null), new kf(j, i, (Object) runnable, (byte) 1));
+                                alertDialog$Builder.h(ue6.M0(2131748731, null), new kf(j, i, (Object) runnable, (byte) 1));
                                 if (j != 0) {
                                     alertDialog$Builder.g(ue6.M0(2131751557, null), new o(p, runnable, (byte) 5));
                                 }
@@ -5029,9 +5029,9 @@ public abstract class ij {
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.S = M0;
                                 hdVar.U = str;
-                                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                                 if (z) {
-                                    alertDialog$Builder.g(ue6.M0(2131743466, null), new pg(context, (byte) 1));
+                                    alertDialog$Builder.g(ue6.M0(2131743463, null), new pg(context, (byte) 1));
                                 }
                                 return alertDialog$Builder.o();
                             }
@@ -5214,7 +5214,7 @@ public abstract class ij {
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
                                 alertDialog$Builder.a.S = str;
                                 alertDialog$Builder.n(linearLayout);
-                                alertDialog$Builder.j(ue6.M0(2131745268, null), new rf(z, pu7Var2, pu7Var, pu7Var3, afVar));
+                                alertDialog$Builder.j(ue6.M0(2131745265, null), new rf(z, pu7Var2, pu7Var, pu7Var3, afVar));
                                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                                 return alertDialog$Builder;
                             }
@@ -5424,9 +5424,9 @@ public abstract class ij {
                                         i13 = i14;
                                     }
                                     if (i12 > 0 && i13 > 0) {
-                                        String a0 = ue6.a0(null, null, 2131748263, Integer.valueOf(i13));
+                                        String a0 = ue6.a0(null, null, 2131748260, Integer.valueOf(i13));
                                         if (i13 == 31536000) {
-                                            a0 = ue6.M0(2131748259, null);
+                                            a0 = ue6.M0(2131748256, null);
                                         } else if (i13 >= 2592000) {
                                             a0 = ue6.G(i13 / 2592000, "MessageScheduledRepeatDeletePostponeMonths", new Object[0]);
                                         } else if (i13 >= 604800) {
@@ -5436,10 +5436,10 @@ public abstract class ij {
                                         }
                                         String str4 = a0;
                                         AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(0, atbVar, parentActivity);
-                                        String M0 = ue6.M0(2131748257, null);
+                                        String M0 = ue6.M0(2131748254, null);
                                         hd hdVar4 = alertDialog$Builder3.a;
                                         hdVar4.S = M0;
-                                        hdVar4.U = ue6.M0(2131748258, null);
+                                        hdVar4.U = ue6.M0(2131748255, null);
                                         final int i16 = i12;
                                         alertDialog$Builder3.g(str4, new ed() { // from class: yg
                                             @Override // ed
@@ -5461,7 +5461,7 @@ public abstract class ij {
                                         });
                                         final long j3 = j2;
                                         final boolean z17 = z;
-                                        alertDialog$Builder3.h(ue6.M0(2131748270, null), new ed() { // from class: ch
+                                        alertDialog$Builder3.h(ue6.M0(2131748267, null), new ed() { // from class: ch
                                             @Override // ed
                                             public final void r(hd hdVar5, int i17) {
                                                 SparseArray[] sparseArrayArr2;
@@ -6151,11 +6151,11 @@ public abstract class ij {
                                         } else if (i35 == 1) {
                                             str2 = null;
                                             hdVar2 = hdVar5;
-                                            hdVar2.S = ue6.M0(2131743481, null);
+                                            hdVar2.S = ue6.M0(2131743478, null);
                                         } else {
                                             hdVar2 = hdVar5;
                                             str2 = null;
-                                            hdVar2.S = ue6.a0(null, null, 2131743482, ue6.G(i35, "messages", new Object[0]));
+                                            hdVar2.S = ue6.a0(null, null, 2131743479, ue6.G(i35, "messages", new Object[0]));
                                         }
                                         if (z12) {
                                             if (chat == null || !z9) {
@@ -6225,12 +6225,12 @@ public abstract class ij {
                                             r8 = 0;
                                             if (z22) {
                                                 int g = (int) fg7.s1(i36).l4.h.g(timeUnit);
-                                                hdVar2.S = ue6.M0(2131743977, null);
-                                                hdVar2.U = gl.T2(ue6.a0(null, null, 2131743976, Integer.valueOf(g)));
-                                                alertDialog$Builder4.j(ue6.M0(2131743979, null), edVar);
+                                                hdVar2.S = ue6.M0(2131743974, null);
+                                                hdVar2.U = gl.T2(ue6.a0(null, null, 2131743973, Integer.valueOf(g)));
+                                                alertDialog$Builder4.j(ue6.M0(2131743976, null), edVar);
                                                 alertDialog$Builder = alertDialog$Builder4;
                                             } else if (!z13 || z12) {
-                                                alertDialog$Builder4.j(ue6.M0(z12 ? 2131746038 : 2131751555, null), edVar);
+                                                alertDialog$Builder4.j(ue6.M0(z12 ? 2131746035 : 2131751555, null), edVar);
                                                 alertDialog$Builder = alertDialog$Builder4;
                                             } else {
                                                 hdVar2.S = ue6.M0(2131753464, null);
@@ -6241,10 +6241,10 @@ public abstract class ij {
                                         } else {
                                             int g2 = (int) fg7.s1(i36).l4.h.g(timeUnit);
                                             r8 = 0;
-                                            hdVar2.S = ue6.M0(2131743980, null);
-                                            hdVar2.U = gl.T2(ue6.a0(null, null, 2131743978, Integer.valueOf(g2)));
+                                            hdVar2.S = ue6.M0(2131743977, null);
+                                            hdVar2.U = gl.T2(ue6.a0(null, null, 2131743975, Integer.valueOf(g2)));
                                             AlertDialog$Builder alertDialog$Builder5 = alertDialog$Builder2;
-                                            alertDialog$Builder5.j(ue6.M0(2131743979, null), edVar);
+                                            alertDialog$Builder5.j(ue6.M0(2131743976, null), edVar);
                                             alertDialog$Builder = alertDialog$Builder5;
                                         }
                                         alertDialog$Builder.g(ue6.M0(2131752562, r8), r8);
@@ -6556,12 +6556,12 @@ public abstract class ij {
 
                             public static hd z(LaunchActivity launchActivity) {
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-                                String M0 = ue6.M0(2131748463, null);
+                                String M0 = ue6.M0(2131748460, null);
                                 hd hdVar = alertDialog$Builder.a;
                                 hdVar.S = M0;
-                                hdVar.U = ue6.M0(2131748464, null);
+                                hdVar.U = ue6.M0(2131748461, null);
                                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                                alertDialog$Builder.j(ue6.M0(2131748466, null), new od(launchActivity, (byte) 2));
+                                alertDialog$Builder.j(ue6.M0(2131748463, null), new od(launchActivity, (byte) 2));
                                 return hdVar;
                             }
                         }

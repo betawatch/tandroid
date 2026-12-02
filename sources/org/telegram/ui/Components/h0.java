@@ -9,7 +9,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class h0 extends FrameLayout {
     public final ImageView a;
@@ -51,7 +51,7 @@ public final class h0 extends FrameLayout {
         f0Var.setLines(1);
         f0Var.setSingleLine(true);
         f0Var.setImeOptions(268435459);
-        f0Var.setHint(ue6.M0(2131745554, null));
+        f0Var.setHint(ue6.M0(2131745551, null));
         f0Var.setCursorColor(-11491093);
         f0Var.setCursorSize(gl.M(20.0f));
         f0Var.setCursorWidth(1.5f);

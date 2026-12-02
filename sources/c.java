@@ -28,7 +28,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c implements ohc {
     public final /* synthetic */ byte a;
@@ -187,7 +187,7 @@ public final /* synthetic */ class c implements ohc {
             arrayList.add(hdc.C(-3, null));
         }
         if (wj1Var.o1) {
-            arrayList.add(hdc.b(ue6.M0(2131748131, null)));
+            arrayList.add(hdc.b(ue6.M0(2131748128, null)));
             arrayList.add(hdc.w(wj1Var.p1));
             arrayList.add(hdc.w(wj1Var.q1));
             arrayList.add(hdc.w(wj1Var.r1));
@@ -195,11 +195,11 @@ public final /* synthetic */ class c implements ohc {
         }
         if (M0 != null && M0.creator) {
             if (wj1Var.b1) {
-                arrayList.add(hdc.b(ue6.M0(2131748152, null)));
+                arrayList.add(hdc.b(ue6.M0(2131748149, null)));
                 arrayList.add(hdc.k(wj1Var.w0));
                 arrayList.add(hdc.C(-5, wj1Var.t0));
                 int f = fg7.s1(wj1Var.o0).l4.c2.f();
-                String M02 = ue6.M0(2131748111, null);
+                String M02 = ue6.M0(2131748108, null);
                 boolean z = false;
                 int i2 = wj1Var.r0 < f ? f : 0;
                 if (i2 > 0) {
@@ -217,10 +217,10 @@ public final /* synthetic */ class c implements ohc {
                 }
                 i3.M(z);
                 arrayList.add(i3);
-                arrayList.add(hdc.C(-8, ue6.M0(2131748110, null)));
+                arrayList.add(hdc.C(-8, ue6.M0(2131748107, null)));
             }
             if (wj1Var.c1) {
-                arrayList.add(hdc.b(ue6.M0(2131748119, null)));
+                arrayList.add(hdc.b(ue6.M0(2131748116, null)));
                 arrayList.add(hdc.j(3, wj1Var.C0));
                 arrayList.add(hdc.C(-6, wj1Var.v0));
             }
@@ -352,7 +352,7 @@ public final /* synthetic */ class c implements ohc {
                     arrayList.add(hdc.q(43, 4));
                 }
                 if (!ag7Var.f && !ag7Var.e) {
-                    hdc c = hdc.c(t22Var.g0, R.drawable.arrow_more, ue6.M0(2131745057, null));
+                    hdc c = hdc.c(t22Var.g0, R.drawable.arrow_more, ue6.M0(2131745054, null));
                     c.r = z5;
                     arrayList.add(c);
                 }
@@ -377,7 +377,7 @@ public final /* synthetic */ class c implements ohc {
                     arrayList.add(hdc.q(23, 4));
                 }
                 if (t22Var.o0) {
-                    hdc c2 = hdc.c(z2 ? 1 : 0, R.drawable.arrow_more, ue6.M0(2131745057, null));
+                    hdc c2 = hdc.c(z2 ? 1 : 0, R.drawable.arrow_more, ue6.M0(2131745054, null));
                     c2.r = true;
                     arrayList.add(c2);
                 }
@@ -457,7 +457,7 @@ public final /* synthetic */ class c implements ohc {
                     arrayList.add(hdc.q(23, 4));
                 }
                 if (t22Var.o0) {
-                    hdc c3 = hdc.c(z2 ? 1 : 0, R.drawable.arrow_more, ue6.M0(2131745057, null));
+                    hdc c3 = hdc.c(z2 ? 1 : 0, R.drawable.arrow_more, ue6.M0(2131745054, null));
                     c3.r = true;
                     arrayList.add(c3);
                 }
@@ -483,7 +483,7 @@ public final /* synthetic */ class c implements ohc {
                     arrayList.add(hdc.q(33, 4));
                 }
                 if (t22Var.s0) {
-                    hdc c4 = hdc.c(t22Var.f0, R.drawable.arrow_more, ue6.M0(2131745057, null));
+                    hdc c4 = hdc.c(t22Var.f0, R.drawable.arrow_more, ue6.M0(2131745054, null));
                     c4.r = true;
                     arrayList.add(c4);
                 }
@@ -494,10 +494,10 @@ public final /* synthetic */ class c implements ohc {
             charSequence = null;
         } else if (TextUtils.isEmpty(t22Var.P)) {
             charSequence = null;
-            arrayList.add(r22.i(ue6.M0(2131747965, null), ue6.M0(2131747966, null)));
+            arrayList.add(r22.i(ue6.M0(2131747962, null), ue6.M0(2131747963, null)));
         } else {
             charSequence = null;
-            arrayList.add(r22.i(gl.T2(ue6.a0(null, null, t22Var.P.length() >= 3 ? 2131747962 : 2131747963, t22Var.P)), ue6.M0(2131747964, null)));
+            arrayList.add(r22.i(gl.T2(ue6.a0(null, null, t22Var.P.length() >= 3 ? 2131747959 : 2131747960, t22Var.P)), ue6.M0(2131747961, null)));
         }
         arrayList.add(hdc.C(-99, charSequence));
     }
@@ -820,7 +820,7 @@ public final /* synthetic */ class c implements ohc {
                     i9++;
                 }
                 if (!arrayList7.isEmpty()) {
-                    arrayList5.add(hdc.t(ue6.M0(2131742460, null), ue6.M0(2131742464, null), new k1(ebVar, (byte) 5)));
+                    arrayList5.add(hdc.t(ue6.M0(2131742457, null), ue6.M0(2131742461, null), new k1(ebVar, (byte) 5)));
                     int i11 = 0;
                     while (i11 < arrayList7.size()) {
                         final String str5 = (String) arrayList7.get(i11);
@@ -866,7 +866,7 @@ public final /* synthetic */ class c implements ohc {
                 if (cbVar != null) {
                     ArrayList arrayList9 = cbVar.a;
                     if (!arrayList9.isEmpty()) {
-                        arrayList5.add(hdc.s(ue6.M0(2131742461, null)));
+                        arrayList5.add(hdc.s(ue6.M0(2131742458, null)));
                         while (b6 < arrayList9.size()) {
                             z77 z77Var = (z77) arrayList9.get(b6);
                             if (!TextUtils.isEmpty(eb.a(z77Var))) {
@@ -1516,7 +1516,7 @@ public final /* synthetic */ class c implements ohc {
                     arrayList15.add(L5);
                 }
                 if (lt0Var.h) {
-                    arrayList15.add(hdc.e(-1, ue6.M0(2131745769, null)));
+                    arrayList15.add(hdc.e(-1, ue6.M0(2131745766, null)));
                     break;
                 } else if (!lt0Var.f) {
                     for (int i17 = 0; i17 < 3; i17++) {

@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class fz5 extends yx0 {
     public boolean h1;
@@ -40,13 +40,13 @@ public abstract class fz5 extends yx0 {
             }
             int i2 = g1.b.participants_count;
             if (i2 == 0) {
-                m.setText(ue6.M0(2131747907, null));
+                m.setText(ue6.M0(2131747904, null));
             } else {
                 m.setText(ue6.G(i2, "Participants", new Object[0]));
             }
         } else {
             textView.setText(chat.title);
-            m.setText(ue6.M0(2131747907, null));
+            m.setText(ue6.M0(2131747904, null));
         }
         ez5 ez5Var = new ez5(context);
         View view = new View(context);
@@ -64,9 +64,9 @@ public abstract class fz5 extends yx0 {
         ez5Var.addView(textView2, vxe.e(-2, -2, 17));
         ez5Var.setBackground(null);
         if (ae2.W(chat)) {
-            ez5Var.setText(ue6.M0(2131743117, null));
+            ez5Var.setText(ue6.M0(2131743114, null));
         } else {
-            ez5Var.setText(ue6.M0(2131743007, null));
+            ez5Var.setText(ue6.M0(2131743004, null));
         }
         view.setOnClickListener(new sd5(this, (byte) 13));
         i.addView(ez5Var, vxe.t(-1, 50, 51, 0, 30, 0, 0));

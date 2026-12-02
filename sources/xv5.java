@@ -11,7 +11,7 @@ import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class xv5 extends tb9 {
     public final /* synthetic */ cw5 c;
@@ -109,12 +109,12 @@ public final class xv5 extends tb9 {
             m85 m85Var = (m85) zc9Var.a;
             cw5 cw5Var2 = this.c;
             if (i == cw5Var2.m1) {
-                m85Var.setText(ue6.M0(2131748664, null));
+                m85Var.setText(ue6.M0(2131748661, null));
                 m85Var.setRightText(null);
                 return;
             }
             if (i == cw5Var2.k1) {
-                m85Var.setText(ue6.M0(2131748639, null));
+                m85Var.setText(ue6.M0(2131748636, null));
                 m85Var.setRightText(null);
                 return;
             }
@@ -137,7 +137,7 @@ public final class xv5 extends tb9 {
             if (i5 > 0) {
                 m85Var.setText(ue6.G(i5, "PeopleJoined", new Object[0]));
             } else {
-                m85Var.setText(ue6.M0(tL_chatInviteExported.subscription_pricing == null ? 2131747908 : 2131747906, null));
+                m85Var.setText(ue6.M0(tL_chatInviteExported.subscription_pricing == null ? 2131747905 : 2131747903, null));
             }
             TLRPC.TL_chatInviteExported tL_chatInviteExported2 = this.c.h1;
             if (tL_chatInviteExported2.expired || tL_chatInviteExported2.revoked || (i2 = tL_chatInviteExported2.usage_limit) <= 0 || (i3 = tL_chatInviteExported2.usage) <= 0) {
@@ -181,16 +181,16 @@ public final class xv5 extends tb9 {
                     if (tL_starsSubscriptionPricing2 != null) {
                         int i8 = tL_starsSubscriptionPricing2.period;
                         if (i8 == 2592000) {
-                            zv5Var.b.setText(m4b.b1(false, ue6.a0(null, null, 2131748638, Long.valueOf(tL_starsSubscriptionPricing2.amount)).concat(i7 > 0 ? nm9.j(i7, " x ") : ""), 0.8f, null));
+                            zv5Var.b.setText(m4b.b1(false, ue6.a0(null, null, 2131748635, Long.valueOf(tL_starsSubscriptionPricing2.amount)).concat(i7 > 0 ? nm9.j(i7, " x ") : ""), 0.8f, null));
                             TextView textView = zv5Var.c;
                             if (i7 == 0) {
-                                a0 = ue6.M0(2131747906, null);
+                                a0 = ue6.M0(2131747903, null);
                             } else {
                                 ni0 h = ni0.h();
                                 double d = tL_starsSubscriptionPricing2.amount / 1000.0d;
                                 cw5 cw5Var3 = zv5Var.f;
                                 int i9 = cw5.d2;
-                                a0 = ue6.a0(null, null, 2131748637, h.e((long) (d * fg7.s1(cw5Var3.a).l4.B3.i * i7), "USD"));
+                                a0 = ue6.a0(null, null, 2131748634, h.e((long) (d * fg7.s1(cw5Var3.a).l4.B3.i * i7), "USD"));
                             }
                             textView.setText(a0);
                             return;
@@ -201,7 +201,7 @@ public final class xv5 extends tb9 {
                         textView2.setText(m4b.b1(false, String.format(locale, "⭐%1$d/%2$s", Long.valueOf(tL_starsSubscriptionPricing2.amount), str4).concat(i7 > 0 ? nm9.j(i7, " x ") : ""), 0.8f, null));
                         TextView textView3 = zv5Var.c;
                         if (i7 == 0) {
-                            format = ue6.M0(2131747906, null);
+                            format = ue6.M0(2131747903, null);
                         } else {
                             ni0 h2 = ni0.h();
                             double d2 = tL_starsSubscriptionPricing2.amount / 1000.0d;
@@ -223,16 +223,16 @@ public final class xv5 extends tb9 {
             bw5Var.setFixedSize(0);
             TLRPC.TL_chatInviteExported tL_chatInviteExported4 = this.c.h1;
             if (tL_chatInviteExported4.revoked) {
-                bw5Var.setText(ue6.M0(2131748647, null));
+                bw5Var.setText(ue6.M0(2131748644, null));
                 return;
             }
             if (tL_chatInviteExported4.expired) {
                 int i11 = tL_chatInviteExported4.usage_limit;
                 if (i11 > 0 && i11 == tL_chatInviteExported4.usage) {
-                    bw5Var.setText(ue6.M0(2131748648, null));
+                    bw5Var.setText(ue6.M0(2131748645, null));
                     return;
                 } else {
-                    bw5Var.setText(ue6.M0(2131748649, null));
+                    bw5Var.setText(ue6.M0(2131748646, null));
                     cub.X(bw5Var.getTextView(), etb.p7, null);
                     return;
                 }
@@ -251,7 +251,7 @@ public final class xv5 extends tb9 {
                 j4 = 0;
             }
             if (j4 > 86400000) {
-                bw5Var.setText(ue6.a0("LinkExpiresIn", null, 2131748662, ue6.s(j3, false)));
+                bw5Var.setText(ue6.a0("LinkExpiresIn", null, 2131748659, ue6.s(j3, false)));
                 return;
             }
             long j5 = j4 / 1000;
@@ -265,7 +265,7 @@ public final class xv5 extends tb9 {
             if (bw5Var.y) {
                 gl.e3(lv3Var, 500L);
             }
-            bw5Var.setText(ue6.a0("LinkExpiresInTime", null, 2131748661, str5));
+            bw5Var.setText(ue6.a0("LinkExpiresInTime", null, 2131748658, str5));
             return;
         }
         aw5 aw5Var = (aw5) zc9Var.a;
@@ -374,7 +374,7 @@ public final class xv5 extends tb9 {
                     TextView textView5 = aw5Var.c0;
                     SpannableStringBuilder b1 = m4b.b1(false, "⭐️" + tL_starsSubscriptionPricing.amount, 0.7f, null);
                     int i18 = tL_starsSubscriptionPricing.period;
-                    String M0 = i18 == 2592000 ? ue6.M0(2131744703, null) : i18 == 300 ? "per 5 minutes" : "per each minute";
+                    String M0 = i18 == 2592000 ? ue6.M0(2131744700, null) : i18 == 300 ? "per 5 minutes" : "per each minute";
                     textView5.setText(b1);
                     textView4.setText(M0);
                     aw5Var.h((int) Math.max(kj5.h(b1, textView5.getPaint()), kj5.h(M0, textView4.getPaint())), true);

@@ -32,7 +32,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class z55 implements vhc {
     public final /* synthetic */ byte a;
@@ -202,7 +202,7 @@ public final /* synthetic */ class z55 implements vhc {
                 TLRPC.User user4 = (TLRPC.User) obj;
                 if (user4 == null) {
                     ep7Var.G1.setImageDrawable(null);
-                    ep7Var.p1.setText(gl.F2(gl.O2(ue6.M0(2131748024, null), -1, 0, new cp7(ep7Var, str2, objArr == true ? 1 : 0), null), true, gl.M(2.6666667f), gl.M(1.0f)));
+                    ep7Var.p1.setText(gl.F2(gl.O2(ue6.M0(2131748021, null), -1, 0, new cp7(ep7Var, str2, objArr == true ? 1 : 0), null), true, gl.M(2.6666667f), gl.M(1.0f)));
                 } else {
                     Drawable mutate = ep7Var.getContext().getResources().getDrawable(R.drawable.msg_text_check).mutate();
                     cub.x(ep7Var.G1, mutate, etb.v6, ep7Var.H0, PorterDuff.Mode.SRC_IN);
@@ -210,9 +210,9 @@ public final /* synthetic */ class z55 implements vhc {
                     boolean z2 = user4.contact;
                     t96 t96Var = ep7Var.p1;
                     if (z2) {
-                        t96Var.setText(gl.F2(gl.O2(ue6.M0(2131748025, null), -1, 0, new cp7(ep7Var, user4, b3), null), true, gl.M(2.6666667f), gl.M(1.0f)));
+                        t96Var.setText(gl.F2(gl.O2(ue6.M0(2131748022, null), -1, 0, new cp7(ep7Var, user4, b3), null), true, gl.M(2.6666667f), gl.M(1.0f)));
                     } else {
-                        t96Var.setText(ue6.M0(2131748023, null));
+                        t96Var.setText(ue6.M0(2131748020, null));
                     }
                 }
                 ep7Var.D0(false);

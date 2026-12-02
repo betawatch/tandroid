@@ -14,7 +14,7 @@ import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class b20 extends n7 {
     public final /* synthetic */ byte a;
@@ -91,7 +91,7 @@ public final class b20 extends n7 {
                 t1d t1dVar = wallpapersListActivity.I;
                 t1dVar.n = null;
                 t1dVar.E(null, true);
-                wallpapersListActivity.K.setSearchFieldHint(ue6.M0(2131745534, null));
+                wallpapersListActivity.K.setSearchFieldHint(ue6.M0(2131745531, null));
                 break;
         }
     }
@@ -293,7 +293,7 @@ public final class b20 extends n7 {
                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) obj;
                 notificationsCustomSettingsActivity.d.F(null);
                 notificationsCustomSettingsActivity.f = false;
-                notificationsCustomSettingsActivity.c.setText(ue6.M0(2131747932, "NoExceptions"));
+                notificationsCustomSettingsActivity.c.setText(ue6.M0(2131747929, "NoExceptions"));
                 notificationsCustomSettingsActivity.a.setAdapter(notificationsCustomSettingsActivity.b);
                 notificationsCustomSettingsActivity.b.f();
                 notificationsCustomSettingsActivity.a.setFastScrollVisible(true);
@@ -815,8 +815,8 @@ public final class b20 extends n7 {
                     iv5Var.h.setVerticalScrollBarEnabled(true);
                     iv5Var.r.e(true, true);
                     iv5Var.r.setStickerType(1);
-                    iv5Var.r.d.setText(ue6.M0(2131747888, null));
-                    iv5Var.r.e.setText(ue6.M0(2131745525, null));
+                    iv5Var.r.d.setText(ue6.M0(2131747885, null));
+                    iv5Var.r.e.setText(ue6.M0(2131745522, null));
                     break;
                 } else {
                     iv5Var.c0();
@@ -883,7 +883,7 @@ public final class b20 extends n7 {
                 if (notificationsCustomSettingsActivity.d != null) {
                     String obj11 = editTextBoldCursor.getText().toString();
                     if (obj11.length() != 0 && notificationsCustomSettingsActivity.a != null) {
-                        notificationsCustomSettingsActivity.c.setText(ue6.M0(2131747888, "NoResult"));
+                        notificationsCustomSettingsActivity.c.setText(ue6.M0(2131747885, "NoResult"));
                         notificationsCustomSettingsActivity.c.b();
                         notificationsCustomSettingsActivity.a.setAdapter(notificationsCustomSettingsActivity.d);
                         notificationsCustomSettingsActivity.d.f();

@@ -13,7 +13,7 @@ import j$.util.Objects;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class rm2 extends gdc {
     public static final /* synthetic */ int b = 0;
@@ -33,7 +33,7 @@ public final class rm2 extends gdc {
         ne0 ne0Var = sm2Var.b;
         iq5 iq5Var = null;
         if (TextUtils.isEmpty(nftitem.name)) {
-            textView2.setText(ue6.M0(2131742817, null));
+            textView2.setText(ue6.M0(2131742814, null));
         } else {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
             int indexOf = nftitem.name.indexOf(35);
@@ -47,7 +47,7 @@ public final class rm2 extends gdc {
         if (TextUtils.isEmpty(b2) || TextUtils.isEmpty(b3)) {
             textView.setText(nftitem.description);
         } else {
-            textView.setText(ue6.V(null, null, 2131742815, b2, b3));
+            textView.setText(ue6.V(null, null, 2131742812, b2, b3));
         }
         iq5 c = sm2.c(nftitem, !sm2Var.f);
         int v0 = etb.v0(etb.y6, sm2Var.a);

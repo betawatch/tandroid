@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ff6 implements thc, ed {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final /* synthetic */ class ff6 implements thc, ed {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(zf6Var.getParentActivity());
                 alertDialog$Builder.a.S = ue6.M0(2131752667, null);
                 alertDialog$Builder.a.U = ue6.M0(2131752668, null);
-                alertDialog$Builder.j(ue6.M0(2131746038, null), new ff6(zf6Var, b));
+                alertDialog$Builder.j(ue6.M0(2131746035, null), new ff6(zf6Var, b));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 zf6Var.showDialog(alertDialog$Builder.a);
                 return;

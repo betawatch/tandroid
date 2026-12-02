@@ -4,7 +4,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d48 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
@@ -36,10 +36,10 @@ public final /* synthetic */ class d48 implements View.OnTouchListener {
                 if (l58Var.getParentActivity() != null) {
                     if (motionEvent.getAction() == 1) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(l58Var.getParentActivity());
-                        String M0 = ue6.M0(2131747183, null);
+                        String M0 = ue6.M0(2131747180, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        alertDialog$Builder.e(new CharSequence[]{ue6.M0(2131747225, null), ue6.M0(2131747286, null)}, new b30(l58Var, b3));
+                        alertDialog$Builder.e(new CharSequence[]{ue6.M0(2131747222, null), ue6.M0(2131747283, null)}, new b30(l58Var, b3));
                         alertDialog$Builder.j(ue6.M0(2131752562, null), null);
                         l58Var.showDialog(hdVar);
                     }

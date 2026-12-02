@@ -9,7 +9,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class f05 extends gdc {
     public static final /* synthetic */ int b = 0;
@@ -61,7 +61,7 @@ public final class f05 extends gdc {
             d05Var.e(null);
             d05Var.g(null);
             textView2.setText(ue6.G(d, "Gift2Months", new Object[0]));
-            textView.setText(ue6.M0(2131743873, null));
+            textView.setText(ue6.M0(2131743870, null));
             textView2.setVisibility(0);
             textView.setVisibility(0);
             ne0Var.setTranslationY(-gl.M(8.0f));
@@ -75,7 +75,7 @@ public final class f05 extends gdc {
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.E(dz4Var.g(), ','));
                 spannableStringBuilder.setSpan(new edc(gl.o()), 0, spannableStringBuilder.length(), 33);
                 zn2[] zn2VarArr = new zn2[1];
-                textView3.setText(m4b.b1(false, ue6.V(null, null, 2131746747, spannableStringBuilder), 0.48f, zn2VarArr));
+                textView3.setText(m4b.b1(false, ue6.V(null, null, 2131746744, spannableStringBuilder), 0.48f, zn2VarArr));
                 zn2VarArr[0].H = 0.8f;
             }
             FrameLayout.LayoutParams layoutParams = g05Var.F;

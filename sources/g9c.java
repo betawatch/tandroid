@@ -9,7 +9,7 @@ import android.widget.LinearLayout;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class g9c extends zy0 {
     public ImageView O1;
@@ -84,7 +84,7 @@ public final class g9c extends zy0 {
             this.Q1.setLoading(true);
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131748525, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131748522, null));
         spannableStringBuilder.setSpan(new de6(null, gl.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
         this.T1 = spannableStringBuilder;
         this.S1 = true;

@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class bg5 extends tb9 {
     public final Context c;
@@ -57,11 +57,11 @@ public final class bg5 extends tb9 {
                 vrbVar.b(ue6.M0(2131751719, null), true);
                 return;
             } else if (i == cg5Var.s) {
-                vrbVar.b(ue6.M0(2131745176, null), false);
+                vrbVar.b(ue6.M0(2131745173, null), false);
                 return;
             } else {
                 if (i == cg5Var.r) {
-                    vrbVar.b(ue6.M0(2131745740, null), true);
+                    vrbVar.b(ue6.M0(2131745737, null), true);
                     return;
                 }
                 return;
@@ -85,7 +85,7 @@ public final class bg5 extends tb9 {
         if (i == cg5Var.h) {
             TLRPC.Chat M0 = cg5Var.getMessagesController().M0(Long.valueOf(cg5Var.d));
             if (!ae2.T(M0) || M0.megagroup) {
-                nqbVar.setText(ue6.M0(2131748657, null));
+                nqbVar.setText(ue6.M0(2131748654, null));
             } else {
                 nqbVar.setText(ue6.M0(2131752350, null));
             }

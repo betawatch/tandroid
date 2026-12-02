@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class he implements m7, nu7, fb9, qu2, ed, k78, lb9, g26, gj, e89, gc0, sk3, n52, pi7 {
     public final /* synthetic */ byte a;
@@ -197,7 +197,7 @@ public final /* synthetic */ class he implements m7, nu7, fb9, qu2, ed, k78, lb9
             final byte b2 = 0;
             if (((z71) view).b.getChildAt(0) instanceof uja) {
                 str = null;
-                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_played, ue6.M0(2131746937, null), false, null).setOnClickListener(new View.OnClickListener() { // from class: r71
+                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_played, ue6.M0(2131746934, null), false, null).setOnClickListener(new View.OnClickListener() { // from class: r71
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view2) {
                         byte b3 = b2;
@@ -257,9 +257,9 @@ public final /* synthetic */ class he implements m7, nu7, fb9, qu2, ed, k78, lb9
         }
         o71 o71Var = b81Var.d;
         if (o71Var.b != 0 && o71Var.g != 0) {
-            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_viewintopic, ue6.M0(2131743194, str), false, null).setOnClickListener(new c0(t71Var, b81Var, eVar, (byte) 12));
+            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_viewintopic, ue6.M0(2131743191, str), false, null).setOnClickListener(new c0(t71Var, b81Var, eVar, (byte) 12));
         }
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_select, ue6.M0(!i81Var.h.j.contains(b81Var.d) ? 2131745390 : 2131751415, str), false, null).setOnClickListener(new t(t71Var, b81Var, (byte) 28));
+        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_select, ue6.M0(!i81Var.h.j.contains(b81Var.d) ? 2131745387 : 2131751415, str), false, null).setOnClickListener(new t(t71Var, b81Var, (byte) 28));
         t71Var.a = ij.N(eVar, actionBarPopupWindow$ActionBarPopupWindowLayout, view, (int) f, (int) f2);
         i81Var.getRootView().dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
         return true;

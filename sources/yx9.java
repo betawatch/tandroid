@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yx9 implements jb9, lb9, sk3 {
     public final /* synthetic */ SaveToGallerySettingsActivity a;
@@ -52,7 +52,7 @@ public final /* synthetic */ class yx9 implements jb9, lb9, sk3 {
                 return;
             }
             if (((ay9) arrayList.get(i)).a == 4) {
-                hd hdVar = ij.L(saveToGallerySettingsActivity.getParentActivity(), ue6.M0(2131747630, null), ue6.M0(2131747631, null), ue6.M0(2131751555, null), new v89(saveToGallerySettingsActivity, (byte) 28), null).a;
+                hd hdVar = ij.L(saveToGallerySettingsActivity.getParentActivity(), ue6.M0(2131747627, null), ue6.M0(2131747628, null), ue6.M0(2131751555, null), new v89(saveToGallerySettingsActivity, (byte) 28), null).a;
                 hdVar.show();
                 hdVar.h();
                 return;

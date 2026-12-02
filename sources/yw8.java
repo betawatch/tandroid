@@ -30,7 +30,7 @@ import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.StickersActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class yw8 extends tb9 {
     public String E;
@@ -194,10 +194,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -354,7 +354,7 @@ public class yw8 extends tb9 {
         });
         xw8Var23.h = "tg://settings/edit/add-account";
         final byte b3 = 21;
-        xw8 xw8Var24 = new xw8(1, ue6.L0(2131747639), R.drawable.msg_notifications, new Runnable() { // from class: vw8
+        xw8 xw8Var24 = new xw8(1, ue6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b3;
@@ -474,15 +474,15 @@ public class yw8 extends tb9 {
             }
         });
         xw8Var24.h = "tg://settings/notifications";
-        xw8 xw8Var25 = new xw8(2, ue6.L0(2131747595), ue6.L0(2131747639), R.drawable.msg_notifications, new ww8(eVar, (byte) 3));
+        xw8 xw8Var25 = new xw8(2, ue6.L0(2131747592), ue6.L0(2131747636), R.drawable.msg_notifications, new ww8(eVar, (byte) 3));
         xw8Var25.h = "tg://settings/notifications/private-chats";
-        xw8 xw8Var26 = new xw8(3, ue6.L0(2131747624), ue6.L0(2131747639), R.drawable.msg_notifications, new ww8(eVar, (byte) 15));
+        xw8 xw8Var26 = new xw8(3, ue6.L0(2131747621), ue6.L0(2131747636), R.drawable.msg_notifications, new ww8(eVar, (byte) 15));
         xw8Var26.h = "tg://settings/notifications/groups";
-        xw8 xw8Var27 = new xw8(4, ue6.L0(2131747638), ue6.L0(2131747639), R.drawable.msg_notifications, new nw1(eVar, (byte) 11));
+        xw8 xw8Var27 = new xw8(4, ue6.L0(2131747635), ue6.L0(2131747636), R.drawable.msg_notifications, new nw1(eVar, (byte) 11));
         xw8Var27.h = "tg://settings/notifications/channels";
-        xw8 xw8Var28 = new xw8(5, ue6.L0(2131742921), "callsSectionRow", ue6.L0(2131747639), R.drawable.msg_notifications, new nw1(eVar, (byte) 23));
+        xw8 xw8Var28 = new xw8(5, ue6.L0(2131742918), "callsSectionRow", ue6.L0(2131747636), R.drawable.msg_notifications, new nw1(eVar, (byte) 23));
         final byte b4 = 5;
-        xw8 xw8Var29 = new xw8(6, ue6.L0(2131753718), "badgeNumberSection", ue6.L0(2131747639), R.drawable.msg_notifications, new Runnable() { // from class: sw8
+        xw8 xw8Var29 = new xw8(6, ue6.L0(2131753718), "badgeNumberSection", ue6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b5 = b4;
@@ -606,7 +606,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b5 = 17;
-        xw8 xw8Var30 = new xw8(7, ue6.L0(2131748965), "inappSectionRow", ue6.L0(2131747639), R.drawable.msg_notifications, new Runnable() { // from class: sw8
+        xw8 xw8Var30 = new xw8(7, ue6.L0(2131748965), "inappSectionRow", ue6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b5;
@@ -729,10 +729,10 @@ public class yw8 extends tb9 {
                 }
             }
         });
-        xw8 xw8Var31 = new xw8(8, ue6.L0(2131751747), "contactJoinedRow", ue6.L0(2131747639), R.drawable.msg_notifications, new nw1(eVar, (byte) 27));
+        xw8 xw8Var31 = new xw8(8, ue6.L0(2131751747), "contactJoinedRow", ue6.L0(2131747636), R.drawable.msg_notifications, new nw1(eVar, (byte) 27));
         xw8Var31.h = "tg://settings/notifications/new-contacts";
         final byte b6 = 28;
-        xw8 xw8Var32 = new xw8(9, ue6.L0(2131746945), "pinnedMessageRow", ue6.L0(2131747639), R.drawable.msg_notifications, new Runnable() { // from class: sw8
+        xw8 xw8Var32 = new xw8(9, ue6.L0(2131746942), "pinnedMessageRow", ue6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b6;
@@ -856,7 +856,7 @@ public class yw8 extends tb9 {
             }
         });
         xw8Var32.h = "tg://settings/notifications/pinned-messages";
-        xw8 xw8Var33 = new xw8(10, ue6.L0(2131745829), "resetNotificationsRow", ue6.L0(2131747639), R.drawable.msg_notifications, new Runnable() { // from class: tw8
+        xw8 xw8Var33 = new xw8(10, ue6.L0(2131745826), "resetNotificationsRow", ue6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b22 = b2;
@@ -963,10 +963,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -1001,7 +1001,7 @@ public class yw8 extends tb9 {
             }
         });
         xw8Var33.h = "tg://settings/notifications/reset";
-        xw8 xw8Var34 = new xw8(11, ue6.L0(2131747593), "notificationsServiceRow", ue6.L0(2131747639), R.drawable.msg_notifications, new Runnable() { // from class: tw8
+        xw8 xw8Var34 = new xw8(11, ue6.L0(2131747590), "notificationsServiceRow", ue6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b22 = b3;
@@ -1108,10 +1108,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -1146,7 +1146,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b7 = 22;
-        xw8 xw8Var35 = new xw8(12, ue6.L0(2131747592), "notificationsServiceConnectionRow", ue6.L0(2131747639), R.drawable.msg_notifications, new Runnable() { // from class: tw8
+        xw8 xw8Var35 = new xw8(12, ue6.L0(2131747589), "notificationsServiceConnectionRow", ue6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b22 = b7;
@@ -1253,10 +1253,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -1291,7 +1291,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b8 = 23;
-        xw8 xw8Var36 = new xw8(13, ue6.L0(2131745992), "repeatRow", ue6.L0(2131747639), R.drawable.msg_notifications, new Runnable() { // from class: tw8
+        xw8 xw8Var36 = new xw8(13, ue6.L0(2131745989), "repeatRow", ue6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b22 = b8;
@@ -1398,10 +1398,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -1436,7 +1436,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b9 = 24;
-        xw8 xw8Var37 = new xw8(100, ue6.L0(2131746490), R.drawable.msg_secret, new Runnable() { // from class: tw8
+        xw8 xw8Var37 = new xw8(100, ue6.L0(2131746487), R.drawable.msg_secret, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b22 = b9;
@@ -1543,10 +1543,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -1582,7 +1582,7 @@ public class yw8 extends tb9 {
         });
         xw8Var37.h = "tg://settings/privacy";
         final byte b10 = 25;
-        xw8 xw8Var38 = new xw8(or7.t1, ue6.L0(2131743583), ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: tw8
+        xw8 xw8Var38 = new xw8(or7.t1, ue6.L0(2131743580), ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b22 = b10;
@@ -1689,10 +1689,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -1728,7 +1728,7 @@ public class yw8 extends tb9 {
         });
         xw8Var38.h = "tg://settings/privacy/2sv";
         final byte b11 = 0;
-        xw8 xw8Var39 = new xw8(or7.H1, ue6.L0(2131753835), ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: uw8
+        xw8 xw8Var39 = new xw8(or7.H1, ue6.L0(2131753835), ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: uw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b12 = b11;
@@ -1748,7 +1748,7 @@ public class yw8 extends tb9 {
                             o21 o21Var = new o21(b0.X(), null);
                             byte b13 = 0;
                             o21Var.h(R.raw.voip_muted, new String[0]);
-                            String M0 = ue6.M0(2131746474, null);
+                            String M0 = ue6.M0(2131746471, null);
                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
                             int indexOf = M0.indexOf(42);
                             int lastIndexOf = M0.lastIndexOf(42);
@@ -1770,7 +1770,7 @@ public class yw8 extends tb9 {
         });
         xw8Var39.h = "tg://settings/privacy/auto-delete";
         final byte b12 = 26;
-        xw8 xw8Var40 = new xw8(or7.s1, ue6.L0(2131747374), ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: tw8
+        xw8 xw8Var40 = new xw8(or7.s1, ue6.L0(2131747371), ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b22 = b12;
@@ -1877,10 +1877,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -1919,7 +1919,7 @@ public class yw8 extends tb9 {
         if (wja.i1) {
             xw8Var = xw8Var38;
             final byte b13 = 29;
-            xw8Var2 = new xw8(or7.I1, ue6.L0(2131751159), "emailLoginRow", ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: tw8
+            xw8Var2 = new xw8(or7.I1, ue6.L0(2131751159), "emailLoginRow", ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: tw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b22 = b13;
@@ -2026,10 +2026,10 @@ public class yw8 extends tb9 {
                             eVar2.showDialog(ij.R(eVar2, null));
                             break;
                         case 19:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                             break;
                         case 20:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                             break;
                         case 21:
                             eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -2069,7 +2069,7 @@ public class yw8 extends tb9 {
             xw8Var2 = null;
         }
         final byte b14 = 0;
-        xw8 xw8Var42 = new xw8(101, ue6.L0(2131753666), ue6.L0(2131746490), R.drawable.msg_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var42 = new xw8(101, ue6.L0(2131753666), ue6.L0(2131746487), R.drawable.msg_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b14;
@@ -2190,7 +2190,7 @@ public class yw8 extends tb9 {
         });
         xw8Var42.h = "tg://settings/privacy/blocked";
         final byte b15 = 1;
-        xw8 xw8Var43 = new xw8(or7.u1, ue6.L0(2131745269), R.drawable.msg2_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var43 = new xw8(or7.u1, ue6.L0(2131745266), R.drawable.msg2_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b15;
@@ -2311,7 +2311,7 @@ public class yw8 extends tb9 {
         });
         xw8Var43.h = "tg://settings/devices";
         final byte b16 = 2;
-        xw8 xw8Var44 = new xw8(or7.p1, ue6.L0(2131746509), ue6.L0(2131746490), R.drawable.msg_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var44 = new xw8(or7.p1, ue6.L0(2131746506), ue6.L0(2131746487), R.drawable.msg_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b16;
@@ -2432,7 +2432,7 @@ public class yw8 extends tb9 {
         });
         xw8Var44.h = "tg://settings/privacy/phone-number/";
         final byte b17 = 3;
-        xw8 xw8Var45 = new xw8(or7.m1, ue6.L0(2131746534), ue6.L0(2131746490), R.drawable.msg_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var45 = new xw8(or7.m1, ue6.L0(2131746531), ue6.L0(2131746487), R.drawable.msg_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b17;
@@ -2553,7 +2553,7 @@ public class yw8 extends tb9 {
         });
         xw8Var45.h = "tg://settings/privacy/last-seen";
         final byte b18 = 4;
-        xw8 xw8Var46 = new xw8(or7.n1, ue6.L0(2131746496), ue6.L0(2131746490), R.drawable.msg_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var46 = new xw8(or7.n1, ue6.L0(2131746493), ue6.L0(2131746487), R.drawable.msg_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b18;
@@ -2674,7 +2674,7 @@ public class yw8 extends tb9 {
         });
         xw8Var46.h = "tg://settings/privacy/profile-photos";
         final byte b19 = 5;
-        xw8 xw8Var47 = new xw8(or7.o1, ue6.L0(2131746556), ue6.L0(2131746490), R.drawable.msg_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var47 = new xw8(or7.o1, ue6.L0(2131746553), ue6.L0(2131746487), R.drawable.msg_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b19;
@@ -2795,7 +2795,7 @@ public class yw8 extends tb9 {
         });
         xw8Var47.h = "tg://settings/privacy/forwards";
         final byte b20 = 6;
-        xw8 xw8Var48 = new xw8(or7.F1, ue6.L0(2131746519), ue6.L0(2131746490), R.drawable.msg_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var48 = new xw8(or7.F1, ue6.L0(2131746516), ue6.L0(2131746487), R.drawable.msg_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b20;
@@ -2916,7 +2916,7 @@ public class yw8 extends tb9 {
         });
         xw8Var48.h = "tg://settings/privacy/calls/p2p";
         final byte b21 = 7;
-        xw8 xw8Var49 = new xw8(or7.q1, ue6.L0(2131752569), ue6.L0(2131746490), R.drawable.msg_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var49 = new xw8(or7.q1, ue6.L0(2131752569), ue6.L0(2131746487), R.drawable.msg_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b21;
@@ -3037,7 +3037,7 @@ public class yw8 extends tb9 {
         });
         xw8Var49.h = "tg://settings/privacy/calls";
         final byte b22 = 9;
-        xw8 xw8Var50 = new xw8(or7.r1, ue6.L0(2131746536), ue6.L0(2131746490), R.drawable.msg_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var50 = new xw8(or7.r1, ue6.L0(2131746533), ue6.L0(2131746487), R.drawable.msg_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b22;
@@ -3158,7 +3158,7 @@ public class yw8 extends tb9 {
         });
         xw8Var50.h = "tg://settings/privacy/invites";
         final byte b23 = 1;
-        xw8 xw8Var51 = new xw8(or7.G1, ue6.L0(2131746477), ue6.L0(2131746490), R.drawable.msg_secret, new Runnable() { // from class: uw8
+        xw8 xw8Var51 = new xw8(or7.G1, ue6.L0(2131746474), ue6.L0(2131746487), R.drawable.msg_secret, new Runnable() { // from class: uw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b122 = b23;
@@ -3178,7 +3178,7 @@ public class yw8 extends tb9 {
                             o21 o21Var = new o21(b0.X(), null);
                             byte b132 = 0;
                             o21Var.h(R.raw.voip_muted, new String[0]);
-                            String M0 = ue6.M0(2131746474, null);
+                            String M0 = ue6.M0(2131746471, null);
                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
                             int indexOf = M0.indexOf(42);
                             int lastIndexOf = M0.lastIndexOf(42);
@@ -3202,7 +3202,7 @@ public class yw8 extends tb9 {
         if (fg7.s1(currentAccount).l4.U0.f()) {
             xw8Var3 = xw8Var51;
             final byte b24 = 11;
-            xw8Var4 = new xw8(121, ue6.L0(2131754156), "newChatsRow", ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: vw8
+            xw8Var4 = new xw8(121, ue6.L0(2131754156), "newChatsRow", ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: vw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b32 = b24;
@@ -3327,7 +3327,7 @@ public class yw8 extends tb9 {
             xw8Var4 = null;
         }
         final byte b25 = 12;
-        xw8 xw8Var52 = new xw8(or7.w1, ue6.L0(2131751553), "deleteAccountRow", ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var52 = new xw8(or7.w1, ue6.L0(2131751553), "deleteAccountRow", ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b25;
@@ -3448,7 +3448,7 @@ public class yw8 extends tb9 {
         });
         xw8Var52.h = "tg://settings/privacy/self-destruct";
         final byte b26 = 13;
-        xw8 xw8Var53 = new xw8(or7.x1, ue6.L0(2131746516), "paymentsClearRow", ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var53 = new xw8(or7.x1, ue6.L0(2131746513), "paymentsClearRow", ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b26;
@@ -3569,7 +3569,7 @@ public class yw8 extends tb9 {
         });
         xw8Var53.h = "tg://settings/privacy/data-settings/clear-payment-info";
         final byte b27 = 14;
-        xw8 xw8Var54 = new xw8(or7.y1, ue6.L0(2131742459), ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var54 = new xw8(or7.y1, ue6.L0(2131742456), ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b27;
@@ -3690,7 +3690,7 @@ public class yw8 extends tb9 {
         });
         xw8Var54.h = "tg://settings/privacy/active-websites";
         final byte b28 = 15;
-        xw8 xw8Var55 = new xw8(or7.z1, ue6.L0(2131743939), "contactsDeleteRow", ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var55 = new xw8(or7.z1, ue6.L0(2131743936), "contactsDeleteRow", ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b28;
@@ -3811,7 +3811,7 @@ public class yw8 extends tb9 {
         });
         xw8Var55.h = "tg://settings/privacy/data-settings/delete-synced";
         final byte b29 = 16;
-        xw8 xw8Var56 = new xw8(or7.A1, ue6.L0(2131743941), "contactsSyncRow", ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var56 = new xw8(or7.A1, ue6.L0(2131743938), "contactsSyncRow", ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b29;
@@ -3932,7 +3932,7 @@ public class yw8 extends tb9 {
         });
         xw8Var56.h = "tg://settings/privacy/data-settings/sync-contacts";
         final byte b30 = 17;
-        xw8 xw8Var57 = new xw8(or7.B1, ue6.L0(2131744055), "contactsSuggestRow", ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var57 = new xw8(or7.B1, ue6.L0(2131744052), "contactsSuggestRow", ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b30;
@@ -4053,7 +4053,7 @@ public class yw8 extends tb9 {
         });
         xw8Var57.h = "tg://settings/privacy/data-settings/suggest-contacts";
         final byte b31 = 19;
-        xw8 xw8Var58 = new xw8(or7.C1, ue6.L0(2131748435), "secretMapRow", ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var58 = new xw8(or7.C1, ue6.L0(2131748432), "secretMapRow", ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b32 = b31;
@@ -4174,7 +4174,7 @@ public class yw8 extends tb9 {
         });
         xw8Var58.h = "tg://settings/privacy/data-settings/map-provider";
         final byte b32 = 20;
-        xw8 xw8Var59 = new xw8(or7.D1, ue6.L0(2131745402), "secretWebpageRow", ue6.L0(2131746490), R.drawable.msg2_secret, new Runnable() { // from class: vw8
+        xw8 xw8Var59 = new xw8(or7.D1, ue6.L0(2131745399), "secretWebpageRow", ue6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b322 = b32;
@@ -4416,7 +4416,7 @@ public class yw8 extends tb9 {
         });
         xw8Var60.h = "tg://settings/devices";
         final byte b34 = 23;
-        xw8 xw8Var61 = new xw8(121, ue6.L0(2131743851), "terminateAllSessionsRow", ue6.L0(2131751412), R.drawable.msg2_devices, new Runnable() { // from class: vw8
+        xw8 xw8Var61 = new xw8(121, ue6.L0(2131743848), "terminateAllSessionsRow", ue6.L0(2131751412), R.drawable.msg2_devices, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b322 = b34;
@@ -4537,7 +4537,7 @@ public class yw8 extends tb9 {
         });
         xw8Var61.h = "tg://settings/devices/terminate-sessions";
         final byte b35 = 24;
-        xw8 xw8Var62 = new xw8(or7.F1, ue6.L0(2131748663), ue6.L0(2131751412), R.drawable.msg2_devices, new Runnable() { // from class: vw8
+        xw8 xw8Var62 = new xw8(or7.F1, ue6.L0(2131748660), ue6.L0(2131751412), R.drawable.msg2_devices, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b322 = b35;
@@ -4899,7 +4899,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b38 = 27;
-        xw8 xw8Var65 = new xw8(or7.f3, ue6.L0(2131744463), ue6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: vw8
+        xw8 xw8Var65 = new xw8(or7.f3, ue6.L0(2131744460), ue6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b322 = b38;
@@ -5020,7 +5020,7 @@ public class yw8 extends tb9 {
         });
         xw8Var65.h = "tg://settings/data/storage";
         final byte b39 = 28;
-        xw8 xw8Var66 = new xw8(203, ue6.L0(2131748806), "keepMediaRow", ue6.L0(2131751634), ue6.L0(2131744463), R.drawable.msg2_data, new Runnable() { // from class: vw8
+        xw8 xw8Var66 = new xw8(203, ue6.L0(2131748806), "keepMediaRow", ue6.L0(2131751634), ue6.L0(2131744460), R.drawable.msg2_data, new Runnable() { // from class: vw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b322 = b39;
@@ -5139,41 +5139,41 @@ public class yw8 extends tb9 {
                 }
             }
         });
-        xw8 xw8Var67 = new xw8(or7.h3, ue6.L0(2131752032), "cacheRow", ue6.L0(2131751634), ue6.L0(2131744463), R.drawable.msg2_data, new ww8(eVar, (byte) 0));
-        xw8 xw8Var68 = new xw8(or7.i3, ue6.L0(2131748520), "databaseRow", ue6.L0(2131751634), ue6.L0(2131744463), R.drawable.msg2_data, new ww8(eVar, (byte) 1));
-        xw8 xw8Var69 = new xw8(or7.j3, ue6.L0(2131748044), ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 2));
+        xw8 xw8Var67 = new xw8(or7.h3, ue6.L0(2131752032), "cacheRow", ue6.L0(2131751634), ue6.L0(2131744460), R.drawable.msg2_data, new ww8(eVar, (byte) 0));
+        xw8 xw8Var68 = new xw8(or7.i3, ue6.L0(2131748517), "databaseRow", ue6.L0(2131751634), ue6.L0(2131744460), R.drawable.msg2_data, new ww8(eVar, (byte) 1));
+        xw8 xw8Var69 = new xw8(or7.j3, ue6.L0(2131748041), ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 2));
         xw8Var69.h = "tg://settings/data/usage";
         xw8 xw8Var70 = new xw8(or7.k3, ue6.L0(2131753752), "mediaDownloadSectionRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 4));
-        xw8 xw8Var71 = new xw8(or7.l3, ue6.L0(2131742432), ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 5));
-        xw8 xw8Var72 = new xw8(or7.m3, ue6.L0(2131742434), ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 6));
-        xw8 xw8Var73 = new xw8(210, ue6.L0(2131742433), ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 7));
-        xw8 xw8Var74 = new xw8(or7.n3, ue6.L0(2131745828), "resetDownloadRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 8));
+        xw8 xw8Var71 = new xw8(or7.l3, ue6.L0(2131742429), ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 5));
+        xw8 xw8Var72 = new xw8(or7.m3, ue6.L0(2131742431), ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 6));
+        xw8 xw8Var73 = new xw8(210, ue6.L0(2131742430), ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 7));
+        xw8 xw8Var74 = new xw8(or7.n3, ue6.L0(2131745825), "resetDownloadRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 8));
         xw8Var74.h = "tg://settings/data/auto-download/reset";
-        xw8 xw8Var75 = new xw8(or7.r3, ue6.L0(2131744081), "streamSectionRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 9));
+        xw8 xw8Var75 = new xw8(or7.r3, ue6.L0(2131744078), "streamSectionRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 9));
         xw8 xw8Var76 = new xw8(or7.s3, ue6.L0(2131751101), "enableStreamRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 11));
         xw8 xw8Var77 = new xw8(or7.t3, ue6.L0(2131752569), "callsSectionRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 12));
-        xw8 xw8Var78 = new xw8(or7.u3, ue6.L0(2131742871), "useLessDataForCallsRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 13));
+        xw8 xw8Var78 = new xw8(or7.u3, ue6.L0(2131742868), "useLessDataForCallsRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 13));
         xw8Var78.h = "tg://settings/data/use-less-data";
-        xw8 xw8Var79 = new xw8(or7.v3, ue6.L0(2131742900), "quickRepliesRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 14));
-        xw8 xw8Var80 = new xw8(or7.w3, ue6.L0(2131746318), ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 16));
+        xw8 xw8Var79 = new xw8(or7.v3, ue6.L0(2131742897), "quickRepliesRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 14));
+        xw8 xw8Var80 = new xw8(or7.w3, ue6.L0(2131746315), ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 16));
         xw8Var80.h = "tg://settings/data/proxy";
-        xw8 xw8Var81 = new xw8(or7.v1, ue6.L0(2131746560), "clearDraftsRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 17));
+        xw8 xw8Var81 = new xw8(or7.v1, ue6.L0(2131746557), "clearDraftsRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 17));
         xw8Var81.h = "tg://settings/privacy/data-settings/delete-cloud-drafts";
-        xw8 xw8Var82 = new xw8(or7.y3, ue6.L0(2131745647), "saveToGallerySectionRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 18));
-        xw8 xw8Var83 = new xw8(or7.z3, ue6.L0(2131745637), "saveToGalleryPeerRow", ue6.L0(2131751634), ue6.L0(2131745647), R.drawable.msg2_data, new ww8(eVar, (byte) 19));
+        xw8 xw8Var82 = new xw8(or7.y3, ue6.L0(2131745644), "saveToGallerySectionRow", ue6.L0(2131751634), R.drawable.msg2_data, new ww8(eVar, (byte) 18));
+        xw8 xw8Var83 = new xw8(or7.z3, ue6.L0(2131745634), "saveToGalleryPeerRow", ue6.L0(2131751634), ue6.L0(2131745644), R.drawable.msg2_data, new ww8(eVar, (byte) 19));
         xw8Var83.h = "tg://settings/data/save-to-photos/chats";
-        xw8 xw8Var84 = new xw8(or7.A3, ue6.L0(2131745644), "saveToGalleryGroupsRow", ue6.L0(2131751634), ue6.L0(2131745647), R.drawable.msg2_data, new ww8(eVar, (byte) 20));
+        xw8 xw8Var84 = new xw8(or7.A3, ue6.L0(2131745641), "saveToGalleryGroupsRow", ue6.L0(2131751634), ue6.L0(2131745644), R.drawable.msg2_data, new ww8(eVar, (byte) 20));
         xw8Var84.h = "tg://settings/data/save-to-photos/groups";
-        xw8 xw8Var85 = new xw8(or7.B3, ue6.L0(2131745646), "saveToGalleryChannelsRow", ue6.L0(2131751634), ue6.L0(2131745647), R.drawable.msg2_data, new nw1(eVar, (byte) 6));
+        xw8 xw8Var85 = new xw8(or7.B3, ue6.L0(2131745643), "saveToGalleryChannelsRow", ue6.L0(2131751634), ue6.L0(2131745644), R.drawable.msg2_data, new nw1(eVar, (byte) 6));
         xw8Var85.h = "tg://settings/data/save-to-photos/channels";
         xw8 xw8Var86 = new xw8(or7.W4, ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 7));
         xw8Var86.h = "tg://settings/appearance/themes";
-        xw8 xw8Var87 = new xw8(or7.X4, ue6.L0(2131743834), "textSizeHeaderRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 8));
+        xw8 xw8Var87 = new xw8(or7.X4, ue6.L0(2131743831), "textSizeHeaderRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 8));
         xw8Var87.h = "tg://settings/appearance/text-size";
         xw8 xw8Var88 = new xw8(or7.Y4, ue6.L0(2131752523), ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 9));
         xw8Var88.h = "tg://settings/appearance/wallpapers";
-        xw8 xw8Var89 = new xw8(or7.Z4, ue6.L0(2131745256), null, ue6.L0(2131752167), ue6.L0(2131752201), R.drawable.msg2_discussion, new nw1(eVar, (byte) 10));
-        xw8 xw8Var90 = new xw8(or7.a5, ue6.L0(2131745825), "resetRow", ue6.L0(2131752167), ue6.L0(2131752201), R.drawable.msg2_discussion, new nw1(eVar, (byte) 12));
+        xw8 xw8Var89 = new xw8(or7.Z4, ue6.L0(2131745253), null, ue6.L0(2131752167), ue6.L0(2131752201), R.drawable.msg2_discussion, new nw1(eVar, (byte) 10));
+        xw8 xw8Var90 = new xw8(or7.a5, ue6.L0(2131745822), "resetRow", ue6.L0(2131752167), ue6.L0(2131752201), R.drawable.msg2_discussion, new nw1(eVar, (byte) 12));
         xw8 xw8Var91 = new xw8(or7.c5, ue6.L0(2131751968), "themeHeaderRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 13));
         xw8 xw8Var92 = new xw8(or7.p5, ue6.L0(2131752851), null, ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 14));
         xw8 xw8Var93 = new xw8(or7.q5, ue6.L0(2131751669), "createNewThemeRow", ue6.L0(2131752167), ue6.L0(2131752851), R.drawable.msg2_discussion, new nw1(eVar, (byte) 15));
@@ -5185,18 +5185,18 @@ public class yw8 extends tb9 {
         xw8 xw8Var97 = new xw8(or7.u5, ue6.L0(2131754225), "appIconHeaderRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 20));
         xw8Var97.h = "tg://settings/appearance/app-icon";
         xw8 xw8Var98 = new xw8(or7.b5, ue6.L0(2131753769), ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 21));
-        xw8 xw8Var99 = new xw8(or7.y5, ue6.L0(2131747970), "nextMediaTapRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 22));
+        xw8 xw8Var99 = new xw8(or7.y5, ue6.L0(2131747967), "nextMediaTapRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 22));
         xw8Var99.h = "tg://settings/appearance/tap-for-next-media";
-        xw8 xw8Var100 = new xw8(or7.x5, ue6.L0(2131746144), "raiseToListenRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 24));
+        xw8 xw8Var100 = new xw8(or7.x5, ue6.L0(2131746141), "raiseToListenRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 24));
         xw8Var100.h = "tg://settings/data/raise-to-listen";
-        xw8 xw8Var101 = new xw8(or7.g5, ue6.L0(2131746142), "raiseToSpeakRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 25));
+        xw8 xw8Var101 = new xw8(or7.g5, ue6.L0(2131746139), "raiseToSpeakRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 25));
         xw8Var101.h = "tg://settings/data/raise-to-speak";
-        xw8 xw8Var102 = new xw8(or7.w5, ue6.L0(2131747149), "pauseOnMediaRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 26));
+        xw8 xw8Var102 = new xw8(or7.w5, ue6.L0(2131747146), "pauseOnMediaRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 26));
         xw8Var102.h = "tg://settings/data/pause-music";
-        xw8 xw8Var103 = new xw8(or7.v5, ue6.L0(2131748185), "bluetoothScoRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 28));
+        xw8 xw8Var103 = new xw8(or7.v5, ue6.L0(2131748182), "bluetoothScoRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 28));
         xw8 xw8Var104 = new xw8(or7.e5, ue6.L0(2131751395), "directShareRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new nw1(eVar, (byte) 29));
         final byte b40 = 0;
-        xw8 xw8Var105 = new xw8(or7.h5, ue6.L0(2131745350), "sendByEnterRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new Runnable() { // from class: sw8
+        xw8 xw8Var105 = new xw8(or7.h5, ue6.L0(2131745347), "sendByEnterRow", ue6.L0(2131752167), R.drawable.msg2_discussion, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b40;
@@ -5444,7 +5444,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b42 = 2;
-        xw8 xw8Var107 = new xw8(600, ue6.L0(2131744504), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
+        xw8 xw8Var107 = new xw8(600, ue6.L0(2131744501), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b42;
@@ -5569,7 +5569,7 @@ public class yw8 extends tb9 {
         });
         xw8Var107.h = "tg://settings/appearance/stickers-and-emoji";
         final byte b43 = 3;
-        xw8 xw8Var108 = new xw8(601, ue6.L0(2131744045), "suggestRow", ue6.L0(2131744504), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
+        xw8 xw8Var108 = new xw8(601, ue6.L0(2131744042), "suggestRow", ue6.L0(2131744501), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b43;
@@ -5693,7 +5693,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b44 = 4;
-        xw8 xw8Var109 = new xw8(602, ue6.L0(2131750790), "featuredStickersHeaderRow", ue6.L0(2131744504), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
+        xw8 xw8Var109 = new xw8(602, ue6.L0(2131750790), "featuredStickersHeaderRow", ue6.L0(2131744501), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b44;
@@ -5817,7 +5817,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b45 = 6;
-        xw8 xw8Var110 = new xw8(603, ue6.L0(2131748425), null, ue6.L0(2131744504), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
+        xw8 xw8Var110 = new xw8(603, ue6.L0(2131748422), null, ue6.L0(2131744501), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b45;
@@ -5941,7 +5941,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b46 = 7;
-        xw8 xw8Var111 = new xw8(604, ue6.L0(2131754113), null, ue6.L0(2131744504), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
+        xw8 xw8Var111 = new xw8(604, ue6.L0(2131754113), null, ue6.L0(2131744501), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b46;
@@ -6066,7 +6066,7 @@ public class yw8 extends tb9 {
         });
         xw8Var111.h = "tg://settings/appearance/stickers-and-emoji/archived";
         final byte b47 = 9;
-        xw8 xw8Var112 = new xw8(605, ue6.L0(2131754118), null, ue6.L0(2131744504), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
+        xw8 xw8Var112 = new xw8(605, ue6.L0(2131754118), null, ue6.L0(2131744501), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b47;
@@ -6190,7 +6190,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b48 = 10;
-        xw8 xw8Var113 = new xw8(606, ue6.L0(2131748780), "largeEmojiRow", ue6.L0(2131744504), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
+        xw8 xw8Var113 = new xw8(606, ue6.L0(2131748777), "largeEmojiRow", ue6.L0(2131744501), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b48;
@@ -6315,7 +6315,7 @@ public class yw8 extends tb9 {
         });
         xw8Var113.h = "tg://settings/appearance/stickers-and-emoji/emoji/large";
         final byte b49 = 11;
-        xw8 xw8Var114 = new xw8(607, ue6.L0(2131748468), null, ue6.L0(2131746785), ue6.L0(2131748596), R.drawable.msg2_battery, new Runnable() { // from class: sw8
+        xw8 xw8Var114 = new xw8(607, ue6.L0(2131748465), null, ue6.L0(2131746782), ue6.L0(2131748593), R.drawable.msg2_battery, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b49;
@@ -6439,7 +6439,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b50 = 12;
-        xw8 xw8Var115 = new xw8(608, ue6.L0(2131751153), null, ue6.L0(2131744504), R.drawable.input_smile, new Runnable() { // from class: sw8
+        xw8 xw8Var115 = new xw8(608, ue6.L0(2131751153), null, ue6.L0(2131744501), R.drawable.input_smile, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b50;
@@ -6564,7 +6564,7 @@ public class yw8 extends tb9 {
         });
         xw8Var115.h = "tg://settings/appearance/stickers-and-emoji/emoji";
         final byte b51 = 13;
-        xw8 xw8Var116 = new xw8(609, ue6.L0(2131744059), "suggestAnimatedEmojiRow", ue6.L0(2131744504), ue6.L0(2131751153), R.drawable.input_smile, new Runnable() { // from class: sw8
+        xw8 xw8Var116 = new xw8(609, ue6.L0(2131744056), "suggestAnimatedEmojiRow", ue6.L0(2131744501), ue6.L0(2131751153), R.drawable.input_smile, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b51;
@@ -6689,7 +6689,7 @@ public class yw8 extends tb9 {
         });
         xw8Var116.h = "tg://settings/appearance/stickers-and-emoji/emoji/suggest";
         final byte b52 = 14;
-        xw8 xw8Var117 = new xw8(610, ue6.L0(2131750792), "featuredStickersHeaderRow", ue6.L0(2131744504), ue6.L0(2131751153), R.drawable.input_smile, new Runnable() { // from class: sw8
+        xw8 xw8Var117 = new xw8(610, ue6.L0(2131750792), "featuredStickersHeaderRow", ue6.L0(2131744501), ue6.L0(2131751153), R.drawable.input_smile, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b52;
@@ -6813,7 +6813,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b53 = 15;
-        xw8 xw8Var118 = new xw8(611, ue6.L0(2131751307), null, ue6.L0(2131744504), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
+        xw8 xw8Var118 = new xw8(611, ue6.L0(2131751307), null, ue6.L0(2131744501), R.drawable.msg2_sticker, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b53;
@@ -7193,7 +7193,7 @@ public class yw8 extends tb9 {
             xw8Var7 = xw8Var113;
             final byte b56 = 6;
             xw8Var8 = xw8Var115;
-            xw8Var9 = new xw8(800, ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: tw8
+            xw8Var9 = new xw8(800, ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: tw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b222 = b56;
@@ -7300,10 +7300,10 @@ public class yw8 extends tb9 {
                             eVar2.showDialog(ij.R(eVar2, null));
                             break;
                         case 19:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                             break;
                         case 20:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                             break;
                         case 21:
                             eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -7346,7 +7346,7 @@ public class yw8 extends tb9 {
         }
         if (F(currentAccount, 0)) {
             final byte b57 = 17;
-            xw8Var10 = new xw8(801, ue6.L0(2131746717), ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: tw8
+            xw8Var10 = new xw8(801, ue6.L0(2131746714), ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: tw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b222 = b57;
@@ -7453,10 +7453,10 @@ public class yw8 extends tb9 {
                             eVar2.showDialog(ij.R(eVar2, null));
                             break;
                         case 19:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                             break;
                         case 20:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                             break;
                         case 21:
                             eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -7495,7 +7495,7 @@ public class yw8 extends tb9 {
         }
         if (F(currentAccount, 11)) {
             final byte b58 = 27;
-            xw8Var11 = new xw8(802, ue6.L0(2131746726), ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: tw8
+            xw8Var11 = new xw8(802, ue6.L0(2131746723), ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: tw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b222 = b58;
@@ -7602,10 +7602,10 @@ public class yw8 extends tb9 {
                             eVar2.showDialog(ij.R(eVar2, null));
                             break;
                         case 19:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                             break;
                         case 20:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                             break;
                         case 21:
                             eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -7644,7 +7644,7 @@ public class yw8 extends tb9 {
         }
         if (F(currentAccount, 1)) {
             final byte b59 = 8;
-            xw8Var12 = new xw8(803, ue6.L0(2131746683), ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: vw8
+            xw8Var12 = new xw8(803, ue6.L0(2131746680), ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: vw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b322 = b59;
@@ -7768,7 +7768,7 @@ public class yw8 extends tb9 {
         }
         if (F(currentAccount, 2)) {
             final byte b60 = 18;
-            xw8Var13 = new xw8(804, ue6.L0(2131746731), ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: vw8
+            xw8Var13 = new xw8(804, ue6.L0(2131746728), ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: vw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b322 = b60;
@@ -7892,7 +7892,7 @@ public class yw8 extends tb9 {
         }
         if (F(currentAccount, 8)) {
             final byte b61 = 29;
-            xw8Var14 = new xw8(805, ue6.L0(2131746681), ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: vw8
+            xw8Var14 = new xw8(805, ue6.L0(2131746678), ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: vw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b322 = b61;
@@ -8014,12 +8014,12 @@ public class yw8 extends tb9 {
         } else {
             xw8Var14 = null;
         }
-        xw8 xw8Var121 = F(currentAccount, 3) ? new xw8(806, ue6.L0(2131746711), ue6.L0(2131743874), R.drawable.msg_settings_premium, new ww8(eVar, (byte) 10)) : null;
-        xw8 xw8Var122 = F(currentAccount, 4) ? new xw8(807, ue6.L0(2131746702), ue6.L0(2131743874), R.drawable.msg_settings_premium, new ww8(eVar, (byte) 21)) : null;
-        xw8 xw8Var123 = F(currentAccount, 5) ? new xw8(808, ue6.L0(2131746695), ue6.L0(2131743874), R.drawable.msg_settings_premium, new nw1(eVar, (byte) 16)) : null;
+        xw8 xw8Var121 = F(currentAccount, 3) ? new xw8(806, ue6.L0(2131746708), ue6.L0(2131743871), R.drawable.msg_settings_premium, new ww8(eVar, (byte) 10)) : null;
+        xw8 xw8Var122 = F(currentAccount, 4) ? new xw8(807, ue6.L0(2131746699), ue6.L0(2131743871), R.drawable.msg_settings_premium, new ww8(eVar, (byte) 21)) : null;
+        xw8 xw8Var123 = F(currentAccount, 5) ? new xw8(808, ue6.L0(2131746692), ue6.L0(2131743871), R.drawable.msg_settings_premium, new nw1(eVar, (byte) 16)) : null;
         if (F(currentAccount, 9)) {
             final byte b62 = 8;
-            xw8Var15 = new xw8(809, ue6.L0(2131746744), ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: sw8
+            xw8Var15 = new xw8(809, ue6.L0(2131746741), ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: sw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b522 = b62;
@@ -8147,7 +8147,7 @@ public class yw8 extends tb9 {
         }
         if (F(currentAccount, 6)) {
             final byte b63 = 18;
-            xw8Var16 = new xw8(810, ue6.L0(2131746706), ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: sw8
+            xw8Var16 = new xw8(810, ue6.L0(2131746703), ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: sw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b522 = b63;
@@ -8275,7 +8275,7 @@ public class yw8 extends tb9 {
         }
         if (F(currentAccount, 7)) {
             final byte b64 = 19;
-            xw8Var17 = new xw8(811, ue6.L0(2131746741), ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: sw8
+            xw8Var17 = new xw8(811, ue6.L0(2131746738), ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: sw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b522 = b64;
@@ -8403,7 +8403,7 @@ public class yw8 extends tb9 {
         }
         if (F(currentAccount, 10)) {
             final byte b65 = 20;
-            xw8Var18 = new xw8(812, ue6.L0(2131746739), ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: sw8
+            xw8Var18 = new xw8(812, ue6.L0(2131746736), ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: sw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b522 = b65;
@@ -8531,7 +8531,7 @@ public class yw8 extends tb9 {
         }
         if (F(currentAccount, 12)) {
             final byte b66 = 21;
-            xw8Var19 = new xw8(813, ue6.L0(2131746723), ue6.L0(2131743874), R.drawable.msg_settings_premium, new Runnable() { // from class: sw8
+            xw8Var19 = new xw8(813, ue6.L0(2131746720), ue6.L0(2131743871), R.drawable.msg_settings_premium, new Runnable() { // from class: sw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b522 = b66;
@@ -8658,7 +8658,7 @@ public class yw8 extends tb9 {
             xw8Var19 = null;
         }
         final byte b67 = 22;
-        xw8 xw8Var124 = new xw8(900, ue6.L0(2131746785), null, R.drawable.msg2_battery, new Runnable() { // from class: sw8
+        xw8 xw8Var124 = new xw8(900, ue6.L0(2131746782), null, R.drawable.msg2_battery, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b67;
@@ -8783,7 +8783,7 @@ public class yw8 extends tb9 {
         });
         xw8Var124.h = "tg://settings/power-saving";
         final byte b68 = 23;
-        xw8 xw8Var125 = new xw8(901, ue6.L0(2131748596), ue6.L0(2131746785), R.drawable.msg2_battery, new Runnable() { // from class: sw8
+        xw8 xw8Var125 = new xw8(901, ue6.L0(2131748593), ue6.L0(2131746782), R.drawable.msg2_battery, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b68;
@@ -8908,7 +8908,7 @@ public class yw8 extends tb9 {
         });
         xw8Var125.h = "tg://settings/power-saving/stickers";
         final byte b69 = 24;
-        xw8 xw8Var126 = new xw8(902, ue6.L0(2131748608), null, ue6.L0(2131746785), ue6.L0(2131748596), R.drawable.msg2_battery, new Runnable() { // from class: sw8
+        xw8 xw8Var126 = new xw8(902, ue6.L0(2131748605), null, ue6.L0(2131746782), ue6.L0(2131748593), R.drawable.msg2_battery, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b69;
@@ -9032,7 +9032,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b70 = 26;
-        xw8 xw8Var127 = new xw8(903, ue6.L0(2131748610), null, ue6.L0(2131746785), ue6.L0(2131748596), R.drawable.msg2_battery, new Runnable() { // from class: sw8
+        xw8 xw8Var127 = new xw8(903, ue6.L0(2131748607), null, ue6.L0(2131746782), ue6.L0(2131748593), R.drawable.msg2_battery, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b70;
@@ -9156,7 +9156,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b71 = 27;
-        xw8 xw8Var128 = new xw8(904, ue6.L0(2131748601), ue6.L0(2131746785), R.drawable.msg2_battery, new Runnable() { // from class: sw8
+        xw8 xw8Var128 = new xw8(904, ue6.L0(2131748598), ue6.L0(2131746782), R.drawable.msg2_battery, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b71;
@@ -9281,7 +9281,7 @@ public class yw8 extends tb9 {
         });
         xw8Var128.h = "tg://settings/power-saving/emoji";
         final byte b72 = 29;
-        xw8 xw8Var129 = new xw8(905, ue6.L0(2131748608), null, ue6.L0(2131746785), ue6.L0(2131748601), R.drawable.msg2_battery, new Runnable() { // from class: sw8
+        xw8 xw8Var129 = new xw8(905, ue6.L0(2131748605), null, ue6.L0(2131746782), ue6.L0(2131748598), R.drawable.msg2_battery, new Runnable() { // from class: sw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b72;
@@ -9405,7 +9405,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b73 = 0;
-        xw8 xw8Var130 = new xw8(906, ue6.L0(2131748607), null, ue6.L0(2131746785), ue6.L0(2131748601), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var130 = new xw8(906, ue6.L0(2131748604), null, ue6.L0(2131746782), ue6.L0(2131748598), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b73;
@@ -9512,10 +9512,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -9550,7 +9550,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b74 = 1;
-        xw8 xw8Var131 = new xw8(907, ue6.L0(2131748610), null, ue6.L0(2131746785), ue6.L0(2131748601), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var131 = new xw8(907, ue6.L0(2131748607), null, ue6.L0(2131746782), ue6.L0(2131748598), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b74;
@@ -9657,10 +9657,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -9695,7 +9695,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b75 = 2;
-        xw8 xw8Var132 = new xw8(908, ue6.L0(2131748602), ue6.L0(2131746785), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var132 = new xw8(908, ue6.L0(2131748599), ue6.L0(2131746782), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b75;
@@ -9802,10 +9802,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -9841,7 +9841,7 @@ public class yw8 extends tb9 {
         });
         xw8Var132.h = "tg://settings/power-saving/effects";
         final byte b76 = 3;
-        xw8 xw8Var133 = new xw8(909, ue6.L0(2131748605), null, ue6.L0(2131746785), ue6.L0(2131748602), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var133 = new xw8(909, ue6.L0(2131748602), null, ue6.L0(2131746782), ue6.L0(2131748599), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b76;
@@ -9948,10 +9948,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -9987,7 +9987,7 @@ public class yw8 extends tb9 {
         });
         xw8Var133.h = "tg://settings/power-saving/background";
         final byte b77 = 4;
-        xw8 xw8Var134 = new xw8(910, ue6.L0(2131748593), null, ue6.L0(2131746785), ue6.L0(2131748602), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var134 = new xw8(910, ue6.L0(2131748590), null, ue6.L0(2131746782), ue6.L0(2131748599), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b77;
@@ -10094,10 +10094,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -10132,7 +10132,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b78 = 5;
-        xw8 xw8Var135 = new xw8(911, ue6.L0(2131748597), null, ue6.L0(2131746785), ue6.L0(2131748602), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var135 = new xw8(911, ue6.L0(2131748594), null, ue6.L0(2131746782), ue6.L0(2131748599), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b78;
@@ -10239,10 +10239,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -10278,7 +10278,7 @@ public class yw8 extends tb9 {
         });
         if (wja.o() >= 1) {
             final byte b79 = 7;
-            xw8Var20 = new xw8(or7.w5, ue6.L0(2131748604), null, ue6.L0(2131746785), ue6.L0(2131748602), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+            xw8Var20 = new xw8(or7.w5, ue6.L0(2131748601), null, ue6.L0(2131746782), ue6.L0(2131748599), R.drawable.msg2_battery, new Runnable() { // from class: tw8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b222 = b79;
@@ -10385,10 +10385,10 @@ public class yw8 extends tb9 {
                             eVar2.showDialog(ij.R(eVar2, null));
                             break;
                         case 19:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                             break;
                         case 20:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                             break;
                         case 21:
                             eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -10426,7 +10426,7 @@ public class yw8 extends tb9 {
             xw8Var20 = null;
         }
         final byte b80 = 8;
-        xw8 xw8Var136 = new xw8(912, ue6.L0(2131748598), null, ue6.L0(2131746785), ue6.L0(2131748602), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var136 = new xw8(912, ue6.L0(2131748595), null, ue6.L0(2131746782), ue6.L0(2131748599), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b80;
@@ -10533,10 +10533,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -10571,7 +10571,7 @@ public class yw8 extends tb9 {
             }
         });
         final byte b81 = 9;
-        xw8 xw8Var137 = new xw8(913, ue6.L0(2131748603), ue6.L0(2131746785), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var137 = new xw8(913, ue6.L0(2131748600), ue6.L0(2131746782), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b81;
@@ -10678,10 +10678,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -10717,7 +10717,7 @@ public class yw8 extends tb9 {
         });
         xw8Var137.h = "tg://settings/power-saving/call-animations";
         final byte b82 = 11;
-        xw8 xw8Var138 = new xw8(or7.q3, ue6.L0(2131748606), ue6.L0(2131746785), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var138 = new xw8(or7.q3, ue6.L0(2131748603), ue6.L0(2131746782), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b82;
@@ -10824,10 +10824,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -10863,7 +10863,7 @@ public class yw8 extends tb9 {
         });
         xw8Var138.h = "tg://settings/power-saving/videos";
         final byte b83 = 12;
-        xw8 xw8Var139 = new xw8(or7.p3, ue6.L0(2131748609), ue6.L0(2131746785), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var139 = new xw8(or7.p3, ue6.L0(2131748606), ue6.L0(2131746782), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b83;
@@ -10970,10 +10970,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -11009,7 +11009,7 @@ public class yw8 extends tb9 {
         });
         xw8Var139.h = "tg://settings/power-saving/gifs";
         final byte b84 = 13;
-        xw8 xw8Var140 = new xw8(914, ue6.L0(2131748592), ue6.L0(2131746785), R.drawable.msg2_battery, new Runnable() { // from class: tw8
+        xw8 xw8Var140 = new xw8(914, ue6.L0(2131748589), ue6.L0(2131746782), R.drawable.msg2_battery, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b84;
@@ -11116,10 +11116,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -11262,10 +11262,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -11301,7 +11301,7 @@ public class yw8 extends tb9 {
         });
         xw8Var141.h = "tg://settings/language";
         final byte b86 = 15;
-        xw8 xw8Var142 = new xw8(405, ue6.L0(2131745045), ue6.L0(2131748800), R.drawable.msg2_language, new Runnable() { // from class: tw8
+        xw8 xw8Var142 = new xw8(405, ue6.L0(2131745042), ue6.L0(2131748800), R.drawable.msg2_language, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b86;
@@ -11408,10 +11408,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -11555,10 +11555,10 @@ public class yw8 extends tb9 {
                             eVar2.showDialog(ij.R(eVar2, null));
                             break;
                         case 19:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                             break;
                         case 20:
-                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                            y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                             break;
                         case 21:
                             eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -11596,7 +11596,7 @@ public class yw8 extends tb9 {
             xw8Var41 = xw8Var143;
         }
         final byte b88 = 18;
-        xw8 xw8Var144 = new xw8(402, ue6.L0(2131753971), ue6.L0(2131745197), R.drawable.msg2_help, new Runnable() { // from class: tw8
+        xw8 xw8Var144 = new xw8(402, ue6.L0(2131753971), ue6.L0(2131745194), R.drawable.msg2_help, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b88;
@@ -11703,10 +11703,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -11742,7 +11742,7 @@ public class yw8 extends tb9 {
         });
         xw8Var144.h = "tg://settings/ask-question";
         final byte b89 = 19;
-        xw8 xw8Var145 = new xw8(403, ue6.L0(2131743885), ue6.L0(2131745197), R.drawable.msg2_help, new Runnable() { // from class: tw8
+        xw8 xw8Var145 = new xw8(403, ue6.L0(2131743882), ue6.L0(2131745194), R.drawable.msg2_help, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b89;
@@ -11849,10 +11849,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -11888,7 +11888,7 @@ public class yw8 extends tb9 {
         });
         xw8Var145.h = "tg://settings/faq";
         final byte b90 = 20;
-        xw8 xw8Var146 = new xw8(404, ue6.L0(2131746502), ue6.L0(2131745197), R.drawable.msg2_help, new Runnable() { // from class: tw8
+        xw8 xw8Var146 = new xw8(404, ue6.L0(2131746499), ue6.L0(2131745194), R.drawable.msg2_help, new Runnable() { // from class: tw8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b222 = b90;
@@ -11995,10 +11995,10 @@ public class yw8 extends tb9 {
                         eVar2.showDialog(ij.R(eVar2, null));
                         break;
                     case 19:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743883, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131743880, null));
                         break;
                     case 20:
-                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746500, null));
+                        y01.u(eVar2.getParentActivity(), ue6.M0(2131746497, null));
                         break;
                     case 21:
                         eVar2.presentFragment(new NotificationsSettingsActivity());
@@ -12080,7 +12080,7 @@ public class yw8 extends tb9 {
         }
         this.G = true;
         TLRPC.TL_messages_getWebPage tL_messages_getWebPage = new TLRPC.TL_messages_getWebPage();
-        tL_messages_getWebPage.url = ue6.M0(2131743883, null);
+        tL_messages_getWebPage.url = ue6.M0(2131743880, null);
         tL_messages_getWebPage.hash = 0;
         ConnectionsManager.getInstance(i).sendRequest(tL_messages_getWebPage, new l45(this, (byte) 22));
     }
@@ -12106,7 +12106,7 @@ public class yw8 extends tb9 {
         if (eVar instanceof ProfileActivity) {
             try {
                 ((ProfileActivity) eVar).P.b.getImageReceiver().w0(false);
-                ((ProfileActivity) this.e).P.d.setText(ue6.M0(2131745195, null));
+                ((ProfileActivity) this.e).P.d.setText(ue6.M0(2131745192, null));
             } catch (Exception e) {
                 zd4.g(e, true);
             }
@@ -12210,11 +12210,11 @@ public class yw8 extends tb9 {
         View view = zc9Var.a;
         if (i2 != 0) {
             if (i2 == 1) {
-                ((m85) view).setText(ue6.M0(2131745200, null));
+                ((m85) view).setText(ue6.M0(2131745197, null));
                 return;
             } else {
                 if (i2 == 2) {
-                    ((li5) view).setText(ue6.M0(2131745187, null));
+                    ((li5) view).setText(ue6.M0(2131745184, null));
                     return;
                 }
                 return;

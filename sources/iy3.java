@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class iy3 extends yx0 implements kr7 {
     public static int y1 = 1;
@@ -135,7 +135,7 @@ public class iy3 extends yx0 implements kr7 {
             }
             if (z0 != (i2 >= 0)) {
                 if (z0) {
-                    arrayList2.add(size2, new dy3(gy3Var, 6, R.drawable.filled_widget_captions, ue6.M0(2131744087, null)));
+                    arrayList2.add(size2, new dy3(gy3Var, 6, R.drawable.filled_widget_captions, ue6.M0(2131744084, null)));
                 } else {
                     arrayList2.remove(i2);
                 }

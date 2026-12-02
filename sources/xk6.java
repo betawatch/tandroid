@@ -63,7 +63,7 @@ import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class xk6 extends e implements kr7 {
     public static final short A0;
@@ -161,10 +161,10 @@ public final class xk6 extends e implements kr7 {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
         hd hdVar = alertDialog$Builder.a;
         if (z) {
-            hdVar.S = ue6.M0(2131745788, null);
+            hdVar.S = ue6.M0(2131745785, null);
             hdVar.U = ue6.M0(2131753710, "BannedPhoneNumber");
         } else if (un3Var == null || (list = (List) un3Var.d) == null || list.isEmpty() || ((kz2) un3Var.b) == null) {
-            hdVar.S = ue6.M0(2131745788, null);
+            hdVar.S = ue6.M0(2131745785, null);
             hdVar.U = ue6.M0(2131748925, null);
         } else {
             Iterator it = ((List) un3Var.d).iterator();
@@ -176,15 +176,15 @@ public final class xk6 extends e implements kr7 {
                 }
             }
             if (pb8.h(str, false).length() - ((kz2) un3Var.b).c.length() < i) {
-                hdVar.S = ue6.M0(2131742405, null);
-                hdVar.U = gl.T2(ue6.a0("ShortNumberInfo", null, 2131745074, ((kz2) un3Var.b).a, (String) un3Var.c));
+                hdVar.S = ue6.M0(2131742402, null);
+                hdVar.U = gl.T2(ue6.a0("ShortNumberInfo", null, 2131745071, ((kz2) un3Var.b).a, (String) un3Var.c));
             } else {
-                hdVar.S = ue6.M0(2131745788, null);
+                hdVar.S = ue6.M0(2131745785, null);
                 hdVar.U = ue6.M0(2131748925, null);
             }
         }
         alertDialog$Builder.h(ue6.M0(2131753046, "BotHelp"), new ah(str, eVar, z));
-        alertDialog$Builder.j(ue6.M0(2131747548, "OK"), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, "OK"), null);
         eVar.showDialog(hdVar);
     }
 
@@ -443,12 +443,12 @@ public final class xk6 extends e implements kr7 {
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131744479, "StopLoadingTitle");
+            String M0 = ue6.M0(2131744476, "StopLoadingTitle");
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131744480, "StopLoading");
-            alertDialog$Builder.j(ue6.M0(2131742855, "WaitMore"), null);
-            alertDialog$Builder.g(ue6.M0(2131744488, "Stop"), new rh6(this, (byte) 0));
+            hdVar.U = ue6.M0(2131744477, "StopLoading");
+            alertDialog$Builder.j(ue6.M0(2131742852, "WaitMore"), null);
+            alertDialog$Builder.g(ue6.M0(2131744485, "Stop"), new rh6(this, (byte) 0));
             showDialog(hdVar);
         }
     }
@@ -732,11 +732,11 @@ public final class xk6 extends e implements kr7 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131745814, "ResetMyAccountWarningText");
+        String M0 = ue6.M0(2131745811, "ResetMyAccountWarningText");
         hd hdVar = alertDialog$Builder.a;
         hdVar.U = M0;
-        hdVar.S = ue6.M0(2131745816, "ResetMyAccountWarning");
-        alertDialog$Builder.j(ue6.M0(2131745815, "ResetMyAccountWarningReset"), new nt((Object) this, (Object) str, (Object) str2, (Object) str3, (byte) 14));
+        hdVar.S = ue6.M0(2131745813, "ResetMyAccountWarning");
+        alertDialog$Builder.j(ue6.M0(2131745812, "ResetMyAccountWarningReset"), new nt((Object) this, (Object) str, (Object) str2, (Object) str3, (byte) 14));
         alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
         showDialog(hdVar);
     }
@@ -1068,7 +1068,7 @@ public final class xk6 extends e implements kr7 {
                         this.g0.setTextSize(1, 15.0f);
                         this.g0.setLineSpacing(gl.M(2.0f), 1.0f);
                         this.g0.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-                        this.g0.setText(ue6.M0(2131742365, null));
+                        this.g0.setText(ue6.M0(2131742362, null));
                         cub.X(this.g0, etb.q6, null);
                         this.T.addView(this.g0, vxe.d(-2, 30.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
                         this.g0.setOnClickListener(new View.OnClickListener(this) { // from class: xh6
@@ -1273,7 +1273,7 @@ public final class xk6 extends e implements kr7 {
                     this.g0.setTextSize(1, 15.0f);
                     this.g0.setLineSpacing(gl.M(2.0f), 1.0f);
                     this.g0.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-                    this.g0.setText(ue6.M0(2131742365, null));
+                    this.g0.setText(ue6.M0(2131742362, null));
                     cub.X(this.g0, etb.q6, null);
                     this.T.addView(this.g0, vxe.d(-2, 30.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
                     this.g0.setOnClickListener(new View.OnClickListener(this) { // from class: xh6
@@ -2366,11 +2366,11 @@ public final class xk6 extends e implements kr7 {
             return;
         }
         if (tL_error.text.equals("2FA_RECENT_CONFIRM")) {
-            z1(ue6.M0(2131745788, null), ue6.M0(2131745832, "ResetAccountCancelledAlert"));
+            z1(ue6.M0(2131745785, null), ue6.M0(2131745829, "ResetAccountCancelledAlert"));
             return;
         }
         if (!tL_error.text.startsWith("2FA_CONFIRM_WAIT_")) {
-            z1(ue6.M0(2131745788, null), tL_error.text);
+            z1(ue6.M0(2131745785, null), tL_error.text);
             return;
         }
         Bundle bundle2 = new Bundle();
@@ -2412,7 +2412,7 @@ public final class xk6 extends e implements kr7 {
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = str;
         hdVar.U = str2;
-        alertDialog$Builder.j(ue6.M0(2131747548, "OK"), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, "OK"), null);
         showDialog(hdVar);
     }
 

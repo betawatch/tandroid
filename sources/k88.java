@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class k88 extends FrameLayout {
     public static final /* synthetic */ int r0 = 0;
@@ -271,10 +271,10 @@ public final class k88 extends FrameLayout {
         addView(a88Var, vxe.c(-1.0f, -1));
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("l");
         spannableStringBuilder.setSpan(new zn2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
-        String M0 = ue6.M0(r88Var.a ? 2131752401 : 2131743400, null);
+        String M0 = ue6.M0(r88Var.a ? 2131752401 : 2131743397, null);
         this.P = M0;
         this.O = new SpannableStringBuilder(spannableStringBuilder).append((CharSequence) " ").append((CharSequence) M0);
-        this.Q = ue6.M0(2131743399, null);
+        this.Q = ue6.M0(2131743396, null);
         f(false);
         fd3 fd3Var = new fd3();
         fd3Var.n(350L);
@@ -518,7 +518,7 @@ public final class k88 extends FrameLayout {
         if (tL_starGiftUnique != null) {
             nj resellAmount = tL_starGiftUnique.getResellAmount(oj.a);
             if (tL_starGiftUnique.resale_ton_only) {
-                jl4Var.b = m4b.t1(m4b.V0(ue6.a0(null, null, 2131745863, tL_starGiftUnique.getResellAmount(oj.b).d()), true), true);
+                jl4Var.b = m4b.t1(m4b.V0(ue6.a0(null, null, 2131745860, tL_starGiftUnique.getResellAmount(oj.b).d()), true), true);
                 jl4Var.c = m4b.T0(ue6.H(',', "ResellGiftBuyEq", (int) resellAmount.a()));
             } else {
                 jl4Var.b = m4b.T0(ue6.H(',', "ResellGiftBuy", (int) resellAmount.a()));

@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ew4 implements ohc {
     public final /* synthetic */ byte a;
@@ -294,7 +294,7 @@ public final /* synthetic */ class ew4 implements ohc {
                             }
                             i2 = gl.M(168.0f) + d1;
                         } else {
-                            arrayList7.add(r22.i(ue6.M0(2131745525, null), ue6.M0(2131747888, null)));
+                            arrayList7.add(r22.i(ue6.M0(2131745522, null), ue6.M0(2131747885, null)));
                             i2 = gl.M(200.0f);
                         }
                         f = 8.0f;
@@ -542,26 +542,26 @@ public final /* synthetic */ class ew4 implements ohc {
                 } else {
                     xk6Var.y1(false, true);
                     if (tL_error6.text.contains("PHONE_NUMBER_INVALID")) {
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
                         break;
                     } else if (!tL_error6.text.contains("PHONE_CODE_EMPTY") && !tL_error6.text.contains("PHONE_CODE_INVALID")) {
                         if (tL_error6.text.contains("PHONE_CODE_EXPIRED")) {
                             jj6Var.c(true);
                             xk6Var.J1(0, true, null, true);
-                            xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, "CodeExpired"));
+                            xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, "CodeExpired"));
                             break;
                         } else if (tL_error6.text.contains("FIRSTNAME_INVALID")) {
-                            xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131748928, "InvalidFirstName"));
+                            xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131748928, "InvalidFirstName"));
                             break;
                         } else if (tL_error6.text.contains("LASTNAME_INVALID")) {
-                            xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131748926, "InvalidLastName"));
+                            xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131748926, "InvalidLastName"));
                             break;
                         } else {
-                            xk6Var.z1(ue6.M0(2131745788, null), tL_error6.text);
+                            xk6Var.z1(ue6.M0(2131745785, null), tL_error6.text);
                             break;
                         }
                     } else {
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131748929, "InvalidCode"));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131748929, "InvalidCode"));
                         break;
                     }
                 }
@@ -716,7 +716,7 @@ public final /* synthetic */ class ew4 implements ohc {
                             int i30 = i29 * 3;
                             arrayList24.add(hdc.f(ue6.M0(2131752724, null), cy7.a(cy7Var.a), i30));
                             arrayList24.add(hdc.f(ue6.M0(2131752730, null), cy7.a(cy7Var.b), i30 + 1));
-                            hdc e4 = hdc.e(i30 + 2, ue6.M0(2131746038, null));
+                            hdc e4 = hdc.e(i30 + 2, ue6.M0(2131746035, null));
                             e4.s = true;
                             arrayList24.add(e4);
                         }

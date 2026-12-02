@@ -24,14 +24,14 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implements kr7 {
     public static final int[][] h0 = {new int[]{-2368069, -9722489, -2762611, -7817084}, new int[]{-7487253, -4599318, -3755537, -1320977}, new int[]{-6832405, -5117462, -3755537, -1067044}, new int[]{-7676942, -7827988, -1859606, -9986835}, new int[]{-5190165, -6311702, -4461867, -5053475}, new int[]{-2430264, -6114049, -1258497, -4594945}, new int[]{-2298990, -7347754, -9985038, -8006011}, new int[]{-1399954, -990074, -876865, -1523602}, new int[]{-15438, -1916673, -6222, -471346}, new int[]{-2891798}, new int[]{-5913125}, new int[]{-9463352}, new int[]{-2956375}, new int[]{-5974898}, new int[]{-8537234}, new int[]{-1647186}, new int[]{-2769263}, new int[]{-3431303}, new int[]{-1326919}, new int[]{-2054243}, new int[]{-3573648}, new int[]{-1328696}, new int[]{-2056777}, new int[]{-2984557}, new int[]{-2440467}, new int[]{-2906649}, new int[]{-4880430}, new int[]{-4013331}, new int[]{-5921305}, new int[]{-8421424}, new int[]{-4005139}, new int[]{-5908761}, new int[]{-8406320}, new int[]{-2702663}, new int[]{-6518654}, new int[]{-16777216}};
     public static final int[][] i0 = {new int[]{-14797481, -15394250, -14924974, -14006975}, new int[]{-14867905, -14870478, -14997181, -15460815}, new int[]{-14666695, -15720408, -14861254, -15260107}, new int[]{-14932175, -15066075, -14208965, -15000799}, new int[]{-12968902, -14411460, -13029826, -15067598}, new int[]{-13885157, -12307670, -14542561, -12899018}, new int[]{-14797481, -15196106, -14924974, -15325638}, new int[]{-15658442, -15449521, -16047308, -12897955}, new int[]{-13809610, -15258855, -13221071, -15715791}, new int[]{-14865092}, new int[]{-15656154}, new int[]{-16051170}, new int[]{-14731745}, new int[]{-15524075}, new int[]{-15853808}, new int[]{-13685209}, new int[]{-14014945}, new int[]{-15132649}, new int[]{-12374480}, new int[]{-13755362}, new int[]{-14740716}, new int[]{-12374468}, new int[]{-13755352}, new int[]{-14740709}, new int[]{-12833213}, new int[]{-14083026}, new int[]{-14872031}, new int[]{-13554109}, new int[]{-14803922}, new int[]{-15461855}, new int[]{-13680833}, new int[]{-14602960}, new int[]{-15458784}, new int[]{-14211804}, new int[]{-15132906}, new int[]{-16777216}};
     public static final int[] j0 = {-16746753, -65536, -30208, -13824, -16718798, -14702165, -9240406, -409915, -9224159, -16777216, -10725281, -1};
     public static final String[] k0 = {"Blue", "Red", "Orange", "Yellow", "Green", "Teal", "Purple", "Pink", "Brown", "Black", "Gray", "White"};
-    public static final int[] l0 = {2131753661, 2131746060, 2131747485, 2131742394, 2131749249, 2131743896, 2131746293, 2131746951, 2131752852, 2131753682, 2131749250, 2131742431};
+    public static final int[] l0 = {2131753661, 2131746057, 2131747482, 2131742391, 2131749249, 2131743893, 2131746290, 2131746948, 2131752852, 2131753682, 2131749250, 2131742428};
     public p1d E;
     public q1d F;
     public ub9 G;
@@ -381,11 +381,11 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
             presentFragment(wallpapersListActivity);
         } else if (i == this.e) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131745823, null);
+            String M0 = ue6.M0(2131745820, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131745824, null);
-            alertDialog$Builder.j(ue6.M0(2131745835, null), new k1d(this));
+            hdVar.U = ue6.M0(2131745821, null);
+            alertDialog$Builder.j(ue6.M0(2131745832, null), new k1d(this));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             showDialog(hdVar);
             TextView textView = (TextView) hdVar.c(-1);
@@ -596,7 +596,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         } else if (z == 2) {
             this.simpleActionBar.setTitle("Channel Wallpaper");
         } else if (z == 1) {
-            this.simpleActionBar.setTitle(ue6.M0(2131745380, null));
+            this.simpleActionBar.setTitle(ue6.M0(2131745377, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new n1d(this));
         boolean z2 = false;
@@ -605,7 +605,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
             a.N();
             a.E0 = new b20(this, (byte) 25);
             this.K = a;
-            a.setSearchFieldHint(ue6.M0(2131745534, null));
+            a.setSearchFieldHint(ue6.M0(2131745531, null));
             rqa A = this.simpleActionBar.A();
             A.c(3, R.drawable.msg_forward, gl.M(54.0f), ue6.M0(2131750539, null));
             A.c(4, R.drawable.msg_delete, gl.M(54.0f), ue6.M0(2131751555, null));
@@ -641,7 +641,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         j44Var.setVisibility(8);
         this.L.setShowAtCenter(true);
         cub.h(i2, null, this.L);
-        this.L.setText(ue6.M0(2131747888, null));
+        this.L.setText(ue6.M0(2131747885, null));
         this.G.setEmptyView(this.L);
         frameLayout.addView(this.L, vxe.c(-1.0f, -1));
         H0();

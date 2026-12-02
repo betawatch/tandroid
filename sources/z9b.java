@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class z9b {
     public static void a(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, atb atbVar) {
@@ -27,10 +27,10 @@ public abstract class z9b {
     public static void b(TLRPC.StickerSet stickerSet, atb atbVar, Context context, Runnable runnable) {
         if (stickerSet != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-            String M0 = ue6.M0(2131744506, null);
+            String M0 = ue6.M0(2131744503, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131744507, null);
+            hdVar.U = ue6.M0(2131744504, null);
             alertDialog$Builder.j(ue6.M0(2131751555, null), new u1a(runnable, stickerSet, (byte) 6));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             hdVar.show();
@@ -44,10 +44,10 @@ public abstract class z9b {
     public static void c(TLRPC.StickerSet stickerSet, atb atbVar, Context context, ohc ohcVar) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
         boolean z = stickerSet != null;
-        String M0 = ue6.M0(z ? 2131751179 : 2131748008, null);
+        String M0 = ue6.M0(z ? 2131751179 : 2131748005, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ue6.M0(2131744511, null);
+        hdVar.U = ue6.M0(2131744508, null);
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setPadding(gl.M(24.0f), 0, gl.M(20.0f), 0);
         x9b x9bVar = new x9b(context);

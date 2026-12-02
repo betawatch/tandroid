@@ -24,7 +24,7 @@ import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sd5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -150,11 +150,11 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
             case 18:
                 y86 y86Var = (y86) obj;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(y86Var.getParentActivity());
-                String M0 = ue6.M0(2131745743, null);
+                String M0 = ue6.M0(2131745740, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.U = M0;
-                hdVar.S = ue6.M0(2131745740, null);
-                alertDialog$Builder.j(ue6.M0(2131745741, null), new o86(y86Var, c == true ? 1 : 0));
+                hdVar.S = ue6.M0(2131745737, null);
+                alertDialog$Builder.j(ue6.M0(2131745738, null), new o86(y86Var, c == true ? 1 : 0));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 y86Var.showDialog(hdVar);
                 break;
@@ -168,11 +168,11 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
                 final cj6 cj6Var = (cj6) obj;
                 xk6 xk6Var = cj6Var.E;
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(xk6Var.getParentActivity());
-                String M02 = ue6.M0(2131745788, "RestorePasswordNoEmailTitle");
+                String M02 = ue6.M0(2131745785, "RestorePasswordNoEmailTitle");
                 hd hdVar2 = alertDialog$Builder2.a;
                 hdVar2.S = M02;
-                hdVar2.U = ue6.M0(2131745792, "RestoreEmailTroubleText");
-                String M03 = ue6.M0(2131747548, null);
+                hdVar2.U = ue6.M0(2131745789, "RestoreEmailTroubleText");
+                String M03 = ue6.M0(2131747545, null);
                 final Object[] objArr3 = objArr == true ? 1 : 0;
                 alertDialog$Builder2.j(M03, new ed() { // from class: bj6
                     @Override // ed
@@ -189,7 +189,7 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
                         }
                     }
                 });
-                String M04 = ue6.M0(2131745834, null);
+                String M04 = ue6.M0(2131745831, null);
                 final char c4 = c2 == true ? 1 : 0;
                 alertDialog$Builder2.g(M04, new ed() { // from class: bj6
                     @Override // ed
@@ -218,11 +218,11 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
                 xk6 xk6Var2 = kj6Var.H;
                 if (xk6Var2.W.getTag() == null) {
                     AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(xk6Var2.getParentActivity());
-                    String M05 = ue6.M0(2131745816, "ResetMyAccountWarning");
+                    String M05 = ue6.M0(2131745813, "ResetMyAccountWarning");
                     hd hdVar3 = alertDialog$Builder3.a;
                     hdVar3.S = M05;
-                    hdVar3.U = ue6.M0(2131745814, "ResetMyAccountWarningText");
-                    alertDialog$Builder3.j(ue6.M0(2131745815, "ResetMyAccountWarningReset"), new t25((Object) kj6Var, (byte) 28));
+                    hdVar3.U = ue6.M0(2131745811, "ResetMyAccountWarningText");
+                    alertDialog$Builder3.j(ue6.M0(2131745812, "ResetMyAccountWarningReset"), new t25((Object) kj6Var, (byte) 28));
                     alertDialog$Builder3.g(ue6.M0(2131752562, "Cancel"), null);
                     xk6Var2.showDialog(hdVar3);
                     break;
@@ -331,10 +331,10 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
                                             final fn6 fn6Var6 = fn6Var;
                                             final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = fn6Var6.n;
                                             AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(fn6Var6.L.getParentActivity());
-                                            alertDialog$Builder5.a.U = ue6.M0(2131745743, null);
-                                            alertDialog$Builder5.a.S = ue6.M0(2131745740, null);
+                                            alertDialog$Builder5.a.U = ue6.M0(2131745740, null);
+                                            alertDialog$Builder5.a.S = ue6.M0(2131745737, null);
                                             final byte b4 = 0;
-                                            alertDialog$Builder5.j(ue6.M0(2131745741, null), new ed() { // from class: dn6
+                                            alertDialog$Builder5.j(ue6.M0(2131745738, null), new ed() { // from class: dn6
                                                 @Override // ed
                                                 public final void r(hd hdVar4, int i2) {
                                                     byte b42 = b4;
@@ -428,10 +428,10 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
                                             final fn6 fn6Var6 = fn6Var;
                                             final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = fn6Var6.n;
                                             AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(fn6Var6.L.getParentActivity());
-                                            alertDialog$Builder5.a.U = ue6.M0(2131745743, null);
-                                            alertDialog$Builder5.a.S = ue6.M0(2131745740, null);
+                                            alertDialog$Builder5.a.U = ue6.M0(2131745740, null);
+                                            alertDialog$Builder5.a.S = ue6.M0(2131745737, null);
                                             final byte b4 = 0;
-                                            alertDialog$Builder5.j(ue6.M0(2131745741, null), new ed() { // from class: dn6
+                                            alertDialog$Builder5.j(ue6.M0(2131745738, null), new ed() { // from class: dn6
                                                 @Override // ed
                                                 public final void r(hd hdVar4, int i2) {
                                                     byte b42 = b4;
@@ -452,7 +452,7 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
                                     }
                                 }
                             }, false);
-                            I.b(R.drawable.msg_share, ue6.M0(2131745176, null), new Runnable() { // from class: cn6
+                            I.b(R.drawable.msg_share, ue6.M0(2131745173, null), new Runnable() { // from class: cn6
                                 @Override // java.lang.Runnable
                                 public final void run() {
                                     final byte b3 = 1;
@@ -522,10 +522,10 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
                                             final fn6 fn6Var6 = fn6Var;
                                             final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = fn6Var6.n;
                                             AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(fn6Var6.L.getParentActivity());
-                                            alertDialog$Builder5.a.U = ue6.M0(2131745743, null);
-                                            alertDialog$Builder5.a.S = ue6.M0(2131745740, null);
+                                            alertDialog$Builder5.a.U = ue6.M0(2131745740, null);
+                                            alertDialog$Builder5.a.S = ue6.M0(2131745737, null);
                                             final byte b4 = 0;
-                                            alertDialog$Builder5.j(ue6.M0(2131745741, null), new ed() { // from class: dn6
+                                            alertDialog$Builder5.j(ue6.M0(2131745738, null), new ed() { // from class: dn6
                                                 @Override // ed
                                                 public final void r(hd hdVar4, int i2) {
                                                     byte b42 = b4;
@@ -617,10 +617,10 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
                                             final fn6 fn6Var6 = fn6Var;
                                             final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = fn6Var6.n;
                                             AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(fn6Var6.L.getParentActivity());
-                                            alertDialog$Builder5.a.U = ue6.M0(2131745743, null);
-                                            alertDialog$Builder5.a.S = ue6.M0(2131745740, null);
+                                            alertDialog$Builder5.a.U = ue6.M0(2131745740, null);
+                                            alertDialog$Builder5.a.S = ue6.M0(2131745737, null);
                                             final byte b4 = 0;
-                                            alertDialog$Builder5.j(ue6.M0(2131745741, null), new ed() { // from class: dn6
+                                            alertDialog$Builder5.j(ue6.M0(2131745738, null), new ed() { // from class: dn6
                                                 @Override // ed
                                                 public final void r(hd hdVar4, int i2) {
                                                     byte b42 = b4;
@@ -712,10 +712,10 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
                                             final fn6 fn6Var6 = fn6Var;
                                             final TLRPC.TL_chatInviteExported tL_chatInviteExported3 = fn6Var6.n;
                                             AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(fn6Var6.L.getParentActivity());
-                                            alertDialog$Builder5.a.U = ue6.M0(2131745743, null);
-                                            alertDialog$Builder5.a.S = ue6.M0(2131745740, null);
+                                            alertDialog$Builder5.a.U = ue6.M0(2131745740, null);
+                                            alertDialog$Builder5.a.S = ue6.M0(2131745737, null);
                                             final byte b42 = 0;
-                                            alertDialog$Builder5.j(ue6.M0(2131745741, null), new ed() { // from class: dn6
+                                            alertDialog$Builder5.j(ue6.M0(2131745738, null), new ed() { // from class: dn6
                                                 @Override // ed
                                                 public final void r(hd hdVar4, int i2) {
                                                     byte b422 = b42;
@@ -735,7 +735,7 @@ public final /* synthetic */ class sd5 implements View.OnClickListener {
                                             break;
                                     }
                                 }
-                            }, ue6.M0(2131745740, null), in6Var.q0, true);
+                            }, ue6.M0(2131745737, null), in6Var.q0, true);
                         }
                         I.Z(in6Var.b.Z0(fn6Var, false));
                         I.c0();

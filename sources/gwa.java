@@ -12,7 +12,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gwa implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -221,7 +221,7 @@ public final /* synthetic */ class gwa implements View.OnClickListener {
                 I.l(R.drawable.outline_craft, ue6.M0(2131749739, null), new iwa(xzaVar8, (byte) 24), xzaVar8.a1());
                 I.l(R.drawable.menu_edit_price, ue6.M0(2131750215, null), new iwa(xzaVar8, (byte) 25), (xzaVar8.v1() == null || !xza.B1(xzaVar8.a, bh3.n(xzaVar8.v1().owner_id)) || xzaVar8.v1().resell_amount == null || qx7.y(xzaVar8.v1())) ? false : true);
                 I.l(R.drawable.msg_link, ue6.M0(2131751719, null), new swa(xzaVar8, q1, (byte) 5), q1 != null);
-                I.l(R.drawable.msg_share, ue6.M0(2131745177, null), new iwa(xzaVar8, (byte) 26), q1 != null);
+                I.l(R.drawable.msg_share, ue6.M0(2131745174, null), new iwa(xzaVar8, (byte) 26), q1 != null);
                 if (xzaVar8.Z2 == null) {
                     int i4 = xzaVar8.a;
                     TL_stars.TL_starGiftUnique v15 = xzaVar8.v1();

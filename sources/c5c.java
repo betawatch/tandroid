@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class c5c extends ka {
     public final /* synthetic */ e5c d;
@@ -53,9 +53,9 @@ public final class c5c extends ka {
             long j2 = tL_forumTopic.id;
             if (s1.getMessagesController().p2(j, j2, null)) {
                 int i2 = s1.X3.getInt("notifyuntil_" + pt7.p(j, j2, false), 0);
-                M0 = i2 >= s1.getConnectionsManager().getCurrentTime() ? ue6.a0("NotificationsMutedForHint", null, 2131747617, ue6.c0(i2)) : ue6.M0(2131747618, null);
+                M0 = i2 >= s1.getConnectionsManager().getCurrentTime() ? ue6.a0("NotificationsMutedForHint", null, 2131747614, ue6.c0(i2)) : ue6.M0(2131747615, null);
             } else {
-                M0 = ue6.M0(2131747573, null);
+                M0 = ue6.M0(2131747570, null);
             }
             textView.setText(M0);
             e3cVar.a = i == arrayList.size() - 1 || ((d5c) arrayList.get(i + 1)).a == 2;
@@ -68,7 +68,7 @@ public final class c5c extends ka {
         View view2 = null;
         if (i == 1) {
             xpb xpbVar = new xpb(viewGroup.getContext());
-            xpbVar.o(R.drawable.msg_contact_add, ue6.M0(2131747640, null), true);
+            xpbVar.o(R.drawable.msg_contact_add, ue6.M0(2131747637, null), true);
             xpbVar.g(etb.v6, etb.u6);
             cub.h(etb.d6, null, xpbVar);
             view = xpbVar;
@@ -94,7 +94,7 @@ public final class c5c extends ka {
             if (i != 3) {
                 if (i == 4) {
                     xpb xpbVar2 = new xpb(viewGroup.getContext());
-                    xpbVar2.k(ue6.M0(2131747632, null), false);
+                    xpbVar2.k(ue6.M0(2131747629, null), false);
                     xpbVar2.g(-1, etb.p7);
                     cub.h(etb.d6, null, xpbVar2);
                     view = xpbVar2;

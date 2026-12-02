@@ -21,7 +21,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class zx0 extends tb9 {
     public final /* synthetic */ byte c;
@@ -285,11 +285,11 @@ public final class zx0 extends tb9 {
                     li5 li5Var = (li5) view;
                     if (i != 0) {
                         if (i == iu7Var.y) {
-                            li5Var.setText(ue6.M0(2131743932, null));
+                            li5Var.setText(ue6.M0(2131743929, null));
                             break;
                         }
                     } else {
-                        li5Var.setText(ue6.M0(2131743854, null));
+                        li5Var.setText(ue6.M0(2131743851, null));
                         break;
                     }
                 } else if (i2 == 2) {
@@ -301,7 +301,7 @@ public final class zx0 extends tb9 {
                     cub.x(j33Var, drawable, i5, atbVar, mode);
                     cub.x(j33Var, drawable2, etb.k7, atbVar, mode);
                     co2 co2Var = new co2(drawable, drawable2);
-                    j33Var.a.l(ue6.M0(2131743448, null), false);
+                    j33Var.a.l(ue6.M0(2131743445, null), false);
                     j33Var.b.setImageDrawable(co2Var);
                     j33Var.c = false;
                     break;
@@ -325,39 +325,39 @@ public final class zx0 extends tb9 {
                     View view3 = zc9Var.a;
                     if (i7 != 1) {
                         if (i7 != 2) {
-                            ((nqb) view3).setText(i == 5 ? ue6.M0(2131745704, null) : ue6.M0(2131745707, null));
+                            ((nqb) view3).setText(i == 5 ? ue6.M0(2131745701, null) : ue6.M0(2131745704, null));
                             break;
                         } else {
                             vrb vrbVar = (vrb) view3;
                             if (i != 1) {
                                 if (i != 2) {
                                     if (i != 3) {
-                                        vrbVar.c(ue6.M0(2131745714, null), eu9.b0(lnd.g.a()), false, false);
+                                        vrbVar.c(ue6.M0(2131745711, null), eu9.b0(lnd.g.a()), false, false);
                                         break;
                                     } else {
-                                        vrbVar.c(ue6.M0(2131745706, null), nm9.k(new StringBuilder(), ((yt9) lnd.f.a()).a, " FPS"), false, true);
+                                        vrbVar.c(ue6.M0(2131745703, null), nm9.k(new StringBuilder(), ((yt9) lnd.f.a()).a, " FPS"), false, true);
                                         break;
                                     }
                                 } else {
-                                    String M0 = ue6.M0(2131745713, null);
+                                    String M0 = ue6.M0(2131745710, null);
                                     xt9 xt9Var = (xt9) lnd.e.a();
-                                    vrbVar.c(M0, xt9Var == xt9.a ? ue6.M0(2131745712, null) : xt9Var == xt9.b ? ue6.M0(2131745710, null) : ue6.M0(2131745711, null), false, true);
+                                    vrbVar.c(M0, xt9Var == xt9.a ? ue6.M0(2131745709, null) : xt9Var == xt9.b ? ue6.M0(2131745707, null) : ue6.M0(2131745708, null), false, true);
                                     break;
                                 }
                             } else {
-                                vrbVar.c(ue6.M0(2131745703, null), nm9.k(new StringBuilder(), ((bu9) lnd.d.a()).a, "p"), false, true);
+                                vrbVar.c(ue6.M0(2131745700, null), nm9.k(new StringBuilder(), ((bu9) lnd.d.a()).a, "p"), false, true);
                                 break;
                             }
                         }
                     } else {
-                        String M02 = ue6.M0(2131745708, null);
+                        String M02 = ue6.M0(2131745705, null);
                         tm0 tm0Var = lnd.h;
                         tm0Var.a();
                         ((bqb) view3).f(M02, tm0Var.e, false);
                         break;
                     }
                 } else {
-                    ((li5) zc9Var.a).setText(i == 0 ? ue6.M0(2131745705, null) : ue6.M0(2131745709, null));
+                    ((li5) zc9Var.a).setText(i == 0 ? ue6.M0(2131745702, null) : ue6.M0(2131745706, null));
                     break;
                 }
             case 8:
@@ -413,7 +413,7 @@ public final class zx0 extends tb9 {
                     m85 m85Var = (m85) view4;
                     if (i != v0aVar.s) {
                         if (i == v0aVar.y) {
-                            m85Var.b(ue6.M0(2131746079, null), ue6.M0(2131745213, null), new is8(this, (byte) 15));
+                            m85Var.b(ue6.M0(2131746076, null), ue6.M0(2131745210, null), new is8(this, (byte) 15));
                             break;
                         }
                     } else {
@@ -421,10 +421,10 @@ public final class zx0 extends tb9 {
                         boolean equals = m85Var.getText().equals(M03);
                         boolean z6 = v0aVar.I;
                         if (!equals) {
-                            m85Var.b(M03, z6 ? ue6.M0(2131747150, null) : ue6.M0(2131745770, null), new u0a(this));
+                            m85Var.b(M03, z6 ? ue6.M0(2131747147, null) : ue6.M0(2131745767, null), new u0a(this));
                             break;
                         } else {
-                            String M04 = z6 ? ue6.M0(2131747150, null) : ue6.M0(2131745770, null);
+                            String M04 = z6 ? ue6.M0(2131747147, null) : ue6.M0(2131745767, null);
                             boolean z7 = v0aVar.I;
                             ri riVar = m85Var.b;
                             riVar.c(M04, true, z7);
@@ -533,7 +533,7 @@ public final class zx0 extends tb9 {
                         q5cVar.h = vlVar;
                         ne0Var.setAnimatedEmojiDrawable(vlVar);
                     } else {
-                        q5cVar.f = ue6.M0(p5cVar.b.booleanValue() ? 2131743636 : 2131743635, null);
+                        q5cVar.f = ue6.M0(p5cVar.b.booleanValue() ? 2131743633 : 2131743632, null);
                         ne0Var.setVisibility(8);
                     }
                     q5cVar.setContentDescription(q5cVar.f);
@@ -777,10 +777,10 @@ public final class zx0 extends tb9 {
                             zx0 zx0Var = this.b;
                             switch (b5) {
                                 case 0:
-                                    y01.u(((bq8) zx0Var.d).k2.getParentActivity(), ue6.M0(2131743839, null));
+                                    y01.u(((bq8) zx0Var.d).k2.getParentActivity(), ue6.M0(2131743836, null));
                                     break;
                                 default:
-                                    y01.u(((bq8) zx0Var.d).k2.getParentActivity(), ue6.M0(2131746500, null));
+                                    y01.u(((bq8) zx0Var.d).k2.getParentActivity(), ue6.M0(2131746497, null));
                                     break;
                             }
                         }
@@ -797,10 +797,10 @@ public final class zx0 extends tb9 {
                             zx0 zx0Var = this.b;
                             switch (b5) {
                                 case 0:
-                                    y01.u(((bq8) zx0Var.d).k2.getParentActivity(), ue6.M0(2131743839, null));
+                                    y01.u(((bq8) zx0Var.d).k2.getParentActivity(), ue6.M0(2131743836, null));
                                     break;
                                 default:
-                                    y01.u(((bq8) zx0Var.d).k2.getParentActivity(), ue6.M0(2131746500, null));
+                                    y01.u(((bq8) zx0Var.d).k2.getParentActivity(), ue6.M0(2131746497, null));
                                     break;
                             }
                         }

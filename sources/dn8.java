@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class dn8 extends zy0 {
     public qec O1;
@@ -20,7 +20,7 @@ public final class dn8 extends zy0 {
         this.h = false;
         this.B1 = false;
         this.A1 = gl.M(12.0f);
-        this.P1 = w6b.g0(tL_statsPollStats.votes_graph, ue6.M0(2131746836, null), 2, false);
+        this.P1 = w6b.g0(tL_statsPollStats.votes_graph, ue6.M0(2131746833, null), 2, false);
         ub9 ub9Var = this.j1;
         int i = this.s0;
         ub9Var.setPadding(i, 0, i, gl.n);
@@ -50,7 +50,7 @@ public final class dn8 extends zy0 {
 
     @Override // zy0
     public final CharSequence E0() {
-        return ue6.M0(2131746837, null);
+        return ue6.M0(2131746834, null);
     }
 
     @Override // yx0

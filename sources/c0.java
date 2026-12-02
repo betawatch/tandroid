@@ -27,7 +27,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -125,7 +125,7 @@ public final /* synthetic */ class c0 implements View.OnClickListener {
                         break;
                     }
                 }
-                or7.e().k(or7.S4, 6, ue6.M0(2131746327, null));
+                or7.e().k(or7.S4, 6, ue6.M0(2131746324, null));
                 lx0Var.run();
             case 6:
                 o oVar = (o) obj3;
@@ -442,7 +442,7 @@ public final /* synthetic */ class c0 implements View.OnClickListener {
             case 26:
                 fv2 fv2Var = (fv2) obj3;
                 TLRPC.User user = (TLRPC.User) obj;
-                ij.L((Context) obj2, ue6.M0(2131745803, null), ue6.a0(null, null, 2131745804, user.first_name), ue6.M0(2131745835, null), new vu2(fv2Var, user, 1 == true ? 1 : 0), fv2Var.r).o();
+                ij.L((Context) obj2, ue6.M0(2131745800, null), ue6.a0(null, null, 2131745801, user.first_name), ue6.M0(2131745832, null), new vu2(fv2Var, user, 1 == true ? 1 : 0), fv2Var.r).o();
                 break;
             case 27:
                 fv3 fv3Var = (fv3) obj3;

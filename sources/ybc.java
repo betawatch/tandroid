@@ -7,7 +7,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ybc implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class ybc implements RequestDelegate {
                                     if (!(tLObject2 instanceof TL_account.resetPasswordRequestedWait)) {
                                         if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
                                             int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
-                                            twoStepVerificationActivity2.B0(ue6.M0(2131745810, null), ue6.a0("ResetPasswordWait", null, 2131745809, currentTime > 86400 ? ue6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? ue6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? ue6.G(currentTime / 60, "Minutes", new Object[0]) : ue6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
+                                            twoStepVerificationActivity2.B0(ue6.M0(2131745807, null), ue6.a0("ResetPasswordWait", null, 2131745806, currentTime > 86400 ? ue6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? ue6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? ue6.G(currentTime / 60, "Minutes", new Object[0]) : ue6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
                                             break;
                                         }
                                     } else {
@@ -49,11 +49,11 @@ public final /* synthetic */ class ybc implements RequestDelegate {
                                     }
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
-                                    alertDialog$Builder.g(ue6.M0(2131747548, null), null);
-                                    String M0 = ue6.M0(2131745810, null);
+                                    alertDialog$Builder.g(ue6.M0(2131747545, null), null);
+                                    String M0 = ue6.M0(2131745807, null);
                                     hd hdVar = alertDialog$Builder.a;
                                     hdVar.S = M0;
-                                    hdVar.U = ue6.M0(2131745784, null);
+                                    hdVar.U = ue6.M0(2131745781, null);
                                     twoStepVerificationActivity2.showDialog(hdVar, new te8(twoStepVerificationActivity2, (byte) 14));
                                     break;
                                 }
@@ -111,7 +111,7 @@ public final /* synthetic */ class ybc implements RequestDelegate {
                                     if (!(tLObject2 instanceof TL_account.resetPasswordRequestedWait)) {
                                         if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
                                             int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
-                                            twoStepVerificationActivity2.B0(ue6.M0(2131745810, null), ue6.a0("ResetPasswordWait", null, 2131745809, currentTime > 86400 ? ue6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? ue6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? ue6.G(currentTime / 60, "Minutes", new Object[0]) : ue6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
+                                            twoStepVerificationActivity2.B0(ue6.M0(2131745807, null), ue6.a0("ResetPasswordWait", null, 2131745806, currentTime > 86400 ? ue6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? ue6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? ue6.G(currentTime / 60, "Minutes", new Object[0]) : ue6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
                                             break;
                                         }
                                     } else {
@@ -121,11 +121,11 @@ public final /* synthetic */ class ybc implements RequestDelegate {
                                     }
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
-                                    alertDialog$Builder.g(ue6.M0(2131747548, null), null);
-                                    String M0 = ue6.M0(2131745810, null);
+                                    alertDialog$Builder.g(ue6.M0(2131747545, null), null);
+                                    String M0 = ue6.M0(2131745807, null);
                                     hd hdVar = alertDialog$Builder.a;
                                     hdVar.S = M0;
-                                    hdVar.U = ue6.M0(2131745784, null);
+                                    hdVar.U = ue6.M0(2131745781, null);
                                     twoStepVerificationActivity2.showDialog(hdVar, new te8(twoStepVerificationActivity2, (byte) 14));
                                     break;
                                 }

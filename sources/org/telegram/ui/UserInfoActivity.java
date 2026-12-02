@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class UserInfoActivity extends sec implements kr7 {
     public String F;
@@ -101,11 +101,11 @@ public class UserInfoActivity extends sec implements kr7 {
         pp1.o(2131751290, null, arrayList);
         if (f != null) {
             this.numberRow = arrayList.size();
-            arrayList.add(nga.i(7, -11154873, -14175180, R.drawable.settings_calls, psb.l(new StringBuilder("+"), f.phone, pb8.f()), ue6.M0(2131743903, null), null));
+            arrayList.add(nga.i(7, -11154873, -14175180, R.drawable.settings_calls, psb.l(new StringBuilder("+"), f.phone, pb8.f()), ue6.M0(2131743900, null), null));
         }
         this.usernameRow = arrayList.size();
         if (rgc.p(f) != null) {
-            arrayList.add(nga.i(8, -1007845, -1996271, R.drawable.filled_chatlist_mention, "@" + rgc.p(f), ue6.M0(2131743319, null), null));
+            arrayList.add(nga.i(8, -1007845, -1996271, R.drawable.filled_chatlist_mention, "@" + rgc.p(f), ue6.M0(2131743316, null), null));
         } else {
             arrayList.add(nga.i(8, -1007845, -1996271, R.drawable.filled_chatlist_mention, ue6.M0(2131754356, null), null, null));
         }
@@ -192,7 +192,7 @@ public class UserInfoActivity extends sec implements kr7 {
         }
         if (!arrayList2.isEmpty()) {
             if (!z) {
-                pp1.o(2131745210, null, arrayList);
+                pp1.o(2131745207, null, arrayList);
             }
             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
                 int intValue = ((Integer) arrayList2.get(i5)).intValue();
@@ -211,7 +211,7 @@ public class UserInfoActivity extends sec implements kr7 {
             }
         }
         this.logoutRow = arrayList.size();
-        String M03 = ue6.M0(2131748489, null);
+        String M03 = ue6.M0(2131748486, null);
         int i7 = igc.b;
         hdc L3 = hdc.L(igc.class);
         L3.d = 11;
@@ -355,7 +355,7 @@ public class UserInfoActivity extends sec implements kr7 {
             this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_close);
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 25));
-        this.x = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.x = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         f0(false);
         i0();
         return this.fragmentView;
@@ -433,7 +433,7 @@ public class UserInfoActivity extends sec implements kr7 {
         if (tL_error == null) {
             if (tLObject2 instanceof TLRPC.TL_boolFalse) {
                 this.x.b(false);
-                psb.y(null, 2131743524, p31.b0(this), null);
+                psb.y(null, 2131743521, p31.b0(this), null);
                 return;
             }
             this.Q = true;
@@ -451,11 +451,11 @@ public class UserInfoActivity extends sec implements kr7 {
             p31.e0(tL_error);
         } else if (getParentActivity() != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-            String M0 = ue6.M0(2131746571, null);
+            String M0 = ue6.M0(2131746568, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131746572, null);
-            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+            hdVar.U = ue6.M0(2131746569, null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
             showDialog(hdVar);
         }
         if (z) {
@@ -649,7 +649,7 @@ public class UserInfoActivity extends sec implements kr7 {
         } else {
             ArrayList v = getContactsController().v(9);
             if (v == null) {
-                this.r = ue6.M0(2131748525, null);
+                this.r = ue6.M0(2131748522, null);
                 hash = Objects.hash(1);
                 this.n = hash;
             } else {

@@ -26,7 +26,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7 {
     public vec a;
@@ -100,9 +100,9 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
         this.simpleActionBar.setBackButtonDrawable(new qd0(false));
         byte b = this.s;
         if (b == 0) {
-            this.simpleActionBar.setTitle(ue6.M0(2131744504, null));
+            this.simpleActionBar.setTitle(ue6.M0(2131744501, null));
         } else if (b == 1) {
-            this.simpleActionBar.setTitle(ue6.M0(2131748425, null));
+            this.simpleActionBar.setTitle(ue6.M0(2131748422, null));
         } else if (b == 5) {
             this.simpleActionBar.setTitle(ue6.M0(2131751153, null));
         }
@@ -228,7 +228,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
         SharedPreferences.Editor edit = fg7.e1().edit();
         edit.putBoolean("stickersReorderingHintUsed", wja.Q);
         edit.apply();
-        h31.g(this, new of9(getParentActivity(), ue6.M0(2131744497, null)), 3250).j();
+        h31.g(this, new of9(getParentActivity(), ue6.M0(2131744494, null)), 3250).j();
     }
 
     @Override // kr7
@@ -354,19 +354,19 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
             hdcVar3.m = M03;
             hdcVar3.G = new lm9(this, (byte) 13);
             arrayList.add(hdcVar3);
-            arrayList.add(hdc.D(c0(ue6.M0(b3 == 5 ? 2131751142 : 2131744513, null))));
-            arrayList.add(hdc.v(ue6.M0(2131744494, null)));
+            arrayList.add(hdc.D(c0(ue6.M0(b3 == 5 ? 2131751142 : 2131744510, null))));
+            arrayList.add(hdc.v(ue6.M0(2131744491, null)));
             this.suggestRow = arrayList.size();
-            String M04 = ue6.M0(2131744045, null);
+            String M04 = ue6.M0(2131744042, null);
             int i6 = wja.D;
-            String M05 = i6 != 0 ? i6 != 1 ? ue6.M0(2131744042, null) : ue6.M0(2131744043, null) : ue6.M0(2131744044, null);
+            String M05 = i6 != 0 ? i6 != 1 ? ue6.M0(2131744039, null) : ue6.M0(2131744040, null) : ue6.M0(2131744041, null);
             hdc hdcVar4 = new hdc(43);
             hdcVar4.d = 5;
             hdcVar4.m = M04;
             hdcVar4.n = M05;
             arrayList.add(hdcVar4);
             this.largeEmojiRow = arrayList.size();
-            hdc i7 = hdc.i(6, ue6.M0(2131748780, null));
+            hdc i7 = hdc.i(6, ue6.M0(2131748777, null));
             i7.M(wja.P0);
             arrayList.add(i7);
             this.dynamicPackOrder = arrayList.size();
@@ -376,10 +376,10 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
             arrayList.add(hdc.D(ue6.M0(2131751295, null)));
         }
         if (b3 == 5) {
-            hdc i9 = hdc.i(9, ue6.M0(2131744059, null));
+            hdc i9 = hdc.i(9, ue6.M0(2131744056, null));
             i9.M(wja.E);
             arrayList.add(i9);
-            arrayList.add(hdc.D(ue6.M0(2131744058, null)));
+            arrayList.add(hdc.D(ue6.M0(2131744055, null)));
         }
         if (this.d.size() > 0) {
             qecVar.V();
@@ -416,7 +416,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                         final TLRPC.TL_messages_stickerSet stickersSet = r8bVar.getStickersSet();
                                         hx5 K = hx5.K(stickersActivity, r8bVar);
                                         final byte b7 = 0;
-                                        K.b(R.drawable.msg_archive, ue6.M0(2131744505, null), new Runnable() { // from class: a9b
+                                        K.b(R.drawable.msg_archive, ue6.M0(2131744502, null), new Runnable() { // from class: a9b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b7) {
@@ -443,7 +443,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -456,7 +456,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                             }
                                         }, false);
                                         final byte b8 = 1;
-                                        K.l(R.drawable.msg_link, ue6.M0(2131744510, null), new Runnable() { // from class: a9b
+                                        K.l(R.drawable.msg_link, ue6.M0(2131744507, null), new Runnable() { // from class: a9b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b8) {
@@ -483,7 +483,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -495,9 +495,9 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                 }
                                             }
                                         }, !stickersSet.set.official);
-                                        K.b(R.drawable.msg_reorder, ue6.M0(2131744498, null), new w1b(stickersActivity, r8bVar, (byte) 7), false);
+                                        K.b(R.drawable.msg_reorder, ue6.M0(2131744495, null), new w1b(stickersActivity, r8bVar, (byte) 7), false);
                                         final byte b9 = 2;
-                                        K.l(R.drawable.msg_share, ue6.M0(2131744493, null), new Runnable() { // from class: a9b
+                                        K.l(R.drawable.msg_share, ue6.M0(2131744490, null), new Runnable() { // from class: a9b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b9) {
@@ -524,7 +524,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -564,7 +564,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -575,7 +575,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                         break;
                                                 }
                                             }
-                                        }, ue6.M0(2131744502, null), !stickersSet.set.official, true);
+                                        }, ue6.M0(2131744499, null), !stickersSet.set.official, true);
                                         K.d0 = or7.T2;
                                         K.c0();
                                         break;
@@ -609,7 +609,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                         final TLRPC.TL_messages_stickerSet stickersSet = r8bVar.getStickersSet();
                                         hx5 K = hx5.K(stickersActivity, r8bVar);
                                         final byte b7 = 0;
-                                        K.b(R.drawable.msg_archive, ue6.M0(2131744505, null), new Runnable() { // from class: a9b
+                                        K.b(R.drawable.msg_archive, ue6.M0(2131744502, null), new Runnable() { // from class: a9b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b7) {
@@ -636,7 +636,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -649,7 +649,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                             }
                                         }, false);
                                         final byte b8 = 1;
-                                        K.l(R.drawable.msg_link, ue6.M0(2131744510, null), new Runnable() { // from class: a9b
+                                        K.l(R.drawable.msg_link, ue6.M0(2131744507, null), new Runnable() { // from class: a9b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b8) {
@@ -676,7 +676,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -688,9 +688,9 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                 }
                                             }
                                         }, !stickersSet.set.official);
-                                        K.b(R.drawable.msg_reorder, ue6.M0(2131744498, null), new w1b(stickersActivity, r8bVar, (byte) 7), false);
+                                        K.b(R.drawable.msg_reorder, ue6.M0(2131744495, null), new w1b(stickersActivity, r8bVar, (byte) 7), false);
                                         final byte b9 = 2;
-                                        K.l(R.drawable.msg_share, ue6.M0(2131744493, null), new Runnable() { // from class: a9b
+                                        K.l(R.drawable.msg_share, ue6.M0(2131744490, null), new Runnable() { // from class: a9b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b9) {
@@ -717,7 +717,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -757,7 +757,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -768,7 +768,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                         break;
                                                 }
                                             }
-                                        }, ue6.M0(2131744502, null), !stickersSet.set.official, true);
+                                        }, ue6.M0(2131744499, null), !stickersSet.set.official, true);
                                         K.d0 = or7.T2;
                                         K.c0();
                                         break;
@@ -790,7 +790,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                 qecVar.L();
                 qecVar.U();
                 if (b3 != 1) {
-                    arrayList.add(hdc.D(ue6.M0(2131748419, null)));
+                    arrayList.add(hdc.D(ue6.M0(2131748416, null)));
                 } else if (b3 != 5) {
                     arrayList.add(hdc.D(null));
                 }
@@ -849,7 +849,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                         final TLRPC.TL_messages_stickerSet stickersSet = r8bVar.getStickersSet();
                                         hx5 K = hx5.K(stickersActivity, r8bVar);
                                         final byte b7 = 0;
-                                        K.b(R.drawable.msg_archive, ue6.M0(2131744505, null), new Runnable() { // from class: a9b
+                                        K.b(R.drawable.msg_archive, ue6.M0(2131744502, null), new Runnable() { // from class: a9b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b7) {
@@ -876,7 +876,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -889,7 +889,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                             }
                                         }, false);
                                         final byte b8 = 1;
-                                        K.l(R.drawable.msg_link, ue6.M0(2131744510, null), new Runnable() { // from class: a9b
+                                        K.l(R.drawable.msg_link, ue6.M0(2131744507, null), new Runnable() { // from class: a9b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b8) {
@@ -916,7 +916,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -928,9 +928,9 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                 }
                                             }
                                         }, !stickersSet.set.official);
-                                        K.b(R.drawable.msg_reorder, ue6.M0(2131744498, null), new w1b(stickersActivity, r8bVar, (byte) 7), false);
+                                        K.b(R.drawable.msg_reorder, ue6.M0(2131744495, null), new w1b(stickersActivity, r8bVar, (byte) 7), false);
                                         final byte b9 = 2;
-                                        K.l(R.drawable.msg_share, ue6.M0(2131744493, null), new Runnable() { // from class: a9b
+                                        K.l(R.drawable.msg_share, ue6.M0(2131744490, null), new Runnable() { // from class: a9b
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 switch (b9) {
@@ -957,7 +957,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -997,7 +997,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                             Intent intent = new Intent("android.intent.action.SEND");
                                                             intent.setType("text/plain");
                                                             intent.putExtra("android.intent.extra.TEXT", stickersActivity3.h0(tL_messages_stickerSet3));
-                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                                            stickersActivity3.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                                                             break;
                                                         } catch (Exception e2) {
                                                             zd4.g(e2, true);
@@ -1008,7 +1008,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                                         break;
                                                 }
                                             }
-                                        }, ue6.M0(2131744502, null), !stickersSet.set.official, true);
+                                        }, ue6.M0(2131744499, null), !stickersSet.set.official, true);
                                         K.d0 = or7.T2;
                                         K.c0();
                                         break;
@@ -1028,7 +1028,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                     b4 = 2;
                 }
                 if (z) {
-                    hdc c = hdc.c(8, R.drawable.msg2_trending, ue6.M0(2131745056, null));
+                    hdc c = hdc.c(8, R.drawable.msg2_trending, ue6.M0(2131745053, null));
                     c.r = true;
                     arrayList.add(c);
                 }
@@ -1038,7 +1038,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
             b2 = 5;
         }
         if (b3 == b2) {
-            arrayList.add(hdc.D(c0(ue6.M0(b3 == b2 ? 2131751142 : 2131744513, null))));
+            arrayList.add(hdc.D(c0(ue6.M0(b3 == b2 ? 2131751142 : 2131744510, null))));
         }
     }
 
@@ -1290,9 +1290,9 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                 break;
             case 5:
                 hx5 K = hx5.K(this, view);
-                K.h(new uc(view, (byte) 8), ue6.M0(2131744044, null), wja.D == 0);
-                K.h(new uc(view, (byte) 9), ue6.M0(2131744043, null), wja.D == 1);
-                K.h(new uc(view, b2), ue6.M0(2131744042, null), wja.D == 2);
+                K.h(new uc(view, (byte) 8), ue6.M0(2131744041, null), wja.D == 0);
+                K.h(new uc(view, (byte) 9), ue6.M0(2131744040, null), wja.D == 1);
+                K.h(new uc(view, b2), ue6.M0(2131744039, null), wja.D == 2);
                 K.c0();
                 break;
             case 6:
@@ -1464,7 +1464,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
                                 Intent intent = new Intent("android.intent.action.SEND");
                                 intent.setType("text/plain");
                                 intent.putExtra("android.intent.extra.TEXT", stickersActivity.h0(tL_messages_stickerSet3));
-                                stickersActivity.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744493, null)), 500);
+                                stickersActivity.getParentActivity().startActivityForResult(Intent.createChooser(intent, ue6.M0(2131744490, null)), 500);
                             } catch (Exception e) {
                                 zd4.g(e, true);
                             }
@@ -1629,7 +1629,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements kr7
         }
         this.d = arrayList2;
         this.r = true;
-        Collections.sort(nv6.d0(this.currentAccount).t0(this.s), new vz0(this, (byte) 8));
+        Collections.sort(nv6.d0(this.currentAccount).t0(this.s), new vz0(this, (byte) 9));
         z8b z8bVar = this.y;
         gl.r(z8bVar);
         gl.e3(z8bVar, 1000L);

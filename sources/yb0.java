@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class yb0 extends e {
     public static final int[][] d0 = {new int[]{-11302949, -11562789, -10430789, -11480359}, new int[]{-11229725, -12014137, -10234219, -10819908}, new int[]{-12927610, -11158198, -3355566, -5191850}, new int[]{-8164117, -5281560, -2200166, -2525971}, new int[]{-1287263, -1350281, -1337532, -885148}, new int[]{-1419145, -1936819, -742839, -1014448}, new int[]{-1017772, -1212871, -998847, -1003446}};
@@ -93,7 +93,7 @@ public final class yb0 extends e {
         cub.l(this.actionBar, 3, etb.i6, null);
         this.actionBar.setBackButtonDrawable(new qd0(false));
         this.actionBar.setAllowOverlayTitle(false);
-        this.actionBar.setTitle(ue6.M0(2131746997, null));
+        this.actionBar.setTitle(ue6.M0(2131746994, null));
         this.actionBar.setActionBarMenuOnItemClick(new nb0(this, (byte) 0));
         this.actionBar.getTitleTextView().setAlpha(0.0f);
         a aVar2 = new a(getParentActivity(), null);
@@ -111,7 +111,7 @@ public final class yb0 extends e {
         x.setClipChildren(false);
         byte b2 = 2;
         wq5 wq5Var = this.U;
-        r7 e = x.e(1, (wq5Var == null || wq5Var.c != 2) ? ue6.M0(2131745237, null) : ue6.M0(2131744051, null));
+        r7 e = x.e(1, (wq5Var == null || wq5Var.c != 2) ? ue6.M0(2131745234, null) : ue6.M0(2131744048, null));
         this.S = e;
         e.setBackground(etb.f0(o, 3, -1));
         this.I.setActionBarMenuOnItemClick(new nb0(this, (byte) 1));
@@ -165,15 +165,15 @@ public final class yb0 extends e {
         this.y.d.r(false, false);
         byte b3 = this.Y.W;
         if (b3 == 1) {
-            this.s = ue6.M0(2131745257, null);
-        } else if (b3 == 3) {
             this.s = ue6.M0(2131745254, null);
+        } else if (b3 == 3) {
+            this.s = ue6.M0(2131745251, null);
         } else if (b3 == 2) {
-            this.s = ue6.M0(2131745243, null);
+            this.s = ue6.M0(2131745240, null);
         } else if (wq5Var == null || wq5Var.c != 2) {
-            this.s = ue6.M0(2131745241, null);
+            this.s = ue6.M0(2131745238, null);
         } else {
-            this.s = ue6.M0(2131744051, null);
+            this.s = ue6.M0(2131744048, null);
         }
         this.s = new SpannableStringBuilder(this.s);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.s);
@@ -214,11 +214,11 @@ public final class yb0 extends e {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131746995, null);
+        String M0 = ue6.M0(2131746992, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.U = M0;
         hdVar.S = ue6.M0(2131751362, null);
-        alertDialog$Builder.j(ue6.M0(2131747297, null), new jb0(this, (byte) 1));
+        alertDialog$Builder.j(ue6.M0(2131747294, null), new jb0(this, (byte) 1));
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         showDialog(hdVar);
         hdVar.h();
@@ -309,7 +309,7 @@ public final class yb0 extends e {
         }
         byte b = 1;
         if (j0()) {
-            new p31(this.E, this.resourceProvider).Q(R.raw.star_premium_2, 36, gl.O2(ue6.M0(2131746784, null), -1, 2, new ib0(this, b), null)).j();
+            new p31(this.E, this.resourceProvider).Q(R.raw.star_premium_2, 36, gl.O2(ue6.M0(2131746781, null), -1, 2, new ib0(this, b), null)).j();
             return;
         }
         t01 t01Var = this.J;
@@ -581,11 +581,11 @@ public final class yb0 extends e {
         byte b = 0;
         if (z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131746995, null);
+            String M0 = ue6.M0(2131746992, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.U = M0;
             hdVar.S = ue6.M0(2131751362, null);
-            alertDialog$Builder.j(ue6.M0(2131747297, null), new jb0(this, b));
+            alertDialog$Builder.j(ue6.M0(2131747294, null), new jb0(this, b));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             showDialog(hdVar);
             hdVar.h();

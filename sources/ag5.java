@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ag5 extends FrameLayout implements xsb {
     public int E;
@@ -435,15 +435,15 @@ public final class ag5 extends FrameLayout implements xsb {
                             eraVar.l(ue6.G(chat2.participants_count, "Subscribers", new Object[0]), false);
                         }
                     } else if (chat2.has_geo) {
-                        eraVar.l(ue6.M0(2131748388, null), false);
+                        eraVar.l(ue6.M0(2131748385, null), false);
                     } else if (ae2.t0(chat2)) {
                         if (!ae2.T(chat2) || chat2.megagroup) {
-                            eraVar.l(ue6.M0(2131748384, null), false);
+                            eraVar.l(ue6.M0(2131748381, null), false);
                         } else {
                             eraVar.l(ue6.M0(2131752280, null), false);
                         }
                     } else if (!ae2.T(chat2) || chat2.megagroup) {
-                        eraVar.l(ue6.M0(2131748387, null), false);
+                        eraVar.l(ue6.M0(2131748384, null), false);
                     } else {
                         eraVar.l(ue6.M0(2131752291, null), false);
                     }
@@ -466,7 +466,7 @@ public final class ag5 extends FrameLayout implements xsb {
             }
             TLRPC.User user = (TLRPC.User) obj2;
             if (this.M && rgc.D(user)) {
-                pf0Var.l(ue6.M0(2131745619, null), true);
+                pf0Var.l(ue6.M0(2131745616, null), true);
                 eraVar.l(null, false);
                 bc0Var.f(1);
                 ne0Var.n(null, "50_50", bc0Var, user);
@@ -531,7 +531,7 @@ public final class ag5 extends FrameLayout implements xsb {
                             i8 = etb.gh;
                         }
                         cub.W(eraVar, i8, atbVar);
-                        eraVar.l(ue6.M0(2131747543, null), false);
+                        eraVar.l(ue6.M0(2131747540, null), false);
                     } else {
                         int i9 = etb.y6;
                         eraVar.setTag(Integer.valueOf(i9));

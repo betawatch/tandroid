@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class pd0 {
     public static void a(ov1 ov1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
@@ -366,11 +366,11 @@ public abstract class pd0 {
                                     z3 = z9;
                                     cls3 = cls2;
                                     if (od0Var3.a == cls3 && rgc.D(user3)) {
-                                        str = ue6.M0(2131745619, null);
+                                        str = ue6.M0(2131745616, null);
                                         bc0Var2.f(1);
                                         ne0Var.setImageDrawable(bc0Var2);
                                     } else if (rgc.B(user3)) {
-                                        str = ue6.M0(2131745983, null);
+                                        str = ue6.M0(2131745980, null);
                                         bc0Var2.f(12);
                                         ne0Var.setImageDrawable(bc0Var2);
                                     } else {

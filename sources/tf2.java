@@ -37,7 +37,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tf2 implements ohc {
     public final /* synthetic */ byte a;
@@ -235,7 +235,7 @@ public final /* synthetic */ class tf2 implements ohc {
                         if (!bool2.booleanValue()) {
                             if (str2 != null) {
                                 lo0Var.dismiss();
-                                p31.b0(S).Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, str2)).j();
+                                p31.b0(S).Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, str2)).j();
                                 return;
                             }
                             return;
@@ -432,12 +432,12 @@ public final /* synthetic */ class tf2 implements ohc {
                 ((Runnable) obj2).run();
                 j22Var.p1.setStarsPrice(l.longValue());
                 if (l.longValue() > 0) {
-                    a8Var.setText(ue6.M0(2131747445, null));
+                    a8Var.setText(ue6.M0(2131747442, null));
                     a8Var.setSubtext(ue6.G((int) l.longValue(), "Stars", new Object[0]));
                     j22Var.m1.t(l.longValue());
                     return;
                 } else {
-                    a8Var.setText(ue6.M0(2131747447, null));
+                    a8Var.setText(ue6.M0(2131747444, null));
                     a8Var.setSubtext(null);
                     j22Var.m1.t(0L);
                     return;

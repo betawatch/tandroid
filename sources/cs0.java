@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class cs0 extends e implements kr7 {
     public static final q53 F = new q53(0.2d, 0.1d, 0.35d, 0.9d);
@@ -85,14 +85,14 @@ public final class cs0 extends e implements kr7 {
         a.setContentDescription(ue6.M0(2131754834, null));
         this.f.e(1, R.drawable.msg_info, ue6.M0(2131752979, null));
         this.f.e(2, R.drawable.msg_discussion, ue6.M0(2131752985, null));
-        this.f.e(3, R.drawable.msg_search, ue6.M0(2131745554, null));
-        this.f.e(4, R.drawable.msg_mute, ue6.M0(2131748060, null));
-        this.f.e(5, R.drawable.msg_unmute, ue6.M0(2131743494, null));
+        this.f.e(3, R.drawable.msg_search, ue6.M0(2131745551, null));
+        this.f.e(4, R.drawable.msg_mute, ue6.M0(2131748057, null));
+        this.f.e(5, R.drawable.msg_unmute, ue6.M0(2131743491, null));
         this.f.e(6, R.drawable.msg_share, ue6.M0(2131752955, null));
         this.f.e(7, R.drawable.msg_block2, ue6.M0(2131752980, null));
         this.f.e(8, R.drawable.msg_retry, ue6.M0(2131752968, null));
         this.f.e(9, R.drawable.menu_privacy_policy, ue6.M0(2131752986, null));
-        this.f.e(10, R.drawable.msg_report, ue6.M0(2131745948, null));
+        this.f.e(10, R.drawable.msg_report, ue6.M0(2131745945, null));
         p0();
         this.c = new rt(this, context);
         this.d = new ds0(context, this.currentAccount, this.a, getResourceProvider(), new zr0(this));

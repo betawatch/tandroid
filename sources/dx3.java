@@ -18,7 +18,7 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class dx3 implements kr7 {
     public static final HashSet M = new HashSet();
@@ -814,11 +814,11 @@ public class dx3 implements kr7 {
         }
         n8b n8bVar = new n8b(this.H.getContext(), null, 1, -1, z77Var.F0(), ov1Var.getResourceProvider());
         n8bVar.b.setText(tL_messages_stickerSet.set.title);
-        n8bVar.c.setText(ue6.M0(2131746667, null));
+        n8bVar.c.setText(ue6.M0(2131746664, null));
         f31 f31Var = new f31(ov1Var.getResourceProvider(), ov1Var.getParentActivity(), true);
         n8bVar.setButton(f31Var);
         f31Var.b = new bi3(this, z77Var, (byte) 27);
-        f31Var.e(ue6.M0(2131743205, null));
+        f31Var.e(ue6.M0(2131743202, null));
         h31 g = h31.g(ov1Var, n8bVar, 2750);
         g.b = z77Var.e1();
         g.j();

@@ -33,7 +33,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class g92 extends FrameLayout implements y94, kr7, xsb {
     public a A0;
@@ -290,7 +290,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
             this.U = z;
             imageView2.setOnClickListener(new fc1((Object) this, (Object) atbVar, (byte) 13));
             if (z) {
-                imageView2.setContentDescription(ue6.M0(2131745227, null));
+                imageView2.setContentDescription(ue6.M0(2131745224, null));
             } else {
                 imageView2.setContentDescription(ue6.M0(2131754921, null));
             }
@@ -892,7 +892,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                 sy9 sy9Var = new sy9(i);
                 sy9Var.b(etb.v0(i == 2 ? etb.p7 : etb.B8, this.e0));
                 this.h.j(sy9Var);
-                this.r0 = ue6.M0(i == 2 ? 2131744990 : 2131745580, null);
+                this.r0 = ue6.M0(i == 2 ? 2131744987 : 2131745577, null);
                 this.o0 = true;
             }
         } else if (z4) {
@@ -956,7 +956,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
         bt1Var.setLeftDrawable(drawable);
         if (!this.o0 && !this.p0) {
             if (drawable2 != null) {
-                this.r0 = ue6.M0(2131747618, null);
+                this.r0 = ue6.M0(2131747615, null);
             } else {
                 this.r0 = null;
             }
@@ -1008,7 +1008,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
 
     public final void l() {
         int i = this.W;
-        String M0 = i == 2 ? ue6.M0(2131742854, null) : i == 1 ? ue6.M0(2131751766, null) : i == 5 ? ue6.M0(2131743455, null) : i == 4 ? ue6.M0(2131751764, null) : null;
+        String M0 = i == 2 ? ue6.M0(2131742851, null) : i == 1 ? ue6.M0(2131751766, null) : i == 5 ? ue6.M0(2131743452, null) : i == 4 ? ue6.M0(2131751764, null) : null;
         atb atbVar = this.e0;
         hn hnVar = this.s;
         bt1 bt1Var = this.r;
@@ -1252,14 +1252,14 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                             } else {
                                 Object[] objArr2 = new Object[i3];
                                 objArr2[0] = chat.title;
-                                G = ue6.a0(null, null, 2131743657, objArr2);
+                                G = ue6.a0(null, null, 2131743654, objArr2);
                             }
                         } else if (chat != null) {
                             TLRPC.ChatFull chatFull = ov1Var.s8;
                             int i11 = this.V;
                             if (ae2.T(chat)) {
                                 if (chatFull == null || (i2 = chatFull.participants_count) == 0) {
-                                    G = chat.megagroup ? chatFull == null ? ue6.M0(2131748525, null).toLowerCase() : chat.has_geo ? ue6.M0(2131748388, null).toLowerCase() : ae2.t0(chat) ? ue6.M0(2131748384, null).toLowerCase() : ue6.M0(2131748387, null).toLowerCase() : ae2.t0(chat) ? ue6.M0(2131752280, null).toLowerCase() : ue6.M0(2131752291, null).toLowerCase();
+                                    G = chat.megagroup ? chatFull == null ? ue6.M0(2131748522, null).toLowerCase() : chat.has_geo ? ue6.M0(2131748385, null).toLowerCase() : ae2.t0(chat) ? ue6.M0(2131748381, null).toLowerCase() : ue6.M0(2131748384, null).toLowerCase() : ae2.t0(chat) ? ue6.M0(2131752280, null).toLowerCase() : ue6.M0(2131752291, null).toLowerCase();
                                 } else if (chat.megagroup) {
                                     G = i11 > 1 ? rw6.o(ue6.G(i2, "Members", new Object[0]), ", ", ue6.G(Math.min(i11, chatFull.participants_count), "OnlineCount", new Object[0])) : ue6.G(i2, "Members", new Object[0]);
                                 } else {
@@ -1275,9 +1275,9 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                                     G = chat.megagroup ? ue6.G(iArr[0], "Members", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S) : ue6.G(iArr[0], "Subscribers", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S);
                                 }
                             } else if (ae2.k0(chat)) {
-                                G = ue6.M0(2131742377, null);
+                                G = ue6.M0(2131742374, null);
                             } else if (ae2.l0(chat)) {
-                                G = ue6.M0(2131742383, null);
+                                G = ue6.M0(2131742380, null);
                             } else {
                                 int i13 = chat.participants_count;
                                 if (chatFull != null && (chatParticipants = chatFull.participants) != null) {
@@ -1295,14 +1295,14 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                                     long j = i8.id;
                                     if (j != 489000) {
                                         if (j == dgc.h(i7).e()) {
-                                            charSequence = z5 ? gl.E2(ue6.M0(2131745610, null), false) : ue6.M0(2131752146, null);
+                                            charSequence = z5 ? gl.E2(ue6.M0(2131745607, null), false) : ue6.M0(2131752146, null);
                                         } else {
                                             long j2 = i8.id;
                                             if (j2 == 333000 || j2 == 777000 || j2 == 42777) {
                                                 z2 = false;
-                                                charSequence = ue6.M0(2131745279, null);
+                                                charSequence = ue6.M0(2131745276, null);
                                             } else if (fg7.K2(i8)) {
-                                                charSequence = ue6.M0(2131743968, null);
+                                                charSequence = ue6.M0(2131743965, null);
                                             } else if (i8.bot) {
                                                 int i14 = i8.bot_active_users;
                                                 charSequence = i14 != 0 ? ue6.H(',', "BotUsers", i14) : rgc.e(i8);
@@ -1334,7 +1334,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                     } else {
                         TLRPC.TL_forumTopic f2 = fg7.s1(i7).h4.f(chat.id, ov1Var.c());
                         int i15 = f2 != null ? f2.totalMessagesCount : 0;
-                        G = i15 > 0 ? ue6.G(i15, "messages", Integer.valueOf(i15)) : ue6.a0(null, null, 2131743657, qq4.j(i7, chat, false));
+                        G = i15 > 0 ? ue6.G(i15, "messages", Integer.valueOf(i15)) : ue6.a0(null, null, 2131743654, qq4.j(i7, chat, false));
                     }
                     charSequence = G;
                     z3 = false;
@@ -1444,7 +1444,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
         }
         accessibilityNodeInfo.setContentDescription(sb);
         if (accessibilityNodeInfo.isClickable()) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131747503, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131747500, null)));
         }
     }
 

@@ -18,7 +18,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class btc implements hp3 {
     public static boolean p0;
@@ -1093,7 +1093,7 @@ public final class btc implements hp3 {
     }
 
     public final void v() {
-        String a0 = DictationAsr.L(new long[2]) ? ue6.a0(null, null, 2131744970, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))) : null;
+        String a0 = DictationAsr.L(new long[2]) ? ue6.a0(null, null, 2131744967, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))) : null;
         etc etcVar = this.h;
         if (etcVar != null) {
             etcVar.setPlaceholder(a0);

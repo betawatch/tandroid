@@ -10,7 +10,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class gz2 extends Drawable {
     public final /* synthetic */ byte a = 0;
@@ -26,7 +26,7 @@ public final class gz2 extends Drawable {
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
         this.f = new Paint(1);
-        String M0 = ue6.M0(2131743116, null);
+        String M0 = ue6.M0(2131743113, null);
         this.c = M0;
         this.d = new RectF();
         textPaint.setTextSize(gl.M(11.0f));

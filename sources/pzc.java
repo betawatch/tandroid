@@ -37,7 +37,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class pzc extends sec implements kr7 {
     public LinearLayout E;
@@ -175,17 +175,17 @@ public final class pzc extends sec implements kr7 {
         this.n = str;
         a aVar = this.actionBar;
         if (aVar != null) {
-            aVar.setTitle(ue6.M0(2131742637, null));
+            aVar.setTitle(ue6.M0(2131742634, null));
         }
     }
 
     public final void B0(boolean z) {
         if (z) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131742724, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131742721, null));
             spannableStringBuilder.append((CharSequence) " ");
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131742778, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131742775, null));
             spannableStringBuilder.append((CharSequence) " >");
             zn2 zn2Var = new zn2(R.drawable.settings_arrow, 0);
             float O = gl.O(0.66f);
@@ -227,7 +227,7 @@ public final class pzc extends sec implements kr7 {
         }
         String format = l02 > 0 ? decimalFormat.format(BigDecimal.valueOf(l02, 9)) : "";
         this.e0.setLoading(this.r || this.q0);
-        this.e0.i(TextUtils.isEmpty(format) ? ue6.M0(2131742641, null) : ue6.V(null, null, 2131742642, c.x(format)), true, true);
+        this.e0.i(TextUtils.isEmpty(format) ? ue6.M0(2131742638, null) : ue6.V(null, null, 2131742639, c.x(format)), true, true);
         this.e0.setEnabled(z);
         D0();
         F0();
@@ -257,7 +257,7 @@ public final class pzc extends sec implements kr7 {
     public final void D0() {
         if (this.S != null) {
             c D = c.D(this.currentAccount);
-            this.S.setText(ue6.V(null, null, 2131742826, c.x(c.t(D.A(), false))));
+            this.S.setText(ue6.V(null, null, 2131742823, c.x(c.t(D.A(), false))));
             boolean z = this.X;
             EditTextBoldCursor editTextBoldCursor = this.I;
             this.X = z | ((editTextBoldCursor == null || TextUtils.isEmpty(editTextBoldCursor.getText())) ? false : true);
@@ -266,9 +266,9 @@ public final class pzc extends sec implements kr7 {
                 long j = this.f0;
                 qx0 qx0Var = this.U;
                 if (j >= 0) {
-                    qx0Var.setText(ue6.V(null, null, 2131742712, c.w(j, false)));
+                    qx0Var.setText(ue6.V(null, null, 2131742709, c.w(j, false)));
                 } else {
-                    qx0Var.setText(ue6.V(null, null, 2131742712, this.V));
+                    qx0Var.setText(ue6.V(null, null, 2131742709, this.V));
                 }
             }
             if (this.W == z2) {
@@ -380,7 +380,7 @@ public final class pzc extends sec implements kr7 {
 
     @Override // sec
     public final CharSequence a0() {
-        return ue6.M0(2131742637, null);
+        return ue6.M0(2131742634, null);
     }
 
     @Override // sec
@@ -404,9 +404,9 @@ public final class pzc extends sec implements kr7 {
         r7 a = this.actionBar.x().a(1, R.drawable.ic_ab_other);
         a.setContentDescription(ue6.M0(2131754834, null));
         final byte b3 = 2;
-        a.e(2, R.drawable.msg_addbot, ue6.M0(2131742778, null));
+        a.e(2, R.drawable.msg_addbot, ue6.M0(2131742775, null));
         byte b4 = 3;
-        a.e(3, R.drawable.menu_comments, ue6.M0(2131742846, null));
+        a.e(3, R.drawable.menu_comments, ue6.M0(2131742843, null));
         this.actionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 27));
         FrameLayout frameLayout = (FrameLayout) this.fragmentView;
         frameLayout.setClipChildren(false);
@@ -529,7 +529,7 @@ public final class pzc extends sec implements kr7 {
         this.P.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
         this.P.setGravity(17);
         this.P.setTypeface(gl.o());
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742778, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742775, null));
         spannableStringBuilder.append((CharSequence) " >");
         zn2 zn2Var3 = new zn2(R.drawable.settings_arrow, 0);
         float O = gl.O(0.66f);
@@ -686,13 +686,13 @@ public final class pzc extends sec implements kr7 {
         this.U.setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
         this.U.setVisibility(8);
         this.a0.addView(this.U, vxe.t(-1, -2, 55, 16, 0, 16, 0));
-        SpannableString spannableString4 = new SpannableString(ue6.M0(2131748525, null));
+        SpannableString spannableString4 = new SpannableString(ue6.M0(2131748522, null));
         this.V = spannableString4;
         spannableString4.setSpan(new de6(gl.M(80.0f), this.U), 0, this.V.length(), 33);
         o51 o51Var = new o51(getResourceProvider(), context, true);
         o51Var.setRoundRadius(24);
         this.e0 = o51Var;
-        o51Var.setText(ue6.M0(2131742641, null));
+        o51Var.setText(ue6.M0(2131742638, null));
         this.e0.setEnabled(false);
         this.e0.setOnClickListener(new View.OnClickListener(this) { // from class: bzc
             public final /* synthetic */ pzc b;
@@ -1141,14 +1141,14 @@ public final class pzc extends sec implements kr7 {
         if (parentActivity != null) {
             boolean z = this.k0 - this.j0 > gl.M(20.0f);
             AlertDialog$Builder mdVar = z ? new md(0, getResourceProvider(), parentActivity) : new AlertDialog$Builder(0, getResourceProvider(), parentActivity);
-            String M0 = ue6.M0(2131742846, null);
+            String M0 = ue6.M0(2131742843, null);
             hd hdVar = mdVar.a;
             hdVar.S = M0;
             a52 a52Var = new a52(this, parentActivity);
             a52Var.setTextSize(1, 18.0f);
             cub.X(a52Var, etb.j5, getResourceProvider());
             cub.D(a52Var, etb.t5, getResourceProvider());
-            a52Var.setHint(ue6.M0(2131742810, null));
+            a52Var.setHint(ue6.M0(2131742807, null));
             a52Var.setText(this.h0);
             a52Var.setSelection(a52Var.length());
             a52Var.setInputType(147457);
@@ -1166,7 +1166,7 @@ public final class pzc extends sec implements kr7 {
             atb atbVar = this.resourceProvider;
             vh2Var.setBackground(f0);
             cub.j(vh2Var, f0, null, M, atbVar);
-            vh2Var.e(ue6.M0(2131742717, null), "", !this.i0 || n0() == null, false, false);
+            vh2Var.e(ue6.M0(2131742714, null), "", !this.i0 || n0() == null, false, false);
             vh2Var.setMultiline(true);
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) vh2Var.getCheckBoxView().getLayoutParams();
             layoutParams.topMargin = 0;

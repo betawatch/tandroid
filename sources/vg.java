@@ -32,7 +32,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vg implements lu7, nq5, xz0, mi7, gj, jb9, ro3, fb6, wf6, ed, fb9, ru2, uhc {
     public final /* synthetic */ byte a;
@@ -219,7 +219,7 @@ public final /* synthetic */ class vg implements lu7, nq5, xz0, mi7, gj, jb9, ro
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    D0.r = ue6.k(D0.O0(2131742314, "formatterMonthOnly", null), "MMMM", locale);
+                    D0.r = ue6.k(D0.O0(2131742311, "formatterMonthOnly", null), "MMMM", locale);
                 }
             }
         }

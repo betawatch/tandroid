@@ -8,7 +8,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class uv0 extends WebViewClient {
     public final /* synthetic */ WebView a;
@@ -42,7 +42,7 @@ public final class uv0 extends WebViewClient {
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = ue6.M0(2131752061, null);
             hdVar.U = gl.O2(ue6.M0(2131752062, null), -1, 0, new gs0(this, (byte) 3), null);
-            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
             hdVar.setOnDismissListener(new o1(this, (byte) 8));
             alertDialog$Builder.o();
             return true;

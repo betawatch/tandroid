@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kg implements Runnable {
     public final /* synthetic */ byte a;
@@ -83,13 +83,13 @@ public final /* synthetic */ class kg implements Runnable {
                             return;
                         }
                         if (chat.monoforum) {
-                            textView.setText(ue6.M0(2131748741, null));
+                            textView.setText(ue6.M0(2131748738, null));
                             return;
                         } else if (chat.megagroup) {
-                            textView.setText(ue6.M0(2131748737, null));
+                            textView.setText(ue6.M0(2131748734, null));
                             return;
                         } else {
-                            textView.setText(ue6.M0(2131748750, null));
+                            textView.setText(ue6.M0(2131748747, null));
                             return;
                         }
                     }
@@ -154,7 +154,7 @@ public final /* synthetic */ class kg implements Runnable {
                 z77 z77Var = (z77) this.e;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 ov1 ov1Var2 = yu1Var.a;
-                rw6.t(null, null, 2131744037, new Object[]{ov1Var2.getMessagesController().A1(bh3.n(message.from_id), false)}, spannableStringBuilder);
+                rw6.t(null, null, 2131744034, new Object[]{ov1Var2.getMessagesController().A1(bh3.n(message.from_id), false)}, spannableStringBuilder);
                 spannableStringBuilder.append((CharSequence) "\n\n");
                 nj n = nj.n(message.suggested_post.price);
                 int f = n.a == oj.b ? ov1Var2.getMessagesController().l4.g.f() : ov1Var2.getMessagesController().l4.d.f();
@@ -163,28 +163,28 @@ public final /* synthetic */ class kg implements Runnable {
                 }
                 if (message.suggested_post.schedule_date == 0) {
                     if (z6) {
-                        rw6.t(null, null, 2131744034, new Object[]{n.g(), bc.J0(f)}, spannableStringBuilder);
+                        rw6.t(null, null, 2131744031, new Object[]{n.g(), bc.J0(f)}, spannableStringBuilder);
                     } else {
-                        rw6.t(null, null, 2131744033, new Object[]{n.g()}, spannableStringBuilder);
+                        rw6.t(null, null, 2131744030, new Object[]{n.g()}, spannableStringBuilder);
                     }
                 } else if (z6) {
-                    rw6.t(null, null, 2131744035, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date), bc.J0(f)}, spannableStringBuilder);
+                    rw6.t(null, null, 2131744032, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date), bc.J0(f)}, spannableStringBuilder);
                 } else {
-                    rw6.t(null, null, 2131744032, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date)}, spannableStringBuilder);
+                    rw6.t(null, null, 2131744029, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date)}, spannableStringBuilder);
                 }
                 spannableStringBuilder.append(' ');
                 i = ((e) ov1Var2).currentAccount;
-                rw6.t(null, null, 2131744036, new Object[]{Long.valueOf(fg7.s1(i).l4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
+                rw6.t(null, null, 2131744033, new Object[]{Long.valueOf(fg7.s1(i).l4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
                 h31[] h31VarArr = new h31[1];
                 o1 o1Var = new o1(h31VarArr, (byte) 13);
                 hd[] hdVarArr = new hd[1];
-                hd s0 = ij.s0(ov1Var2, ue6.M0(2131744017, null), spannableStringBuilder, ue6.M0(message.suggested_post.schedule_date == 0 ? 2131747971 : 2131744016, null), false, new wd7((Object) yu1Var, (Object) message, (Object) hdVarArr, (Object) z77Var, (Object) o1Var, (byte) 19));
+                hd s0 = ij.s0(ov1Var2, ue6.M0(2131744014, null), spannableStringBuilder, ue6.M0(message.suggested_post.schedule_date == 0 ? 2131747968 : 2131744013, null), false, new wd7((Object) yu1Var, (Object) message, (Object) hdVarArr, (Object) z77Var, (Object) o1Var, (byte) 19));
                 hdVarArr[0] = s0;
                 s0.setOnDismissListener(o1Var);
                 if (z6 && n.a == oj.a) {
                     z11 a = a21.a(ov1Var2.getParentActivity());
                     atbVar = ((e) ov1Var2).resourceProvider;
-                    h31 G = new p31(a, atbVar).G(R.raw.info, 10, ue6.M0(2131744031, null));
+                    h31 G = new p31(a, atbVar).G(R.raw.info, 10, ue6.M0(2131744028, null));
                     G.j = 60000;
                     G.k(true);
                     h31VarArr[0] = G;
@@ -263,9 +263,9 @@ public final /* synthetic */ class kg implements Runnable {
                             return;
                         }
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(wa2Var.getParentActivity());
-                        alertDialog$Builder2.a.U = ue6.M0(2131745742, null);
-                        alertDialog$Builder2.a.S = ue6.M0(2131745740, null);
-                        alertDialog$Builder2.g(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder2.a.U = ue6.M0(2131745739, null);
+                        alertDialog$Builder2.a.S = ue6.M0(2131745737, null);
+                        alertDialog$Builder2.g(ue6.M0(2131747545, null), null);
                         wa2Var.showDialog(alertDialog$Builder2.a);
                     }
                 }
@@ -432,7 +432,7 @@ public final /* synthetic */ class kg implements Runnable {
                 gl.g(str7);
                 px0 px0Var = yx0Var.c;
                 if (z18) {
-                    new p31(px0Var, atbVar3).i(ue6.M0(2131747012, null)).j();
+                    new p31(px0Var, atbVar3).i(ue6.M0(2131747009, null)).j();
                     return;
                 } else {
                     new p31(px0Var, atbVar3).k(false).j();
@@ -490,9 +490,9 @@ public final /* synthetic */ class kg implements Runnable {
                             return;
                         }
                         AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(cg5Var.getParentActivity());
-                        alertDialog$Builder3.a.U = ue6.M0(2131745742, null);
-                        alertDialog$Builder3.a.S = ue6.M0(2131745740, null);
-                        alertDialog$Builder3.g(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder3.a.U = ue6.M0(2131745739, null);
+                        alertDialog$Builder3.a.S = ue6.M0(2131745737, null);
+                        alertDialog$Builder3.g(ue6.M0(2131747545, null), null);
                         cg5Var.showDialog(alertDialog$Builder3.a);
                     }
                 }

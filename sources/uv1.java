@@ -11,7 +11,7 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class uv1 extends FrameLayout implements y94, xsb {
     public static final int[] J = {R.drawable.msg_search, R.drawable.input_gift_s, R.drawable.input_message, R.drawable.msg_help, R.drawable.msg_help};
@@ -102,7 +102,7 @@ public class uv1 extends FrameLayout implements y94, xsb {
                                                     ov1Var2.a1.l(ov1Var2.L);
                                                     ov1Var2.a1.q(false);
                                                     kj5 kj5Var3 = ov1Var2.a1;
-                                                    String M0 = ue6.M0(2131744067, null);
+                                                    String M0 = ue6.M0(2131744064, null);
                                                     if (kj5Var3.getMeasuredWidth() < 0) {
                                                         kj5Var3.H = M0;
                                                     } else {
@@ -162,7 +162,7 @@ public class uv1 extends FrameLayout implements y94, xsb {
                                                     ov1Var2.a1.l(ov1Var2.L);
                                                     ov1Var2.a1.q(false);
                                                     kj5 kj5Var3 = ov1Var2.a1;
-                                                    String M0 = ue6.M0(2131744067, null);
+                                                    String M0 = ue6.M0(2131744064, null);
                                                     if (kj5Var3.getMeasuredWidth() < 0) {
                                                         kj5Var3.H = M0;
                                                     } else {
@@ -331,11 +331,11 @@ public class uv1 extends FrameLayout implements y94, xsb {
                     qm0 qm0Var = new qm0((i << 16) | 1, this, q53.h, 300L, false);
                     qv1 d = qv1.d(getContext(), this.n, this.r, this.h, J[i], 48);
                     if (i == 1) {
-                        d.setContentDescription(ue6.M0(2131746454, null));
+                        d.setContentDescription(ue6.M0(2131746451, null));
                     } else if (i == 2) {
                         d.setContentDescription(ue6.M0(2131752299, null));
                     } else if (i == 0) {
-                        d.setContentDescription(ue6.M0(2131745554, null));
+                        d.setContentDescription(ue6.M0(2131745551, null));
                     } else if (i == 3) {
                         d.setContentDescription(ue6.M0(2131752853, null));
                     }

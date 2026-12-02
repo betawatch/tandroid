@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class x81 extends e implements kr7 {
     public long E;
@@ -252,7 +252,7 @@ public final class x81 extends e implements kr7 {
             M0 = ue6.G(abs, "Days", new Object[0]);
             this.I.c(true, 1.0f);
         } else if (z3) {
-            M0 = ue6.M0(2131745378, null);
+            M0 = ue6.M0(2131745375, null);
             this.I.c(true, 1.0f);
         } else {
             M0 = ue6.M0(2131752615, null);
@@ -416,7 +416,7 @@ public final class x81 extends e implements kr7 {
                                     kj5Var.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
                                     x81Var2.P.l(x81Var2.getBaseSimpleGlass().c);
                                     x81Var2.a.addView(x81Var2.P, vxe.e(-1, or7.f2, 55));
-                                    x81Var2.P.u(ue6.M0(2131745377, null));
+                                    x81Var2.P.u(ue6.M0(2131745374, null));
                                 }
                                 x81Var2.P.y(x81Var2.c0, true);
                                 break;
@@ -424,7 +424,7 @@ public final class x81 extends e implements kr7 {
                     }
                 }
             });
-            this.h.setText(ue6.M0(2131745378, null));
+            this.h.setText(ue6.M0(2131745375, null));
             this.c0.addView(this.h, vxe.e(-2, 38, 17));
             TextView textView2 = new TextView(context);
             this.n = textView2;
@@ -468,7 +468,7 @@ public final class x81 extends e implements kr7 {
                                     kj5Var.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
                                     x81Var2.P.l(x81Var2.getBaseSimpleGlass().c);
                                     x81Var2.a.addView(x81Var2.P, vxe.e(-1, or7.f2, 55));
-                                    x81Var2.P.u(ue6.M0(2131745377, null));
+                                    x81Var2.P.u(ue6.M0(2131745374, null));
                                 }
                                 x81Var2.P.y(x81Var2.c0, true);
                                 break;

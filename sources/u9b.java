@@ -31,7 +31,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class u9b extends yx0 implements kr7 {
     public f56 A1;
@@ -322,7 +322,7 @@ public class u9b extends yx0 implements kr7 {
         int i3 = etb.Ej;
         cub.R(r7Var2, etb.f0(etb.v0(i3, this.H0), 1, -1), null, cub.M(i3), this.H0);
         this.b.addView(this.n1, vxe.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f, 0.0f));
-        this.n1.e(1, R.drawable.msg_share, ue6.M0(2131744493, null));
+        this.n1.e(1, R.drawable.msg_share, ue6.M0(2131744490, null));
         this.n1.e(2, R.drawable.msg_link, ue6.M0(2131751719, null));
         this.n1.setOnClickListener(new e9b(this, b));
         this.n1.setDelegate(new f9b(this));
@@ -700,7 +700,7 @@ public class u9b extends yx0 implements kr7 {
                     this.q1.setVisibility(0);
                     this.p1.setBackground(null);
                     J0(null, null, -1);
-                    this.q1.b(ue6.M0(2131743510, null), new e9b(this, (byte) 8), false);
+                    this.q1.b(ue6.M0(2131743507, null), new e9b(this, (byte) 8), false);
                     return;
                 }
             }
@@ -725,7 +725,7 @@ public class u9b extends yx0 implements kr7 {
             e9b e9bVar2 = new e9b(this, (byte) 9);
             boolean z3 = hg5Var.c.O;
             boolean z4 = hg5Var.a;
-            String M0 = z3 ? ue6.M0(z4 ? 2131746027 : 2131745262, null) : ue6.M0(z4 ? 2131746026 : 2131745261, null);
+            String M0 = z3 ? ue6.M0(z4 ? 2131746024 : 2131745259, null) : ue6.M0(z4 ? 2131746023 : 2131745258, null);
             boolean z5 = this.T1.a;
             K0(e9bVar2, M0, z5 ? etb.q7 : etb.Ji, !z5 ? etb.Fi : -1, z5 ? -1 : etb.Hi);
             return;
@@ -854,7 +854,7 @@ public class u9b extends yx0 implements kr7 {
             this.u1.setVisibility(8);
             return;
         }
-        this.t1.setText(ue6.M0(2131745307, null));
+        this.t1.setText(ue6.M0(2131745304, null));
         float f2 = min;
         this.v1.setLayoutParams(vxe.d(min, f2, 17, 0.0f, 0.0f, 0.0f, 30.0f));
         this.w1.setLayoutParams(vxe.d(min, f2, 17, 0.0f, 0.0f, 0.0f, 30.0f));

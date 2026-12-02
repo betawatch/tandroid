@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class w86 extends hv3 {
     public boolean F;
@@ -38,7 +38,7 @@ public final class w86 extends hv3 {
             }
             y86 y86Var = this.G;
             TextView textView = y86Var.s;
-            int i2 = y86Var.getConnectionsManager().isTestBackend() ? 2131745869 : 2131745872;
+            int i2 = y86Var.getConnectionsManager().isTestBackend() ? 2131745866 : 2131745869;
             ni0 h = ni0.h();
             i = ((e) this.G).currentAccount;
             textView.setText(ue6.a0(null, null, i2, h.e((long) ((parseLong / 1000.0d) * fg7.s1(i).l4.B3.i), "USD")));

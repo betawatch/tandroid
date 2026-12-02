@@ -23,7 +23,7 @@ import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class qec extends ka {
     public yf0 F;
@@ -821,15 +821,15 @@ public class qec extends ka {
                         TextView textView5 = vj1Var.d;
                         if (broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionWithdrawal) {
                             TL_stats.TL_broadcastRevenueTransactionWithdrawal tL_broadcastRevenueTransactionWithdrawal = (TL_stats.TL_broadcastRevenueTransactionWithdrawal) broadcastRevenueTransaction;
-                            textView4.setText(ue6.M0(2131748101, null));
+                            textView4.setText(ue6.M0(2131748098, null));
                             if (tL_broadcastRevenueTransactionWithdrawal.pending) {
-                                textView5.setText(ue6.M0(2131748104, null));
+                                textView5.setText(ue6.M0(2131748101, null));
                                 z = false;
                                 hdcVar = G;
                             } else {
                                 z = tL_broadcastRevenueTransactionWithdrawal.failed;
                                 hdcVar = G;
-                                textView5.setText(ue6.Q(tL_broadcastRevenueTransactionWithdrawal.date).concat(z ? " — ".concat(ue6.M0(2131748105, null)) : ""));
+                                textView5.setText(ue6.Q(tL_broadcastRevenueTransactionWithdrawal.date).concat(z ? " — ".concat(ue6.M0(2131748102, null)) : ""));
                             }
                             j2 = tL_broadcastRevenueTransactionWithdrawal.amount;
                             c = 65535;
@@ -837,14 +837,14 @@ public class qec extends ka {
                             hdcVar = G;
                             if (!(broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionProceeds)) {
                                 if (broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionRefund) {
-                                    textView4.setText(ue6.M0(2131748102, null));
+                                    textView4.setText(ue6.M0(2131748099, null));
                                     textView5.setText(ue6.Q(r4.from_date));
                                     j2 = ((TL_stats.TL_broadcastRevenueTransactionRefund) broadcastRevenueTransaction).amount;
                                 }
                                 G = hdcVar;
                                 break;
                             } else {
-                                textView4.setText(ue6.M0(2131748103, null));
+                                textView4.setText(ue6.M0(2131748100, null));
                                 textView5.setText(ue6.Q(r4.from_date) + " - " + ue6.Q(r4.to_date));
                                 j2 = ((TL_stats.TL_broadcastRevenueTransactionProceeds) broadcastRevenueTransaction).amount;
                             }
@@ -934,7 +934,7 @@ public class qec extends ka {
                             suaVar.setText(m);
                             int i15 = x41Var.f.views;
                             if (i15 == 0) {
-                                eraVar3.l(ue6.a0(null, null, 2131747948, new Object[0]), false);
+                                eraVar3.l(ue6.a0(null, null, 2131747945, new Object[0]), false);
                             } else {
                                 eraVar3.l(ue6.G(i15, "Clicks", new Object[0]), false);
                             }

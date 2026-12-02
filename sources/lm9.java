@@ -23,7 +23,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.StickersActivity;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lm9 implements vhc {
     public final /* synthetic */ byte a;
@@ -276,7 +276,7 @@ public final /* synthetic */ class lm9 implements vhc {
                     mycVar.a = r2;
                     mycVar.Z(mycVar.getParentActivity());
                     mycVar.d0();
-                    mycVar.h.setText(mycVar.s != null ? ue6.V(null, null, 2131742733, Integer.valueOf(r2)) : ue6.V(null, null, 2131742731, Integer.valueOf(r2)));
+                    mycVar.h.setText(mycVar.s != null ? ue6.V(null, null, 2131742730, Integer.valueOf(r2)) : ue6.V(null, null, 2131742728, Integer.valueOf(r2)));
                     break;
                 }
                 break;

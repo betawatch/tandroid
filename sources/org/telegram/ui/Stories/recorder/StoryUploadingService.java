@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.os.IBinder;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class StoryUploadingService extends Service implements kr7 {
     public bs7 a;
@@ -103,8 +103,8 @@ public class StoryUploadingService extends Service implements kr7 {
             bs7 bs7Var2 = this.a;
             bs7Var2.y = pt7.k0;
             bs7Var2.e(ue6.M0(org.telegram.messenger.beta.R.string.AppName, null));
-            this.a.k(ue6.M0(2131744095, null));
-            this.a.d(ue6.M0(2131744095, null));
+            this.a.k(ue6.M0(2131744092, null));
+            this.a.d(ue6.M0(2131744092, null));
         }
         this.c = 0.0f;
         bs7 bs7Var3 = this.a;

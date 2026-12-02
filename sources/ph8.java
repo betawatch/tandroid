@@ -14,7 +14,7 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ph8 extends View {
     public final Paint a;
@@ -90,7 +90,7 @@ public final class ph8 extends View {
 
     public final void c() {
         this.n = ue6.D0().B.c;
-        StaticLayout staticLayout = new StaticLayout(ue6.M0(2131747546, null).replace("%1$d", "").replace("%2$d", ""), this.c, gl.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(ue6.M0(2131747543, null).replace("%1$d", "").replace("%2$d", ""), this.c, gl.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         this.d = staticLayout;
         if (staticLayout.getLineCount() >= 1) {
             this.e = this.d.getLineWidth(0);

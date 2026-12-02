@@ -10,7 +10,7 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'e' uses ext
 	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class o31 {
     public static final o31 E;
@@ -36,24 +36,24 @@ public final class o31 {
 
     static {
         n31 n31Var = n31.e;
-        o31 o31Var = new o31("PHOTO", 0, "PhotoSavedHint", 2131746981, n31Var);
+        o31 o31Var = new o31("PHOTO", 0, "PhotoSavedHint", 2131746978, n31Var);
         e = o31Var;
         o31 o31Var2 = new o31("PHOTOS", 1, "PhotosSavedHint", n31Var);
         f = o31Var2;
-        o31 o31Var3 = new o31("VIDEO", 2, "VideoSavedHint", 2131743227, n31Var);
+        o31 o31Var3 = new o31("VIDEO", 2, "VideoSavedHint", 2131743224, n31Var);
         h = o31Var3;
         o31 o31Var4 = new o31("VIDEOS", 3, "VideosSavedHint", n31Var);
         n = o31Var4;
-        o31 o31Var5 = new o31("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748580, n31Var);
+        o31 o31Var5 = new o31("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748577, n31Var);
         r = o31Var5;
         o31 o31Var6 = new o31("LIVEPHOTOS", 5, "LivePhotosSavedHint", n31Var);
         s = o31Var6;
         o31 o31Var7 = new o31("MEDIA", 6, "MediaSavedHint", n31Var);
         w = o31Var7;
         n31 n31Var2 = n31.d;
-        o31 o31Var8 = new o31("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746980, n31Var2);
+        o31 o31Var8 = new o31("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746977, n31Var2);
         x = o31Var8;
-        o31 o31Var9 = new o31("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743226, n31Var2);
+        o31 o31Var9 = new o31("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743223, n31Var2);
         y = o31Var9;
         o31 o31Var10 = new o31("GIF", 9, "GifSavedHint", 2131750423, n31.h);
         E = o31Var10;

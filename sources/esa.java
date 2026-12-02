@@ -17,7 +17,7 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public class esa extends View {
     public final gn E;
@@ -108,7 +108,7 @@ public class esa extends View {
             } else if (i == 2) {
                 gnVar2.t(ue6.M0(2131750644, null), true, true);
             } else if (i == 3) {
-                gnVar2.t(ue6.M0(2131742502, null), true, true);
+                gnVar2.t(ue6.M0(2131742499, null), true, true);
             }
         }
         gnVar.t("", true, true);
@@ -270,7 +270,7 @@ public class esa extends View {
             M = gl.M(48.0f);
             this.Q = M;
         } else if (b == 0) {
-            this.P = (int) Math.min(textPaint.measureText(ue6.M0(2131744367, null)) + gl.M(88.0f), View.MeasureSpec.getSize(i));
+            this.P = (int) Math.min(textPaint.measureText(ue6.M0(2131744364, null)) + gl.M(88.0f), View.MeasureSpec.getSize(i));
             M = gl.M(48.0f);
             this.Q = M;
         } else {

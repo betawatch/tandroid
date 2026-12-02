@@ -68,7 +68,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class rl1 extends tf0 implements qr3, kr7, pn5 {
     public static final HashMap y2;
@@ -631,7 +631,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                             if (messageAction instanceof TLRPC.TL_messageActionSuggestedPostApproval) {
                                 TLRPC.TL_messageActionSuggestedPostApproval tL_messageActionSuggestedPostApproval = (TLRPC.TL_messageActionSuggestedPostApproval) messageAction;
                                 if (!tL_messageActionSuggestedPostApproval.rejected && !tL_messageActionSuggestedPostApproval.balance_too_low) {
-                                    this.Q = new StaticLayout(yw3.n(gl.T2(ue6.M0(2131744009, null)), textPaint2.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint2, i4, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                                    this.Q = new StaticLayout(yw3.n(gl.T2(ue6.M0(2131744006, null)), textPaint2.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint2, i4, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
                                 }
                             }
                         }
@@ -1799,7 +1799,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
             } else {
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    et2.u(null, 2131743525, p31.b0(S), org.telegram.messenger.beta.R.raw.fire_on, 36);
+                    et2.u(null, 2131743522, p31.b0(S), org.telegram.messenger.beta.R.raw.fire_on, 36);
                     return;
                 }
                 return;
@@ -1967,7 +1967,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
         if (i2 == i || i2 / 3600 == i / 3600) {
             return;
         }
-        String M0 = z ? i == 2147483646 ? ue6.M0(2131748238, "MessageScheduledUntilOnline") : ue6.a0("MessageScheduledOn", null, 2131748274, ue6.u(i, false)) : ue6.u(i, false);
+        String M0 = z ? i == 2147483646 ? ue6.M0(2131748235, "MessageScheduledUntilOnline") : ue6.a0("MessageScheduledOn", null, 2131748271, ue6.u(i, false)) : ue6.u(i, false);
         this.R0 = i;
         CharSequence charSequence = this.S0;
         if (charSequence == null || !TextUtils.equals(M0, charSequence)) {
@@ -2104,7 +2104,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                 fg7 s1 = fg7.s1(i10);
                 long n = bh3.n(z77Var4.k.peer_id);
                 if (rgc.C(n)) {
-                    l = ue6.M0(2131742533, null);
+                    l = ue6.M0(2131742530, null);
                 } else if (z77Var4.k.peer_id == null) {
                     str4 = null;
                     iuc iucVar3 = this.J0;
@@ -5353,7 +5353,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
         } else if (T()) {
             CharSequence q2 = c.D(i3).q(((TLRPC.TL_messageActionGramTransfer) z77Var.k.action).amount, false);
             if (!TextUtils.isEmpty(q2)) {
-                charSequence = ue6.V(null, null, 2131742536, gm.cloneSpans(z77Var.v), q2);
+                charSequence = ue6.V(null, null, 2131742533, gm.cloneSpans(z77Var.v), q2);
                 if (charSequence == null) {
                     TLRPC.Message message2 = z77Var.k;
                     if (message2 == null || (messageMedia = message2.media) == null || messageMedia.ttl_seconds == 0) {
@@ -5415,7 +5415,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
             if (message3 != null) {
                 TLRPC.MessageAction messageAction2 = message3.action;
                 if ((messageAction2 instanceof TLRPC.TL_messageActionSuggestedPostApproval) && ((TLRPC.TL_messageActionSuggestedPostApproval) messageAction2).balance_too_low) {
-                    C(null, null, charSequence, false, !ae2.z(i3, 24, z77.B0(message3)) ? ue6.M0(2131744798, null) : null, 11, null, this.j1, false);
+                    C(null, null, charSequence, false, !ae2.z(i3, 24, z77.B0(message3)) ? ue6.M0(2131744795, null) : null, 11, null, this.j1, false);
                     this.N = null;
                     this.P = 0;
                     this.Q = null;
@@ -5640,7 +5640,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                         this.f2 = a0;
                         if (this.d2) {
                             if (a0) {
-                                L02 = ue6.L0(2131748525);
+                                L02 = ue6.L0(2131748522);
                             } else {
                                 L02 = ue6.L0(tL_messageActionStarGiftOnchainOffer.buyer ? 2131749505 : 2131749531);
                             }
@@ -5703,28 +5703,28 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                     SpannableStringBuilder spannableStringBuilder8 = new SpannableStringBuilder();
                     String t = bh3.t(fg7.s1(i3).X1(Long.valueOf(z77Var.A0())));
                     if (tL_messageActionNoForwardsRequest.new_value) {
-                        spannableStringBuilder8.append(z77Var.N3() ? ue6.L0(2131745098) : gl.T2(ue6.Z(2131745101, t)));
+                        spannableStringBuilder8.append(z77Var.N3() ? ue6.L0(2131745095) : gl.T2(ue6.Z(2131745098, t)));
                     } else {
-                        spannableStringBuilder8.append(z77Var.N3() ? ue6.L0(2131745087) : gl.T2(ue6.Z(2131745090, t)));
+                        spannableStringBuilder8.append(z77Var.N3() ? ue6.L0(2131745084) : gl.T2(ue6.Z(2131745087, t)));
                     }
                     if (tL_messageActionNoForwardsRequest.new_value) {
                         spannableStringBuilder8.append((CharSequence) "\n\n");
-                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745108)));
-                        spannableStringBuilder8.append((CharSequence) "\n\n");
-                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745107)));
-                        spannableStringBuilder8.append((CharSequence) "\n\n");
-                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745106)));
-                        spannableStringBuilder8.append((CharSequence) "\n\n");
                         spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745105)));
+                        spannableStringBuilder8.append((CharSequence) "\n\n");
+                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745104)));
+                        spannableStringBuilder8.append((CharSequence) "\n\n");
+                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745103)));
+                        spannableStringBuilder8.append((CharSequence) "\n\n");
+                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745102)));
                     } else {
                         spannableStringBuilder8.append((CharSequence) "\n\n");
-                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745097)));
-                        spannableStringBuilder8.append((CharSequence) "\n\n");
-                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745096)));
-                        spannableStringBuilder8.append((CharSequence) "\n\n");
-                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745095)));
-                        spannableStringBuilder8.append((CharSequence) "\n\n");
                         spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745094)));
+                        spannableStringBuilder8.append((CharSequence) "\n\n");
+                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745093)));
+                        spannableStringBuilder8.append((CharSequence) "\n\n");
+                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745092)));
+                        spannableStringBuilder8.append((CharSequence) "\n\n");
+                        spannableStringBuilder8.append((CharSequence) F(ue6.L0(2131745091)));
                     }
                     C(null, null, spannableStringBuilder8, false, null, 11, null, this.j1, false);
                     this.N = null;
@@ -5799,7 +5799,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                         String str3 = X13.first_name;
                         Z = z8 ? ue6.Z(2131754535, str3) : ue6.Z(2131754539, str3);
                     }
-                    C(null, null, Z, false, (tL_messageActionSuggestProfilePhoto.video || !((arrayList = tL_messageActionSuggestProfilePhoto.photo.video_sizes) == null || arrayList.isEmpty())) ? ue6.L0(2131743181) : ue6.L0(2131743189), 11, null, this.j1, true);
+                    C(null, null, Z, false, (tL_messageActionSuggestProfilePhoto.video || !((arrayList = tL_messageActionSuggestProfilePhoto.photo.video_sizes) == null || arrayList.isEmpty())) ? ue6.L0(2131743178) : ue6.L0(2131743186), 11, null, this.j1, true);
                     this.N = null;
                     this.P = 0;
                     this.Q = null;
@@ -5811,7 +5811,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                         charSequence3 = z77Var.v;
                     } else if (!z77Var.O3() && z77Var.X4() && z77Var.S2()) {
                         charSequence2 = z77Var.v;
-                        L0 = ue6.L0(2131746003);
+                        L0 = ue6.L0(2131746000);
                         z = false;
                         C(null, null, charSequence2, false, L0, 11, null, this.j1, z);
                         this.N = null;
@@ -5821,7 +5821,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                         this.T = 0;
                     } else if (X15 == null || X15.id != dgc.h(i3).n) {
                         charSequence2 = z77Var.v;
-                        L0 = ue6.L0(2131743180);
+                        L0 = ue6.L0(2131743177);
                         z = true;
                         C(null, null, charSequence2, false, L0, 11, null, this.j1, z);
                         this.N = null;
@@ -5843,7 +5843,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                     this.T = 0;
                 } else if (z77Var.y4()) {
                     TLRPC.User X16 = fg7.s1(i3).X1(Long.valueOf(z77Var.k.media.user_id));
-                    C(null, null, X16.self ? gl.T2(ue6.Z(2131744082, fg7.s1(i3).X1(Long.valueOf(z77Var.A0())).first_name)) : gl.T2(ue6.Z(2131744258, X16.first_name)), false, ue6.L0(2131744259), 11, null, this.j1, true);
+                    C(null, null, X16.self ? gl.T2(ue6.Z(2131744079, fg7.s1(i3).X1(Long.valueOf(z77Var.A0())).first_name)) : gl.T2(ue6.Z(2131744255, X16.first_name)), false, ue6.L0(2131744256), 11, null, this.j1, true);
                     this.N = null;
                     this.P = 0;
                     this.Q = null;
@@ -6041,7 +6041,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                             if (messageAction2 instanceof TLRPC.TL_messageActionNoForwardsRequest) {
                                 final TLRPC.TL_messageActionNoForwardsRequest tL_messageActionNoForwardsRequest = (TLRPC.TL_messageActionNoForwardsRequest) messageAction2;
                                 final byte b3 = 0;
-                                ij.s0(w2, ue6.M0(tL_messageActionNoForwardsRequest.prev_value ? 2131745103 : 2131745092, null), ue6.M0(tL_messageActionNoForwardsRequest.prev_value ? 2131745104 : 2131745093, null), ue6.M0(2131745109, null), false, new Runnable(this) { // from class: ml1
+                                ij.s0(w2, ue6.M0(tL_messageActionNoForwardsRequest.prev_value ? 2131745100 : 2131745089, null), ue6.M0(tL_messageActionNoForwardsRequest.prev_value ? 2131745101 : 2131745090, null), ue6.M0(2131745106, null), false, new Runnable(this) { // from class: ml1
                                     public final /* synthetic */ rl1 b;
 
                                     {
@@ -6073,7 +6073,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                             if (messageAction3 instanceof TLRPC.TL_messageActionNoForwardsRequest) {
                                 final TLRPC.TL_messageActionNoForwardsRequest tL_messageActionNoForwardsRequest2 = (TLRPC.TL_messageActionNoForwardsRequest) messageAction3;
                                 final byte b4 = 1;
-                                ij.s0(w3, ue6.M0(tL_messageActionNoForwardsRequest2.new_value ? 2131745103 : 2131745092, null), ue6.M0(tL_messageActionNoForwardsRequest2.new_value ? 2131745102 : 2131745091, null), ue6.M0(2131745109, null), false, new Runnable(this) { // from class: ml1
+                                ij.s0(w3, ue6.M0(tL_messageActionNoForwardsRequest2.new_value ? 2131745100 : 2131745089, null), ue6.M0(tL_messageActionNoForwardsRequest2.new_value ? 2131745099 : 2131745088, null), ue6.M0(2131745106, null), false, new Runnable(this) { // from class: ml1
                                     public final /* synthetic */ rl1 b;
 
                                     {

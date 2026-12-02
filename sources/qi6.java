@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qi6 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -51,11 +51,11 @@ public final /* synthetic */ class qi6 implements RequestDelegate {
                                 xk6Var.y1(false, true);
                                 if (tL_error2 != null) {
                                     if (!tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                        xk6Var.z1(ue6.M0(2131745788, null), tL_error2.text);
+                                        xk6Var.z1(ue6.M0(2131745785, null), tL_error2.text);
                                         break;
                                     } else {
                                         int intValue = Utilities.z(tL_error2.text).intValue();
-                                        xk6Var.z1(ue6.M0(2131742408, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
+                                        xk6Var.z1(ue6.M0(2131742405, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
                                         break;
                                     }
                                 } else {
@@ -74,10 +74,10 @@ public final /* synthetic */ class qi6 implements RequestDelegate {
                                             wrbVar.c = i2;
                                             valueOf.setSpan(new xrb(wrbVar, 0), indexOf, i2, 0);
                                         }
-                                        SpannableStringBuilder n0 = gl.n0(ue6.M0(2131745797, null), valueOf);
+                                        SpannableStringBuilder n0 = gl.n0(ue6.M0(2131745794, null), valueOf);
                                         hd hdVar = alertDialog$Builder.a;
                                         hdVar.U = n0;
-                                        hdVar.S = ue6.M0(2131745795, "RestoreEmailSentTitle");
+                                        hdVar.S = ue6.M0(2131745792, "RestoreEmailSentTitle");
                                         alertDialog$Builder.j(ue6.M0(2131751728, null), new c54(si6Var2, tL_auth_passwordRecovery, (byte) 24));
                                         Dialog showDialog = xk6Var.showDialog(hdVar);
                                         if (showDialog != null) {
@@ -100,11 +100,11 @@ public final /* synthetic */ class qi6 implements RequestDelegate {
                                     xk6Var2.y1(false, true);
                                     if (!tL_error2.text.equals("PASSWORD_HASH_INVALID")) {
                                         if (!tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                            xk6Var2.z1(ue6.M0(2131745788, null), tL_error2.text);
+                                            xk6Var2.z1(ue6.M0(2131745785, null), tL_error2.text);
                                             break;
                                         } else {
                                             int intValue2 = Utilities.z(tL_error2.text).intValue();
-                                            xk6Var2.z1(ue6.M0(2131745788, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue2 < 60 ? ue6.G(intValue2, "Seconds", new Object[0]) : ue6.G(intValue2 / 60, "Minutes", new Object[0])));
+                                            xk6Var2.z1(ue6.M0(2131745785, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue2 < 60 ? ue6.G(intValue2, "Seconds", new Object[0]) : ue6.G(intValue2 / 60, "Minutes", new Object[0])));
                                             break;
                                         }
                                     } else if (xk6Var2.getParentActivity() != null) {
@@ -146,11 +146,11 @@ public final /* synthetic */ class qi6 implements RequestDelegate {
                                 xk6Var.y1(false, true);
                                 if (tL_error2 != null) {
                                     if (!tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                        xk6Var.z1(ue6.M0(2131745788, null), tL_error2.text);
+                                        xk6Var.z1(ue6.M0(2131745785, null), tL_error2.text);
                                         break;
                                     } else {
                                         int intValue = Utilities.z(tL_error2.text).intValue();
-                                        xk6Var.z1(ue6.M0(2131742408, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
+                                        xk6Var.z1(ue6.M0(2131742405, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
                                         break;
                                     }
                                 } else {
@@ -169,10 +169,10 @@ public final /* synthetic */ class qi6 implements RequestDelegate {
                                             wrbVar.c = i2;
                                             valueOf.setSpan(new xrb(wrbVar, 0), indexOf, i2, 0);
                                         }
-                                        SpannableStringBuilder n0 = gl.n0(ue6.M0(2131745797, null), valueOf);
+                                        SpannableStringBuilder n0 = gl.n0(ue6.M0(2131745794, null), valueOf);
                                         hd hdVar = alertDialog$Builder.a;
                                         hdVar.U = n0;
-                                        hdVar.S = ue6.M0(2131745795, "RestoreEmailSentTitle");
+                                        hdVar.S = ue6.M0(2131745792, "RestoreEmailSentTitle");
                                         alertDialog$Builder.j(ue6.M0(2131751728, null), new c54(si6Var2, tL_auth_passwordRecovery, (byte) 24));
                                         Dialog showDialog = xk6Var.showDialog(hdVar);
                                         if (showDialog != null) {
@@ -195,11 +195,11 @@ public final /* synthetic */ class qi6 implements RequestDelegate {
                                     xk6Var2.y1(false, true);
                                     if (!tL_error2.text.equals("PASSWORD_HASH_INVALID")) {
                                         if (!tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                            xk6Var2.z1(ue6.M0(2131745788, null), tL_error2.text);
+                                            xk6Var2.z1(ue6.M0(2131745785, null), tL_error2.text);
                                             break;
                                         } else {
                                             int intValue2 = Utilities.z(tL_error2.text).intValue();
-                                            xk6Var2.z1(ue6.M0(2131745788, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue2 < 60 ? ue6.G(intValue2, "Seconds", new Object[0]) : ue6.G(intValue2 / 60, "Minutes", new Object[0])));
+                                            xk6Var2.z1(ue6.M0(2131745785, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue2 < 60 ? ue6.G(intValue2, "Seconds", new Object[0]) : ue6.G(intValue2 / 60, "Minutes", new Object[0])));
                                             break;
                                         }
                                     } else if (xk6Var2.getParentActivity() != null) {
@@ -241,11 +241,11 @@ public final /* synthetic */ class qi6 implements RequestDelegate {
                                 xk6Var.y1(false, true);
                                 if (tL_error2 != null) {
                                     if (!tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                        xk6Var.z1(ue6.M0(2131745788, null), tL_error2.text);
+                                        xk6Var.z1(ue6.M0(2131745785, null), tL_error2.text);
                                         break;
                                     } else {
                                         int intValue = Utilities.z(tL_error2.text).intValue();
-                                        xk6Var.z1(ue6.M0(2131742408, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
+                                        xk6Var.z1(ue6.M0(2131742405, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
                                         break;
                                     }
                                 } else {
@@ -264,10 +264,10 @@ public final /* synthetic */ class qi6 implements RequestDelegate {
                                             wrbVar.c = i2;
                                             valueOf.setSpan(new xrb(wrbVar, 0), indexOf, i2, 0);
                                         }
-                                        SpannableStringBuilder n0 = gl.n0(ue6.M0(2131745797, null), valueOf);
+                                        SpannableStringBuilder n0 = gl.n0(ue6.M0(2131745794, null), valueOf);
                                         hd hdVar = alertDialog$Builder.a;
                                         hdVar.U = n0;
-                                        hdVar.S = ue6.M0(2131745795, "RestoreEmailSentTitle");
+                                        hdVar.S = ue6.M0(2131745792, "RestoreEmailSentTitle");
                                         alertDialog$Builder.j(ue6.M0(2131751728, null), new c54(si6Var2, tL_auth_passwordRecovery, (byte) 24));
                                         Dialog showDialog = xk6Var.showDialog(hdVar);
                                         if (showDialog != null) {
@@ -290,11 +290,11 @@ public final /* synthetic */ class qi6 implements RequestDelegate {
                                     xk6Var2.y1(false, true);
                                     if (!tL_error2.text.equals("PASSWORD_HASH_INVALID")) {
                                         if (!tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                            xk6Var2.z1(ue6.M0(2131745788, null), tL_error2.text);
+                                            xk6Var2.z1(ue6.M0(2131745785, null), tL_error2.text);
                                             break;
                                         } else {
                                             int intValue2 = Utilities.z(tL_error2.text).intValue();
-                                            xk6Var2.z1(ue6.M0(2131745788, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue2 < 60 ? ue6.G(intValue2, "Seconds", new Object[0]) : ue6.G(intValue2 / 60, "Minutes", new Object[0])));
+                                            xk6Var2.z1(ue6.M0(2131745785, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue2 < 60 ? ue6.G(intValue2, "Seconds", new Object[0]) : ue6.G(intValue2 / 60, "Minutes", new Object[0])));
                                             break;
                                         }
                                     } else if (xk6Var2.getParentActivity() != null) {

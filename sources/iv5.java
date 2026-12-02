@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class iv5 extends e implements kr7, View.OnClickListener, y94, c7d {
     public final HashMap E;
@@ -101,7 +101,7 @@ public final class iv5 extends e implements kr7, View.OnClickListener, y94, c7d 
         this.h.setVerticalScrollBarEnabled(false);
         this.r.e(false, true);
         this.r.setStickerType(0);
-        this.r.d.setText(ue6.M0(2131747944, null));
+        this.r.d.setText(ue6.M0(2131747941, null));
         this.r.e.setText("");
     }
 
@@ -117,11 +117,11 @@ public final class iv5 extends e implements kr7, View.OnClickListener, y94, c7d 
         this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 0));
         sqa a = this.simpleActionBar.F().a(1, R.drawable.outline_header_search);
         this.c = a;
-        a.setContentDescription(ue6.M0(2131745554, null));
+        a.setContentDescription(ue6.M0(2131745551, null));
         sqa sqaVar = this.c;
         sqaVar.N();
         sqaVar.E0 = new b20(this, (byte) 13);
-        this.c.setSearchFieldHint(ue6.M0(2131745554, null));
+        this.c.setSearchFieldHint(ue6.M0(2131745551, null));
         yc ycVar = new yc((byte) 28, context, (Object) this);
         this.fragmentView = ycVar;
         ScrollView scrollView = new ScrollView(context);
@@ -140,7 +140,7 @@ public final class iv5 extends e implements kr7, View.OnClickListener, y94, c7d 
         this.r = a8bVar;
         a8bVar.addView(rm4Var, 0);
         this.r.setAnimateLayoutChange(true);
-        this.r.d.setText(ue6.M0(2131747944, null));
+        this.r.d.setText(ue6.M0(2131747941, null));
         this.r.e.setText("");
         this.r.e(pw2.r(this.currentAccount).y(), true);
         this.n = new a86(1, false);
@@ -165,7 +165,7 @@ public final class iv5 extends e implements kr7, View.OnClickListener, y94, c7d 
         this.b = xr4Var;
         xr4Var.c.setImageDrawable(qd0Var);
         this.b.e(false, false);
-        this.b.setContentDescription(ue6.M0(2131747971, null));
+        this.b.setContentDescription(ue6.M0(2131747968, null));
         this.b.setOnClickListener(new sd5(this, (byte) 10));
         fv5 fv5Var = this.s;
         if (fv5Var != null && !this.y) {

@@ -9,7 +9,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class j88 extends FrameLayout implements xsb {
     public final TextView a;
@@ -31,9 +31,9 @@ public final class j88 extends FrameLayout implements xsb {
         boolean z = k88Var.n0;
         boolean z2 = r88Var.a;
         if (z) {
-            textView.setText(ue6.M0(z2 ? 2131752270 : 2131743375, null));
+            textView.setText(ue6.M0(z2 ? 2131752270 : 2131743372, null));
         } else {
-            textView.setText(ue6.M0(z2 ? 2131752283 : 2131743378, null));
+            textView.setText(ue6.M0(z2 ? 2131752283 : 2131743375, null));
         }
         addView(textView, vxe.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
         this.c = new tl(gl.M(24.0f), 13, this, false);
@@ -92,7 +92,7 @@ public final class j88 extends FrameLayout implements xsb {
         } else {
             tlVar.g(null, z);
             if (this.b == null) {
-                this.b = new upb(ue6.M0(k88Var.q0.a ? 2131752269 : 2131743374, null), 16.0f, null);
+                this.b = new upb(ue6.M0(k88Var.q0.a ? 2131752269 : 2131743371, null), 16.0f, null);
             }
         }
     }

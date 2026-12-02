@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nq7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,13 +25,13 @@ public final /* synthetic */ class nq7 implements Runnable {
             case 0:
                 gz9Var.dismiss();
                 gl.g(str);
-                p31.b0(qq7Var.a).i(ue6.M0(2131742842, null)).j();
+                p31.b0(qq7Var.a).i(ue6.M0(2131742839, null)).j();
                 break;
             case 1:
                 qq7Var.getClass();
                 gz9Var.dismiss();
                 gl.g("@".concat(str));
-                p31.b0(qq7Var.a).i(ue6.M0(2131743310, null)).j();
+                p31.b0(qq7Var.a).i(ue6.M0(2131743307, null)).j();
                 break;
             case 2:
                 gz9Var.dismiss();
@@ -41,7 +41,7 @@ public final /* synthetic */ class nq7 implements Runnable {
             default:
                 gz9Var.dismiss();
                 gl.g(str);
-                p31.b0(qq7Var.a).i(ue6.M0(2131746052, null)).j();
+                p31.b0(qq7Var.a).i(ue6.M0(2131746049, null)).j();
                 break;
         }
     }

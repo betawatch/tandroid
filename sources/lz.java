@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lz implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -148,7 +148,7 @@ public final /* synthetic */ class lz implements View.OnClickListener {
                                                                     w9aVar2.dismiss();
                                                                     gl.e3(new pu8(user, (byte) 2), 250L);
                                                                 } else if (!TextUtils.isEmpty(str)) {
-                                                                    new p31(w9aVar2.E, w9aVar2.H0).Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, str)).j();
+                                                                    new p31(w9aVar2.E, w9aVar2.H0).Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, str)).j();
                                                                 }
                                                                 w9aVar2.f2.setLoading(false);
                                                                 break;
@@ -162,7 +162,7 @@ public final /* synthetic */ class lz implements View.OnClickListener {
                                                                     w9aVar2.dismiss();
                                                                     gl.e3(new pu8(user, (byte) 3), 250L);
                                                                 } else if (!TextUtils.isEmpty(str)) {
-                                                                    new p31(w9aVar2.E, w9aVar2.H0).Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, str)).j();
+                                                                    new p31(w9aVar2.E, w9aVar2.H0).Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, str)).j();
                                                                 }
                                                                 w9aVar2.f2.setLoading(false);
                                                                 break;
@@ -222,7 +222,7 @@ public final /* synthetic */ class lz implements View.OnClickListener {
                                                                     w9aVar2.dismiss();
                                                                     gl.e3(new pu8(user, (byte) 2), 250L);
                                                                 } else if (!TextUtils.isEmpty(str)) {
-                                                                    new p31(w9aVar2.E, w9aVar2.H0).Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, str)).j();
+                                                                    new p31(w9aVar2.E, w9aVar2.H0).Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, str)).j();
                                                                 }
                                                                 w9aVar2.f2.setLoading(false);
                                                                 break;
@@ -236,7 +236,7 @@ public final /* synthetic */ class lz implements View.OnClickListener {
                                                                     w9aVar2.dismiss();
                                                                     gl.e3(new pu8(user, (byte) 3), 250L);
                                                                 } else if (!TextUtils.isEmpty(str)) {
-                                                                    new p31(w9aVar2.E, w9aVar2.H0).Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, str)).j();
+                                                                    new p31(w9aVar2.E, w9aVar2.H0).Q(R.raw.error, 36, ue6.a0(null, null, 2131743520, str)).j();
                                                                 }
                                                                 w9aVar2.f2.setLoading(false);
                                                                 break;

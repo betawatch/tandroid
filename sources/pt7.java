@@ -77,7 +77,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class pt7 extends bg0 implements kr7 {
     public static String k0;
@@ -473,10 +473,10 @@ public final class pt7 extends bg0 implements kr7 {
         TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) message.action;
         boolean C = rgc.C(z77.B0(message));
         if (C && !TextUtils.isEmpty(tL_messageActionGramTransfer.onramp_provider_name)) {
-            return ue6.a0(null, null, 2131747754, c.w(tL_messageActionGramTransfer.amount, false), y53.d(tL_messageActionGramTransfer.onramp_provider_name, Locale.getDefault()));
+            return ue6.a0(null, null, 2131747751, c.w(tL_messageActionGramTransfer.amount, false), y53.d(tL_messageActionGramTransfer.onramp_provider_name, Locale.getDefault()));
         }
         boolean z = (tL_messageActionGramTransfer.comment_encrypted || TextUtils.isEmpty(tL_messageActionGramTransfer.comment)) ? false : true;
-        return ue6.a0(null, null, C ? z ? 2131747752 : 2131747753 : z ? 2131747755 : 2131747756, str, c.w(tL_messageActionGramTransfer.amount, false), tL_messageActionGramTransfer.comment);
+        return ue6.a0(null, null, C ? z ? 2131747749 : 2131747750 : z ? 2131747752 : 2131747753, str, c.w(tL_messageActionGramTransfer.amount, false), tL_messageActionGramTransfer.comment);
     }
 
     public static TLRPC.NotificationSound m(SharedPreferences sharedPreferences, String str, String str2, String str3) {
@@ -1273,7 +1273,7 @@ public final class pt7 extends bg0 implements kr7 {
                         fk.g();
                         notificationManager.createNotificationChannel(new NotificationChannel(str2, "TON Connect", 3));
                     }
-                    String M0 = (TextUtils.isEmpty(str) || (gl.o2(false) || wja.B || !getAccountInstance().d().getBoolean("EnablePreviewAll", true))) ? ue6.M0(2131747643, null) : ue6.a0(null, null, 2131747642, str);
+                    String M0 = (TextUtils.isEmpty(str) || (gl.o2(false) || wja.B || !getAccountInstance().d().getBoolean("EnablePreviewAll", true))) ? ue6.M0(2131747640, null) : ue6.a0(null, null, 2131747639, str);
                     Intent intent = new Intent(a.b, (Class<?>) LaunchActivity.class);
                     intent.setAction("android.intent.action.VIEW");
                     intent.setData(Uri.parse("tg://resolve?domain=sendgrams"));
@@ -2163,7 +2163,7 @@ public final class pt7 extends bg0 implements kr7 {
                                 user = null;
                             }
                             user2 = user;
-                            L0 = ue6.L0(2131745411);
+                            L0 = ue6.L0(2131745408);
                             fileLocation = null;
                             chat = null;
                             z10 = false;
@@ -2206,11 +2206,11 @@ public final class pt7 extends bg0 implements kr7 {
                                 if (j6 == 489001) {
                                     L02 = ue6.L0(2131753106);
                                 } else if (j6 == 489000) {
-                                    L02 = ue6.L0(2131743261);
+                                    L02 = ue6.L0(2131743258);
                                 } else if (rgc.A(j6)) {
-                                    L02 = ue6.L0(2131745983);
+                                    L02 = ue6.L0(2131745980);
                                 } else if (j6 == j5) {
-                                    L02 = ue6.L0(2131748273);
+                                    L02 = ue6.L0(2131748270);
                                 } else {
                                     fileLocation2 = fileLocation7;
                                     i10 = e1;
@@ -2378,17 +2378,17 @@ public final class pt7 extends bg0 implements kr7 {
                         fl6Var2 = fl6Var7;
                     }
                     if (z77Var == null || !z77Var.J) {
-                        i13 = 2131747738;
+                        i13 = 2131747735;
                     } else {
-                        i13 = 2131747738;
+                        i13 = 2131747735;
                         if (!d.getBoolean("EnableReactionsPreview", true)) {
-                            L0 = ue6.L0(2131747738);
+                            L0 = ue6.L0(2131747735);
                             fileLocation = null;
                             z10 = false;
                         }
                     }
                     if (z8) {
-                        str7 = bh3.y(j6) ? ue6.L0(i13) : ue6.L0(2131747735);
+                        str7 = bh3.y(j6) ? ue6.L0(i13) : ue6.L0(2131747732);
                         fileLocation8 = null;
                         z10 = false;
                     } else {
@@ -2398,7 +2398,7 @@ public final class pt7 extends bg0 implements kr7 {
                     }
                     if (fileLocation8 != null) {
                         pt7Var.getFileLoader().getClass();
-                        i14 = 2131747735;
+                        i14 = 2131747732;
                         file = ud4.M(fileLocation8, true);
                         if (Build.VERSION.SDK_INT < 28) {
                             BitmapDrawable y = hq5.z().y(fileLocation8);
@@ -2421,7 +2421,7 @@ public final class pt7 extends bg0 implements kr7 {
                         }
                         bitmap = null;
                     } else {
-                        i14 = 2131747735;
+                        i14 = 2131747732;
                         bitmap = null;
                         file = null;
                     }
@@ -2495,15 +2495,15 @@ public final class pt7 extends bg0 implements kr7 {
                             }
                         }
                         PendingIntent broadcast = PendingIntent.getBroadcast(a.b, num2.intValue(), intent, 167772160);
-                        ne9 ne9Var = new ne9(ue6.L0(2131745980), new Bundle(), new HashSet());
+                        ne9 ne9Var = new ne9(ue6.L0(2131745977), new Bundle(), new HashSet());
                         if (bh3.y(j6)) {
                             r4 = 1;
                             z13 = false;
-                            Z = ue6.Z(2131745968, str8);
+                            Z = ue6.Z(2131745965, str8);
                         } else {
                             r4 = 1;
                             z13 = false;
-                            Z = ue6.Z(2131745961, str8);
+                            Z = ue6.Z(2131745958, str8);
                         }
                         i15 = i32;
                         pr7 pr7Var = new pr7(R.drawable.ic_reply_icon, broadcast, Z);
@@ -2625,7 +2625,7 @@ public final class pt7 extends bg0 implements kr7 {
                                             intent3.putExtra(str19, pt7Var.currentAccount);
                                             ArrayList<TL_keyboard.KeyboardInlineButtonRow> arrayList19 = arrayList5;
                                             bitmap4 = bitmap3;
-                                            pr7 pr7Var2 = new pr7(R.drawable.msg_markread, PendingIntent.getBroadcast(a.b, num2.intValue(), intent3, 167772160), ue6.L0(2131748427));
+                                            pr7 pr7Var2 = new pr7(R.drawable.msg_markread, PendingIntent.getBroadcast(a.b, num2.intValue(), intent3, 167772160), ue6.L0(2131748424));
                                             pr7Var2.g = (byte) 2;
                                             pr7Var2.h = false;
                                             qr7 b3 = pr7Var2.b();
@@ -2770,9 +2770,9 @@ public final class pt7 extends bg0 implements kr7 {
                                                 sb42.append(ue6.G(intValue2, "StoryNotification1", arrayList20.get(0)));
                                             }
                                         } else if (arrayList20.size() == 2) {
-                                            sb42.append(ue6.Z(2131744246, arrayList20.get(0), arrayList20.get(1)));
+                                            sb42.append(ue6.Z(2131744243, arrayList20.get(0), arrayList20.get(1)));
                                         } else if (arrayList20.size() == 3 && pt7Var.E.size() == 3) {
-                                            sb42.append(ue6.Z(2131744245, e((String) arrayList20.get(0)), e((String) arrayList20.get(1)), e((String) arrayList20.get(2))));
+                                            sb42.append(ue6.Z(2131744242, e((String) arrayList20.get(0)), e((String) arrayList20.get(1)), e((String) arrayList20.get(2))));
                                         } else {
                                             sb42.append(ue6.G(pt7Var.E.size() - 2, "StoryNotification4", e((String) arrayList20.get(0)), e((String) arrayList20.get(1))));
                                         }
@@ -2857,7 +2857,7 @@ public final class pt7 extends bg0 implements kr7 {
                                                 if (j6 == j8) {
                                                     strArr[0] = str8;
                                                 } else if (bh3.y(j6) && z77Var9.k.from_scheduled) {
-                                                    strArr[0] = ue6.L0(2131747679);
+                                                    strArr[0] = ue6.L0(2131747676);
                                                 }
                                             } else {
                                                 i18 = i41;
@@ -2881,7 +2881,7 @@ public final class pt7 extends bg0 implements kr7 {
                                                     sb42.append("\n\n");
                                                 }
                                                 if (j6 != j8 && z77Var9.k.from_scheduled && bh3.D(j6)) {
-                                                    q = String.format("%1$s: %2$s", ue6.L0(2131747679), q);
+                                                    q = String.format("%1$s: %2$s", ue6.L0(2131747676), q);
                                                     sb42.append(q);
                                                 } else {
                                                     String str22 = strArr[0];
@@ -2925,7 +2925,7 @@ public final class pt7 extends bg0 implements kr7 {
                                                         }
                                                     } else {
                                                         j11 = j26;
-                                                        str24 = ue6.L0(2131747737);
+                                                        str24 = ue6.L0(2131747734);
                                                     }
                                                     str24 = "";
                                                 } else {
@@ -3334,7 +3334,7 @@ public final class pt7 extends bg0 implements kr7 {
                                         intent32.putExtra(str192, pt7Var.currentAccount);
                                         ArrayList<TL_keyboard.KeyboardInlineButtonRow> arrayList192 = arrayList5;
                                         bitmap4 = bitmap3;
-                                        pr7 pr7Var22 = new pr7(R.drawable.msg_markread, PendingIntent.getBroadcast(a.b, num2.intValue(), intent32, 167772160), ue6.L0(2131748427));
+                                        pr7 pr7Var22 = new pr7(R.drawable.msg_markread, PendingIntent.getBroadcast(a.b, num2.intValue(), intent32, 167772160), ue6.L0(2131748424));
                                         pr7Var22.g = (byte) 2;
                                         pr7Var22.h = false;
                                         qr7 b32 = pr7Var22.b();
@@ -3678,7 +3678,7 @@ public final class pt7 extends bg0 implements kr7 {
                                     intent322.putExtra(str1922, pt7Var.currentAccount);
                                     ArrayList<TL_keyboard.KeyboardInlineButtonRow> arrayList1922 = arrayList5;
                                     bitmap4 = bitmap3;
-                                    pr7 pr7Var222 = new pr7(R.drawable.msg_markread, PendingIntent.getBroadcast(a.b, num2.intValue(), intent322, 167772160), ue6.L0(2131748427));
+                                    pr7 pr7Var222 = new pr7(R.drawable.msg_markread, PendingIntent.getBroadcast(a.b, num2.intValue(), intent322, 167772160), ue6.L0(2131748424));
                                     pr7Var222.g = (byte) 2;
                                     pr7Var222.h = false;
                                     qr7 b322 = pr7Var222.b();
@@ -3807,7 +3807,7 @@ public final class pt7 extends bg0 implements kr7 {
                                 intent3222.putExtra(str19222, pt7Var.currentAccount);
                                 ArrayList<TL_keyboard.KeyboardInlineButtonRow> arrayList19222 = arrayList5;
                                 bitmap4 = bitmap3;
-                                pr7 pr7Var2222 = new pr7(R.drawable.msg_markread, PendingIntent.getBroadcast(a.b, num2.intValue(), intent3222, 167772160), ue6.L0(2131748427));
+                                pr7 pr7Var2222 = new pr7(R.drawable.msg_markread, PendingIntent.getBroadcast(a.b, num2.intValue(), intent3222, 167772160), ue6.L0(2131748424));
                                 pr7Var2222.g = (byte) 2;
                                 pr7Var2222.h = false;
                                 qr7 b3222 = pr7Var2222.b();
@@ -3948,7 +3948,7 @@ public final class pt7 extends bg0 implements kr7 {
                     intent32222.putExtra(str192222, pt7Var.currentAccount);
                     ArrayList<TL_keyboard.KeyboardInlineButtonRow> arrayList192222 = arrayList5;
                     bitmap4 = bitmap3;
-                    pr7 pr7Var22222 = new pr7(R.drawable.msg_markread, PendingIntent.getBroadcast(a.b, num2.intValue(), intent32222, 167772160), ue6.L0(2131748427));
+                    pr7 pr7Var22222 = new pr7(R.drawable.msg_markread, PendingIntent.getBroadcast(a.b, num2.intValue(), intent32222, 167772160), ue6.L0(2131748424));
                     pr7Var22222.g = (byte) 2;
                     pr7Var22222.h = false;
                     qr7 b32222 = pr7Var22222.b();
@@ -4414,10 +4414,10 @@ public final class pt7 extends bg0 implements kr7 {
                         tL_message.message = G;
                     }
                 } else if (arrayList.size() == 2) {
-                    G = ue6.Z(2131744246, arrayList.get(0), arrayList.get(1));
+                    G = ue6.Z(2131744243, arrayList.get(0), arrayList.get(1));
                     tL_message.message = G;
                 } else if (arrayList.size() == 3 && this.E.size() == 3) {
-                    G = ue6.Z(2131744245, e((String) arrayList.get(0)), e((String) arrayList.get(1)), e((String) arrayList.get(2)));
+                    G = ue6.Z(2131744242, e((String) arrayList.get(0)), e((String) arrayList.get(1)), e((String) arrayList.get(2)));
                     tL_message.message = G;
                 } else {
                     G = ue6.G(this.E.size() - 2, "StoryNotification4", e((String) arrayList.get(0)), e((String) arrayList.get(1)));
@@ -4524,7 +4524,7 @@ public final class pt7 extends bg0 implements kr7 {
                     if (!z77Var.I || z77Var.J) {
                         str4 = L0;
                         if (!d.getBoolean("EnableReactionsPreview", true)) {
-                            L02 = ue6.L0(2131747735);
+                            L02 = ue6.L0(2131747732);
                             if (z4) {
                                 z6 = z5;
                                 z7 = z3;
@@ -4554,7 +4554,7 @@ public final class pt7 extends bg0 implements kr7 {
                                         str5 = sb.toString();
                                     } else {
                                         bitmap2 = bitmap;
-                                        str5 = str5 + ue6.Z(2131747662, ue6.G(this.J, "NewMessages", new Object[0]), ue6.G(this.f.m(), "FromChats", new Object[0]));
+                                        str5 = str5 + ue6.Z(2131747659, ue6.G(this.J, "NewMessages", new Object[0]), ue6.G(this.f.m(), "FromChats", new Object[0]));
                                     }
                                 }
                             }
@@ -5197,7 +5197,7 @@ public final class pt7 extends bg0 implements kr7 {
                                                                         if (!z24 && Build.VERSION.SDK_INT < 24 && wja.r.length() == 0 && u()) {
                                                                             Intent intent4 = new Intent(a.b, (Class<?>) PopupReplyReceiver.class);
                                                                             intent4.putExtra(str24, this.currentAccount);
-                                                                            bs7Var.a(R.drawable.ic_ab_reply, PendingIntent.getBroadcast(a.b, 2, intent4, 167772160), ue6.L0(2131745980));
+                                                                            bs7Var.a(R.drawable.ic_ab_reply, PendingIntent.getBroadcast(a.b, 2, intent4, 167772160), ue6.L0(2131745977));
                                                                         }
                                                                         X(bs7Var, str22, j14, j12, str18, jArr, i17, uri2, i16, z23, z35, z15, i3);
                                                                         R();
@@ -5211,7 +5211,7 @@ public final class pt7 extends bg0 implements kr7 {
                                                                 if (!z24) {
                                                                     Intent intent42 = new Intent(a.b, (Class<?>) PopupReplyReceiver.class);
                                                                     intent42.putExtra(str24, this.currentAccount);
-                                                                    bs7Var.a(R.drawable.ic_ab_reply, PendingIntent.getBroadcast(a.b, 2, intent42, 167772160), ue6.L0(2131745980));
+                                                                    bs7Var.a(R.drawable.ic_ab_reply, PendingIntent.getBroadcast(a.b, 2, intent42, 167772160), ue6.L0(2131745977));
                                                                 }
                                                                 X(bs7Var, str22, j14, j12, str18, jArr, i17, uri2, i16, z23, z35, z15, i3);
                                                                 R();
@@ -5489,7 +5489,7 @@ public final class pt7 extends bg0 implements kr7 {
                     }
                 }
             }
-            L0 = z31 ? j20 != j2 ? ue6.L0(2131747738) : ue6.L0(2131747735) : ue6.L0(R.string.AppName);
+            L0 = z31 ? j20 != j2 ? ue6.L0(2131747735) : ue6.L0(2131747732) : ue6.L0(R.string.AppName);
             z5 = false;
             if (z77Var.I) {
             }
@@ -6209,30 +6209,30 @@ public final class pt7 extends bg0 implements kr7 {
                 ArrayList arrayList = new ArrayList();
                 if (str51 != null) {
                     fk.f();
-                    arrayList.add(new NotificationChannelGroup(str51, ue6.M0(2131747638, null).concat(sb4)));
+                    arrayList.add(new NotificationChannelGroup(str51, ue6.M0(2131747635, null).concat(sb4)));
                 }
                 if (str50 != null) {
                     fk.f();
                     str37 = null;
-                    arrayList.add(new NotificationChannelGroup(str50, ue6.M0(2131747624, null).concat(sb4)));
+                    arrayList.add(new NotificationChannelGroup(str50, ue6.M0(2131747621, null).concat(sb4)));
                 } else {
                     str37 = null;
                 }
                 if (str48 != null) {
                     fk.f();
-                    arrayList.add(new NotificationChannelGroup(str48, ue6.M0(2131747582, str37).concat(sb4)));
+                    arrayList.add(new NotificationChannelGroup(str48, ue6.M0(2131747579, str37).concat(sb4)));
                 }
                 if (str49 != null) {
                     fk.f();
-                    arrayList.add(new NotificationChannelGroup(str49, ue6.M0(2131747594, str37).concat(sb4)));
+                    arrayList.add(new NotificationChannelGroup(str49, ue6.M0(2131747591, str37).concat(sb4)));
                 }
                 if (str47 != null) {
                     fk.f();
-                    arrayList.add(new NotificationChannelGroup(str47, ue6.M0(2131747595, str37).concat(sb4)));
+                    arrayList.add(new NotificationChannelGroup(str47, ue6.M0(2131747592, str37).concat(sb4)));
                 }
                 if (str52 != null) {
                     fk.f();
-                    arrayList.add(new NotificationChannelGroup(str52, ue6.M0(2131747608, str37).concat(sb4)));
+                    arrayList.add(new NotificationChannelGroup(str52, ue6.M0(2131747605, str37).concat(sb4)));
                 }
                 n0.createNotificationChannelGroups(arrayList);
             }
@@ -6275,10 +6275,10 @@ public final class pt7 extends bg0 implements kr7 {
         }
         if (z3) {
             str4122 = "silent";
-            str19 = ue6.M0(2131747589, null);
+            str19 = ue6.M0(2131747586, null);
         } else {
             if (z) {
-                a0 = ue6.M0(z2 ? 2131747622 : 2131747633, null);
+                a0 = ue6.M0(z2 ? 2131747619 : 2131747630, null);
                 if (i6 == 2) {
                     str19 = a0;
                     str4122 = z2 ? "channels_ia" : "channels";
@@ -6300,7 +6300,7 @@ public final class pt7 extends bg0 implements kr7 {
                     str4122 = z2 ? "private_ia" : "private";
                 }
             } else {
-                a0 = z2 ? ue6.a0(null, null, 2131747636, str) : str;
+                a0 = z2 ? ue6.a0(null, null, 2131747633, str) : str;
                 str4122 = (z2 ? "org.telegram.keyia" : "org.telegram.key") + j + "_" + j2;
             }
             str19 = a0;
@@ -6667,7 +6667,7 @@ public final class pt7 extends bg0 implements kr7 {
                             fk.g();
                             if (z6) {
                                 uri2 = null;
-                                str31 = ue6.M0(2131745411, null);
+                                str31 = ue6.M0(2131745408, null);
                             } else {
                                 uri2 = null;
                                 str31 = str23;
@@ -6957,7 +6957,7 @@ public final class pt7 extends bg0 implements kr7 {
         TLRPC.MessageFwdHeader messageFwdHeader2;
         TLRPC.Peer peer2;
         if (gl.n2() || wja.B) {
-            return ue6.L0(2131747736);
+            return ue6.L0(2131747733);
         }
         TLRPC.Message message = z77Var.k;
         boolean z = z77Var.f;
@@ -6982,7 +6982,7 @@ public final class pt7 extends bg0 implements kr7 {
                 }
                 if (!w || (z ? !d.getBoolean("EnablePreviewChannel", true) : !d.getBoolean("EnablePreviewGroup", true))) {
                     zArr[0] = false;
-                    return (z77Var.k.peer_id.channel_id == 0 || z77Var.z4()) ? ue6.Z(2131747707, z77Var.c, str) : ue6.Z(2131752330, str);
+                    return (z77Var.k.peer_id.channel_id == 0 || z77Var.z4()) ? ue6.Z(2131747704, z77Var.c, str) : ue6.Z(2131752330, str);
                 }
             } else if (j5 != 0) {
                 if (Build.VERSION.SDK_INT > 27) {
@@ -6990,7 +6990,7 @@ public final class pt7 extends bg0 implements kr7 {
                 }
                 if (!w || !d.getBoolean("EnablePreviewAll", true)) {
                     zArr[0] = false;
-                    return ue6.L0(2131748349);
+                    return ue6.L0(2131748346);
                 }
             }
             return O(z77Var);
@@ -7063,7 +7063,7 @@ public final class pt7 extends bg0 implements kr7 {
                     }
                     if (bh3.B(j2)) {
                         strArr[0] = null;
-                        return ue6.L0(2131747736);
+                        return ue6.L0(2131747733);
                     }
                     boolean z3 = ae2.T(chat) && !chat.megagroup;
                     TLRPC.Message message2 = z77Var.k;
@@ -7078,7 +7078,7 @@ public final class pt7 extends bg0 implements kr7 {
                             TLRPC.Message message3 = z77Var.k;
                             if (!(message3 instanceof TLRPC.TL_messageService)) {
                                 if (z77Var.F3()) {
-                                    return !TextUtils.isEmpty(z77Var.k.message) ? O(z77Var) : ue6.L0(2131748349);
+                                    return !TextUtils.isEmpty(z77Var.k.message) ? O(z77Var) : ue6.L0(2131748346);
                                 }
                                 if (z77Var.D == 29 && (z77.m1(z77Var) instanceof TLRPC.TL_messageMediaPaidMedia)) {
                                     TLRPC.TL_messageMediaPaidMedia tL_messageMediaPaidMedia = (TLRPC.TL_messageMediaPaidMedia) z77.m1(z77Var);
@@ -7147,10 +7147,10 @@ public final class pt7 extends bg0 implements kr7 {
                                     return ue6.L0(2131753964);
                                 }
                                 if (messageMedia2 instanceof TLRPC.TL_messageMediaPoll) {
-                                    return ((TLRPC.TL_messageMediaPoll) messageMedia2).poll.quiz ? ue6.L0(2131746162) : ue6.L0(2131746902);
+                                    return ((TLRPC.TL_messageMediaPoll) messageMedia2).poll.quiz ? ue6.L0(2131746159) : ue6.L0(2131746899);
                                 }
                                 if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
-                                    return ue6.L0(2131743752);
+                                    return ue6.L0(2131743749);
                                 }
                                 if (messageMedia2 instanceof TLRPC.TL_messageMediaWidget) {
                                     return TextUtils.isEmpty(message6.message) ? ue6.L0(2131753911) : O(z77Var);
@@ -7169,13 +7169,13 @@ public final class pt7 extends bg0 implements kr7 {
                                 }
                                 if (!(messageMedia2 instanceof TLRPC.TL_messageMediaDocument)) {
                                     if (!(messageMedia2 instanceof TLRPC.TL_messageMediaStory)) {
-                                        return !TextUtils.isEmpty(z77Var.v) ? O(z77Var) : ue6.L0(2131748349);
+                                        return !TextUtils.isEmpty(z77Var.v) ? O(z77Var) : ue6.L0(2131748346);
                                     }
                                     if (!((TLRPC.TL_messageMediaStory) messageMedia2).via_mention) {
-                                        return ue6.L0(2131744382);
+                                        return ue6.L0(2131744379);
                                     }
                                     String str2 = strArr[0];
-                                    return ue6.Z(2131744239, str2 != null ? str2 : "");
+                                    return ue6.Z(2131744236, str2 != null ? str2 : "");
                                 }
                                 if (z77Var.s4() || z77Var.J2()) {
                                     String V1 = z77Var.V1();
@@ -7205,25 +7205,25 @@ public final class pt7 extends bg0 implements kr7 {
                                 return l(z77Var, s);
                             }
                             if (messageAction instanceof TLRPC.TL_messageActionSetSameChatWallPaper) {
-                                return ue6.L0(2131742499);
+                                return ue6.L0(2131742496);
                             }
                             if (messageAction instanceof TLRPC.TL_messageActionSetChatWallPaper) {
-                                return ue6.L0(2131742501);
+                                return ue6.L0(2131742498);
                             }
                             if (messageAction instanceof TLRPC.TL_messageActionGeoProximityReached) {
                                 return z77Var.v.toString();
                             }
                             if ((messageAction instanceof TLRPC.TL_messageActionUserJoined) || (messageAction instanceof TLRPC.TL_messageActionContactSignUp)) {
-                                return ue6.Z(2131747764, s);
+                                return ue6.Z(2131747761, s);
                             }
                             if (messageAction instanceof TLRPC.TL_messageActionUserUpdatedPhoto) {
-                                return ue6.Z(2131747763, s);
+                                return ue6.Z(2131747760, s);
                             }
                             if (messageAction instanceof TLRPC.TL_messageActionLoginUnknownLocation) {
-                                String Z = ue6.Z(2131742331, ue6.D0().B0().format(z77Var.k.date * 1000), ue6.D0().o0().format(z77Var.k.date * 1000));
+                                String Z = ue6.Z(2131742328, ue6.D0().B0().format(z77Var.k.date * 1000), ue6.D0().o0().format(z77Var.k.date * 1000));
                                 String str3 = getUserConfig().f().first_name;
                                 TLRPC.MessageAction messageAction2 = z77Var.k.action;
-                                return ue6.Z(2131747644, str3, Z, messageAction2.title, messageAction2.address);
+                                return ue6.Z(2131747641, str3, Z, messageAction2.title, messageAction2.address);
                             }
                             if (gyb.g(messageAction, TLRPC.TL_messageActionGameScore.class, TLRPC.TL_messageActionPaymentSent.class, TLRPC.TL_messageActionPaymentSentMe.class, TLRPC.TL_messageActionStarGift.class, TLRPC.TL_messageActionGiftPremium.class, TLRPC.TL_messageActionStarGiftUnique.class, TLRPC.TL_messageActionPaidMessagesPrice.class, TLRPC.TL_messageActionPaidMessagesRefunded.class, TLRPC.TL_messageActionGiftTon.class, TLRPC.TL_messageActionBotInvite.class, TLRPC.TL_messageActionStarGiftOnchainOffer.class)) {
                                 return z77Var.v.toString();
@@ -7253,21 +7253,21 @@ public final class pt7 extends bg0 implements kr7 {
                                             sb.append(r);
                                         }
                                     }
-                                    return ue6.Z(2131747751, s, s(chat), sb.toString());
+                                    return ue6.Z(2131747748, s, s(chat), sb.toString());
                                 }
                                 if (z77Var.k.peer_id.channel_id != 0 && !chat.megagroup) {
                                     return ue6.Z(2131752492, s, s(chat));
                                 }
                                 if (j6 == j) {
-                                    return ue6.Z(2131747734, s, s(chat));
+                                    return ue6.Z(2131747731, s, s(chat));
                                 }
                                 TLRPC.User X13 = getMessagesController().X1(Long.valueOf(j6));
                                 if (X13 != null) {
-                                    return j5 == X13.id ? chat.megagroup ? ue6.Z(2131747749, s, s(chat)) : ue6.Z(2131747750, s, s(chat)) : ue6.Z(2131747751, s, s(chat), rgc.r(X13));
+                                    return j5 == X13.id ? chat.megagroup ? ue6.Z(2131747746, s, s(chat)) : ue6.Z(2131747747, s, s(chat)) : ue6.Z(2131747748, s, s(chat), rgc.r(X13));
                                 }
                             } else {
                                 if (messageAction3 instanceof TLRPC.TL_messageActionGroupCall) {
-                                    return messageAction3.duration != 0 ? ue6.Z(2131747746, s, s(chat)) : ue6.Z(2131747747, s, s(chat));
+                                    return messageAction3.duration != 0 ? ue6.Z(2131747743, s, s(chat)) : ue6.Z(2131747744, s, s(chat));
                                 }
                                 if (messageAction3 instanceof TLRPC.TL_messageActionGroupCallScheduled) {
                                     return z77Var.v.toString();
@@ -7289,39 +7289,39 @@ public final class pt7 extends bg0 implements kr7 {
                                                 sb2.append(r2);
                                             }
                                         }
-                                        return ue6.Z(2131747743, s, s(chat), sb2.toString());
+                                        return ue6.Z(2131747740, s, s(chat), sb2.toString());
                                     }
                                     if (j7 == j) {
-                                        return ue6.Z(2131747742, s, s(chat));
+                                        return ue6.Z(2131747739, s, s(chat));
                                     }
                                     TLRPC.User X15 = getMessagesController().X1(Long.valueOf(j7));
                                     if (X15 != null) {
-                                        return ue6.Z(2131747743, s, s(chat), rgc.r(X15));
+                                        return ue6.Z(2131747740, s, s(chat), rgc.r(X15));
                                     }
                                 } else {
                                     if (messageAction3 instanceof TLRPC.TL_messageActionGiftCode) {
                                         return ue6.L0(2131753295);
                                     }
                                     if (messageAction3 instanceof TLRPC.TL_messageActionChatJoinedByLink) {
-                                        return ue6.Z(2131747733, s, s(chat));
+                                        return ue6.Z(2131747730, s, s(chat));
                                     }
                                     if (messageAction3 instanceof TLRPC.TL_messageActionChatEditTitle) {
-                                        return ue6.Z(2131747761, s, messageAction3.title);
+                                        return ue6.Z(2131747758, s, messageAction3.title);
                                     }
                                     if ((messageAction3 instanceof TLRPC.TL_messageActionChatEditPhoto) || (messageAction3 instanceof TLRPC.TL_messageActionChatDeletePhoto)) {
-                                        return (message8.peer_id.channel_id == 0 || chat.megagroup) ? z77Var.H4() ? ue6.Z(2131747759, s, s(chat)) : ue6.Z(2131747760, s, s(chat)) : z77Var.H4() ? ue6.Z(2131752222, s(chat)) : ue6.Z(2131752293, s(chat));
+                                        return (message8.peer_id.channel_id == 0 || chat.megagroup) ? z77Var.H4() ? ue6.Z(2131747756, s, s(chat)) : ue6.Z(2131747757, s, s(chat)) : z77Var.H4() ? ue6.Z(2131752222, s(chat)) : ue6.Z(2131752293, s(chat));
                                     }
                                     if (messageAction3 instanceof TLRPC.TL_messageActionChatDeleteUser) {
                                         long j8 = messageAction3.user_id;
                                         if (j8 == j) {
-                                            return ue6.Z(2131747740, s, s(chat));
+                                            return ue6.Z(2131747737, s, s(chat));
                                         }
                                         if (j8 == j5) {
-                                            return ue6.Z(2131747739, s, s(chat));
+                                            return ue6.Z(2131747736, s, s(chat));
                                         }
                                         TLRPC.User X16 = getMessagesController().X1(Long.valueOf(z77Var.k.action.user_id));
                                         if (X16 != null) {
-                                            return ue6.Z(2131747741, s, s(chat), rgc.r(X16));
+                                            return ue6.Z(2131747738, s, s(chat), rgc.r(X16));
                                         }
                                     } else {
                                         if (messageAction3 instanceof TLRPC.TL_messageActionChatCreate) {
@@ -7352,72 +7352,72 @@ public final class pt7 extends bg0 implements kr7 {
                                             if (chat == null) {
                                                 z77 z77Var2 = z77Var.C;
                                                 if (z77Var2 == null) {
-                                                    return ue6.Z(2131747804, s);
+                                                    return ue6.Z(2131747801, s);
                                                 }
                                                 if (z77Var2.I3()) {
-                                                    return ue6.Z(2131747807, s);
+                                                    return ue6.Z(2131747804, s);
                                                 }
                                                 if (z77Var2.G4()) {
                                                     if (TextUtils.isEmpty(z77Var2.k.message)) {
-                                                        return ue6.Z(2131747777, s);
+                                                        return ue6.Z(2131747774, s);
                                                     }
-                                                    return ue6.Z(2131747783, s, "📹 " + z77Var2.k.message);
+                                                    return ue6.Z(2131747780, s, "📹 " + z77Var2.k.message);
                                                 }
                                                 if (z77Var2.q3()) {
                                                     if (TextUtils.isEmpty(z77Var2.k.message)) {
-                                                        return ue6.Z(2131747813, s);
+                                                        return ue6.Z(2131747810, s);
                                                     }
-                                                    return ue6.Z(2131747783, s, "🎬 " + z77Var2.k.message);
+                                                    return ue6.Z(2131747780, s, "🎬 " + z77Var2.k.message);
                                                 }
                                                 if (z77Var2.O4()) {
-                                                    return ue6.Z(2131747774, s);
+                                                    return ue6.Z(2131747771, s);
                                                 }
                                                 if (z77Var2.g4()) {
-                                                    return ue6.Z(2131747792, s);
+                                                    return ue6.Z(2131747789, s);
                                                 }
                                                 if (z77Var2.s4() || z77Var2.J2()) {
                                                     String V12 = z77Var2.V1();
-                                                    return V12 != null ? ue6.Z(2131747787, s, V12) : ue6.Z(2131747786, s);
+                                                    return V12 != null ? ue6.Z(2131747784, s, V12) : ue6.Z(2131747783, s);
                                                 }
                                                 TLRPC.Message message9 = z77Var2.k;
                                                 TLRPC.MessageMedia messageMedia3 = message9.media;
                                                 if (messageMedia3 instanceof TLRPC.TL_messageMediaDocument) {
                                                     if (TextUtils.isEmpty(message9.message)) {
-                                                        return ue6.Z(2131747828, s);
+                                                        return ue6.Z(2131747825, s);
                                                     }
-                                                    return ue6.Z(2131747783, s, "📎 " + z77Var2.k.message);
+                                                    return ue6.Z(2131747780, s, "📎 " + z77Var2.k.message);
                                                 }
                                                 if ((messageMedia3 instanceof TLRPC.TL_messageMediaGeo) || (messageMedia3 instanceof TLRPC.TL_messageMediaVenue)) {
-                                                    return ue6.Z(2131747816, s);
+                                                    return ue6.Z(2131747813, s);
                                                 }
                                                 if (messageMedia3 instanceof TLRPC.TL_messageMediaGeoLive) {
-                                                    return ue6.Z(2131747817, s);
+                                                    return ue6.Z(2131747814, s);
                                                 }
                                                 if (messageMedia3 instanceof TLRPC.TL_messageMediaContact) {
                                                     TLRPC.TL_messageMediaContact tL_messageMediaContact = (TLRPC.TL_messageMediaContact) messageMedia3;
-                                                    return ue6.Z(2131747831, s, pw2.n(tL_messageMediaContact.first_name, tL_messageMediaContact.last_name));
+                                                    return ue6.Z(2131747828, s, pw2.n(tL_messageMediaContact.first_name, tL_messageMediaContact.last_name));
                                                 }
                                                 if (messageMedia3 instanceof TLRPC.TL_messageMediaPoll) {
                                                     TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) messageMedia3).poll;
                                                     boolean z6 = poll.quiz;
                                                     TLRPC.TL_textWithEntities tL_textWithEntities = poll.question;
-                                                    return z6 ? ue6.Z(2131747795, s, tL_textWithEntities.text) : ue6.Z(2131747798, s, tL_textWithEntities.text);
+                                                    return z6 ? ue6.Z(2131747792, s, tL_textWithEntities.text) : ue6.Z(2131747795, s, tL_textWithEntities.text);
                                                 }
                                                 if (messageMedia3 instanceof TLRPC.TL_messageMediaToDo) {
-                                                    return ue6.Z(2131747780, s, ((TLRPC.TL_messageMediaToDo) messageMedia3).todo.title.text);
+                                                    return ue6.Z(2131747777, s, ((TLRPC.TL_messageMediaToDo) messageMedia3).todo.title.text);
                                                 }
                                                 if (messageMedia3 instanceof TLRPC.TL_messageMediaPhoto) {
                                                     if (TextUtils.isEmpty(message9.message)) {
-                                                        return ue6.Z(2131747801, s);
+                                                        return ue6.Z(2131747798, s);
                                                     }
-                                                    return ue6.Z(2131747783, s, "🖼 " + z77Var2.k.message);
+                                                    return ue6.Z(2131747780, s, "🖼 " + z77Var2.k.message);
                                                 }
                                                 if (messageMedia3 instanceof TLRPC.TL_messageMediaGame) {
-                                                    return ue6.Z(2131747822, s);
+                                                    return ue6.Z(2131747819, s);
                                                 }
                                                 CharSequence charSequence4 = z77Var2.v;
                                                 if (charSequence4 == null || charSequence4.length() <= 0) {
-                                                    return ue6.Z(2131747804, s);
+                                                    return ue6.Z(2131747801, s);
                                                 }
                                                 CharSequence charSequence5 = z77Var2.v;
                                                 if (charSequence5.length() > 20) {
@@ -7433,75 +7433,75 @@ public final class pt7 extends bg0 implements kr7 {
                                                 Object[] objArr2 = new Object[2];
                                                 objArr2[c2] = s;
                                                 objArr2[1] = charSequence;
-                                                return ue6.Z(2131747783, objArr2);
+                                                return ue6.Z(2131747780, objArr2);
                                             }
                                             if (ae2.T(chat) && !chat.megagroup) {
                                                 z77 z77Var3 = z77Var.C;
                                                 if (z77Var3 == null) {
-                                                    return ue6.Z(2131747805, s(chat));
+                                                    return ue6.Z(2131747802, s(chat));
                                                 }
                                                 if (z77Var3.I3()) {
-                                                    return ue6.Z(2131747808, s(chat));
+                                                    return ue6.Z(2131747805, s(chat));
                                                 }
                                                 if (z77Var3.G4()) {
                                                     if (TextUtils.isEmpty(z77Var3.k.message)) {
-                                                        return ue6.Z(2131747778, s(chat));
+                                                        return ue6.Z(2131747775, s(chat));
                                                     }
-                                                    return ue6.Z(2131747784, s(chat), "📹 " + z77Var3.k.message);
+                                                    return ue6.Z(2131747781, s(chat), "📹 " + z77Var3.k.message);
                                                 }
                                                 if (z77Var3.q3()) {
                                                     if (TextUtils.isEmpty(z77Var3.k.message)) {
-                                                        return ue6.Z(2131747814, s(chat));
+                                                        return ue6.Z(2131747811, s(chat));
                                                     }
-                                                    return ue6.Z(2131747784, s(chat), "🎬 " + z77Var3.k.message);
+                                                    return ue6.Z(2131747781, s(chat), "🎬 " + z77Var3.k.message);
                                                 }
                                                 if (z77Var3.O4()) {
-                                                    return ue6.Z(2131747775, s(chat));
+                                                    return ue6.Z(2131747772, s(chat));
                                                 }
                                                 if (z77Var3.g4()) {
-                                                    return ue6.Z(2131747793, s(chat));
+                                                    return ue6.Z(2131747790, s(chat));
                                                 }
                                                 if (z77Var3.s4() || z77Var3.J2()) {
                                                     String V13 = z77Var3.V1();
-                                                    return V13 != null ? ue6.Z(2131747788, s(chat), V13) : ue6.Z(2131747790, s(chat));
+                                                    return V13 != null ? ue6.Z(2131747785, s(chat), V13) : ue6.Z(2131747787, s(chat));
                                                 }
                                                 TLRPC.Message message10 = z77Var3.k;
                                                 TLRPC.MessageMedia messageMedia4 = message10.media;
                                                 if (messageMedia4 instanceof TLRPC.TL_messageMediaDocument) {
                                                     if (TextUtils.isEmpty(message10.message)) {
-                                                        return ue6.Z(2131747829, s(chat));
+                                                        return ue6.Z(2131747826, s(chat));
                                                     }
-                                                    return ue6.Z(2131747784, s(chat), "📎 " + z77Var3.k.message);
+                                                    return ue6.Z(2131747781, s(chat), "📎 " + z77Var3.k.message);
                                                 }
                                                 if ((messageMedia4 instanceof TLRPC.TL_messageMediaGeo) || (messageMedia4 instanceof TLRPC.TL_messageMediaVenue)) {
-                                                    return ue6.Z(2131747820, s(chat));
+                                                    return ue6.Z(2131747817, s(chat));
                                                 }
                                                 if (messageMedia4 instanceof TLRPC.TL_messageMediaGeoLive) {
-                                                    return ue6.Z(2131747818, s(chat));
+                                                    return ue6.Z(2131747815, s(chat));
                                                 }
                                                 if (messageMedia4 instanceof TLRPC.TL_messageMediaContact) {
                                                     TLRPC.TL_messageMediaContact tL_messageMediaContact2 = (TLRPC.TL_messageMediaContact) messageMedia4;
-                                                    return ue6.Z(2131747832, s(chat), pw2.n(tL_messageMediaContact2.first_name, tL_messageMediaContact2.last_name));
+                                                    return ue6.Z(2131747829, s(chat), pw2.n(tL_messageMediaContact2.first_name, tL_messageMediaContact2.last_name));
                                                 }
                                                 if (messageMedia4 instanceof TLRPC.TL_messageMediaPoll) {
                                                     TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia4;
-                                                    return tL_messageMediaPoll.poll.quiz ? ue6.Z(2131747796, s(chat), tL_messageMediaPoll.poll.question.text) : ue6.Z(2131747799, s(chat), tL_messageMediaPoll.poll.question.text);
+                                                    return tL_messageMediaPoll.poll.quiz ? ue6.Z(2131747793, s(chat), tL_messageMediaPoll.poll.question.text) : ue6.Z(2131747796, s(chat), tL_messageMediaPoll.poll.question.text);
                                                 }
                                                 if (messageMedia4 instanceof TLRPC.TL_messageMediaToDo) {
-                                                    return ue6.Z(2131747781, s(chat), ((TLRPC.TL_messageMediaToDo) messageMedia4).todo.title.text);
+                                                    return ue6.Z(2131747778, s(chat), ((TLRPC.TL_messageMediaToDo) messageMedia4).todo.title.text);
                                                 }
                                                 if (messageMedia4 instanceof TLRPC.TL_messageMediaPhoto) {
                                                     if (TextUtils.isEmpty(message10.message)) {
-                                                        return ue6.Z(2131747802, s(chat));
+                                                        return ue6.Z(2131747799, s(chat));
                                                     }
-                                                    return ue6.Z(2131747784, s(chat), "🖼 " + z77Var3.k.message);
+                                                    return ue6.Z(2131747781, s(chat), "🖼 " + z77Var3.k.message);
                                                 }
                                                 if (messageMedia4 instanceof TLRPC.TL_messageMediaGame) {
-                                                    return ue6.Z(2131747826, s(chat));
+                                                    return ue6.Z(2131747823, s(chat));
                                                 }
                                                 CharSequence charSequence6 = z77Var3.v;
                                                 if (charSequence6 == null || charSequence6.length() <= 0) {
-                                                    return ue6.Z(2131747805, s(chat));
+                                                    return ue6.Z(2131747802, s(chat));
                                                 }
                                                 CharSequence charSequence7 = z77Var3.v;
                                                 if (charSequence7.length() > 20) {
@@ -7517,74 +7517,74 @@ public final class pt7 extends bg0 implements kr7 {
                                                 Object[] objArr3 = new Object[2];
                                                 objArr3[c4] = s(chat);
                                                 objArr3[1] = charSequence3;
-                                                return ue6.Z(2131747784, objArr3);
+                                                return ue6.Z(2131747781, objArr3);
                                             }
                                             z77 z77Var4 = z77Var.C;
                                             if (z77Var4 == null) {
-                                                return ue6.Z(2131747806, s, s(chat));
+                                                return ue6.Z(2131747803, s, s(chat));
                                             }
                                             if (z77Var4.I3()) {
-                                                return ue6.Z(2131747809, s, s(chat));
+                                                return ue6.Z(2131747806, s, s(chat));
                                             }
                                             if (z77Var4.G4()) {
                                                 if (TextUtils.isEmpty(z77Var4.k.message)) {
-                                                    return ue6.Z(2131747779, s, s(chat));
+                                                    return ue6.Z(2131747776, s, s(chat));
                                                 }
-                                                return ue6.Z(2131747785, s, "📹 " + z77Var4.k.message, s(chat));
+                                                return ue6.Z(2131747782, s, "📹 " + z77Var4.k.message, s(chat));
                                             }
                                             if (z77Var4.q3()) {
                                                 if (TextUtils.isEmpty(z77Var4.k.message)) {
-                                                    return ue6.Z(2131747815, s, s(chat));
+                                                    return ue6.Z(2131747812, s, s(chat));
                                                 }
-                                                return ue6.Z(2131747785, s, "🎬 " + z77Var4.k.message, s(chat));
+                                                return ue6.Z(2131747782, s, "🎬 " + z77Var4.k.message, s(chat));
                                             }
                                             if (z77Var4.O4()) {
-                                                return ue6.Z(2131747776, s, s(chat));
+                                                return ue6.Z(2131747773, s, s(chat));
                                             }
                                             if (z77Var4.g4()) {
-                                                return ue6.Z(2131747794, s, s(chat));
+                                                return ue6.Z(2131747791, s, s(chat));
                                             }
                                             if (z77Var4.s4() || z77Var4.J2()) {
                                                 String V14 = z77Var4.V1();
-                                                return V14 != null ? ue6.Z(2131747789, s, s(chat), V14) : ue6.Z(2131747791, s, s(chat));
+                                                return V14 != null ? ue6.Z(2131747786, s, s(chat), V14) : ue6.Z(2131747788, s, s(chat));
                                             }
                                             TLRPC.Message message11 = z77Var4.k;
                                             TLRPC.MessageMedia messageMedia5 = message11.media;
                                             if (messageMedia5 instanceof TLRPC.TL_messageMediaDocument) {
                                                 if (TextUtils.isEmpty(message11.message)) {
-                                                    return ue6.Z(2131747830, s, s(chat));
+                                                    return ue6.Z(2131747827, s, s(chat));
                                                 }
-                                                return ue6.Z(2131747785, s, "📎 " + z77Var4.k.message, s(chat));
+                                                return ue6.Z(2131747782, s, "📎 " + z77Var4.k.message, s(chat));
                                             }
                                             if ((messageMedia5 instanceof TLRPC.TL_messageMediaGeo) || (messageMedia5 instanceof TLRPC.TL_messageMediaVenue)) {
-                                                return ue6.Z(2131747821, s, s(chat));
+                                                return ue6.Z(2131747818, s, s(chat));
                                             }
                                             if (messageMedia5 instanceof TLRPC.TL_messageMediaGeoLive) {
-                                                return ue6.Z(2131747819, s, s(chat));
+                                                return ue6.Z(2131747816, s, s(chat));
                                             }
                                             if (messageMedia5 instanceof TLRPC.TL_messageMediaContact) {
                                                 TLRPC.TL_messageMediaContact tL_messageMediaContact3 = (TLRPC.TL_messageMediaContact) messageMedia5;
-                                                return ue6.Z(2131747833, s, s(chat), pw2.n(tL_messageMediaContact3.first_name, tL_messageMediaContact3.last_name));
+                                                return ue6.Z(2131747830, s, s(chat), pw2.n(tL_messageMediaContact3.first_name, tL_messageMediaContact3.last_name));
                                             }
                                             if (messageMedia5 instanceof TLRPC.TL_messageMediaPoll) {
                                                 TLRPC.TL_messageMediaPoll tL_messageMediaPoll2 = (TLRPC.TL_messageMediaPoll) messageMedia5;
-                                                return tL_messageMediaPoll2.poll.quiz ? ue6.Z(2131747797, s, s(chat), tL_messageMediaPoll2.poll.question.text) : ue6.Z(2131747800, s, s(chat), tL_messageMediaPoll2.poll.question.text);
+                                                return tL_messageMediaPoll2.poll.quiz ? ue6.Z(2131747794, s, s(chat), tL_messageMediaPoll2.poll.question.text) : ue6.Z(2131747797, s, s(chat), tL_messageMediaPoll2.poll.question.text);
                                             }
                                             if (messageMedia5 instanceof TLRPC.TL_messageMediaToDo) {
-                                                return ue6.Z(2131747782, s, s(chat), ((TLRPC.TL_messageMediaToDo) messageMedia5).todo.title.text);
+                                                return ue6.Z(2131747779, s, s(chat), ((TLRPC.TL_messageMediaToDo) messageMedia5).todo.title.text);
                                             }
                                             if (messageMedia5 instanceof TLRPC.TL_messageMediaPhoto) {
                                                 if (TextUtils.isEmpty(message11.message)) {
-                                                    return ue6.Z(2131747803, s, s(chat));
+                                                    return ue6.Z(2131747800, s, s(chat));
                                                 }
-                                                return ue6.Z(2131747785, s, "🖼 " + z77Var4.k.message, s(chat));
+                                                return ue6.Z(2131747782, s, "🖼 " + z77Var4.k.message, s(chat));
                                             }
                                             if (messageMedia5 instanceof TLRPC.TL_messageMediaGame) {
-                                                return ue6.Z(2131747827, s, s(chat));
+                                                return ue6.Z(2131747824, s, s(chat));
                                             }
                                             CharSequence charSequence8 = z77Var4.v;
                                             if (charSequence8 == null || charSequence8.length() <= 0) {
-                                                return ue6.Z(2131747806, s, s(chat));
+                                                return ue6.Z(2131747803, s, s(chat));
                                             }
                                             CharSequence charSequence9 = z77Var4.v;
                                             if (charSequence9.length() > 20) {
@@ -7602,7 +7602,7 @@ public final class pt7 extends bg0 implements kr7 {
                                             objArr4[c3] = s;
                                             objArr4[1] = charSequence2;
                                             objArr4[2] = s3;
-                                            return ue6.Z(2131747785, objArr4);
+                                            return ue6.Z(2131747782, objArr4);
                                         }
                                         if (messageAction3 instanceof TLRPC.TL_messageActionSetChatTheme) {
                                             String f = gyb.f(((TLRPC.TL_messageActionSetChatTheme) messageAction3).theme);
@@ -7638,7 +7638,7 @@ public final class pt7 extends bg0 implements kr7 {
                     }
                     z2 = false;
                     zArr[z2 ? 1 : 0] = z2;
-                    return ue6.L0(2131748349);
+                    return ue6.L0(2131748346);
                 }
                 return null;
             }

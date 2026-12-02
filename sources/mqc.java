@@ -18,7 +18,7 @@ import org.telegram.messenger.voip.VideoCapturerDevice;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class mqc implements VoIPService.StateListener, kr7 {
     public static boolean T = false;
@@ -97,7 +97,7 @@ public final class mqc implements VoIPService.StateListener, kr7 {
             ImageView imageView2 = new ImageView(context);
             imageView2.setImageResource(R.drawable.pip_enlarge);
             imageView2.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
-            imageView2.setContentDescription(ue6.M0(2131747534, null));
+            imageView2.setContentDescription(ue6.M0(2131747531, null));
             lqcVar.addView(imageView2, vxe.d(40, 40.0f, 51, 4.0f, 4.0f, 4.0f, 0.0f));
             byte b2 = 17;
             imageView.setOnClickListener(new i10(b2));

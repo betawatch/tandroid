@@ -13,7 +13,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wf4 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -36,7 +36,7 @@ public final /* synthetic */ class wf4 implements View.OnClickListener {
                 String str = fg4Var.s;
                 if (str != null) {
                     gl.g(str);
-                    p31.b0(fg4Var.r).i(ue6.M0(2131748667, null)).j();
+                    p31.b0(fg4Var.r).i(ue6.M0(2131748664, null)).j();
                     break;
                 }
                 break;
@@ -100,7 +100,7 @@ public final /* synthetic */ class wf4 implements View.OnClickListener {
                 String str2 = fg4Var.s;
                 if (str2 != null) {
                     gl.g(str2);
-                    p31.b0(fg4Var.r).i(ue6.M0(2131748667, null)).j();
+                    p31.b0(fg4Var.r).i(ue6.M0(2131748664, null)).j();
                     break;
                 }
                 break;
@@ -160,7 +160,7 @@ public final /* synthetic */ class wf4 implements View.OnClickListener {
                         editTextBoldCursor.setText(tL_exportedChatlistInvite.title);
                         editTextBoldCursor.setSelection(editTextBoldCursor.length());
                     }
-                    alertDialog$Builder.j(ue6.M0(2131745664, null), new iv2(fg4Var3, editTextBoldCursor, alertDialog$Builder, false, (byte) 11));
+                    alertDialog$Builder.j(ue6.M0(2131745661, null), new iv2(fg4Var3, editTextBoldCursor, alertDialog$Builder, false, (byte) 11));
                     hdVar.setOnShowListener(new cg4(editTextBoldCursor, b4));
                     hdVar.setOnDismissListener(new dg4(editTextBoldCursor, b4));
                     hdVar.show();
@@ -175,7 +175,7 @@ public final /* synthetic */ class wf4 implements View.OnClickListener {
                     m8Var3.d(true);
                 }
                 if (fg4Var.s != null) {
-                    d39 d39Var = new d39(fg4Var.getContext(), ue6.M0(2131748916, null), fg4Var.s, ue6.M0(2131746223, null), false);
+                    d39 d39Var = new d39(fg4Var.getContext(), ue6.M0(2131748916, null), fg4Var.s, ue6.M0(2131746220, null), false);
                     d39Var.y0();
                     d39Var.show();
                     break;

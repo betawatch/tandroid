@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class jl3 extends tb9 implements pg3 {
     public boolean E;
@@ -831,7 +831,7 @@ public class jl3 extends tb9 implements pg3 {
                     String str4 = chat.title;
                     if (!ae2.T(chat) || chat.megagroup) {
                         int i7 = chat.participants_count;
-                        H = i7 != 0 ? ue6.H(',', "Members", i7) : chat.has_geo ? ue6.M0(2131748388, null) : !ae2.t0(chat) ? ue6.M0(2131748387, null).toLowerCase() : ue6.M0(2131748384, null).toLowerCase();
+                        H = i7 != 0 ? ue6.H(',', "Members", i7) : chat.has_geo ? ue6.M0(2131748385, null) : !ae2.t0(chat) ? ue6.M0(2131748384, null).toLowerCase() : ue6.M0(2131748381, null).toLowerCase();
                     } else {
                         int i8 = chat.participants_count;
                         H = i8 != 0 ? ue6.H(',', "Subscribers", i8) : !ae2.t0(chat) ? ue6.M0(2131752291, null).toLowerCase() : ue6.M0(2131752280, null).toLowerCase();
@@ -876,7 +876,7 @@ public class jl3 extends tb9 implements pg3 {
             tg3Var.d0(arrayList.contains(Long.valueOf(dialog.id)), false);
             if (i == 1 && yk3Var.O0 && yk3Var.R0 != 0 && dialog.top_message == 0) {
                 lf7 I = I();
-                tg3Var.setCustomMessage((I == null || I.d()) ? ue6.M0(2131745978, null) : null);
+                tg3Var.setCustomMessage((I == null || I.d()) ? ue6.M0(2131745975, null) : null);
             } else if (i == 1 && yk3Var.O0 && yk3Var.Q0 != 0 && dialog.top_message == 0) {
                 lf7 I2 = I();
                 if (I2 == null || I2.d()) {
@@ -925,8 +925,8 @@ public class jl3 extends tb9 implements pg3 {
             if (wl3Var.r != F) {
                 wl3Var.r = F;
                 if (F == 0 || F == 1) {
-                    M02 = ue6.M0(2131747949, null);
-                    textView.setText(ue6.M0(2131747951, null));
+                    M02 = ue6.M0(2131747946, null);
+                    textView.setText(ue6.M0(2131747948, null));
                     i2 = R.raw.utyan_newborn;
                 } else {
                     i3 = R.raw.filter_no_chats;
@@ -953,7 +953,7 @@ public class jl3 extends tb9 implements pg3 {
                     if (wl3Var.r == 1) {
                         if (wl3Var.d) {
                             wl3Var.a = 1.0f;
-                            String M03 = ue6.M0(2131747950, null);
+                            String M03 = ue6.M0(2131747947, null);
                             if (gl.P1() && !gl.O1()) {
                                 M03 = M03.replace('\n', ' ');
                             }
@@ -1027,7 +1027,7 @@ public class jl3 extends tb9 implements pg3 {
             li5 li5Var = (li5) view;
             int i12 = this.h;
             if (i12 != 11 && i12 != 12 && i12 != 13) {
-                li5Var.setText(ue6.M0((this.f == 0 && this.e) ? 2131751761 : 2131742374, null));
+                li5Var.setText(ue6.M0((this.f == 0 && this.e) ? 2131751761 : 2131742371, null));
             } else if (i == 0) {
                 li5Var.setText(ue6.M0(2131748995, null));
             } else {
@@ -1054,11 +1054,11 @@ public class jl3 extends tb9 implements pg3 {
                                     break;
                                 }
                             } else {
-                                li5Var2.setText(ue6.M0(2131748050, null));
+                                li5Var2.setText(ue6.M0(2131748047, null));
                                 break;
                             }
                         } else {
-                            li5Var2.setText(ue6.M0(2131748051, null));
+                            li5Var2.setText(ue6.M0(2131748048, null));
                             break;
                         }
                         break;
@@ -1083,10 +1083,10 @@ public class jl3 extends tb9 implements pg3 {
                                 m85 m85Var = (m85) view;
                                 if (yk3Var.O0) {
                                     if (i == 0) {
-                                        m85Var.setText(ue6.M0(yk3Var.R0 != 0 ? 2131745979 : 2131745977, null));
+                                        m85Var.setText(ue6.M0(yk3Var.R0 != 0 ? 2131745976 : 2131745974, null));
                                         break;
                                     } else {
-                                        m85Var.setText(ue6.M0(2131745976, null));
+                                        m85Var.setText(ue6.M0(2131745973, null));
                                         break;
                                     }
                                 } else if (this.h == 3) {
@@ -1094,7 +1094,7 @@ public class jl3 extends tb9 implements pg3 {
                                         m85Var.setText(ue6.M0(2131750538, null));
                                         break;
                                     } else {
-                                        m85Var.setText(ue6.M0(2131745976, null));
+                                        m85Var.setText(ue6.M0(2131745973, null));
                                         break;
                                     }
                                 }
@@ -1102,8 +1102,8 @@ public class jl3 extends tb9 implements pg3 {
                             case 21:
                                 tg3 tg3Var2 = (tg3) view;
                                 og3 og3Var = new og3();
-                                og3Var.a = ue6.M0(2131744418, null);
-                                og3Var.b = ue6.M0(2131744419, null);
+                                og3Var.a = ue6.M0(2131744415, null);
+                                og3Var.b = ue6.M0(2131744416, null);
                                 tg3Var2.t2 = false;
                                 tg3Var2.u2 = false;
                                 tg3Var2.setDialog(og3Var);
@@ -1152,7 +1152,7 @@ public class jl3 extends tb9 implements pg3 {
             }
         } else {
             nqb nqbVar = (nqb) view;
-            nqbVar.setText(ue6.M0(2131743910, null));
+            nqbVar.setText(ue6.M0(2131743907, null));
             if (this.P == null) {
                 Drawable drawable = this.c.getResources().getDrawable(R.drawable.arrow_newchat);
                 this.P = drawable;
@@ -1243,10 +1243,10 @@ public class jl3 extends tb9 implements pg3 {
                 break;
             case 2:
                 ?? li5Var = new li5(context);
-                li5Var.setText(ue6.M0(2131746077, null));
+                li5Var.setText(ue6.M0(2131746074, null));
                 TextView textView = new TextView(context);
                 et2.s(textView, 1, 15.0f);
-                zo8.x(textView, etb.L6, null, null, 2131746076);
+                zo8.x(textView, etb.L6, null, null, 2131746073);
                 textView.setGravity((ue6.a0 ? 3 : 5) | 16);
                 li5Var.addView(textView, vxe.d(-1, -1.0f, (ue6.a0 ? 3 : 5) | 48, 17.0f, 15.0f, 17.0f, 0.0f));
                 textView.setOnClickListener(new ri3(this, b2));

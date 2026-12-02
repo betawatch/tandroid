@@ -11,7 +11,7 @@ import java.util.Random;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract /* synthetic */ class zo8 {
     public static final /* synthetic */ int[] a = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, or7.m1, or7.n1, or7.o1, or7.p1, or7.q1, or7.r1, or7.s1, or7.t1, or7.u1, or7.v1, or7.w1, or7.x1, or7.y1, or7.z1, or7.A1, or7.B1, or7.C1, or7.D1, or7.E1, 121, or7.F1, or7.G1, or7.H1, or7.I1, or7.J1, or7.K1, 128, or7.M1, or7.N1, or7.O1, or7.P1, or7.Q1, 134, 135, or7.R1, or7.S1, or7.T1};

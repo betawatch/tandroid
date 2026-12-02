@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uq0 implements vhc {
     public final /* synthetic */ byte a;
@@ -141,7 +141,7 @@ public final /* synthetic */ class uq0 implements vhc {
                 cecVar.getClass();
                 if (LaunchActivity.E1) {
                     if (arrayList2 == null || arrayList2.size() == 0) {
-                        psb.y(null, 2131743524, new p31(a21.a(cecVar.getContext()), null), null);
+                        psb.y(null, 2131743521, new p31(a21.a(cecVar.getContext()), null), null);
                     } else {
                         LinearLayout linearLayout = new LinearLayout(cecVar.getContext());
                         linearLayout.setOrientation(1);
@@ -168,7 +168,7 @@ public final /* synthetic */ class uq0 implements vhc {
                         textView2.setTextSize(1, 14.0f);
                         textView2.setGravity(17);
                         if (arrayList2.size() == 1) {
-                            textView2.setText(ue6.a0(null, null, 2131743550, cec.a((zdc) arrayList2.get(0))));
+                            textView2.setText(ue6.a0(null, null, 2131743547, cec.a((zdc) arrayList2.get(0))));
                         } else {
                             String str = "\n";
                             for (int i11 = 0; i11 < Math.min(arrayList2.size(), 10); i11++) {
@@ -177,7 +177,7 @@ public final /* synthetic */ class uq0 implements vhc {
                                 l.append("\n");
                                 str = l.toString();
                             }
-                            textView2.setText(ue6.a0(null, null, 2131743551, str));
+                            textView2.setText(ue6.a0(null, null, 2131743548, str));
                         }
                         cub.X(textView2, etb.j5, null);
                         linearLayout.addView(textView2, vxe.k(40.0f, 9.0f, 40.0f, 0.0f, -1, -2));
@@ -193,7 +193,7 @@ public final /* synthetic */ class uq0 implements vhc {
                         textView3.setTypeface(gl.o());
                         textView3.setTextSize(1, 14.0f);
                         textView3.setGravity(17);
-                        zo8.x(textView3, i12, null, null, 2131743546);
+                        zo8.x(textView3, i12, null, null, 2131743543);
                         frameLayout.addView(textView3, vxe.e(-1, -1, or7.D1));
                         linearLayout.addView(frameLayout, vxe.k(14.0f, 19.0f, 14.0f, 0.0f, -1, -2));
                         o51 o51Var = new o51(null, cecVar.getContext(), true);

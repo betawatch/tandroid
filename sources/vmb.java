@@ -6,7 +6,7 @@ import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class vmb extends zy0 implements kr7 {
     public final nj O1;
@@ -35,7 +35,7 @@ public final class vmb extends zy0 implements kr7 {
         this.O1 = njVar;
         uh2 uh2Var = new uh2(context, atbVar, (byte) 7);
         this.P1 = uh2Var;
-        ((TextView) uh2Var.c).setText(ue6.a0(null, null, 2131743688, nj.j(njVar.b - j2b.v(this.a, true).p().b, oj.b).d()));
+        ((TextView) uh2Var.c).setText(ue6.a0(null, null, 2131743685, nj.j(njVar.b - j2b.v(this.a, true).p().b, oj.b).d()));
         ((TextView) uh2Var.d).setVisibility(8);
         this.k1.setTitle(E0());
         FrameLayout frameLayout = new FrameLayout(context);
@@ -85,7 +85,7 @@ public final class vmb extends zy0 implements kr7 {
             nj p = j2b.v(this.a, true).p();
             TextView textView = (TextView) this.P1.c;
             nj njVar = this.O1;
-            textView.setText(ue6.a0(null, null, 2131743688, nj.j(njVar.b - p.b, oj.b).d()));
+            textView.setText(ue6.a0(null, null, 2131743685, nj.j(njVar.b - p.b, oj.b).d()));
             vy0 vy0Var = this.k1;
             if (vy0Var != null) {
                 vy0Var.setTitle(E0());

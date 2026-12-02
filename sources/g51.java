@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class g51 {
     public final Context a;
@@ -312,7 +312,7 @@ public final class g51 {
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = ue6.a0(null, null, !z2 ? 2131752660 : 2131752658, A1);
-                alertDialog$Builder.j(ue6.M0(2131746038, null), new ah(this, z2, hdcVar, b2));
+                alertDialog$Builder.j(ue6.M0(2131746035, null), new ah(this, z2, hdcVar, b2));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 if (eVar != null) {
                     eVar.showDialog(hdVar);

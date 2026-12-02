@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.AnimatedFileNative;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gv6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -242,14 +242,14 @@ public final /* synthetic */ class gv6 implements Runnable {
                     return;
                 }
                 zArr[0] = true;
-                k51VarArr[0].setText(ue6.M0(2131746323, null).concat("..."));
+                k51VarArr[0].setText(ue6.M0(2131746320, null).concat("..."));
                 k51VarArr[0].b.e(false);
                 try {
                     ConnectionsManager.getInstance(dgc.t0).checkProxy(c29Var, new o(zArr, k51VarArr, (byte) 12));
                     return;
                 } catch (NumberFormatException unused) {
                     zArr[0] = false;
-                    k51VarArr[0].setText(ue6.M0(2131743558, null));
+                    k51VarArr[0].setText(ue6.M0(2131743555, null));
                     cub.X(k51VarArr[0], etb.p7, null);
                     return;
                 }
@@ -372,7 +372,7 @@ public final /* synthetic */ class gv6 implements Runnable {
                     return;
                 } else {
                     nd0Var.a.b(false);
-                    psb.y(null, 2131743524, p31.b0(nd0Var), null);
+                    psb.y(null, 2131743521, p31.b0(nd0Var), null);
                     return;
                 }
             case 16:

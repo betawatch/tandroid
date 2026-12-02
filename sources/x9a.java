@@ -15,7 +15,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class x9a extends FrameLayout implements xsb {
     public final f87 E;
@@ -153,14 +153,14 @@ public final class x9a extends FrameLayout implements xsb {
     public final void a() {
         ng6 h = og6.f(this.d).h(this.n);
         if (h == null) {
-            b(ue6.M0(2131745336, null), ue6.M0(2131745331, null));
+            b(ue6.M0(2131745333, null), ue6.M0(2131745328, null));
             return;
         }
         if (!this.w) {
-            b(ue6.M0(2131745112, null), ue6.M0(2131745111, null));
+            b(ue6.M0(2131745109, null), ue6.M0(2131745108, null));
             return;
         }
-        String M0 = ue6.M0(2131744485, null);
+        String M0 = ue6.M0(2131744482, null);
         int i = h.h.k.edit_date;
         b(M0, ue6.D(i != 0 ? i : r0.date));
     }

@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class et0 implements Runnable {
     public final /* synthetic */ byte a = 4;
@@ -162,9 +162,9 @@ public final /* synthetic */ class et0 implements Runnable {
                         arrayList5 = arrayList3;
                         if ("TO_LANG_INVALID".equals(tL_error2.text)) {
                             gacVar.K(j4, false);
-                            or7.e().k(or7.S4, 1, ue6.M0(2131743591, null));
+                            or7.e().k(or7.S4, 1, ue6.M0(2131743588, null));
                         } else if ("QUOTA_EXCEEDED".equals(tL_error2.text)) {
-                            or7.e().k(or7.S4, 1, ue6.M0(2131743592, null));
+                            or7.e().k(or7.S4, 1, ue6.M0(2131743589, null));
                         }
                     }
                     for (int i5 = 0; i5 < arrayList5.size(); i5++) {

@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class b7 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -154,7 +154,7 @@ public final class b7 implements TextWatcher {
                     sb.append("/");
                     sb.append(jf1Var.r);
                     String sb2 = sb.toString();
-                    String a0 = ue6.a0("UsernameHelpLink", null, 2131743304, sb2);
+                    String a0 = ue6.a0("UsernameHelpLink", null, 2131743301, sb2);
                     int indexOf = a0.indexOf(sb2);
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a0);
                     if (indexOf >= 0) {
@@ -203,7 +203,7 @@ public final class b7 implements TextWatcher {
                     w32 w32Var2 = (w32) this.b;
                     if (adapter != w32Var2.Q) {
                         currentTop = w32Var2.getCurrentTop();
-                        ((w32) this.b).S.setText(ue6.M0(2131747944, null));
+                        ((w32) this.b).S.setText(ue6.M0(2131747941, null));
                         ((w32) this.b).S.c();
                         w32 w32Var3 = (w32) this.b;
                         w32Var3.L.setAdapter(w32Var3.Q);
@@ -215,7 +215,7 @@ public final class b7 implements TextWatcher {
                 } else {
                     j44 j44Var = w32Var.S;
                     if (j44Var != null) {
-                        j44Var.setText(ue6.M0(2131747888, null));
+                        j44Var.setText(ue6.M0(2131747885, null));
                     }
                 }
                 s32 s32Var = ((w32) this.b).R;
@@ -251,7 +251,7 @@ public final class b7 implements TextWatcher {
                         }
                     }
                 } else if (j44Var2 != null) {
-                    j44Var2.setText(ue6.M0(2131747888, null));
+                    j44Var2.setText(ue6.M0(2131747885, null));
                 }
                 e82 e82Var = g82Var.P;
                 if (e82Var != null) {

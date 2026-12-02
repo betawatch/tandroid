@@ -29,7 +29,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class nc8 extends FrameLayout {
     public static final Rect f0 = new Rect();
@@ -243,7 +243,7 @@ public final class nc8 extends FrameLayout {
             kc8Var.setVisibility(0);
             imageView.setVisibility(8);
             ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = gl.M(0.0f);
-            textView.setText(ue6.M0(2131745083, null));
+            textView.setText(ue6.M0(2131745080, null));
         } else {
             imageView.setVisibility(8);
             kc8Var.setVisibility(4);
@@ -531,7 +531,7 @@ public final class nc8 extends FrameLayout {
         if (this.d.a.q) {
             accessibilityNodeInfo.setSelected(true);
         }
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_open_photo, ue6.M0(2131747534, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_open_photo, ue6.M0(2131747531, null)));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -632,7 +632,7 @@ public final class nc8 extends FrameLayout {
                     kc8Var.setVisibility(0);
                     imageView.setVisibility(8);
                     ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = gl.M(0.0f);
-                    textView.setText(ue6.M0(2131745083, null));
+                    textView.setText(ue6.M0(2131745080, null));
                 }
             }
         }

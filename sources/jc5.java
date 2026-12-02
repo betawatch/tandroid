@@ -79,7 +79,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y94 {
     public static jc5 o5;
@@ -242,7 +242,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
     public final src l1;
     public final RectF l2;
     public final a8 l3;
-    public final on3 l4;
+    public final nn3 l4;
     public final qm0 l5;
     public final src m1;
     public boolean m2;
@@ -334,7 +334,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         this.h4 = new ArrayList();
         this.j4 = new w85(this, b);
         this.k4 = new w95(this);
-        this.l4 = new on3((byte) 13);
+        this.l4 = new nn3((byte) 13);
         this.m4 = new w85(this, (byte) 2);
         this.n4 = new LongSparseIntArray();
         this.y4 = new int[2];
@@ -461,7 +461,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
             eraVar.setTextColor(-1);
             eraVar.setTypeface(gl.o());
             eraVar.setTextSize(18);
-            eraVar.k(ue6.L0(2131743077));
+            eraVar.k(ue6.L0(2131743074));
             jc5Var.b.addView(eraVar, vxe.d(-2, -2.0f, 49, 21.0f, 0.0f, 21.0f, 311.0f));
             qb5 qb5Var = new qb5(jc5Var, launchActivity);
             jc5Var.K1 = qb5Var;
@@ -594,7 +594,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         srcVar2.setTextSize(12);
         srcVar2.d(false, false);
         srcVar2.setCrossOffset(-gl.O(3.5f));
-        srcVar2.c(R.drawable.calls_video, -1, 0, 1.0f, true, ue6.L0(2131743131), false, false);
+        srcVar2.c(R.drawable.calls_video, -1, 0, 1.0f, true, ue6.L0(2131743128), false, false);
         src srcVar3 = new src(launchActivity, 50.0f);
         jc5Var.l1 = srcVar3;
         srcVar3.setCheckable(true);
@@ -627,7 +627,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         src srcVar5 = new src(launchActivity, 50.0f);
         jc5Var.p1 = srcVar5;
         srcVar5.setTextSize(12);
-        srcVar5.c(R.drawable.calls_decline, -1, etb.u0(etb.uh), 0.3f, false, ue6.L0(2131743006), false, false);
+        srcVar5.c(R.drawable.calls_decline, -1, etb.u0(etb.uh), 0.3f, false, ue6.L0(2131743003), false, false);
         final byte b3 = 1;
         srcVar5.setOnClickListener(new View.OnClickListener(jc5Var) { // from class: b95
             public final /* synthetic */ jc5 b;
@@ -700,7 +700,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         srcVar6.setCheckable(true);
         srcVar6.b(true, false);
         srcVar6.setTextSize(12);
-        srcVar6.c(R.drawable.filled_voice_comment_32, -1, 0, 1.0f, true, ue6.L0(2131742936), false, false);
+        srcVar6.c(R.drawable.filled_voice_comment_32, -1, 0, 1.0f, true, ue6.L0(2131742933), false, false);
         s95 s95Var = new s95(jc5Var, launchActivity);
         jc5Var.s1 = s95Var;
         s95Var.setAnimation(t69Var);
@@ -765,7 +765,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         jc5Var.U2 = y95Var;
         cub.X(y95Var, i, jc5Var.H0);
         y95Var.setTextSize(1, 11.0f);
-        y95Var.setText(ue6.L0(2131743116));
+        y95Var.setText(ue6.L0(2131743113));
         y95Var.setMaxLines(1);
         y95Var.setGravity(17);
         y95Var.setTypeface(gl.o());
@@ -808,11 +808,11 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         int i9 = etb.Vg;
         cub.Q(l5Var, etb.Y(etb.u0(i9), 6, 6), null, cub.M(i9));
         r7 r7Var4 = jc5Var.X2;
-        a8 d = r7Var4.d(1, 0, null, ue6.L0(2131743043), true, true, r7Var4.n0);
+        a8 d = r7Var4.d(1, 0, null, ue6.L0(2131743040), true, true, r7Var4.n0);
         jc5Var.l3 = d;
         d.n(true, false);
         r7 r7Var5 = jc5Var.X2;
-        a8 d2 = r7Var5.d(2, 0, null, ue6.L0(2131742996), true, true, r7Var5.n0);
+        a8 d2 = r7Var5.d(2, 0, null, ue6.L0(2131742993), true, true, r7Var5.n0);
         jc5Var.m3 = d2;
         d2.n(false, true);
         int i10 = etb.nh;
@@ -825,19 +825,19 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         paint3.setStyle(Paint.Style.STROKE);
         paint3.setStrokeWidth(gl.M(1.5f));
         paint3.setStrokeCap(Paint.Cap.ROUND);
-        a8 f = jc5Var.X2.f(null, ue6.L0(2131743041), 10, true, R.drawable.msg_voice_speaker);
+        a8 f = jc5Var.X2.f(null, ue6.L0(2131743038), 10, true, R.drawable.msg_voice_speaker);
         jc5Var.c3 = f;
         f.setItemHeight(56);
-        a8 f2 = jc5Var.X2.f(null, ue6.L0(2131742924), 11, true, R.drawable.msg_noise_on);
+        a8 f2 = jc5Var.X2.f(null, ue6.L0(2131742921), 11, true, R.drawable.msg_noise_on);
         jc5Var.d3 = f2;
         f2.setItemHeight(56);
         zb6 zb6Var = new zb6(yb6.a());
         jc5Var.f3 = zb6Var;
-        a8 f3 = jc5Var.X2.f(zb6Var, ue6.L0(2131744956), 14, false, 0);
+        a8 f3 = jc5Var.X2.f(zb6Var, ue6.L0(2131744953), 14, false, 0);
         jc5Var.e3 = f3;
         f3.setItemHeight(56);
         f3.setRightIcon(R.drawable.msg_settings);
-        f3.setSubtext(ue6.L0(yb6.a() ? 2131744954 : 2131744955));
+        f3.setSubtext(ue6.L0(yb6.a() ? 2131744951 : 2131744952));
         f3.getRightIcon().setBackground(etb.e0(etb.u0(i9), 1));
         int i11 = (ue6.a0 ? 3 : 5) | 16;
         ImageView rightIcon = f3.getRightIcon();
@@ -860,30 +860,30 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 view3.setLayoutParams(layoutParams);
             }
         }
-        jc5Var.e3.getRightIcon().setContentDescription(ue6.L0(2131744930));
+        jc5Var.e3.getRightIcon().setContentDescription(ue6.L0(2131744927));
         jc5Var.e3.getRightIcon().setOnClickListener(new u85(jc5Var, (byte) 1));
         TextView b4 = jc5Var.X2.b(yn2.f(0.3f, etb.u0(etb.Xg), -16777216));
         jc5Var.r3 = b4;
         ((ViewGroup.MarginLayoutParams) b4.getLayoutParams()).topMargin = 0;
         ((ViewGroup.MarginLayoutParams) b4.getLayoutParams()).bottomMargin = 0;
-        a8 f4 = jc5Var.X2.f(jc5Var.S2, ue6.L0(ae2.W(jc5Var.O2) ? 2131743127 : 2131743026), 6, true, R.drawable.msg_edit);
+        a8 f4 = jc5Var.X2.f(jc5Var.S2, ue6.L0(ae2.W(jc5Var.O2) ? 2131743124 : 2131743023), 6, true, R.drawable.msg_edit);
         jc5Var.b3 = f4;
-        a8 f5 = jc5Var.X2.f(jc5Var.S2, ue6.L0(2131743027), 7, false, R.drawable.msg_permissions);
+        a8 f5 = jc5Var.X2.f(jc5Var.S2, ue6.L0(2131743024), 7, false, R.drawable.msg_permissions);
         jc5Var.i3 = f5;
-        a8 e = jc5Var.X2.e(3, R.drawable.msg_link, ue6.L0(2131742979));
+        a8 e = jc5Var.X2.e(3, R.drawable.msg_link, ue6.L0(2131742976));
         jc5Var.a3 = e;
         fc5 fc5Var = new fc5();
         jc5Var.S2 = fc5Var;
-        a8 e2 = jc5Var.X2.e(9, R.drawable.msg_screencast, ue6.L0(2131743078));
+        a8 e2 = jc5Var.X2.e(9, R.drawable.msg_screencast, ue6.L0(2131743075));
         jc5Var.k3 = e2;
-        a8 f6 = jc5Var.X2.f(fc5Var, ue6.L0(2131742990), 5, true, 0);
+        a8 f6 = jc5Var.X2.f(fc5Var, ue6.L0(2131742987), 5, true, 0);
         jc5Var.j3 = f6;
         fc5Var.g = f6.getImageView();
-        a8 e3 = jc5Var.X2.e(12, R.drawable.menu_stream_comments_24, ue6.L0(2131743126));
+        a8 e3 = jc5Var.X2.e(12, R.drawable.menu_stream_comments_24, ue6.L0(2131743123));
         jc5Var.o3 = e3;
-        a8 e4 = jc5Var.X2.e(13, R.drawable._menu_stream_comments_off_24, ue6.L0(2131743128));
+        a8 e4 = jc5Var.X2.e(13, R.drawable._menu_stream_comments_off_24, ue6.L0(2131743125));
         jc5Var.p3 = e4;
-        a8 e5 = jc5Var.X2.e(4, R.drawable.msg_cancel, ue6.L0(jc5Var.b1() ? 2131743021 : ae2.W(jc5Var.O2) ? 2131743123 : 2131743022));
+        a8 e5 = jc5Var.X2.e(4, R.drawable.msg_cancel, ue6.L0(jc5Var.b1() ? 2131743018 : ae2.W(jc5Var.O2) ? 2131743120 : 2131743019));
         jc5Var.n3 = e5;
         jc5Var.X2.setPopupItemsSelectorColor(etb.u0(etb.Vg));
         jc5Var.X2.getPopupLayout().setFitItems(true);
@@ -1029,7 +1029,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         oa5Var.K = true;
         oa5Var.setFilters(new InputFilter[]{new InputFilter.LengthFilter(jc5Var.S1)});
         oa5Var.getEditText().setLinkTextColor(-11683585);
-        oa5Var.setHint(ue6.L0(2131743573));
+        oa5Var.setHint(ue6.L0(2131743570));
         oa5Var.getEditText().addTextChangedListener(new pa5(jc5Var));
         oa5Var.v();
         qa5 qa5Var = new qa5(jc5Var, launchActivity);
@@ -1281,7 +1281,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 launchActivity2 = launchActivity;
             }
             jc5Var.X1 = launchActivity2;
-            gl.d3(new on3((byte) 12));
+            gl.d3(new nn3((byte) 12));
         }
     }
 
@@ -1289,21 +1289,21 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         String str;
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (i == 0) {
-            return ue6.M0(2131743141, null);
+            return ue6.M0(2131743138, null);
         }
         if (i == 1) {
-            return (sharedInstance == null || !sharedInstance.isHeadsetPlugged()) ? ue6.M0(2131743142, null) : ue6.M0(2131743143, null);
+            return (sharedInstance == null || !sharedInstance.isHeadsetPlugged()) ? ue6.M0(2131743139, null) : ue6.M0(2131743140, null);
         }
         if (i != 2) {
             return null;
         }
-        return (sharedInstance == null || (str = sharedInstance.currentBluetoothDeviceName) == null) ? ue6.M0(2131743145, null) : str;
+        return (sharedInstance == null || (str = sharedInstance.currentBluetoothDeviceName) == null) ? ue6.M0(2131743142, null) : str;
     }
 
     public static String S0(int i) {
         String str;
         VoIPService sharedInstance = VoIPService.getSharedInstance();
-        return i == 2 ? (sharedInstance == null || (str = sharedInstance.currentBluetoothDeviceName) == null) ? ue6.M0(2131743140, null) : ue6.a0(null, null, 2131743139, str) : i == 1 ? (sharedInstance == null || !sharedInstance.isHeadsetPlugged()) ? ue6.M0(2131743137, null) : ue6.M0(2131743138, null) : ue6.M0(2131743136, null);
+        return i == 2 ? (sharedInstance == null || (str = sharedInstance.currentBluetoothDeviceName) == null) ? ue6.M0(2131743137, null) : ue6.a0(null, null, 2131743136, str) : i == 1 ? (sharedInstance == null || !sharedInstance.isHeadsetPlugged()) ? ue6.M0(2131743134, null) : ue6.M0(2131743135, null) : ue6.M0(2131743133, null);
     }
 
     public static String W0() {
@@ -1329,14 +1329,14 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
             boolean isConference = sharedInstance.isConference();
             hd hdVar = alertDialog$Builder.a;
             if (isConference) {
+                hdVar.S = ue6.M0(2131743107, null);
+                hdVar.U = ue6.M0(2131743108, null);
+            } else if (ae2.W(chat)) {
                 hdVar.S = ue6.M0(2131743110, null);
                 hdVar.U = ue6.M0(2131743111, null);
-            } else if (ae2.W(chat)) {
-                hdVar.S = ue6.M0(2131743113, null);
-                hdVar.U = ue6.M0(2131743114, null);
             } else {
-                hdVar.S = ue6.M0(2131743003, null);
-                hdVar.U = ue6.M0(2131743004, null);
+                hdVar.S = ue6.M0(2131743000, null);
+                hdVar.U = ue6.M0(2131743001, null);
             }
             sharedInstance.getAccount();
             vh2[] vh2VarArr = new vh2[1];
@@ -1360,11 +1360,11 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 }
                 vh2VarArr[0].setTag(0);
                 if (sharedInstance.isConference()) {
-                    vh2VarArr[0].e(ue6.M0(2131743112, null), "", false, false, false);
+                    vh2VarArr[0].e(ue6.M0(2131743109, null), "", false, false, false);
                 } else if (ae2.W(chat)) {
-                    vh2VarArr[0].e(ue6.M0(2131743115, null), "", false, false, false);
+                    vh2VarArr[0].e(ue6.M0(2131743112, null), "", false, false, false);
                 } else {
-                    vh2VarArr[0].e(ue6.M0(2131743005, null), "", false, false, false);
+                    vh2VarArr[0].e(ue6.M0(2131743002, null), "", false, false, false);
                 }
                 vh2VarArr[0].setPadding(ue6.a0 ? gl.M(16.0f) : gl.M(8.0f), 0, ue6.a0 ? gl.M(8.0f) : gl.M(16.0f), 0);
                 i.addView(vh2VarArr[0], vxe.o(-1, -2));
@@ -1372,7 +1372,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
             }
             alertDialog$Builder.n(i);
             hdVar.J = etb.gh;
-            alertDialog$Builder.j(ue6.M0(2131743006, null), new xn1((Object) yd2Var, (Object) vh2VarArr, selfId, (Object) runnable, (byte) 4));
+            alertDialog$Builder.j(ue6.M0(2131743003, null), new xn1((Object) yd2Var, (Object) vh2VarArr, selfId, (Object) runnable, (byte) 4));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             if (z) {
                 hdVar.Q0 = false;
@@ -1759,14 +1759,14 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         String str2 = "";
         t69 t69Var = this.z2;
         if (i == 7) {
-            M0 = ue6.M0(2131743035, null);
+            M0 = ue6.M0(2131743032, null);
             K5 = t69Var.K(or7.f3);
         } else {
             if (i != 6) {
                 if (i != 5) {
                     if (i == 0) {
-                        M0 = ue6.M0(2131742959, null);
-                        str2 = ue6.M0(2131742943, null);
+                        M0 = ue6.M0(2131742956, null);
+                        str2 = ue6.M0(2131742940, null);
                         byte b2 = this.v3;
                         if (b2 == 3) {
                             int i3 = t69Var.f;
@@ -1783,10 +1783,10 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                             K3 = t69Var.K(99);
                         }
                     } else if (i == 1) {
-                        M0 = ue6.M0(b1() ? 2131742874 : 2131742873, null);
+                        M0 = ue6.M0(b1() ? 2131742871 : 2131742870, null);
                         K3 = t69Var.K(this.v3 == 4 ? 99 : 69);
                     } else if (b1() && i == 2) {
-                        M0 = ue6.M0(2131742933, null);
+                        M0 = ue6.M0(2131742930, null);
                         K3 = t69Var.K(99);
                     } else {
                         if (i != 4) {
@@ -1805,8 +1805,8 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                                     if (i != 3) {
                                         M0 = ue6.M0(2131751766, null);
                                     } else {
-                                        M0 = ue6.M0(2131742933, null);
-                                        str2 = ue6.M0(2131742932, null);
+                                        M0 = ue6.M0(2131742930, null);
+                                        str2 = ue6.M0(2131742929, null);
                                     }
                                     z2 = z6;
                                     str = str2;
@@ -1974,8 +1974,8 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                             }
                             this.k1.invalidate();
                         }
-                        M0 = ue6.M0(2131742929, null);
-                        str2 = ue6.M0(2131742930, null);
+                        M0 = ue6.M0(2131742926, null);
+                        str2 = ue6.M0(2131742927, null);
                         K3 = t69Var.K(or7.R1);
                     }
                     K = K3;
@@ -2003,7 +2003,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                     }
                     this.k1.invalidate();
                 }
-                M0 = ue6.M0(2131742972, null);
+                M0 = ue6.M0(2131742969, null);
                 K4 = t69Var.K(377);
                 K = K4;
                 str = str2;
@@ -2030,7 +2030,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 }
                 this.k1.invalidate();
             }
-            M0 = ue6.M0(2131742980, null);
+            M0 = ue6.M0(2131742977, null);
             K5 = t69Var.K(or7.O5);
         }
         str = "";
@@ -2139,9 +2139,9 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
             boolean W = ae2.W(this.O2);
             a8 a8Var = this.n3;
             if (W) {
-                a8Var.setText(ue6.M0(2131743130, null));
+                a8Var.setText(ue6.M0(2131743127, null));
             } else {
-                a8Var.setText(ue6.M0(2131743037, null));
+                a8Var.setText(ue6.M0(2131743034, null));
             }
         }
         float f2 = this.K2;
@@ -2283,7 +2283,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         r95 r95Var = this.k1;
         if (sharedInstance == null) {
-            srcVar.c(R.drawable.msg_voiceshare, -1, 0, 0.3f, true, ue6.M0(2131743079, null), false, z);
+            srcVar.c(R.drawable.msg_voiceshare, -1, 0, 0.3f, true, ue6.M0(2131743076, null), false, z);
             boolean z2 = ae2.t0(this.O2) || (ae2.N(this.O2) && ae2.w(3, this.O2));
             kc5 kc5Var = (kc5) r95Var.c.get(srcVar);
             if (kc5Var != null) {
@@ -2301,13 +2301,13 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         boolean z3 = sharedInstance.isBluetoothOn() || sharedInstance.isBluetoothWillOn();
         boolean z4 = !z3 && sharedInstance.isSpeakerphoneOn();
         if (z3) {
-            srcVar.c(R.drawable.calls_bluetooth, -1, 0, 0.1f, true, ue6.M0(2131743145, null), false, z);
+            srcVar.c(R.drawable.calls_bluetooth, -1, 0, 0.1f, true, ue6.M0(2131743142, null), false, z);
         } else if (z4) {
-            srcVar.c(R.drawable.calls_speaker, -1, 0, 0.3f, true, ue6.M0(2131742881, null), false, z);
+            srcVar.c(R.drawable.calls_speaker, -1, 0, 0.3f, true, ue6.M0(2131742878, null), false, z);
         } else if (sharedInstance.isHeadsetPlugged()) {
-            srcVar.c(R.drawable.calls_headphones, -1, 0, 0.1f, true, ue6.M0(2131743143, null), false, z);
+            srcVar.c(R.drawable.calls_headphones, -1, 0, 0.1f, true, ue6.M0(2131743140, null), false, z);
         } else {
-            srcVar.c(R.drawable.calls_speaker, -1, 0, 0.1f, true, ue6.M0(2131742881, null), false, z);
+            srcVar.c(R.drawable.calls_speaker, -1, 0, 0.1f, true, ue6.M0(2131742878, null), false, z);
         }
         srcVar.b(z4, z);
         T0();
@@ -2444,12 +2444,12 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 boolean z11 = z3;
                 src srcVar5 = this.n1;
                 if (z5) {
-                    srcVar5.c(R.drawable.calls_video, -1, 0, 1.0f, true, ue6.M0(2131743131, null), !z11, z);
+                    srcVar5.c(R.drawable.calls_video, -1, 0, 1.0f, true, ue6.M0(2131743128, null), !z11, z);
                     srcVar5.b(true, false);
                 }
                 src srcVar6 = this.l1;
                 if (i2 != 0) {
-                    srcVar6.c(0, -1, 0, 1.0f, true, ue6.M0(2131743048, null), false, false);
+                    srcVar6.c(0, -1, 0, 1.0f, true, ue6.M0(2131743045, null), false, false);
                     srcVar6.b(true, false);
                 }
                 src srcVar7 = this.m1;
@@ -2474,7 +2474,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                     srcVar3.b(T0() != 1, z10);
                 }
                 src srcVar8 = srcVar3;
-                srcVar4.c(R.drawable.calls_decline, -1, etb.w0(null, etb.uh, false), 0.3f, false, ue6.M0(2131743006, null), false, false);
+                srcVar4.c(R.drawable.calls_decline, -1, etb.w0(null, etb.uh, false), 0.3f, false, ue6.M0(2131743003, null), false, false);
                 if (z9 && z6) {
                     F1(false);
                 }
@@ -2539,7 +2539,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         if (z8) {
         }
         src srcVar82 = srcVar3;
-        srcVar4.c(R.drawable.calls_decline, -1, etb.w0(null, etb.uh, false), 0.3f, false, ue6.M0(2131743006, null), false, false);
+        srcVar4.c(R.drawable.calls_decline, -1, etb.w0(null, etb.uh, false), 0.3f, false, ue6.M0(2131743003, null), false, false);
         if (z9) {
             F1(false);
         }
@@ -2660,10 +2660,10 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         v95 v95Var = this.T2;
         if (yd2Var == null) {
             if (ae2.W(this.O2)) {
-                v95Var.b(ue6.M0(2131743104, null), z);
+                v95Var.b(ue6.M0(2131743101, null), z);
                 return;
             } else {
-                v95Var.b(ue6.M0(2131742983, null), z);
+                v95Var.b(ue6.M0(2131742980, null), z);
                 return;
             }
         }
@@ -2681,11 +2681,11 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                     cb5Var2.setTitle(chat2.title);
                 }
                 if (!ae2.W(this.O2)) {
-                    v95Var.b(ue6.M0(2131742948, null), z);
+                    v95Var.b(ue6.M0(2131742945, null), z);
                 } else if (d1()) {
                     v95Var.b(this.O2.title, z);
                 } else {
-                    v95Var.b(ue6.M0(2131743089, null), z);
+                    v95Var.b(ue6.M0(2131743086, null), z);
                 }
             } else if (this.O2 == null) {
                 cb5Var.setTitle(ue6.M0(2131751780, null));
@@ -3127,9 +3127,9 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         if (qb5Var == null || qb5Var.getVisibility() != 0) {
             return;
         }
-        this.p1.c(R.drawable.calls_decline, -1, etb.w0(null, etb.uh, false), 0.3f, false, ue6.M0(2131743006, null), false, true);
+        this.p1.c(R.drawable.calls_decline, -1, etb.w0(null, etb.uh, false), 0.3f, false, ue6.M0(2131743003, null), false, true);
         F1(true);
-        this.n3.setText(ue6.M0(ae2.W(this.O2) ? 2131743123 : 2131743022, null));
+        this.n3.setText(ue6.M0(ae2.W(this.O2) ? 2131743120 : 2131743019, null));
         rb5 rb5Var = this.F1;
         rb5Var.setVisibility(0);
         r7 r7Var = this.Y2;
@@ -3371,7 +3371,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
         if (i == or7.M0) {
             if (((Integer) objArr[0]).intValue() == 6) {
                 String str = (String) objArr[1];
-                AlertDialog$Builder K = ij.K(getContext(), ue6.M0(2131742948, null), "GROUPCALL_PARTICIPANTS_TOO_MUCH".equals(str) ? ae2.W(this.O2) ? ue6.M0(2131743094, null) : ue6.M0(2131742961, null) : ("ANONYMOUS_CALLS_DISABLED".equals(str) || "GROUPCALL_ANONYMOUS_FORBIDDEN".equals(str)) ? ae2.W(this.O2) ? ue6.M0(2131743120, null) : ue6.M0(2131743012, null) : m00.k(new StringBuilder(ue6.M0(2131751062, null)), "\n", str));
+                AlertDialog$Builder K = ij.K(getContext(), ue6.M0(2131742945, null), "GROUPCALL_PARTICIPANTS_TOO_MUCH".equals(str) ? ae2.W(this.O2) ? ue6.M0(2131743091, null) : ue6.M0(2131742958, null) : ("ANONYMOUS_CALLS_DISABLED".equals(str) || "GROUPCALL_ANONYMOUS_FORBIDDEN".equals(str)) ? ae2.W(this.O2) ? ue6.M0(2131743117, null) : ue6.M0(2131743009, null) : m00.k(new StringBuilder(ue6.M0(2131751062, null)), "\n", str));
                 K.i(new c95(this, b3));
                 try {
                     K.o();
@@ -3408,7 +3408,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 while (i4 < this.q4.getChildCount()) {
                     View childAt2 = this.q4.getChildAt(i4);
                     if ((childAt2 instanceof a8) && childAt2.getTag() != null && ((Integer) childAt2.getTag()).intValue() == 10) {
-                        ((a8) childAt2).j(ue6.M0(TextUtils.isEmpty(groupCallParticipant2.about) ? 2131743148 : 2131743058, null), TextUtils.isEmpty(groupCallParticipant2.about) ? R.drawable.msg_addbio : R.drawable.msg_info, null);
+                        ((a8) childAt2).j(ue6.M0(TextUtils.isEmpty(groupCallParticipant2.about) ? 2131743145 : 2131743055, null), TextUtils.isEmpty(groupCallParticipant2.about) ? R.drawable.msg_addbio : R.drawable.msg_info, null);
                     }
                     i4++;
                 }
@@ -3455,7 +3455,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 while (i4 < this.q4.getChildCount()) {
                     View childAt3 = this.q4.getChildAt(i4);
                     if ((childAt3 instanceof a8) && childAt3.getTag() != null && ((Integer) childAt3.getTag()).intValue() == 10) {
-                        ((a8) childAt3).j(ue6.M0(TextUtils.isEmpty(groupCallParticipant.about) ? 2131743149 : 2131743059, null), TextUtils.isEmpty(groupCallParticipant.about) ? R.drawable.msg_addbio : R.drawable.msg_info, null);
+                        ((a8) childAt3).j(ue6.M0(TextUtils.isEmpty(groupCallParticipant.about) ? 2131743146 : 2131743056, null), TextUtils.isEmpty(groupCallParticipant.about) ? R.drawable.msg_addbio : R.drawable.msg_info, null);
                     }
                     i4++;
                 }
@@ -3971,7 +3971,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 if (str3 == null || !z) {
                     str5 = str4;
                 } else {
-                    str5 = ae2.W(this.O2) ? ue6.a0("VoipChannelInviteText", null, 2131743122, str4) : ue6.a0("VoipGroupInviteText", null, 2131743014, str4);
+                    str5 = ae2.W(this.O2) ? ue6.a0("VoipChannelInviteText", null, 2131743119, str4) : ue6.a0("VoipGroupInviteText", null, 2131743011, str4);
                 }
                 jb5 jb5Var = new jb5(this, getContext(), str5, str3, str4, str3);
                 this.g2 = jb5Var;
@@ -4122,17 +4122,17 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 TLRPC.Chat chat2 = this.O2;
                 String str5 = chat2 != null ? chat2.title : "";
                 if (i != 2) {
-                    textView3.setText(ue6.M0(2131743044, null));
-                    nm9.q(null, null, 2131743045, new Object[]{str, str5}, textView2);
+                    textView3.setText(ue6.M0(2131743041, null));
+                    nm9.q(null, null, 2131743042, new Object[]{str, str5}, textView2);
                 } else if (b1()) {
-                    textView3.setText(ue6.M0(2131743063, null));
-                    nm9.q(null, null, 2131743064, new Object[]{str}, textView2);
+                    textView3.setText(ue6.M0(2131743060, null));
+                    nm9.q(null, null, 2131743061, new Object[]{str}, textView2);
                 } else {
-                    textView3.setText(ue6.M0(2131742987, null));
+                    textView3.setText(ue6.M0(2131742984, null));
                     if (ae2.W(this.O2)) {
-                        nm9.q(null, null, 2131743106, new Object[]{str, str5}, textView2);
+                        nm9.q(null, null, 2131743103, new Object[]{str, str5}, textView2);
                     } else {
-                        nm9.q(null, null, 2131742988, new Object[]{str, str5}, textView2);
+                        nm9.q(null, null, 2131742985, new Object[]{str, str5}, textView2);
                     }
                 }
                 boolean z3 = ue6.a0;
@@ -4140,12 +4140,12 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 frameLayout2.addView(textView2, vxe.d(-2, -2.0f, (ue6.a0 ? 5 : 3) | 48, 24.0f, 57.0f, 24.0f, 9.0f));
                 if (i == 2) {
                     r12 = 0;
-                    alertDialog$Builder.j(ue6.M0(2131742953, null), new c54(this, X1, (byte) 5));
+                    alertDialog$Builder.j(ue6.M0(2131742950, null), new c54(this, X1, (byte) 5));
                 } else {
                     r12 = 0;
                     r12 = 0;
                     if (z2) {
-                        alertDialog$Builder.j(ue6.M0(2131743046, null), new bt0((Object) this, X1, j, (byte) 4));
+                        alertDialog$Builder.j(ue6.M0(2131743043, null), new bt0((Object) this, X1, j, (byte) 4));
                     }
                 }
                 alertDialog$Builder.g(ue6.M0(2131752562, r12), r12);
@@ -4221,10 +4221,10 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 int i7 = this.a;
                 Pattern pattern = ij.a;
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
-                String M0 = j > 0 ? ue6.M0(2131743410, null) : ue6.M0(2131751416, null);
+                String M0 = j > 0 ? ue6.M0(2131743407, null) : ue6.M0(2131751416, null);
                 final hd hdVar2 = alertDialog$Builder2.a;
                 hdVar2.S = M0;
-                hdVar2.U = ue6.M0(j > 0 ? 2131743038 : 2131751419, null);
+                hdVar2.U = ue6.M0(j > 0 ? 2131743035 : 2131751419, null);
                 FrameLayout frameLayout3 = new FrameLayout(context);
                 frameLayout3.setClipChildren(false);
                 if (j < 0) {
@@ -4243,7 +4243,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 EditText editText2 = new EditText(context);
                 int i8 = etb.Yg;
                 cub.X(editText2, i8, null);
-                editText2.setHint(j > 0 ? ue6.M0(2131743410, null) : ue6.M0(2131751416, null));
+                editText2.setHint(j > 0 ? ue6.M0(2131743407, null) : ue6.M0(2131751416, null));
                 editText2.setTextSize(1, 16.0f);
                 editText2.setBackground(etb.T(context));
                 editText2.setMaxLines(4);
@@ -4267,7 +4267,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 editText2.setSelection(editText2.getText().toString().length());
                 alertDialog$Builder2.n(viewGroup);
                 final kf kfVar = new kf(j, i7, (Object) editText2, (byte) 0);
-                alertDialog$Builder2.j(ue6.M0(2131745664, null), kfVar);
+                alertDialog$Builder2.j(ue6.M0(2131745661, null), kfVar);
                 alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                 hdVar2.O = new ve(editText2, true ? 1 : 0);
                 viewGroup.addView(editText2, vxe.d(-1, -2.0f, 0, 23.0f, 12.0f, 23.0f, 21.0f));
@@ -4324,11 +4324,11 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
             }
             ?? alertDialog$Builder3 = new AlertDialog$Builder(context2);
             if (j > 0) {
-                i3 = 2131743057;
+                i3 = 2131743054;
                 r15 = 0;
             } else {
                 r15 = 0;
-                i3 = 2131743056;
+                i3 = 2131743053;
             }
             String M02 = ue6.M0(i3, r15);
             hd hdVar3 = alertDialog$Builder3.a;
@@ -4349,7 +4349,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 str4 = null;
             } else {
                 str4 = null;
-                i4 = 2131743055;
+                i4 = 2131743052;
             }
             editText3.setHint(ue6.M0(i4, str4));
             editText3.setBackground(etb.T(context2));
@@ -4365,7 +4365,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                 editText.setGravity(ue6.a0 ? 5 : 3);
                 editText.setInputType(49152);
                 editText.setImeOptions(6);
-                editText.setHint(ue6.M0(2131748778, null));
+                editText.setHint(ue6.M0(2131748775, null));
                 editText.setBackground(etb.T(context2));
                 editText.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
             } else {
@@ -4385,7 +4385,7 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
             alertDialog$Builder3.n(i11);
             EditText editText4 = editText;
             ef efVar = new ef(editText3, j, i10, editText4);
-            alertDialog$Builder3.j(ue6.M0(2131745664, null), efVar);
+            alertDialog$Builder3.j(ue6.M0(2131745661, null), efVar);
             alertDialog$Builder3.g(ue6.M0(2131752562, null), null);
             byte b3 = 0;
             hdVar3.O = new ff(editText3, editText4, b3);
@@ -5139,35 +5139,35 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                             if (ze5Var.c()) {
                                 if (b1() && ze5Var.L) {
                                     str = null;
-                                    m00.s(null, 2131743036, arrayList, R.drawable.msg_handdown, arrayList2);
+                                    m00.s(null, 2131743033, arrayList, R.drawable.msg_handdown, arrayList2);
                                     arrayList3.add(7);
                                 } else {
                                     str = null;
                                 }
-                                arrayList.add(ue6.M0(ze5Var.b.getImageReceiver().E() ? 2131743147 : 2131742884, str));
+                                arrayList.add(ue6.M0(ze5Var.b.getImageReceiver().E() ? 2131743144 : 2131742881, str));
                                 arrayList2.add(Integer.valueOf(R.drawable.msg_addphoto));
                                 arrayList3.add(9);
                                 String str4 = participant.about;
                                 if (B1 > 0) {
                                     if (TextUtils.isEmpty(str4)) {
-                                        i4 = 2131743149;
+                                        i4 = 2131743146;
                                         str3 = null;
                                     } else {
                                         str3 = null;
-                                        i4 = 2131743059;
+                                        i4 = 2131743056;
                                     }
                                     arrayList.add(ue6.M0(i4, str3));
                                 } else {
-                                    arrayList.add(ue6.M0(TextUtils.isEmpty(str4) ? 2131743148 : 2131743058, null));
+                                    arrayList.add(ue6.M0(TextUtils.isEmpty(str4) ? 2131743145 : 2131743055, null));
                                 }
                                 arrayList2.add(Integer.valueOf(TextUtils.isEmpty(participant.about) ? R.drawable.msg_addbio : R.drawable.msg_info));
                                 arrayList3.add(10);
                                 if (B1 > 0) {
-                                    i3 = 2131743057;
+                                    i3 = 2131743054;
                                     str2 = null;
                                 } else {
                                     str2 = null;
-                                    i3 = 2131743056;
+                                    i3 = 2131743053;
                                 }
                                 arrayList.add(ue6.M0(i3, str2));
                                 arrayList2.add(Integer.valueOf(R.drawable.msg_edit));
@@ -5175,14 +5175,14 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                             } else if (B0()) {
                                 if (!b1() && z && participant.muted) {
                                     if (b1() && participant.muted_by_you) {
-                                        m00.t(null, 2131742960, arrayList, arrayList2, valueOf3);
+                                        m00.t(null, 2131742957, arrayList, arrayList2, valueOf3);
                                         arrayList3.add(4);
                                     }
                                 } else if (!participant.muted || participant.can_self_unmute) {
-                                    m00.t(null, 2131743001, arrayList, arrayList2, num3);
+                                    m00.t(null, 2131742998, arrayList, arrayList2, num3);
                                     arrayList3.add(0);
                                 } else {
-                                    arrayList.add(ue6.M0(2131743042, null));
+                                    arrayList.add(ue6.M0(2131743039, null));
                                     if (participant.raise_hand_rating != 0) {
                                         arrayList2.add(Integer.valueOf(R.drawable.msg_allowspeak));
                                     } else {
@@ -5194,20 +5194,20 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                                 if (peer != null) {
                                     long j3 = peer.channel_id;
                                     if (j3 != 0 && !ae2.m0(this.a, j3)) {
-                                        m00.s(null, 2131742995, arrayList, R.drawable.msg_channel, arrayList2);
+                                        m00.s(null, 2131742992, arrayList, R.drawable.msg_channel, arrayList2);
                                         arrayList3.add(num2);
                                         if (b1()) {
                                             i = z ? 2 : 2;
                                         } else {
                                             yd2 yd2Var = this.P2;
                                             if (yd2Var != null && (groupCall = yd2Var.b) != null && groupCall.creator) {
-                                                m00.s(null, 2131742953, arrayList, R.drawable.msg_block2, arrayList2);
+                                                m00.s(null, 2131742950, arrayList, R.drawable.msg_block2, arrayList2);
                                                 arrayList3.add(Integer.valueOf(i));
                                             }
                                         }
                                     }
                                 }
-                                m00.s(null, 2131742993, arrayList, R.drawable.msg_openprofile, arrayList2);
+                                m00.s(null, 2131742990, arrayList, R.drawable.msg_openprofile, arrayList2);
                                 arrayList3.add(num);
                                 if (b1()) {
                                 }
@@ -5215,21 +5215,21 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                                 Integer num4 = num;
                                 Integer num5 = num2;
                                 if (participant.muted_by_you) {
-                                    m00.t(null, 2131742960, arrayList, arrayList2, valueOf3);
+                                    m00.t(null, 2131742957, arrayList, arrayList2, valueOf3);
                                     arrayList3.add(4);
                                 } else {
-                                    m00.t(null, 2131743000, arrayList, arrayList2, num3);
+                                    m00.t(null, 2131742997, arrayList, arrayList2, num3);
                                     arrayList3.add(5);
                                 }
                                 TLRPC.Peer peer2 = participant.peer;
                                 if (peer2 != null) {
                                     long j4 = peer2.channel_id;
                                     if (j4 != 0 && !ae2.m0(this.a, j4)) {
-                                        m00.t(null, 2131742995, arrayList, arrayList2, valueOf);
+                                        m00.t(null, 2131742992, arrayList, arrayList2, valueOf);
                                         arrayList3.add(num5);
                                     }
                                 }
-                                m00.t(null, 2131742994, arrayList, arrayList2, valueOf);
+                                m00.t(null, 2131742991, arrayList, arrayList2, valueOf);
                                 arrayList3.add(num4);
                             }
                             int size2 = arrayList.size();
@@ -5450,9 +5450,9 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
             boolean W = ae2.W(this.O2);
             lj5 lj5Var2 = this.b2;
             if (W) {
-                lj5Var2.setText(ue6.M0(2131743107, null));
+                lj5Var2.setText(ue6.M0(2131743104, null));
             } else {
-                lj5Var2.setText(ue6.M0(2131742989, null));
+                lj5Var2.setText(ue6.M0(2131742986, null));
             }
             this.b2.b();
         }
@@ -6278,14 +6278,14 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
             a8Var4.setVisibility(0);
         }
         a8Var4.setIcon(wja.E0 ? R.drawable.msg_noise_on : R.drawable.msg_noise_off);
-        a8Var4.setSubtext(ue6.M0(wja.E0 ? 2131742922 : 2131742923, null));
+        a8Var4.setSubtext(ue6.M0(wja.E0 ? 2131742919 : 2131742920, null));
         yd2 yd2Var5 = this.P2;
         int i = (yd2Var5 == null || yd2Var5.k() || !DictationAsr.G()) ? 8 : 0;
         a8 a8Var5 = this.e3;
         a8Var5.setVisibility(i);
         boolean a = yb6.a();
         this.f3.a(a, false);
-        a8Var5.setSubtext(ue6.M0(a ? 2131744954 : 2131744955, null));
+        a8Var5.setSubtext(ue6.M0(a ? 2131744951 : 2131744952, null));
         B1();
         boolean B0 = B0();
         a8 a8Var6 = this.n3;
@@ -6327,18 +6327,18 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
                     this.t3 = w85Var2;
                     gl.e3(w85Var2, 1000L);
                 }
-                a8Var8.setText(ue6.M0(2131742965, null));
+                a8Var8.setText(ue6.M0(2131742962, null));
             } else {
                 if (w85Var != null) {
                     gl.r(w85Var);
                     this.t3 = null;
                 }
-                a8Var8.setText(ue6.M0(2131742990, null));
+                a8Var8.setText(ue6.M0(2131742987, null));
             }
             if (VoIPService.getSharedInstance() == null || VoIPService.getSharedInstance().getVideoState(true) != 2) {
-                a8Var9.j(ue6.M0(2131743078, null), R.drawable.msg_screencast, null);
+                a8Var9.j(ue6.M0(2131743075, null), R.drawable.msg_screencast, null);
             } else {
-                a8Var9.j(ue6.M0(2131743076, null), R.drawable.msg_screencast_off, null);
+                a8Var9.j(ue6.M0(2131743073, null), R.drawable.msg_screencast_off, null);
             }
             D1();
         } else {
@@ -6350,11 +6350,11 @@ public final class jc5 extends yx0 implements kr7, VoIPService.StateListener, y9
             } else if (z4) {
                 r7Var2.setVisibility(8);
                 a8Var9.setVisibility(0);
-                a8Var9.j(ue6.M0(2131743076, null), R.drawable.msg_screencast_off, null);
-                a8Var9.setContentDescription(ue6.M0(2131743076, null));
+                a8Var9.j(ue6.M0(2131743073, null), R.drawable.msg_screencast_off, null);
+                a8Var9.setContentDescription(ue6.M0(2131743073, null));
             } else {
-                a8Var9.j(ue6.M0(2131743078, null), R.drawable.msg_screencast, null);
-                a8Var9.setContentDescription(ue6.M0(2131743078, null));
+                a8Var9.j(ue6.M0(2131743075, null), R.drawable.msg_screencast, null);
+                a8Var9.setContentDescription(ue6.M0(2131743075, null));
                 r7Var2.setVisibility(8);
                 a8Var9.setVisibility(0);
             }

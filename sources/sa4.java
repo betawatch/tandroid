@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class sa4 extends wg0 {
     public final ArrayList d;
@@ -32,26 +32,26 @@ public final class sa4 extends wg0 {
         ArrayList arrayList2 = new ArrayList();
         fg7 s1 = fg7.s1(dgc.t0);
         if (i == 0) {
-            arrayList2.add(new qa4(R.drawable.msg_stories_order, 20, ue6.M0(2131746658, null), ue6.M0(2131746657, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_stealth, 15, ue6.M0(2131746652, null), ue6.M0(2131746651, null)));
-            arrayList2.add(new qa4(R.drawable.menu_quality_hd, 25, ue6.M0(2131746656, null), ue6.M0(2131746655, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_views, 16, ue6.M0(2131746650, null), ue6.M0(2131746649, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_timer, 17, ue6.M0(2131746662, null), ue6.M0(2131746661, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_save, 18, ue6.M0(2131746654, null), ue6.M0(2131746653, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_caption, 21, ue6.M0(2131746664, null), ue6.M0(2131746663, null)));
-            arrayList2.add(new qa4(R.drawable.msg_stories_link, 19, ue6.M0(2131746660, null), ue6.M0(2131746659, null)));
+            arrayList2.add(new qa4(R.drawable.msg_stories_order, 20, ue6.M0(2131746655, null), ue6.M0(2131746654, null)));
+            arrayList2.add(new qa4(R.drawable.msg_stories_stealth, 15, ue6.M0(2131746649, null), ue6.M0(2131746648, null)));
+            arrayList2.add(new qa4(R.drawable.menu_quality_hd, 25, ue6.M0(2131746653, null), ue6.M0(2131746652, null)));
+            arrayList2.add(new qa4(R.drawable.msg_stories_views, 16, ue6.M0(2131746647, null), ue6.M0(2131746646, null)));
+            arrayList2.add(new qa4(R.drawable.msg_stories_timer, 17, ue6.M0(2131746659, null), ue6.M0(2131746658, null)));
+            arrayList2.add(new qa4(R.drawable.msg_stories_save, 18, ue6.M0(2131746651, null), ue6.M0(2131746650, null)));
+            arrayList2.add(new qa4(R.drawable.msg_stories_caption, 21, ue6.M0(2131746661, null), ue6.M0(2131746660, null)));
+            arrayList2.add(new qa4(R.drawable.msg_stories_link, 19, ue6.M0(2131746657, null), ue6.M0(2131746656, null)));
         } else if (i == 1) {
             sparseIntArray = s1.F0;
-            arrayList2.add(new qa4(R.drawable.menu_premium_location, 29, ue6.M0(2131746772, null), ue6.M0(2131746771, null)));
-            arrayList2.add(new qa4(R.drawable.menu_premium_clock, 30, ue6.M0(2131746770, null), ue6.M0(2131746769, null)));
-            arrayList2.add(new qa4(R.drawable.menu_quickreply, 31, ue6.M0(2131746768, null), ue6.M0(2131746767, null)));
-            arrayList2.add(new qa4(R.drawable.menu_feature_status, 32, ue6.M0(2131746776, null), ue6.M0(2131746775, null)));
-            arrayList2.add(new qa4(R.drawable.menu_premium_away, 33, ue6.M0(2131746783, null), ue6.M0(2131746782, null)));
-            arrayList2.add(new qa4(R.drawable.menu_premium_chatbot, 34, ue6.M0(2131746778, null), ue6.M0(2131746777, null)));
-            arrayList2.add(new qa4(R.drawable.menu_feature_intro, 36, ue6.M0(2131746774, null), ue6.M0(2131746773, null)));
-            arrayList2.add(new qa4(R.drawable.menu_premium_chatlink, 37, ue6.M0(2131746781, null), ue6.M0(2131746780, null)));
+            arrayList2.add(new qa4(R.drawable.menu_premium_location, 29, ue6.M0(2131746769, null), ue6.M0(2131746768, null)));
+            arrayList2.add(new qa4(R.drawable.menu_premium_clock, 30, ue6.M0(2131746767, null), ue6.M0(2131746766, null)));
+            arrayList2.add(new qa4(R.drawable.menu_quickreply, 31, ue6.M0(2131746765, null), ue6.M0(2131746764, null)));
+            arrayList2.add(new qa4(R.drawable.menu_feature_status, 32, ue6.M0(2131746773, null), ue6.M0(2131746772, null)));
+            arrayList2.add(new qa4(R.drawable.menu_premium_away, 33, ue6.M0(2131746780, null), ue6.M0(2131746779, null)));
+            arrayList2.add(new qa4(R.drawable.menu_premium_chatbot, 34, ue6.M0(2131746775, null), ue6.M0(2131746774, null)));
+            arrayList2.add(new qa4(R.drawable.menu_feature_intro, 36, ue6.M0(2131746771, null), ue6.M0(2131746770, null)));
+            arrayList2.add(new qa4(R.drawable.menu_premium_chatlink, 37, ue6.M0(2131746778, null), ue6.M0(2131746777, null)));
             if (sparseIntArray != null) {
-                Collections.sort(arrayList2, new vz0(sparseIntArray, (byte) 4));
+                Collections.sort(arrayList2, new vz0(sparseIntArray, (byte) 5));
             }
             arrayList.add(new qa4(0));
             arrayList.addAll(arrayList2);

@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bn1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -84,7 +84,7 @@ public final /* synthetic */ class bn1 implements Runnable {
                         eVar.getMessagesController().j4(tL_chatlists_exportedInvites.users, false);
                         new xg4(eVar, lf7Var, tL_chatlists_exportedInvites.invites).show();
                     } else if (tL_error == null || !"FILTER_ID_INVALID".equals(tL_error.text) || lf7Var.d()) {
-                        psb.y(null, 2131743524, p31.b0(eVar), null);
+                        psb.y(null, 2131743521, p31.b0(eVar), null);
                     } else {
                         new xg4(eVar, lf7Var, null).show();
                     }

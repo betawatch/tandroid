@@ -9,7 +9,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class sg3 {
     public final tg3 a;
@@ -43,11 +43,11 @@ public final class sg3 {
                 ArrayList l = fg7.s1(i).h4.l(chat.id);
                 if (l == null || l.isEmpty()) {
                     if (fg7.s1(i).h4.e(chat.id)) {
-                        this.g = ue6.M0(ae2.p0(chat) ? 2131747911 : 2131747858, null);
+                        this.g = ue6.M0(ae2.p0(chat) ? 2131747908 : 2131747855, null);
                         return;
                     }
                     fg7.s1(i).h4.n(0, chat.id, true);
-                    this.g = ue6.M0(2131748525, null);
+                    this.g = ue6.M0(2131748522, null);
                     this.e = true;
                     return;
                 }

@@ -37,7 +37,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class pw8 extends tb9 {
     public final Context c;
@@ -112,7 +112,7 @@ public final class pw8 extends tb9 {
                         spannableStringBuilder.append((CharSequence) ", ");
                     }
                 }
-                String M0 = ue6.M0(2131743313, null);
+                String M0 = ue6.M0(2131743310, null);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(M0);
                 int indexOf = M0.indexOf("%1$s");
                 if (indexOf >= 0) {
@@ -318,18 +318,18 @@ public final class pw8 extends tb9 {
                     if (!ae2.T(profileActivity.F2) || profileActivity.F2.megagroup || profileActivity.L3 == -1) {
                         li5Var.setText(ue6.L0(2131748943));
                     } else {
-                        li5Var.setText(ue6.L0(2131745945));
+                        li5Var.setText(ue6.L0(2131745942));
                     }
                 } else if (i == profileActivity.w4) {
                     li5Var.setText(ue6.L0(2131752341));
                 } else if (i == profileActivity.f3) {
-                    li5Var.setText(ue6.L0(2131745701));
+                    li5Var.setText(ue6.L0(2131745698));
                 } else if (i == profileActivity.T2) {
                     li5Var.setText(ue6.L0(2131754705));
                 } else if (i == profileActivity.q3) {
-                    li5Var.setText(ue6.L0(2131745197));
+                    li5Var.setText(ue6.L0(2131745194));
                 } else if (i == profileActivity.v3) {
-                    li5Var.setText(ue6.L0(2131745204));
+                    li5Var.setText(ue6.L0(2131745201));
                 } else if (i == profileActivity.q4) {
                     li5Var.setText(ue6.L0(2131752981));
                 }
@@ -349,7 +349,7 @@ public final class pw8 extends tb9 {
                         boolean z12 = (tL_birthday.flags & 1) != 0;
                         int years = z12 ? Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears() : -1;
                         String d0 = UserInfoActivity.d0(Y1.birthday);
-                        hqbVar.c(yw3.p(z12 ? ue6.G(years, d ? "ProfileBirthdayTodayValueYear" : "ProfileBirthdayValueYear", d0) : ue6.Z(d ? 2131746440 : 2131746437, d0), hqbVar.a, new j95((Object) this, (Object) zc9Var, i, (byte) 28)), ue6.L0(d ? 2131746441 : 2131746443), (!profileActivity.q1 && profileActivity.P3 == -1 && profileActivity.Q3 == -1) ? false : true);
+                        hqbVar.c(yw3.p(z12 ? ue6.G(years, d ? "ProfileBirthdayTodayValueYear" : "ProfileBirthdayValueYear", d0) : ue6.Z(d ? 2131746437 : 2131746434, d0), hqbVar.a, new j95((Object) this, (Object) zc9Var, i, (byte) 28)), ue6.L0(d ? 2131746438 : 2131746440), (!profileActivity.q1 && profileActivity.P3 == -1 && profileActivity.Q3 == -1) ? false : true);
                         if (!profileActivity.s1 && d && !profileActivity.getMessagesController().N3()) {
                             b = 1;
                             z = false;
@@ -373,14 +373,14 @@ public final class pw8 extends tb9 {
                             }
                             boolean z13 = str8 == null && str8.matches("888\\d{8}");
                             profileActivity.g5 = z13;
-                            hqbVar.c(L02, ue6.L0(!z13 ? 2131754236 : 2131747008), false);
+                            hqbVar.c(L02, ue6.L0(!z13 ? 2131754236 : 2131747005), false);
                         }
-                        L02 = ue6.L0(2131747011);
+                        L02 = ue6.L0(2131747008);
                         str8 = null;
                         if (str8 == null) {
                         }
                         profileActivity.g5 = z13;
-                        hqbVar.c(L02, ue6.L0(!z13 ? 2131754236 : 2131747008), false);
+                        hqbVar.c(L02, ue6.L0(!z13 ? 2131754236 : 2131747005), false);
                     } else if (i == profileActivity.I3) {
                         TLRPC.UserFull Y12 = profileActivity.getMessagesController().Y1(profileActivity.e1);
                         if (Y12 != null) {
@@ -395,7 +395,7 @@ public final class pw8 extends tb9 {
                             } else {
                                 h0 = z77.h0(z77.w5(tL_textWithEntities), false);
                             }
-                            hqbVar.d(h0, ue6.L0(2131746367), ue6.L0(2131746366));
+                            hqbVar.d(h0, ue6.L0(2131746364), ue6.L0(2131746363));
                         }
                     } else if (i == profileActivity.M3) {
                         ArrayList arrayList2 = new ArrayList();
@@ -421,7 +421,7 @@ public final class pw8 extends tb9 {
                                             }
                                         }
                                     }
-                                    String L04 = ue6.L0(2131743319);
+                                    String L04 = ue6.L0(2131743316);
                                     if (str5 == null) {
                                         String concat = "@".concat(str5);
                                         if (tL_username == null || tL_username.editable) {
@@ -454,7 +454,7 @@ public final class pw8 extends tb9 {
                             }
                             if (TextUtils.isEmpty(str5)) {
                             }
-                            String L042 = ue6.L0(2131743319);
+                            String L042 = ue6.L0(2131743316);
                             if (str5 == null) {
                             }
                             z = !profileActivity.s1;
@@ -516,16 +516,16 @@ public final class pw8 extends tb9 {
                     } else if (i == profileActivity.U2) {
                         i3 = ((e) profileActivity).currentAccount;
                         TLRPC.User f = dgc.h(i3).f();
-                        hqbVar.c((f == null || (str2 = f.phone) == null || str2.length() == 0) ? ue6.L0(2131747549) : psb.l(new StringBuilder("+"), f.phone, pb8.f()), ue6.L0(2131743903), true);
+                        hqbVar.c((f == null || (str2 = f.phone) == null || str2.length() == 0) ? ue6.L0(2131747546) : psb.l(new StringBuilder("+"), f.phone, pb8.f()), ue6.L0(2131743900), true);
                         hqbVar.setContentDescriptionValueFirst(false);
                     } else if (i == profileActivity.W2) {
                         i2 = ((e) profileActivity).currentAccount;
                         TLRPC.User f2 = dgc.h(i2).f();
-                        String L05 = ue6.L0(2131743319);
+                        String L05 = ue6.L0(2131743316);
                         if (f2 == null || f2.usernames.size() <= 0) {
                             String p = rgc.p(f2);
                             if (f2 == null || TextUtils.isEmpty(p)) {
-                                L0 = ue6.L0(2131743306);
+                                L0 = ue6.L0(2131743303);
                                 charSequence = L05;
                             } else {
                                 L0 = m00.i("@", p);
@@ -548,7 +548,7 @@ public final class pw8 extends tb9 {
                             if (str == null) {
                                 str = f2.username;
                             }
-                            L0 = (str == null || TextUtils.isEmpty(str)) ? ue6.L0(2131743306) : "@".concat(str);
+                            L0 = (str == null || TextUtils.isEmpty(str)) ? ue6.L0(2131743303) : "@".concat(str);
                             charSequence = E(str, f2.usernames, L05);
                         }
                         hqbVar.c(L0, charSequence, true);
@@ -592,7 +592,7 @@ public final class pw8 extends tb9 {
                     if (user == null) {
                         user = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.w2.id));
                     }
-                    t1Var.f(profileActivity.w2.about, ue6.L0(2131743410), profileActivity.s2 || !(user == null || !user.premium || profileActivity.w2.about == null));
+                    t1Var.f(profileActivity.w2.about, ue6.L0(2131743407), profileActivity.s2 || !(user == null || !user.premium || profileActivity.w2.about == null));
                     break;
                 } else if (i == profileActivity.L3) {
                     String str15 = profileActivity.v2.about;
@@ -605,11 +605,11 @@ public final class pw8 extends tb9 {
                     TLRPC.UserFull userFull = profileActivity.w2;
                     if (userFull == null || !TextUtils.isEmpty(userFull.about)) {
                         TLRPC.UserFull userFull2 = profileActivity.w2;
-                        t1Var.f(userFull2 == null ? ue6.L0(2131748525) : userFull2.about, ue6.L0(2131743410), profileActivity.getUserConfig().p());
+                        t1Var.f(userFull2 == null ? ue6.L0(2131748522) : userFull2.about, ue6.L0(2131743407), profileActivity.getUserConfig().p());
                         TLRPC.UserFull userFull3 = profileActivity.w2;
                         profileActivity.A2 = userFull3 != null ? userFull3.about : null;
                     } else {
-                        t1Var.f(ue6.L0(2131743410), ue6.L0(2131743409), false);
+                        t1Var.f(ue6.L0(2131743407), ue6.L0(2131743406), false);
                         profileActivity.A2 = null;
                     }
                     t1Var.setMoreButtonDisabled(true);
@@ -626,9 +626,9 @@ public final class pw8 extends tb9 {
                 xpbVar.setTag(Integer.valueOf(i24));
                 if (i == profileActivity.t4) {
                     int i25 = profileActivity.getMessagesController().a1(Integer.valueOf(bh3.h(profileActivity.i1))).ttl;
-                    xpbVar.q(ue6.L0(2131748333), i25 == 0 ? ue6.L0(2131745079) : ue6.c0(i25), false, false);
+                    xpbVar.q(ue6.L0(2131748330), i25 == 0 ? ue6.L0(2131745076) : ue6.c0(i25), false, false);
                 } else if (i == profileActivity.O4) {
-                    xpbVar.k(ue6.L0(2131743556), false);
+                    xpbVar.k(ue6.L0(2131743553), false);
                     xpbVar.g(-1, etb.p7);
                 } else if (i == profileActivity.u4) {
                     ap5 ap5Var = new ap5();
@@ -648,9 +648,9 @@ public final class pw8 extends tb9 {
                 } else if (i == profileActivity.P4) {
                     xpbVar.g(-1, etb.o6);
                     if (profileActivity.F2.megagroup) {
-                        xpbVar.k(ue6.L0(2131746378), false);
+                        xpbVar.k(ue6.L0(2131746375), false);
                     } else {
-                        xpbVar.k(ue6.L0(2131746379), false);
+                        xpbVar.k(ue6.L0(2131746376), false);
                     }
                 } else if (i == profileActivity.A4) {
                     TLRPC.ChatFull chatFull2 = profileActivity.v2;
@@ -668,7 +668,7 @@ public final class pw8 extends tb9 {
                     }
                 } else if (i == profileActivity.B4) {
                     if (profileActivity.v2 != null) {
-                        xpbVar.s(ue6.L0(2131744079), String.format("%d", Integer.valueOf(profileActivity.v2.requests_pending)), R.drawable.msg_requests, i != profileActivity.K4 - 1);
+                        xpbVar.s(ue6.L0(2131744076), String.format("%d", Integer.valueOf(profileActivity.v2.requests_pending)), R.drawable.msg_requests, i != profileActivity.K4 - 1);
                     }
                 } else if (i == profileActivity.C4) {
                     if (profileActivity.v2 != null) {
@@ -745,7 +745,7 @@ public final class pw8 extends tb9 {
                     int i28 = i + 1;
                     xpbVar.o(R.drawable.msg_contact_add, ue6.L0(2131754394), profileActivity.K4 == -1 || (i28 >= profileActivity.x4 && i28 < profileActivity.y4));
                 } else if (i == profileActivity.V3) {
-                    xpbVar.k(ue6.L0(2131745317), true);
+                    xpbVar.k(ue6.L0(2131745314), true);
                 } else if (i == profileActivity.a4) {
                     xpbVar.o(R.drawable.msg_contact_add, ue6.L0(2131754370), false);
                     xpbVar.g(i23, i24);
@@ -755,13 +755,13 @@ public final class pw8 extends tb9 {
                 } else if (i == profileActivity.Y3) {
                     TLRPC.Chat M02 = profileActivity.getMessagesController().M0(Long.valueOf(-profileActivity.f5));
                     if (M02 == null || !ae2.w(2, M02)) {
-                        xpbVar.o(R.drawable.msg_report, ue6.L0(2131745928), false);
+                        xpbVar.o(R.drawable.msg_report, ue6.L0(2131745925), false);
                     } else {
-                        xpbVar.o(R.drawable.msg_block2, ue6.L0(2131745927), false);
+                        xpbVar.o(R.drawable.msg_block2, ue6.L0(2131745924), false);
                     }
                     xpbVar.g(etb.q7, etb.p7);
                 } else if (i == profileActivity.W3) {
-                    xpbVar.k(ue6.L0(2131745903), false);
+                    xpbVar.k(ue6.L0(2131745900), false);
                     int i29 = etb.p7;
                     xpbVar.g(-1, i29);
                     xpbVar.g(-1, i29);
@@ -769,9 +769,9 @@ public final class pw8 extends tb9 {
                     xpbVar.u(ue6.L0(2131748800), ue6.j0(), false, R.drawable.msg2_language, false);
                     xpbVar.setImageLeft(23);
                 } else if (i == profileActivity.g3) {
-                    xpbVar.o(R.drawable.msg2_notifications, ue6.L0(2131747639), true);
+                    xpbVar.o(R.drawable.msg2_notifications, ue6.L0(2131747636), true);
                 } else if (i == profileActivity.i3) {
-                    xpbVar.o(R.drawable.msg2_secret, ue6.L0(2131746490), true);
+                    xpbVar.o(R.drawable.msg2_secret, ue6.L0(2131746487), true);
                 } else if (i == profileActivity.j3) {
                     xpbVar.o(R.drawable.msg2_data, ue6.L0(2131751634), true);
                 } else if (i == profileActivity.k3) {
@@ -779,15 +779,15 @@ public final class pw8 extends tb9 {
                 } else if (i == profileActivity.l3) {
                     xpbVar.o(R.drawable.msg2_folder, ue6.L0(2131750648), true);
                 } else if (i == profileActivity.n3) {
-                    xpbVar.o(R.drawable.msg2_sticker, ue6.L0(2131744504), true);
+                    xpbVar.o(R.drawable.msg2_sticker, ue6.L0(2131744501), true);
                 } else if (i == profileActivity.m3) {
-                    xpbVar.o(R.drawable.msg2_battery, ue6.L0(2131746785), true);
+                    xpbVar.o(R.drawable.msg2_battery, ue6.L0(2131746782), true);
                 } else if (i == profileActivity.r3) {
                     xpbVar.o(R.drawable.msg2_ask_question, ue6.L0(2131753971), true);
                 } else if (i == profileActivity.s3) {
-                    xpbVar.o(R.drawable.msg2_help, ue6.L0(2131743885), true);
+                    xpbVar.o(R.drawable.msg2_help, ue6.L0(2131743882), true);
                 } else if (i == profileActivity.t3) {
-                    xpbVar.o(R.drawable.msg2_policy, ue6.L0(2131746502), false);
+                    xpbVar.o(R.drawable.msg2_policy, ue6.L0(2131746499), false);
                 } else if (i == profileActivity.w3) {
                     xpbVar.k(ue6.L0(2131751570), true);
                 } else if (i == profileActivity.x3) {
@@ -801,7 +801,7 @@ public final class pw8 extends tb9 {
                 } else if (i == profileActivity.P2) {
                     profileActivity.W.K(86);
                     profileActivity.W.G();
-                    xpbVar.p(ue6.L0(2131745234), profileActivity.W, false);
+                    xpbVar.p(ue6.L0(2131745231), profileActivity.W, false);
                     xpbVar.g(etb.v6, etb.u6);
                     xpbVar.getImageView().setPadding(0, 0, 0, gl.M(8.0f));
                     xpbVar.setImageLeft(12);
@@ -812,13 +812,13 @@ public final class pw8 extends tb9 {
                 } else if (i == profileActivity.d4) {
                     xpbVar.o(R.drawable.msg_groups_create, ue6.L0(2131754365), false);
                 } else if (i == profileActivity.f4) {
-                    xpbVar.p(ue6.L0(2131743874), new ul(gl.M(24.0f), gl.M(24.0f), sp8.d().f), true);
+                    xpbVar.p(ue6.L0(2131743871), new ul(gl.M(24.0f), gl.M(24.0f), sp8.d().f), true);
                     xpbVar.setImageLeft(23);
                 } else if (i == profileActivity.g4) {
                     i12 = ((e) profileActivity).currentAccount;
                     j2b t = j2b.t(i12);
                     long j = t.m().amount;
-                    String L07 = ue6.L0(2131748350);
+                    String L07 = ue6.L0(2131748347);
                     CharSequence charSequence2 = str10;
                     if (t.e) {
                         charSequence2 = str10;
@@ -832,7 +832,7 @@ public final class pw8 extends tb9 {
                     i11 = ((e) profileActivity).currentAccount;
                     j2b I = j2b.I(i11);
                     long j2 = I.m().amount;
-                    String L08 = ue6.L0(2131748046);
+                    String L08 = ue6.L0(2131748043);
                     CharSequence charSequence3 = str10;
                     if (I.e) {
                         charSequence3 = str10;
@@ -843,10 +843,10 @@ public final class pw8 extends tb9 {
                     xpbVar.s(L08, charSequence3, R.drawable.settings_gram_24, true);
                     xpbVar.setImageLeft(23);
                 } else if (i == profileActivity.i4) {
-                    xpbVar.o(R.drawable.menu_shop, ue6.L0(2131743895), true);
+                    xpbVar.o(R.drawable.menu_shop, ue6.L0(2131743892), true);
                     xpbVar.setImageLeft(23);
                 } else if (i == profileActivity.j4) {
-                    xpbVar.o(R.drawable.menu_gift, ue6.L0(2131745357), false);
+                    xpbVar.o(R.drawable.menu_gift, ue6.L0(2131745354), false);
                     xpbVar.setImageLeft(23);
                 } else {
                     i5 = profileActivity.botPermissionLocation;
@@ -906,15 +906,15 @@ public final class pw8 extends tb9 {
                     if (g == 3 && g2 != Integer.MAX_VALUE) {
                         int currentTime = g2 - profileActivity.getConnectionsManager().getCurrentTime();
                         if (currentTime <= 0) {
-                            str11 = z16 ? ue6.L0(2131747635) : ue6.L0(2131747609);
+                            str11 = z16 ? ue6.L0(2131747632) : ue6.L0(2131747606);
                             z5 = true;
                         } else {
                             if (currentTime < 3600) {
-                                str11 = ue6.Y(2131742413, "WillUnmuteIn", ue6.G(currentTime / 60, "Minutes", new Object[0]));
+                                str11 = ue6.Y(2131742410, "WillUnmuteIn", ue6.G(currentTime / 60, "Minutes", new Object[0]));
                             } else if (currentTime < 86400) {
-                                str11 = ue6.Y(2131742413, "WillUnmuteIn", ue6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0]));
+                                str11 = ue6.Y(2131742410, "WillUnmuteIn", ue6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0]));
                             } else if (currentTime < 31536000) {
-                                str11 = ue6.Y(2131742413, "WillUnmuteIn", ue6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0]));
+                                str11 = ue6.Y(2131742410, "WillUnmuteIn", ue6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0]));
                             }
                             z5 = false;
                         }
@@ -922,12 +922,12 @@ public final class pw8 extends tb9 {
                         if (!contains) {
                             z4 = profileActivity.getNotificationsController().w(j3);
                             if (z4) {
-                                L03 = ue6.L0(2131747611);
+                                L03 = ue6.L0(2131747608);
                             } else if (z16) {
-                                str11 = ue6.L0(2131747635);
+                                str11 = ue6.L0(2131747632);
                                 z5 = z4;
                             } else {
-                                L03 = ue6.L0(2131747609);
+                                L03 = ue6.L0(2131747606);
                             }
                             str11 = L03;
                             z5 = z4;
@@ -952,14 +952,14 @@ public final class pw8 extends tb9 {
                         z5 = z4;
                     }
                     if (str11 == null) {
-                        str11 = ue6.L0(2131747611);
+                        str11 = ue6.L0(2131747608);
                     }
                     if (hashSet != null && !hashSet.isEmpty()) {
                         str11 = String.format(Locale.US, ue6.J0(hashSet.size(), "NotificationTopicExceptionsDesctription"), str11, Integer.valueOf(hashSet.size()));
                     }
                     String str16 = str11;
                     at7Var.setAnimationsEnabled(profileActivity.r5);
-                    at7Var.b(ue6.L0(2131747641), str16, 0, z5, 0, false, profileActivity.l4 >= 0, false);
+                    at7Var.b(ue6.L0(2131747638), str16, 0, z5, 0, false, profileActivity.l4 >= 0, false);
                     break;
                 }
                 break;
@@ -1053,7 +1053,7 @@ public final class pw8 extends tb9 {
                 ((nqb) view).setText(ue6.L0(2131753139));
                 break;
             case 20:
-                ((bqb) view).f(ue6.L0(2131747641), !profileActivity.getMessagesController().o2(profileActivity.a(), profileActivity.g1), false);
+                ((bqb) view).f(ue6.L0(2131747638), !profileActivity.getMessagesController().o2(profileActivity.a(), profileActivity.g1), false);
                 break;
             case 21:
                 jz8 jz8Var = (jz8) view;
@@ -1095,7 +1095,7 @@ public final class pw8 extends tb9 {
                         boolean z17 = X18 != null && X18.bot && X18.bot_can_edit;
                         SpannableStringBuilder spannableStringBuilder4 = new SpannableStringBuilder();
                         if (profileActivity.l4 >= 0) {
-                            spannableStringBuilder4.append(gl.Q2(ue6.L0(z17 ? 2131746422 : 2131746424), new b88((byte) 4, (Object) this, z17)));
+                            spannableStringBuilder4.append(gl.Q2(ue6.L0(z17 ? 2131746419 : 2131746421), new b88((byte) 4, (Object) this, z17)));
                             if (botVerification != null || valueOf != null) {
                                 spannableStringBuilder4.append("\n\n\n");
                             }
@@ -1123,7 +1123,7 @@ public final class pw8 extends tb9 {
                             spannableStringBuilder4.append("</>");
                             spannableStringBuilder4.setSpan(new zn2(R.drawable.managed_bot), length, spannableStringBuilder4.length(), 33);
                             spannableStringBuilder4.append(" ");
-                            spannableStringBuilder4.append(gl.N2(ue6.Z(2131746426, rgc.p(X1)), etb.Xc, profileActivity.A0, new yr8(this, valueOf, (byte) 17), false));
+                            spannableStringBuilder4.append(gl.N2(ue6.Z(2131746423, rgc.p(X1)), etb.Xc, profileActivity.A0, new yr8(this, valueOf, (byte) 17), false));
                         }
                         if (X16 != null || X17 != null) {
                             if (spannableStringBuilder4.length() > 0) {
@@ -1131,7 +1131,7 @@ public final class pw8 extends tb9 {
                             }
                             if (X16 != null) {
                                 final long j4 = X16.id;
-                                spannableStringBuilder4.append(gl.N2(ue6.Z(2131746429, rgc.r(X16)), etb.Xc, profileActivity.A0, new Runnable(this) { // from class: ew8
+                                spannableStringBuilder4.append(gl.N2(ue6.Z(2131746426, rgc.r(X16)), etb.Xc, profileActivity.A0, new Runnable(this) { // from class: ew8
                                     public final /* synthetic */ pw8 b;
 
                                     {
@@ -1160,7 +1160,7 @@ public final class pw8 extends tb9 {
                                 }
                                 final long j5 = X17.id;
                                 final byte b3 = 1;
-                                spannableStringBuilder4.append(gl.N2(ue6.Z(2131746430, rgc.r(X17)), etb.Xc, profileActivity.A0, new Runnable(this) { // from class: ew8
+                                spannableStringBuilder4.append(gl.N2(ue6.Z(2131746427, rgc.r(X17)), etb.Xc, profileActivity.A0, new Runnable(this) { // from class: ew8
                                     public final /* synthetic */ pw8 b;
 
                                     {
@@ -1198,20 +1198,20 @@ public final class pw8 extends tb9 {
                         nqbVar.setFixedSize(0);
                         String r = rgc.r(X19);
                         TLRPC.UserFull userFull9 = profileActivity.w2;
-                        nqbVar.setText(ue6.Z(2131746432, r, bc.J0((userFull9 == null || (starrefprogram = userFull9.starref_program) == null) ? 0 : starrefprogram.commission_permille)));
+                        nqbVar.setText(ue6.Z(2131746429, r, bc.J0((userFull9 == null || (starrefprogram = userFull9.starref_program) == null) ? 0 : starrefprogram.commission_permille)));
                         break;
                     } else {
                         nqbVar.setFixedSize(0);
                         String r2 = rgc.r(X19);
                         TLRPC.UserFull userFull10 = profileActivity.w2;
-                        nqbVar.setText(ue6.Z(2131746431, r2, bc.J0((userFull10 == null || (starrefprogram2 = userFull10.starref_program) == null) ? 0 : starrefprogram2.commission_permille)));
+                        nqbVar.setText(ue6.Z(2131746428, r2, bc.J0((userFull10 == null || (starrefprogram2 = userFull10.starref_program) == null) ? 0 : starrefprogram2.commission_permille)));
                         break;
                     }
                 }
                 break;
             case 27:
                 yb ybVar = (yb) view;
-                ybVar.a(profileActivity.getThemedColor(etb.lk), R.drawable.filled_affiliate, ue6.L0(2131746433), null);
+                ybVar.a(profileActivity.getThemedColor(etb.lk), R.drawable.filled_affiliate, ue6.L0(2131746430), null);
                 TLRPC.UserFull userFull11 = profileActivity.w2;
                 if (userFull11 != null && (starrefprogram3 = userFull11.starref_program) != null) {
                     str12 = bc.J0(starrefprogram3.commission_permille);
@@ -1229,7 +1229,7 @@ public final class pw8 extends tb9 {
                     profileActivity.X6 = zn2Var;
                     spannableStringBuilder5.setSpan(zn2Var, 0, spannableStringBuilder5.length(), 33);
                     spannableStringBuilder5.append((CharSequence) " ");
-                    spannableStringBuilder5.append((CharSequence) ue6.Z(2131746338, rgc.l(profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)))));
+                    spannableStringBuilder5.append((CharSequence) ue6.Z(2131746335, rgc.l(profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)))));
                     textView.setText(spannableStringBuilder5);
                     break;
                 }
@@ -1362,7 +1362,7 @@ public final class pw8 extends tb9 {
                 FrameLayout frameLayout = new FrameLayout(context);
                 o51 o51Var = new o51(profileActivity.A0, context, true);
                 o51Var.f();
-                o51Var.i(ue6.M0(2131746425, null), false, true);
+                o51Var.i(ue6.M0(2131746422, null), false, true);
                 o51Var.setOnClickListener(new dw8(this, b));
                 frameLayout.addView(o51Var, vxe.d(-1, 48.0f, or7.D1, 18.0f, 14.0f, 18.0f, 14.0f));
                 cub.h(etb.d6, profileActivity.A0, frameLayout);

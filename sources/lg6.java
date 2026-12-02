@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lg6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -690,7 +690,7 @@ public final /* synthetic */ class lg6 implements Runnable {
                                         return;
                                     }
                                 } else {
-                                    M0 = ue6.M0(2131747312, null);
+                                    M0 = ue6.M0(2131747309, null);
                                 }
                                 tL_messageMediaVenue5.address = M0;
                                 tL_messageMediaVenue5.geoAddress = tL_geoPointAddress;
@@ -732,7 +732,7 @@ public final /* synthetic */ class lg6 implements Runnable {
                                 tL_messageMediaVenue8.query_id = -1L;
                                 tL_messageMediaVenue8.title = str5;
                                 tL_messageMediaVenue8.icon = "pin";
-                                tL_messageMediaVenue8.address = ue6.M0(2131747177, null);
+                                tL_messageMediaVenue8.address = ue6.M0(2131747174, null);
                                 tL_messageMediaVenue8.geoAddress = tL_geoPointAddress2;
                                 tL_geoPointAddress2.country_iso2 = str4;
                                 if (!TextUtils.isEmpty(str8)) {

@@ -6,7 +6,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class m68 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class m68 implements Runnable {
                     pVar.b0 = password;
                     byte b2 = 1;
                     if (!TwoStepVerificationActivity.b0(password, false)) {
-                        ij.u0(pVar.getParentActivity(), ue6.M0(2131743465, null), true);
+                        ij.u0(pVar.getParentActivity(), ue6.M0(2131743462, null), true);
                         break;
                     } else {
                         TLRPC.PaymentForm paymentForm = pVar.D0;

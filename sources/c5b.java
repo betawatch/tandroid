@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class c5b extends View implements xsb {
     public PorterDuffColorFilter a;
@@ -298,7 +298,7 @@ public final class c5b extends View implements xsb {
                     r9.p = z3;
                     if (z3) {
                         r2 = null;
-                        s = ue6.M0(2131744695, null);
+                        s = ue6.M0(2131744692, null);
                     } else {
                         r2 = null;
                         s = bh3.s(r9.j);

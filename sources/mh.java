@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mh implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -203,7 +203,7 @@ public final /* synthetic */ class mh implements View.OnClickListener {
                 cub.x(actionBarPopupWindow$ActionBarPopupWindowLayout, mutate, etb.G8, ov1Var2.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
                 actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(mutate);
                 a8 a8Var = new a8(ov1Var2.getParentActivity(), true, true);
-                a8Var.j(ue6.M0(2131743601, null), R.drawable.msg_translate, null);
+                a8Var.j(ue6.M0(2131743598, null), R.drawable.msg_translate, null);
                 a8Var.setOnClickListener(new mh(ov1Var2, str, str2, charSequence, r11, (byte) 5));
                 actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
                 m8 m8Var2 = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
@@ -402,7 +402,7 @@ public final /* synthetic */ class mh implements View.OnClickListener {
                     int i4 = -ya8Var2.h1;
                     ya8Var2.h1 = i4;
                     gl.B3(i4, view, null);
-                    psb.y(null, 2131744317, new p31(ya8Var2.S0, d73Var2), null);
+                    psb.y(null, 2131744314, new p31(ya8Var2.S0, d73Var2), null);
                     break;
                 } else {
                     Activity X = gl.X(context2);
@@ -502,7 +502,7 @@ public final /* synthetic */ class mh implements View.OnClickListener {
                 } else {
                     T2.replace(0, 1, (CharSequence) T2.toString().substring(0, 1).toUpperCase());
                 }
-                p31.b0(ns1Var.c).K(R.raw.msg_translate, T2, ue6.M0(2131745213, null), new hxb(ns1Var, (byte) 10)).j();
+                p31.b0(ns1Var.c).K(R.raw.msg_translate, T2, ue6.M0(2131745210, null), new hxb(ns1Var, (byte) 10)).j();
                 m8Var4.d(true);
                 break;
         }

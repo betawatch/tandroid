@@ -6,7 +6,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pcc implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,21 +29,21 @@ public final /* synthetic */ class pcc implements Runnable {
                 uccVar.B0();
                 if (tL_error != null) {
                     if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                        uccVar.L0(ue6.M0(2131743576, null), tL_error.text);
+                        uccVar.L0(ue6.M0(2131743573, null), tL_error.text);
                         break;
                     } else {
                         int intValue = Utilities.z(tL_error.text).intValue();
-                        uccVar.L0(ue6.M0(2131743576, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
+                        uccVar.L0(ue6.M0(2131743573, null), ue6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? ue6.G(intValue, "Seconds", new Object[0]) : ue6.G(intValue / 60, "Minutes", new Object[0])));
                         break;
                     }
                 } else {
                     uccVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
-                    alertDialog$Builder.j(ue6.M0(2131747548, null), new lcc(uccVar, (byte) 3));
-                    String M0 = ue6.M0(2131747153, null);
+                    alertDialog$Builder.j(ue6.M0(2131747545, null), new lcc(uccVar, (byte) 3));
+                    String M0 = ue6.M0(2131747150, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.U = M0;
-                    hdVar.S = ue6.M0(2131743576, null);
+                    hdVar.S = ue6.M0(2131743573, null);
                     Dialog showDialog = uccVar.showDialog(hdVar);
                     if (showDialog != null) {
                         showDialog.setCanceledOnTouchOutside(false);

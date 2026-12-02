@@ -18,7 +18,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class sw2 implements RemoteViewsService.RemoteViewsFactory {
     public ArrayList a;
@@ -103,12 +103,12 @@ public final class sw2 implements RemoteViewsService.RemoteViewsFactory {
         String str4 = null;
         if (this.h) {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_deleted);
-            remoteViews.setTextViewText(R.id.widget_deleted_text, ue6.M0(2131742422, null));
+            remoteViews.setTextViewText(R.id.widget_deleted_text, ue6.M0(2131742419, null));
             return remoteViews;
         }
         if (i >= getCount() - 1) {
             RemoteViews remoteViews2 = new RemoteViews(context.getPackageName(), R.layout.widget_edititem);
-            remoteViews2.setTextViewText(R.id.widget_edititem_text, ue6.M0(2131743899, null));
+            remoteViews2.setTextViewText(R.id.widget_edititem_text, ue6.M0(2131743896, null));
             Bundle bundle = new Bundle();
             bundle.putInt("appWidgetId", this.c);
             bundle.putInt("appWidgetType", 1);
@@ -132,7 +132,7 @@ public final class sw2 implements RemoteViewsService.RemoteViewsFactory {
                 Long l = (Long) arrayList.get(i8);
                 if (bh3.D(l.longValue())) {
                     TLRPC.User X1 = fg7.s1(k5Var.a).X1(l);
-                    String M0 = rgc.D(X1) ? ue6.M0(2131745619, str4) : rgc.B(X1) ? ue6.M0(2131745983, str4) : rgc.z(X1) ? ue6.M0(2131749074, str4) : rgc.k(X1, true);
+                    String M0 = rgc.D(X1) ? ue6.M0(2131745616, str4) : rgc.B(X1) ? ue6.M0(2131745980, str4) : rgc.z(X1) ? ue6.M0(2131749074, str4) : rgc.k(X1, true);
                     if (rgc.B(X1) || rgc.D(X1) || X1 == null || (userProfilePhoto = X1.photo) == null || (fileLocation2 = userProfilePhoto.photo_small) == null || fileLocation2.volume_id == 0 || fileLocation2.local_id == 0) {
                         String str5 = str4;
                         str2 = M0;

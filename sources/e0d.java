@@ -25,7 +25,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class e0d extends sec implements kr7 {
     public t96 E;
@@ -86,7 +86,7 @@ public final class e0d extends sec implements kr7 {
 
     @Override // sec
     public final CharSequence a0() {
-        return ue6.M0(this.e ? 2131742522 : 2131742621, null);
+        return ue6.M0(this.e ? 2131742519 : 2131742618, null);
     }
 
     @Override // sec
@@ -199,7 +199,7 @@ public final class e0d extends sec implements kr7 {
         this.G.setGravity(17);
         this.G.setPadding(gl.M(10.0f), gl.M(4.0f), gl.M(10.0f), gl.M(4.0f));
         cub.X(this.G, i5, getResourceProvider());
-        this.G.setText(ue6.M0(this.e ? 2131742531 : 2131742629, null));
+        this.G.setText(ue6.M0(this.e ? 2131742528 : 2131742626, null));
         g4f.a(this.G);
         this.G.setOnClickListener(new View.OnClickListener(this) { // from class: c0d
             public final /* synthetic */ e0d b;
@@ -232,7 +232,7 @@ public final class e0d extends sec implements kr7 {
         m2.setTextSize(1, 13.0f);
         this.I.setGravity(17);
         cub.X(this.I, i3, getResourceProvider());
-        this.I.setText(ue6.M0(2131742575, null));
+        this.I.setText(ue6.M0(2131742572, null));
         this.I.setVisibility(8);
         this.F.addView(this.I, vxe.k(16.0f, 4.0f, 16.0f, 0.0f, -1, -2));
         o51 o51Var = new o51(getResourceProvider(), context, true);
@@ -326,12 +326,12 @@ public final class e0d extends sec implements kr7 {
         }
         if (str == null) {
             if (this.e) {
-                V = z ? ue6.M0(2131742520, null) : ue6.V(null, null, 2131742518, c.w(j, false));
+                V = z ? ue6.M0(2131742517, null) : ue6.V(null, null, 2131742515, c.w(j, false));
             } else {
                 if (z) {
                     j = k0();
                 }
-                V = ue6.V(null, null, 2131742585, c.w(j, false));
+                V = ue6.V(null, null, 2131742582, c.w(j, false));
             }
             finishFragment();
             p31.Y().Q(R.raw.contact_check, 36, V).j();
@@ -341,43 +341,43 @@ public final class e0d extends sec implements kr7 {
         q0();
         switch (str) {
             case "WALLET_STAKING_DEPOSITS_CLOSED":
-                M0 = ue6.M0(2131742613, null);
-                break;
-            case "WALLET_STAKING_BUSY":
-                M0 = ue6.M0(2131742575, null);
-                break;
-            case "WALLET_STAKING_PREPARED_MISMATCH":
                 M0 = ue6.M0(2131742610, null);
                 break;
+            case "WALLET_STAKING_BUSY":
+                M0 = ue6.M0(2131742572, null);
+                break;
+            case "WALLET_STAKING_PREPARED_MISMATCH":
+                M0 = ue6.M0(2131742607, null);
+                break;
             case "WALLET_UNSTAKE_AMOUNT_TOO_SMALL":
-                M0 = ue6.M0(2131742519, null);
+                M0 = ue6.M0(2131742516, null);
                 break;
             case "WALLET_CREATING":
                 M0 = ue6.M0(2131749576, null);
                 break;
             case "WALLET_STAKING_BALANCE_LOW":
-                M0 = ue6.M0(2131742614, null);
-                break;
-            case "WALLET_STAKING_POOL_UNREACHABLE":
-                M0 = ue6.M0(2131742607, null);
-                break;
-            case "WALLET_STAKE_AMOUNT_TOO_SMALL":
-                M0 = ue6.M0(2131742608, null);
-                break;
-            case "WALLET_STAKING_TRANSFER_PENDING":
-                M0 = ue6.M0(2131742574, null);
-                break;
-            case "WALLET_STAKING_DISABLED":
-                M0 = ue6.M0(2131742612, null);
-                break;
-            case "WALLET_STAKING_NOTHING":
-                M0 = ue6.M0(2131742609, null);
-                break;
-            case "WALLET_STAKING_POOL_HALTED":
                 M0 = ue6.M0(2131742611, null);
                 break;
-            case "WALLET_UNAVAILABLE":
+            case "WALLET_STAKING_POOL_UNREACHABLE":
+                M0 = ue6.M0(2131742604, null);
+                break;
+            case "WALLET_STAKE_AMOUNT_TOO_SMALL":
+                M0 = ue6.M0(2131742605, null);
+                break;
+            case "WALLET_STAKING_TRANSFER_PENDING":
+                M0 = ue6.M0(2131742571, null);
+                break;
+            case "WALLET_STAKING_DISABLED":
+                M0 = ue6.M0(2131742609, null);
+                break;
+            case "WALLET_STAKING_NOTHING":
                 M0 = ue6.M0(2131742606, null);
+                break;
+            case "WALLET_STAKING_POOL_HALTED":
+                M0 = ue6.M0(2131742608, null);
+                break;
+            case "WALLET_UNAVAILABLE":
+                M0 = ue6.M0(2131742603, null);
                 break;
             default:
                 M0 = null;
@@ -419,39 +419,39 @@ public final class e0d extends sec implements kr7 {
         }
         c D = c.D(this.currentAccount);
         if (D.I() && !D.J()) {
-            return ue6.M0(2131742574, null);
+            return ue6.M0(2131742571, null);
         }
         if (b.halted) {
-            return ue6.M0(2131742611, null);
+            return ue6.M0(2131742608, null);
         }
         boolean z = this.e;
         if (z) {
             if (b.staked <= 0) {
-                return ue6.M0(2131742609, null);
+                return ue6.M0(2131742606, null);
             }
             if (c.D(this.currentAccount).A() < 1055000000) {
-                return r0(ue6.V(null, null, 2131742527, c.w(1050000000L, false)));
+                return r0(ue6.V(null, null, 2131742524, c.w(1050000000L, false)));
             }
         } else if (b.deposits_closed) {
-            return ue6.M0(2131742613, null);
+            return ue6.M0(2131742610, null);
         }
         if (j <= 0) {
             return "";
         }
         if (z) {
             if (j < 100000000 && !o0(j)) {
-                return ue6.V(null, null, 2131742623, c.w(100000000L, false));
+                return ue6.V(null, null, 2131742620, c.w(100000000L, false));
             }
             long j4 = b.staked;
             if (j > j4 && !this.K) {
-                return ue6.V(null, null, 2131742620, c.x(c.t(j4, false)));
+                return ue6.V(null, null, 2131742617, c.x(c.t(j4, false)));
             }
         } else {
             if (j < 1000000000) {
-                return ue6.V(null, null, 2131742623, c.w(1000000000L, false));
+                return ue6.V(null, null, 2131742620, c.w(1000000000L, false));
             }
             if (!this.K && j > k0()) {
-                return j <= c.D(this.currentAccount).A() ? r0(ue6.V(null, null, 2131742622, c.w(((((1060000000 + j) - c.D(this.currentAccount).A()) + 9999999) / 10000000) * 10000000, false))) : r0(ue6.M0(2131742724, null));
+                return j <= c.D(this.currentAccount).A() ? r0(ue6.V(null, null, 2131742619, c.w(((((1060000000 + j) - c.D(this.currentAccount).A()) + 9999999) / 10000000) * 10000000, false))) : r0(ue6.M0(2131742721, null));
             }
         }
         return null;
@@ -642,8 +642,8 @@ public final class e0d extends sec implements kr7 {
             int k = c.k();
             if (j7 <= j2) {
                 p0(false);
-                this.w.setText(ue6.M0(2131742528, null));
-                this.x.setText(ue6.M0(2131742529, null));
+                this.w.setText(ue6.M0(2131742525, null));
+                this.x.setText(ue6.M0(2131742526, null));
                 j = j2;
                 str = null;
                 r16 = 0;
@@ -653,17 +653,17 @@ public final class e0d extends sec implements kr7 {
                 if (min <= j2) {
                     p0(true);
                     str = null;
-                    this.w.setText(ue6.M0(2131742523, null));
-                    this.x.setText(ue6.V(null, null, 2131742524, c.x(h0d.d(j7)), k <= 0 ? ue6.M0(2131742584, null) : ue6.a0(null, null, 2131742603, ue6.c0(Math.max(60, k)))));
+                    this.w.setText(ue6.M0(2131742520, null));
+                    this.x.setText(ue6.V(null, null, 2131742521, c.x(h0d.d(j7)), k <= 0 ? ue6.M0(2131742581, null) : ue6.a0(null, null, 2131742600, ue6.c0(Math.max(60, k)))));
                     r16 = z4;
                 } else {
                     str = null;
                     p0(true);
-                    this.w.setText(ue6.M0(2131742521, null));
+                    this.w.setText(ue6.M0(2131742518, null));
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    f0(spannableStringBuilder, 1, ue6.V(null, null, 2131742525, c.x(h0d.d(min))));
+                    f0(spannableStringBuilder, 1, ue6.V(null, null, 2131742522, c.x(h0d.d(min))));
                     spannableStringBuilder.append('\n');
-                    f0(spannableStringBuilder, 2, ue6.V(null, null, 2131742526, c.x(h0d.d(j7)), k <= 0 ? ue6.M0(2131742584, null) : ue6.a0(null, null, 2131742603, ue6.c0(Math.max(60, k)))));
+                    f0(spannableStringBuilder, 2, ue6.V(null, null, 2131742523, c.x(h0d.d(j7)), k <= 0 ? ue6.M0(2131742581, null) : ue6.a0(null, null, 2131742600, ue6.c0(Math.max(60, k)))));
                     this.x.setText(spannableStringBuilder);
                     r16 = z4;
                 }
@@ -671,20 +671,20 @@ public final class e0d extends sec implements kr7 {
             TextView textView = this.H;
             Object[] objArr = new Object[1];
             objArr[r16] = c.x(h0d.d(j5));
-            textView.setText(ue6.V(str, str, 2131742620, objArr));
+            textView.setText(ue6.V(str, str, 2131742617, objArr));
             z = r16;
         } else {
             j = 0;
             p0(false);
             if (e0 <= 0 || b == null) {
-                this.w.setText(ue6.a0(null, null, 2131742626, b2));
-                this.x.setText(ue6.M0(2131742627, null));
+                this.w.setText(ue6.a0(null, null, 2131742623, b2));
+                this.x.setText(ue6.M0(2131742624, null));
             } else {
-                this.w.setText(ue6.V(null, null, 2131742624, h0d.c(h0d.j(b.apr, e0))));
-                this.x.setText(ue6.a0(null, null, 2131742625, b2));
+                this.w.setText(ue6.V(null, null, 2131742621, h0d.c(h0d.j(b.apr, e0))));
+                this.x.setText(ue6.a0(null, null, 2131742622, b2));
             }
             z = false;
-            this.H.setText(ue6.V(null, null, 2131742826, c.x(h0d.d(c.D(this.currentAccount).A()))));
+            this.H.setText(ue6.V(null, null, 2131742823, c.x(h0d.d(c.D(this.currentAccount).A()))));
         }
         this.y.setText("≈ " + ((Object) D.q(e0, z)));
         CharSequence m0 = m0(e0);
@@ -703,10 +703,10 @@ public final class e0d extends sec implements kr7 {
             this.U = decimalFormat;
         }
         String format = e0 > j ? decimalFormat.format(BigDecimal.valueOf(e0, 9)) : "";
-        int i = z3 ? 2131742530 : 2131742628;
+        int i = z3 ? 2131742527 : 2131742625;
         o51 o51Var = this.J;
         if (TextUtils.isEmpty(format)) {
-            V = ue6.M0(z3 ? 2131742522 : 2131742621, null);
+            V = ue6.M0(z3 ? 2131742519 : 2131742618, null);
             z2 = false;
         } else {
             z2 = false;
@@ -725,7 +725,7 @@ public final class e0d extends sec implements kr7 {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
         spannableStringBuilder.append((CharSequence) " ");
         int length = spannableStringBuilder.length();
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131742778, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131742775, null));
         spannableStringBuilder.append((CharSequence) " >");
         zn2 zn2Var = new zn2(R.drawable.settings_arrow, 0);
         float O = gl.O(0.66f);

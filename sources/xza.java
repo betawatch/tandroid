@@ -52,7 +52,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class xza extends zy0 implements kr7 {
     public TL_stars.TL_starGiftUnique A2;
@@ -365,7 +365,7 @@ public class xza extends zy0 implements kr7 {
         frameLayout.addView(view4, vxe.a(-1.0f, 1.0f / gl.p, 55));
         o51 i13 = psb.i(24, atbVar, context, true);
         this.b2 = i13;
-        i13.i(ue6.M0(2131747548, null), false, true);
+        i13.i(ue6.M0(2131747545, null), false, true);
         i13.g(null, false);
         FrameLayout.LayoutParams d = vxe.d(-1, 48.0f, or7.D1, 0.0f, 12.0f, 0.0f, 12.0f);
         d.leftMargin = gl.M(14.0f) + this.s0;
@@ -566,7 +566,7 @@ public class xza extends zy0 implements kr7 {
         Calendar calendar2 = Calendar.getInstance();
         calendar.setTime(date);
         ue6 D0 = ue6.D0();
-        return ue6.a0(null, null, 2131742331, (calendar.get(1) == calendar2.get(1) ? D0.p0() : D0.r0()).format(date), D0.o0().format(date));
+        return ue6.a0(null, null, 2131742328, (calendar.get(1) == calendar2.get(1) ? D0.p0() : D0.r0()).format(date), D0.o0().format(date));
     }
 
     public static String o1(TL_stars.StarGift starGift) {
@@ -696,7 +696,7 @@ public class xza extends zy0 implements kr7 {
         hdVar.dismiss();
         e S = LaunchActivity.S();
         if (S != null) {
-            h31 Q = p31.b0(S).Q(R.raw.error, 36, ue6.M0(2131748298, null));
+            h31 Q = p31.b0(S).Q(R.raw.error, 36, ue6.M0(2131748295, null));
             Q.u = true;
             Q.j();
         }
@@ -920,7 +920,7 @@ public class xza extends zy0 implements kr7 {
             textView4.setTextSize(1, 16.0f);
             nm9.p(textView4, (ue6.a0 ? i : 3) | 48, null, 2131749839);
             linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-            alertDialog$Builder.g(ue6.M0(2131747548, null), null);
+            alertDialog$Builder.g(ue6.M0(2131747545, null), null);
         }
         if (twoStepVerificationActivity != null) {
             twoStepVerificationActivity.showDialog(hdVar);
@@ -1056,7 +1056,7 @@ public class xza extends zy0 implements kr7 {
                     if (arrayList3.size() == 1) {
                         Object[] objArr = new Object[1];
                         objArr[i7] = arrayList3.get(i7);
-                        V = ue6.V(null, null, 2131742747, objArr);
+                        V = ue6.V(null, null, 2131742744, objArr);
                     } else {
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                         int i8 = 0;
@@ -1067,7 +1067,7 @@ public class xza extends zy0 implements kr7 {
                             spannableStringBuilder.append((CharSequence) arrayList3.get(i8));
                             i8++;
                         }
-                        V = ue6.V(null, null, 2131742748, spannableStringBuilder, m00.g(1, arrayList3));
+                        V = ue6.V(null, null, 2131742745, spannableStringBuilder, m00.g(1, arrayList3));
                     }
                     h31 M = j3.M(context.getResources().getDrawable(R.drawable.filled_card_color_28).mutate(), V);
                     l21 l21Var = M.e;
@@ -1148,7 +1148,7 @@ public class xza extends zy0 implements kr7 {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
             alertDialog$Builder.a.S = ue6.M0(2131749715, null);
             alertDialog$Builder.a.U = ue6.a0(null, null, 2131749716, ue6.x(i, true));
-            m00.u(null, 2131747548, alertDialog$Builder, null);
+            m00.u(null, 2131747545, alertDialog$Builder, null);
             return;
         }
         TL_stars.TL_starGiftUnique v1 = v1();
@@ -1159,7 +1159,7 @@ public class xza extends zy0 implements kr7 {
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, this.H0, getContext());
             alertDialog$Builder2.a.S = ue6.M0(2131749730, null);
             alertDialog$Builder2.a.U = ue6.M0(2131749731, null);
-            m00.u(null, 2131747548, alertDialog$Builder2, null);
+            m00.u(null, 2131747545, alertDialog$Builder2, null);
             return;
         }
         if (z) {
@@ -1211,7 +1211,7 @@ public class xza extends zy0 implements kr7 {
         if (j <= 0 || !rgc.c(fg7.s1(this.a).Y1(j))) {
             new m05(getContext(), this.a, j, null, new lwa(this, b)).show();
         } else {
-            j().Q(R.raw.error, 36, gl.T2(ue6.a0(null, null, 2131743387, bh3.s(j)))).k(false);
+            j().Q(R.raw.error, 36, gl.T2(ue6.a0(null, null, 2131743384, bh3.s(j)))).k(false);
         }
     }
 
@@ -2105,7 +2105,7 @@ public class xza extends zy0 implements kr7 {
         hdVar.U = ue6.M0(2131750218, null);
         TL_stars.TL_starGiftUnique v1 = v1();
         if (v1 != null && !TextUtils.isEmpty(v1.slug)) {
-            alertDialog$Builder.j(ue6.M0(2131747522, null), new uxa(this, v1, (byte) 1));
+            alertDialog$Builder.j(ue6.M0(2131747519, null), new uxa(this, v1, (byte) 1));
         }
         zo8.y(null, 2131752562, alertDialog$Builder, null);
     }
@@ -2887,7 +2887,7 @@ public class xza extends zy0 implements kr7 {
                         this.Z1.n(ue6.M0(2131749874, null), this.a, j4, new kwa(this, j4, (byte) 9), null, z31 ? null : new kwa(this, j4, (byte) 10));
                     }
                 }
-                lobVar.h(i7, ue6.M0(2131744607, null));
+                lobVar.h(i7, ue6.M0(2131744604, null));
                 byte b5 = 14;
                 if (starGift2.stars > 0) {
                     String M06 = ue6.M0(2131749785, null);
@@ -2937,7 +2937,7 @@ public class xza extends zy0 implements kr7 {
                             str4 = null;
                             z11 = true;
                             o51Var.setFilled(true);
-                            o51Var.i(ue6.M0(2131747548, null), !this.V2, true);
+                            o51Var.i(ue6.M0(2131747545, null), !this.V2, true);
                             o51Var.g(null, !this.V2);
                             o51Var.setOnClickListener(new gwa(this, (byte) 15));
                         } else {
@@ -3041,7 +3041,7 @@ public class xza extends zy0 implements kr7 {
         TLRPC.User X12 = fg7.s1(this.a).X1(Long.valueOf(n));
         if (peer3 == null) {
         }
-        lobVar.h(i7, ue6.M0(2131744607, null));
+        lobVar.h(i7, ue6.M0(2131744604, null));
         byte b52 = 14;
         if (starGift2.stars > 0) {
         }
@@ -3061,7 +3061,7 @@ public class xza extends zy0 implements kr7 {
         str4 = null;
         z11 = true;
         o51Var.setFilled(true);
-        o51Var.i(ue6.M0(2131747548, null), !this.V2, true);
+        o51Var.i(ue6.M0(2131747545, null), !this.V2, true);
         o51Var.g(null, !this.V2);
         o51Var.setOnClickListener(new gwa(this, (byte) 15));
         tL_textWithEntities5 = tL_textWithEntities4;
@@ -3287,7 +3287,7 @@ public class xza extends zy0 implements kr7 {
                             if (j == n || z7) {
                                 this.Z1.n(ue6.M0(2131750144, null), this.a, n, new kwa(this, n, (byte) 11), (n != j || n == 2666000 || v || rgc.z(fg7.s1(this.a).X1(Long.valueOf(n))) || z7) ? null : ue6.M0(2131750235, null), new kwa(this, n, (byte) 12));
                             }
-                            r2.g(ue6.M0(2131744607, null), ue6.a0(null, null, 2131742331, ue6.D0().r0().format(new Date(savedStarGift.date * 1000)), ue6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
+                            r2.g(ue6.M0(2131744604, null), ue6.a0(null, null, 2131742328, ue6.D0().r0().format(new Date(savedStarGift.date * 1000)), ue6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
                             String M05 = ue6.M0(2131749785, null);
                             String concat = "⭐️ ".concat(ue6.E(savedStarGift.gift.stars + savedStarGift.upgrade_stars, ','));
                             if (Z0() || z8) {
@@ -3350,7 +3350,7 @@ public class xza extends zy0 implements kr7 {
                                 r6.setOnClickListener(new hwa(this, b2, (byte) 3));
                             } else if ((savedStarGift.gift instanceof TL_stars.TL_starGift) || TextUtils.isEmpty(savedStarGift.prepaid_upgrade_hash)) {
                                 r6.setFilled(true);
-                                r6.i(ue6.M0(2131747548, null), !this.V2, true);
+                                r6.i(ue6.M0(2131747545, null), !this.V2, true);
                                 r6.g(null, !this.V2);
                                 r6.setOnClickListener(new zxa(this, (byte) 1));
                             } else {
@@ -3433,7 +3433,7 @@ public class xza extends zy0 implements kr7 {
                     if (j == n) {
                     }
                     this.Z1.n(ue6.M0(2131750144, null), this.a, n, new kwa(this, n, (byte) 11), (n != j || n == 2666000 || v || rgc.z(fg7.s1(this.a).X1(Long.valueOf(n))) || z7) ? null : ue6.M0(2131750235, null), new kwa(this, n, (byte) 12));
-                    r2.g(ue6.M0(2131744607, null), ue6.a0(null, null, 2131742331, ue6.D0().r0().format(new Date(savedStarGift.date * 1000)), ue6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
+                    r2.g(ue6.M0(2131744604, null), ue6.a0(null, null, 2131742328, ue6.D0().r0().format(new Date(savedStarGift.date * 1000)), ue6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
                     String M052 = ue6.M0(2131749785, null);
                     String concat2 = "⭐️ ".concat(ue6.E(savedStarGift.gift.stars + savedStarGift.upgrade_stars, ','));
                     if (Z0()) {
@@ -3459,7 +3459,7 @@ public class xza extends zy0 implements kr7 {
                     if (savedStarGift.gift instanceof TL_stars.TL_starGift) {
                     }
                     r6.setFilled(true);
-                    r6.i(ue6.M0(2131747548, null), !this.V2, true);
+                    r6.i(ue6.M0(2131747545, null), !this.V2, true);
                     r6.g(null, !this.V2);
                     r6.setOnClickListener(new zxa(this, (byte) 1));
                     str2 = null;
@@ -3475,7 +3475,7 @@ public class xza extends zy0 implements kr7 {
             if (j == n) {
             }
             this.Z1.n(ue6.M0(2131750144, null), this.a, n, new kwa(this, n, (byte) 11), (n != j || n == 2666000 || v || rgc.z(fg7.s1(this.a).X1(Long.valueOf(n))) || z7) ? null : ue6.M0(2131750235, null), new kwa(this, n, (byte) 12));
-            r2.g(ue6.M0(2131744607, null), ue6.a0(null, null, 2131742331, ue6.D0().r0().format(new Date(savedStarGift.date * 1000)), ue6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
+            r2.g(ue6.M0(2131744604, null), ue6.a0(null, null, 2131742328, ue6.D0().r0().format(new Date(savedStarGift.date * 1000)), ue6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
             String M0522 = ue6.M0(2131749785, null);
             String concat22 = "⭐️ ".concat(ue6.E(savedStarGift.gift.stars + savedStarGift.upgrade_stars, ','));
             if (Z0()) {
@@ -3498,7 +3498,7 @@ public class xza extends zy0 implements kr7 {
             if (savedStarGift.gift instanceof TL_stars.TL_starGift) {
             }
             r6.setFilled(true);
-            r6.i(ue6.M0(2131747548, null), !this.V2, true);
+            r6.i(ue6.M0(2131747545, null), !this.V2, true);
             r6.g(null, !this.V2);
             r6.setOnClickListener(new zxa(this, (byte) 1));
             str2 = null;
@@ -3706,7 +3706,7 @@ public class xza extends zy0 implements kr7 {
                 iyc iycVar2 = mvcVar2.c.p0;
                 boolean z8 = (iycVar2 == null || (nftitem = mvcVar2.b) == null || (str2 = nftitem.address) == null || !str2.equals(iycVar2.Q0)) ? false : true;
                 rt rtVar = tzaVar2.K;
-                rtVar.e(R.drawable.filled_card_color, ue6.M0(z8 ? 2131742743 : 2131742749, null), false);
+                rtVar.e(R.drawable.filled_card_color, ue6.M0(z8 ? 2131742740 : 2131742746, null), false);
                 rtVar.setAlpha((G || z8) ? 1.0f : 0.5f);
             }
         }
@@ -3722,11 +3722,11 @@ public class xza extends zy0 implements kr7 {
         if (wallettransaction == null || rx7.c(wallettransaction) == null) {
             TL_wallet.walletTransaction wallettransaction2 = this.Z2;
             if (wallettransaction2 != null) {
-                M0 = ue6.M0(wallettransaction2.incoming ? 2131742715 : 2131742714, null);
+                M0 = ue6.M0(wallettransaction2.incoming ? 2131742712 : 2131742711, null);
             } else {
                 if (tLObject != null) {
                     b = 1;
-                    charSequence2 = gl.T2(ue6.a0(null, null, 2131743527, bh3.t(tLObject)));
+                    charSequence2 = gl.T2(ue6.a0(null, null, 2131743524, bh3.t(tLObject)));
                 } else {
                     b = 1;
                     if (tL_starGiftUnique.released_by != null || stargiftattributemodel == null) {
@@ -3773,15 +3773,15 @@ public class xza extends zy0 implements kr7 {
                                             switch (b8) {
                                                 case 0:
                                                     gl.g(str6);
-                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742843, null)).k(false);
+                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742840, null)).k(false);
                                                     break;
                                                 case 1:
                                                     gl.g(str6);
-                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742843, null)).k(false);
+                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742840, null)).k(false);
                                                     break;
                                                 default:
                                                     gl.g(str6);
-                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742843, null)).k(false);
+                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742840, null)).k(false);
                                                     break;
                                             }
                                         }
@@ -3820,15 +3820,15 @@ public class xza extends zy0 implements kr7 {
                                             switch (b8) {
                                                 case 0:
                                                     gl.g(str62);
-                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742843, null)).k(false);
+                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742840, null)).k(false);
                                                     break;
                                                 case 1:
                                                     gl.g(str62);
-                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742843, null)).k(false);
+                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742840, null)).k(false);
                                                     break;
                                                 default:
                                                     gl.g(str62);
-                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742843, null)).k(false);
+                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742840, null)).k(false);
                                                     break;
                                             }
                                         }
@@ -4107,22 +4107,22 @@ public class xza extends zy0 implements kr7 {
                                             switch (b82) {
                                                 case 0:
                                                     gl.g(str62);
-                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742843, null)).k(false);
+                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742840, null)).k(false);
                                                     break;
                                                 case 1:
                                                     gl.g(str62);
-                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742843, null)).k(false);
+                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742840, null)).k(false);
                                                     break;
                                                 default:
                                                     gl.g(str62);
-                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742843, null)).k(false);
+                                                    xzaVar.j().Q(R.raw.copy, 36, ue6.M0(2131742840, null)).k(false);
                                                     break;
                                             }
                                         }
                                     });
                                 }
                                 if (this.Z2.date != 0) {
-                                    lobVar.g(ue6.M0(2131742785, null), j1(this.Z2.date), null, null);
+                                    lobVar.g(ue6.M0(2131742782, null), j1(this.Z2.date), null, null);
                                 }
                             } else {
                                 tzaVar = tzaVar2;
@@ -4130,7 +4130,7 @@ public class xza extends zy0 implements kr7 {
                                 cls2 = TL_stars.starGiftAttributeBackdrop.class;
                                 cls3 = TL_stars.starGiftAttributeModel.class;
                                 long e = dgc.h(this.a).e();
-                                this.Z1.o(ue6.M0(this.Z2.incoming ? 2131742636 : 2131742661, null), this.a, e, new kwa(this, e, (byte) 3));
+                                this.Z1.o(ue6.M0(this.Z2.incoming ? 2131742633 : 2131742658, null), this.a, e, new kwa(this, e, (byte) 3));
                                 long abs3 = Math.abs(this.Z2.fee);
                                 if (abs3 > 0) {
                                     TextView textView2 = new TextView(getContext());
@@ -4140,12 +4140,12 @@ public class xza extends zy0 implements kr7 {
                                     cub.X(textView2, etb.G6, this.H0);
                                     textView2.setText(dwc.p0(this.a, abs3, this.H0));
                                     r11 = 0;
-                                    lobVar.d(textView2, ue6.M0(2131742761, null));
+                                    lobVar.d(textView2, ue6.M0(2131742758, null));
                                 } else {
                                     r11 = 0;
                                 }
                                 if (this.Z2.date != 0) {
-                                    lobVar.g(ue6.M0(2131742785, r11), ue6.Q(this.Z2.date), r11, r11);
+                                    lobVar.g(ue6.M0(2131742782, r11), ue6.Q(this.Z2.date), r11, r11);
                                 }
                             }
                         } else {
@@ -4159,7 +4159,7 @@ public class xza extends zy0 implements kr7 {
                         if (jzaVar != null || !jzaVar.o) {
                             if (this.Z2 != null) {
                                 o51Var.setFilled(true);
-                                o51Var.i(ue6.M0(2131747548, null), !this.V2, true);
+                                o51Var.i(ue6.M0(2131747545, null), !this.V2, true);
                                 o51Var.g(null, !this.V2);
                                 o51Var.setOnClickListener(new zxa(this, (byte) 4));
                             } else {
@@ -4171,7 +4171,7 @@ public class xza extends zy0 implements kr7 {
                                         o51Var.setOnClickListener(new gwa(this, (byte) 0));
                                     } else if (!this.i2 || this.Q1 == null || this.x2 == null || r1() < 0 || this.x2.b(r1()) < 0) {
                                         o51Var.setFilled(true);
-                                        o51Var.i(ue6.M0(2131747548, null), !this.V2, true);
+                                        o51Var.i(ue6.M0(2131747545, null), !this.V2, true);
                                         o51Var.g(null, !this.V2);
                                         o51Var.setOnClickListener(new gwa(this, (byte) 1));
                                     } else {
@@ -4382,7 +4382,7 @@ public class xza extends zy0 implements kr7 {
         boolean z = tL_starGiftUnique.resale_ton_only;
         o51 o51Var = this.b2;
         if (z) {
-            o51Var.i(m4b.t1(m4b.V0(ue6.a0(null, null, 2131745863, tL_starGiftUnique.getResellAmount(oj.b).d()), true), true), !this.V2, true);
+            o51Var.i(m4b.t1(m4b.V0(ue6.a0(null, null, 2131745860, tL_starGiftUnique.getResellAmount(oj.b).d()), true), true), !this.V2, true);
             o51Var.g(qx7.n(tL_starGiftUnique) ? null : m4b.T0(ue6.H(',', "ResellGiftBuyEq", (int) resellAmount.a())), !this.V2);
         } else {
             o51Var.i(m4b.T0(ue6.H(',', "ResellGiftBuy", (int) resellAmount.a())), !this.V2, true);
@@ -4838,7 +4838,7 @@ public class xza extends zy0 implements kr7 {
         i2.addView(b2, vxe.t(-1, -2, 48, 24, 6, 24, 6));
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, context);
         alertDialog$Builder.n(i2);
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         alertDialog$Builder.o();
     }
 
@@ -4902,7 +4902,7 @@ public class xza extends zy0 implements kr7 {
             alertDialog$Builder.j(ue6.M0(2131750385, null), new xwa(this, (byte) 2));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         } else {
-            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         }
         alertDialog$Builder.o();
         return true;
@@ -5183,7 +5183,7 @@ public class xza extends zy0 implements kr7 {
         } else {
             u2(0, true, b88Var);
         }
-        o51Var.i(ue6.M0(2131747548, null), !this.V2, true);
+        o51Var.i(ue6.M0(2131747545, null), !this.V2, true);
         o51Var.g(null, !this.V2);
         o51Var.setOnClickListener(new gwa(this, (byte) 13));
     }

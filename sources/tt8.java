@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class tt8 extends View {
     public final HashSet E;
@@ -853,10 +853,10 @@ public final class tt8 extends View {
             qt8Var.d(0, rt8Var.b, rt8Var.c);
             qt8Var.c(ue6.M0(rt8Var.a, null));
         } else if (z2) {
-            qt8Var.c(ue6.M0(2131746404, null));
+            qt8Var.c(ue6.M0(2131746401, null));
             qt8Var.d(R.raw.profile_unmuting, R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24);
         } else {
-            qt8Var.c(ue6.M0(2131746403, null));
+            qt8Var.c(ue6.M0(2131746400, null));
             qt8Var.d(R.raw.profile_muting, R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24);
         }
     }

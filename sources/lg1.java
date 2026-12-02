@@ -15,7 +15,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lg1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final /* synthetic */ class lg1 implements Runnable {
                 rd5.k(context);
                 break;
             case 4:
-                y01.u(context, ue6.M0(2131744613, null));
+                y01.u(context, ue6.M0(2131744610, null));
                 break;
             case 5:
                 Activity X = gl.X(context);
@@ -88,22 +88,22 @@ public final /* synthetic */ class lg1 implements Runnable {
                 new wg5(context).show();
                 break;
             case 16:
-                y01.u(context, ue6.M0(2131744613, null));
+                y01.u(context, ue6.M0(2131744610, null));
                 break;
             case 17:
-                y01.u(context, ue6.M0(2131744613, null));
+                y01.u(context, ue6.M0(2131744610, null));
                 break;
             case 18:
-                y01.u(context, ue6.M0(2131747451, null));
+                y01.u(context, ue6.M0(2131747448, null));
                 break;
             case 19:
-                y01.u(context, ue6.M0(2131744666, null));
+                y01.u(context, ue6.M0(2131744663, null));
                 break;
             case 20:
-                y01.u(context, ue6.M0(2131744613, null));
+                y01.u(context, ue6.M0(2131744610, null));
                 break;
             case 21:
-                y01.u(context, ue6.M0(2131744691, null));
+                y01.u(context, ue6.M0(2131744688, null));
                 break;
             case 22:
                 Activity X2 = gl.X(context);
@@ -123,16 +123,16 @@ public final /* synthetic */ class lg1 implements Runnable {
                 new wg5(context).show();
                 break;
             case 25:
-                y01.w(context, ue6.M0(2131743839, null), false);
+                y01.w(context, ue6.M0(2131743836, null), false);
                 break;
             case 26:
-                y01.w(context, ue6.M0(2131743839, null), false);
+                y01.w(context, ue6.M0(2131743836, null), false);
                 break;
             case 27:
                 new fwc(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new jc((byte) 10));
                 break;
             case 28:
-                y01.u(context, ue6.M0(2131742491, null));
+                y01.u(context, ue6.M0(2131742488, null));
                 break;
             default:
                 z.d(context);

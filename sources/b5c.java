@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class b5c implements ib9 {
     public final /* synthetic */ e5c a;
@@ -41,10 +41,10 @@ public final class b5c implements ib9 {
         }
         if (((d5c) arrayList.get(i)).a == 4) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(e5cVar.getParentActivity());
-            String M0 = ue6.M0(2131747630, null);
+            String M0 = ue6.M0(2131747627, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131747631, null);
+            hdVar.U = ue6.M0(2131747628, null);
             alertDialog$Builder.j(ue6.M0(2131751555, null), new z4c(this));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             e5cVar.showDialog(hdVar);

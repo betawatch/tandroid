@@ -25,7 +25,7 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class gc2 extends AccessibilityNodeProvider {
     public final yc2 a;
@@ -520,7 +520,7 @@ public final class gc2 extends AccessibilityNodeProvider {
                         if (yc2Var.I2(yc2Var.Q5)) {
                             obtain.setContentDescription(ue6.M0(2131754814, "AccDescrOpenChat"));
                         } else {
-                            obtain.setContentDescription(ue6.M0(2131745177, "ShareFile"));
+                            obtain.setContentDescription(ue6.M0(2131745174, "ShareFile"));
                         }
                         obtain.addAction(16);
                         int i29 = (int) yc2Var.d9;
@@ -535,7 +535,7 @@ public final class gc2 extends AccessibilityNodeProvider {
                         obtain.setClickable(true);
                     } else if (i == 497) {
                         obtain.setEnabled(true);
-                        StringBuilder sb2 = new StringBuilder(ue6.M0(2131745980, "Reply"));
+                        StringBuilder sb2 = new StringBuilder(ue6.M0(2131745977, "Reply"));
                         sb2.append(", ");
                         StaticLayout staticLayout4 = yc2Var.Q7;
                         if (staticLayout4 != null) {
@@ -592,9 +592,9 @@ public final class gc2 extends AccessibilityNodeProvider {
                         if (z77Var2 == null || z77Var2.O5() || yc2Var.Q5.G2()) {
                             S = (yc2Var.u6 || repliesCount <= 0) ? null : ue6.S(null, repliesCount);
                         } else if (yc2Var.u6) {
-                            S = ue6.M0(2131743194, "ViewInChat");
+                            S = ue6.M0(2131743191, "ViewInChat");
                         } else {
-                            S = repliesCount == 0 ? ue6.M0(2131748754, "LeaveAComment") : ue6.G(repliesCount, "CommentsCount", new Object[0]);
+                            S = repliesCount == 0 ? ue6.M0(2131748751, "LeaveAComment") : ue6.G(repliesCount, "CommentsCount", new Object[0]);
                         }
                         if (S != null) {
                             obtain.setText(S);
@@ -707,7 +707,7 @@ public final class gc2 extends AccessibilityNodeProvider {
                                 accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_small_button, ue6.M0(2131754934, "AccActionDownload")));
                             }
                             if (!yc2Var.V8 || yc2Var.s8) {
-                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, ue6.M0(2131743971, "SummaryTitle")));
+                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, ue6.M0(2131743968, "SummaryTitle")));
                             }
                             arrayList7 = yc2Var.Q5.B2;
                             if (arrayList7 != null) {
@@ -984,7 +984,7 @@ public final class gc2 extends AccessibilityNodeProvider {
                         TLRPC.Poll poll2 = yc2Var.j5;
                         boolean z10 = poll2.quiz;
                         boolean z11 = poll2.public_voters;
-                        M0 = z10 ? z11 ? ue6.M0(2131746162, "QuizPoll") : ue6.M0(2131754233, "AnonymousQuizPoll") : z11 ? ue6.M0(2131746305, "PublicPoll") : ue6.M0(2131754234, "AnonymousPoll");
+                        M0 = z10 ? z11 ? ue6.M0(2131746159, "QuizPoll") : ue6.M0(2131754233, "AnonymousQuizPoll") : z11 ? ue6.M0(2131746302, "PublicPoll") : ue6.M0(2131754234, "AnonymousPoll");
                     }
                     spannableStringBuilder.append((CharSequence) M0);
                 }
@@ -1007,13 +1007,13 @@ public final class gc2 extends AccessibilityNodeProvider {
                 }
                 if (yc2Var.Q5.N3()) {
                     spannableStringBuilder.append((CharSequence) "\n");
-                    spannableStringBuilder.append((CharSequence) ue6.Y(2131754784, "AccDescrReceivedDate", ue6.M0(2131743755, "TodayAt") + " " + ((Object) yc2Var.R9)));
+                    spannableStringBuilder.append((CharSequence) ue6.Y(2131754784, "AccDescrReceivedDate", ue6.M0(2131743752, "TodayAt") + " " + ((Object) yc2Var.R9)));
                 } else if (yc2Var.Q5.p4()) {
                     spannableStringBuilder.append((CharSequence) "\n");
                     if (yc2Var.Q5.r1) {
                         spannableStringBuilder.append((CharSequence) ue6.Y(2131754776, "AccDescrScheduledDate", yc2Var.R9));
                     } else {
-                        spannableStringBuilder.append((CharSequence) ue6.Y(2131754760, "AccDescrSentDate", ue6.M0(2131743755, "TodayAt") + " " + ((Object) yc2Var.R9)));
+                        spannableStringBuilder.append((CharSequence) ue6.Y(2131754760, "AccDescrSentDate", ue6.M0(2131743752, "TodayAt") + " " + ((Object) yc2Var.R9)));
                         spannableStringBuilder.append((CharSequence) ", ");
                         if (yc2Var.Q5.E4()) {
                             str3 = "AccDescrMsgUnread";
@@ -1070,7 +1070,7 @@ public final class gc2 extends AccessibilityNodeProvider {
                             spannableStringBuilder.append((CharSequence) ue6.G(reactionCount.count, "AccDescrNumberOfPeopleReactions", str6));
                         }
                     } else {
-                        spannableStringBuilder.append((CharSequence) ue6.M0(2131746104, "Reactions")).append((CharSequence) ": ");
+                        spannableStringBuilder.append((CharSequence) ue6.M0(2131746101, "Reactions")).append((CharSequence) ": ");
                         int size8 = yc2Var.Q5.k.reactions.results.size();
                         int i47 = 0;
                         while (i47 < size8) {
@@ -1117,7 +1117,7 @@ public final class gc2 extends AccessibilityNodeProvider {
                 }
                 if (!yc2Var.V8) {
                 }
-                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, ue6.M0(2131743971, "SummaryTitle")));
+                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, ue6.M0(2131743968, "SummaryTitle")));
                 arrayList7 = yc2Var.Q5.B2;
                 if (arrayList7 != null) {
                 }
@@ -1258,7 +1258,7 @@ public final class gc2 extends AccessibilityNodeProvider {
         }
         if (!yc2Var.V8) {
         }
-        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, ue6.M0(2131743971, "SummaryTitle")));
+        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, ue6.M0(2131743968, "SummaryTitle")));
         arrayList7 = yc2Var.Q5.B2;
         if (arrayList7 != null) {
         }

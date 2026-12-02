@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fv9 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,10 +40,10 @@ public final /* synthetic */ class fv9 implements Runnable {
                 TextView textView = yv9Var.x;
                 if (!yv9Var.u0 && !yv9Var.J0) {
                     if (ae2.w(14, yv9Var.d)) {
-                        textView.setText(gl.T2(ue6.M0(2131747884, null)));
+                        textView.setText(gl.T2(ue6.M0(2131747881, null)));
                     } else {
                         TLRPC.Chat chat = yv9Var.d;
-                        textView.setText(ue6.a0(null, null, 2131747883, chat != null ? chat.title : ""));
+                        textView.setText(ue6.a0(null, null, 2131747880, chat != null ? chat.title : ""));
                     }
                     yv9Var.w.setVisibility(8);
                     textView.setAlpha(0.0f);

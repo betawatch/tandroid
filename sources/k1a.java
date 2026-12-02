@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class k1a extends FrameLayout implements kr7 {
     public static hd I;
@@ -111,7 +111,7 @@ public abstract class k1a extends FrameLayout implements kr7 {
             z = z2;
             spannableString = yw3.m(d.f, textPaint.getFontMetricsInt(), false, null, 0);
         }
-        SpannableStringBuilder append = new SpannableStringBuilder(spannableString).append((CharSequence) "  ").append((CharSequence) ue6.M0(TextUtils.isEmpty(J1) ? 2131745599 : 2131745587, null));
+        SpannableStringBuilder append = new SpannableStringBuilder(spannableString).append((CharSequence) "  ").append((CharSequence) ue6.M0(TextUtils.isEmpty(J1) ? 2131745596 : 2131745584, null));
         hd hdVar = mdVar.a;
         hdVar.S = append;
         final e1a e1aVar = new e1a(context, atbVar);
@@ -125,7 +125,7 @@ public abstract class k1a extends FrameLayout implements kr7 {
         int i2 = etb.j5;
         cub.X(e1aVar, i2, atbVar);
         cub.l(e1aVar, 34, etb.Oi, atbVar);
-        e1aVar.setHintText(ue6.M0(2131745600, null));
+        e1aVar.setHintText(ue6.M0(2131745597, null));
         e1aVar.setSingleLine(true);
         e1aVar.setFocusable(true);
         e1aVar.setInputType(TLObject.FLAG_14);
@@ -138,12 +138,12 @@ public abstract class k1a extends FrameLayout implements kr7 {
         TextView textView = new TextView(context);
         cub.X(textView, i2, atbVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(ue6.M0(2131745598, null));
+        textView.setText(ue6.M0(2131745595, null));
         i3.addView(textView, vxe.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
         i3.addView(e1aVar, vxe.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         mdVar.n(i3);
         hdVar.a = gl.M(292.0f);
-        mdVar.j(ue6.M0(2131745664, null), new af((Object) e1aVar, i, (Object) reaction, (byte) 15));
+        mdVar.j(ue6.M0(2131745661, null), new af((Object) e1aVar, i, (Object) reaction, (byte) 15));
         mdVar.g(ue6.M0(2131752562, null), new ew9(b));
         if (z) {
             I = hdVar;

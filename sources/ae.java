@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ae implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -130,11 +130,11 @@ public final /* synthetic */ class ae implements View.OnClickListener {
                 break;
             case 3:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (d73) obj3, (Context) obj4);
-                String M0 = ue6.M0(2131748544, null);
+                String M0 = ue6.M0(2131748541, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131748545, null);
-                alertDialog$Builder.j(ue6.M0(2131745741, null), new zm(obj5, obj2, obj, this.b, (byte) 3));
+                hdVar.U = ue6.M0(2131748542, null);
+                alertDialog$Builder.j(ue6.M0(2131745738, null), new zm(obj5, obj2, obj, this.b, (byte) 3));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
@@ -162,9 +162,9 @@ public final /* synthetic */ class ae implements View.OnClickListener {
                 Context context = (Context) obj;
                 hx5 I = hx5.I(((wo7[]) obj5)[0].c, atbVar2, (ImageView) obj3);
                 if (!TextUtils.isEmpty(wallettransactionArr[0].tx_hash)) {
-                    I.b(R.drawable.msg_search, ue6.M0(2131742511, null), new ogc(context, i, wallettransactionArr, b2), false);
+                    I.b(R.drawable.msg_search, ue6.M0(2131742508, null), new ogc(context, i, wallettransactionArr, b2), false);
                 }
-                I.b(R.drawable.wallet_help, ue6.M0(2131742509, null), new re0(context, atbVar2, b2), false);
+                I.b(R.drawable.wallet_help, ue6.M0(2131742506, null), new re0(context, atbVar2, b2), false);
                 I.d0(0.0f, -gl.M(48.0f));
                 I.c0();
                 break;

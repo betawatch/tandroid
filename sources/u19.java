@@ -16,7 +16,7 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class u19 extends FrameLayout {
     public int E;
@@ -217,7 +217,7 @@ public final class u19 extends FrameLayout {
             }
             z2 = false;
             if (z2 && user != null) {
-                textView.setText(ue6.a0("LocationNotifiationCloser", null, 2131748499, y));
+                textView.setText(ue6.a0("LocationNotifiationCloser", null, 2131748496, y));
                 if (s19Var.getTag() == null) {
                     s19Var.setTag(1);
                     s19Var.animate().setDuration(180L).alpha(0.0f).scaleX(0.5f).scaleY(0.5f).start();
@@ -227,9 +227,9 @@ public final class u19 extends FrameLayout {
                 return;
             }
             if (user != null) {
-                s19Var.setText(ue6.a0("LocationNotifiationButtonGroup", null, 2131748501, y));
+                s19Var.setText(ue6.a0("LocationNotifiationButtonGroup", null, 2131748498, y));
             } else {
-                s19Var.setText(ue6.a0("LocationNotifiationButtonUser", null, 2131748500, TextUtils.ellipsize(rgc.k(user, true), s19Var.getPaint(), Math.max(gl.M(10.0f), (int) (((this.O - gl.M(94.0f)) * 1.5f) - ((int) Math.ceil(s19Var.getPaint().measureText(ue6.M0(2131748500, null)))))), TextUtils.TruncateAt.END), y));
+                s19Var.setText(ue6.a0("LocationNotifiationButtonUser", null, 2131748497, TextUtils.ellipsize(rgc.k(user, true), s19Var.getPaint(), Math.max(gl.M(10.0f), (int) (((this.O - gl.M(94.0f)) * 1.5f) - ((int) Math.ceil(s19Var.getPaint().measureText(ue6.M0(2131748497, null)))))), TextUtils.TruncateAt.END), y));
             }
             if (s19Var.getTag() == null) {
                 s19Var.setTag(null);

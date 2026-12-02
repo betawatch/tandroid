@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class a extends FrameLayout {
     public final Paint a;
@@ -718,7 +718,7 @@ public final class a extends FrameLayout {
                                     rz1Var.o(1.0f, 0.0f);
                                     lVar4.a.q(true);
                                     lVar4.a.n(15.0f, 8.0f, 8.0f, 8.0f);
-                                    lVar4.a.u(ue6.M0(2131743154, null));
+                                    lVar4.a.u(ue6.M0(2131743151, null));
                                     fg7.e1().edit().putInt("voicepausehint", fg7.e1().getInt("voicepausehint", 0) + 1).apply();
                                     lVar4.addView(lVar4.a, vxe.d(-1, -1.0f, or7.D1, 0.0f, 0.0f, 54.0f, 58.0f));
                                     rz1 rz1Var2 = lVar4.a;

@@ -18,10 +18,10 @@ import java.util.regex.Pattern;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class sj4 extends ub9 implements xsb {
-    public static final qj4[] k3 = {new qj4(R.drawable.search_media_filled, 2131745125, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new qj4(R.drawable.search_links_filled, 2131745128, new TLRPC.TL_inputMessagesFilterUrl(), 2), new qj4(R.drawable.search_files_filled, 2131745132, new TLRPC.TL_inputMessagesFilterDocument(), 1), new qj4(R.drawable.search_music_filled, 2131745123, new TLRPC.TL_inputMessagesFilterMusic(), 3), new qj4(R.drawable.search_voice_filled, 2131745120, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
+    public static final qj4[] k3 = {new qj4(R.drawable.search_media_filled, 2131745122, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new qj4(R.drawable.search_links_filled, 2131745125, new TLRPC.TL_inputMessagesFilterUrl(), 2), new qj4(R.drawable.search_files_filled, 2131745129, new TLRPC.TL_inputMessagesFilterDocument(), 1), new qj4(R.drawable.search_music_filled, 2131745120, new TLRPC.TL_inputMessagesFilterMusic(), 3), new qj4(R.drawable.search_voice_filled, 2131745117, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
     public static final Pattern l3 = Pattern.compile("20[0-9]{1,2}");
     public static final Pattern m3 = Pattern.compile("(\\w{3,}) ([0-9]{0,4})");
     public static final Pattern n3 = Pattern.compile("([0-9]{0,4}) (\\w{2,})");
@@ -102,7 +102,7 @@ public final class sj4 extends ub9 implements xsb {
         if (str != null) {
             String trim = str.trim();
             if (trim.length() >= 3) {
-                if (ue6.M0(2131745426, null).toLowerCase().startsWith(trim) || "today".startsWith(trim)) {
+                if (ue6.M0(2131745423, null).toLowerCase().startsWith(trim) || "today".startsWith(trim)) {
                     Calendar calendar = Calendar.getInstance();
                     int i = calendar.get(1);
                     int i2 = calendar.get(2);
@@ -110,10 +110,10 @@ public final class sj4 extends ub9 implements xsb {
                     calendar.set(i, i2, i3, 0, 0, 0);
                     long timeInMillis = calendar.getTimeInMillis();
                     calendar.set(i, i2, i3 + 1, 0, 0, 0);
-                    arrayList.add(new oj4(timeInMillis, calendar.getTimeInMillis() - 1, ue6.M0(2131745426, null)));
+                    arrayList.add(new oj4(timeInMillis, calendar.getTimeInMillis() - 1, ue6.M0(2131745423, null)));
                     return;
                 }
-                if (ue6.M0(2131745425, null).toLowerCase().startsWith(trim) || "yesterday".startsWith(trim)) {
+                if (ue6.M0(2131745422, null).toLowerCase().startsWith(trim) || "yesterday".startsWith(trim)) {
                     Calendar calendar2 = Calendar.getInstance();
                     int i4 = calendar2.get(1);
                     int i5 = calendar2.get(2);
@@ -121,7 +121,7 @@ public final class sj4 extends ub9 implements xsb {
                     calendar2.set(i4, i5, i6, 0, 0, 0);
                     long timeInMillis2 = calendar2.getTimeInMillis() - 86400000;
                     calendar2.set(i4, i5, i6 + 1, 0, 0, 0);
-                    arrayList.add(new oj4(timeInMillis2, calendar2.getTimeInMillis() - 86400001, ue6.M0(2131745425, null)));
+                    arrayList.add(new oj4(timeInMillis2, calendar2.getTimeInMillis() - 86400001, ue6.M0(2131745422, null)));
                     return;
                 }
                 Calendar calendar3 = Calendar.getInstance();
@@ -278,7 +278,7 @@ public final class sj4 extends ub9 implements xsb {
     }
 
     public static int I1(String str) {
-        String[] strArr = {ue6.M0(2131748832, null).toLowerCase(), ue6.M0(2131750786, null).toLowerCase(), ue6.M0(2131748429, null).toLowerCase(), ue6.M0(2131754158, null).toLowerCase(), ue6.M0(2131748408, null).toLowerCase(), ue6.M0(2131748810, null).toLowerCase(), ue6.M0(2131748812, null).toLowerCase(), ue6.M0(2131753880, null).toLowerCase(), ue6.M0(2131745283, null).toLowerCase(), ue6.M0(2131747547, null).toLowerCase(), ue6.M0(2131747552, null).toLowerCase(), ue6.M0(2131751562, null).toLowerCase()};
+        String[] strArr = {ue6.M0(2131748832, null).toLowerCase(), ue6.M0(2131750786, null).toLowerCase(), ue6.M0(2131748426, null).toLowerCase(), ue6.M0(2131754158, null).toLowerCase(), ue6.M0(2131748405, null).toLowerCase(), ue6.M0(2131748810, null).toLowerCase(), ue6.M0(2131748812, null).toLowerCase(), ue6.M0(2131753880, null).toLowerCase(), ue6.M0(2131745280, null).toLowerCase(), ue6.M0(2131747544, null).toLowerCase(), ue6.M0(2131747549, null).toLowerCase(), ue6.M0(2131751562, null).toLowerCase()};
         String[] strArr2 = new String[12];
         Calendar calendar = Calendar.getInstance();
         for (int i = 1; i <= 12; i++) {
@@ -305,7 +305,7 @@ public final class sj4 extends ub9 implements xsb {
                 Object obj = arrayList.get(i);
                 if (obj instanceof TLRPC.User) {
                     TLRPC.User user = (TLRPC.User) obj;
-                    qj4 qj4Var = new qj4(R.drawable.search_users_filled, 4, dgc.h(dgc.t0).f().id == user.id ? ue6.M0(2131745619, null) : pw2.m(10, user.first_name, user.last_name));
+                    qj4 qj4Var = new qj4(R.drawable.search_users_filled, 4, dgc.h(dgc.t0).f().id == user.id ? ue6.M0(2131745616, null) : pw2.m(10, user.first_name, user.last_name));
                     qj4Var.f = user;
                     arrayList4.add(qj4Var);
                 } else if (obj instanceof TLRPC.Chat) {

@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -96,7 +96,7 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(b1Var2.getContext());
                 editTextBoldCursor.setTextSize(1, 16.0f);
                 editTextBoldCursor.setTextColor(v0);
-                editTextBoldCursor.setHintText(ue6.M0(2131745554, null));
+                editTextBoldCursor.setHintText(ue6.M0(2131745551, null));
                 editTextBoldCursor.setHintColor(etb.p1(0.45f, v0));
                 editTextBoldCursor.setCursorColor(etb.v0(etb.Fi, b1Var2.H0));
                 editTextBoldCursor.setCursorSize(gl.M(18.0f));
@@ -128,7 +128,7 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 textView.setTextSize(1, 15.0f);
                 textView.setTextColor(etb.p1(0.5f, v0));
                 textView.setGravity(17);
-                textView.setText(ue6.M0(2131747888, null));
+                textView.setText(ue6.M0(2131747885, null));
                 textView.setVisibility(8);
                 linearLayout2.addView(textView, vxe.o(-1, 96));
                 I.r(linearLayout3, new LinearLayout.LayoutParams(gl.M(196.0f), min));

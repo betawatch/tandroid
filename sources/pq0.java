@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class pq0 extends View {
     public int E;
@@ -189,7 +189,7 @@ public abstract class pq0 extends View {
                             Object[] objArr = new Object[2];
                             objArr[0] = bh3.k(this.x, j);
                             objArr[z3] = str2;
-                            rw6.t(null, null, 2131748437, objArr, spannableStringBuilder);
+                            rw6.t(null, null, 2131748434, objArr, spannableStringBuilder);
                             z4 = false;
                         } else {
                             String M0 = ue6.M0(2131753045, null);

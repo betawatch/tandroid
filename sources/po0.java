@@ -14,7 +14,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class po0 extends ka {
     public final /* synthetic */ wo0 d;
@@ -64,7 +64,7 @@ public final class po0 extends ka {
             if (tL_statsPercentValue != null) {
                 double d = tL_statsPercentValue.total;
                 if (d != 0.0d) {
-                    q6bVar.a("≈" + ((int) this.d.U.premium_audience.part), 1, String.format(Locale.US, "%.1f", Float.valueOf((((float) tL_statsPercentValue.part) / ((float) d)) * 100.0f)).concat("%"), ue6.M0(ae2.V(this.d.j0) ? 2131746648 : 2131746758, null));
+                    q6bVar.a("≈" + ((int) this.d.U.premium_audience.part), 1, String.format(Locale.US, "%.1f", Float.valueOf((((float) tL_statsPercentValue.part) / ((float) d)) * 100.0f)).concat("%"), ue6.M0(ae2.V(this.d.j0) ? 2131746645 : 2131746755, null));
                     q6bVar.a(String.valueOf(this.d.U.boosts), 2, null, ue6.M0(2131753147, null));
                     TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.d.U;
                     q6bVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus.next_level_boosts - tL_premium_boostsStatus.boosts)), 3, null, ue6.M0(2131753142, null));
@@ -72,7 +72,7 @@ public final class po0 extends ka {
                     return;
                 }
             }
-            q6bVar.a("~0", 1, "0%", ue6.M0(ae2.V(wo0Var2.j0) ? 2131746648 : 2131746758, null));
+            q6bVar.a("~0", 1, "0%", ue6.M0(ae2.V(wo0Var2.j0) ? 2131746645 : 2131746755, null));
             q6bVar.a(String.valueOf(this.d.U.boosts), 2, null, ue6.M0(2131753147, null));
             TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = this.d.U;
             q6bVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus2.next_level_boosts - tL_premium_boostsStatus2.boosts)), 3, null, ue6.M0(2131753142, null));
@@ -190,7 +190,7 @@ public final class po0 extends ka {
             case 8:
                 q6bVar = new b6(wo0Var.getParentActivity(), (byte) 2);
                 TextView textView = new TextView(wo0Var.getParentActivity());
-                nf4.v(14.0f, ae2.V(wo0Var.j0) ? 2131747955 : 2131747956, 1, textView, null);
+                nf4.v(14.0f, ae2.V(wo0Var.j0) ? 2131747952 : 2131747953, 1, textView, null);
                 cub.X(textView, etb.y6, null);
                 textView.setGravity(17);
                 q6bVar.addView(textView, vxe.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));

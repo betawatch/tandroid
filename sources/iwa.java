@@ -24,7 +24,7 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iwa implements Runnable {
     public final /* synthetic */ byte a;
@@ -116,7 +116,7 @@ public final /* synthetic */ class iwa implements Runnable {
                 tzaVar.c.setAlpha(0.0f);
                 if (!xzaVar.i2 || xzaVar.Q1 == null || xzaVar.x2 == null || xzaVar.r1() < 0 || xzaVar.x2.b(xzaVar.r1()) < 0) {
                     o51Var.setFilled(true);
-                    o51Var.i(ue6.M0(2131747548, null), true, true);
+                    o51Var.i(ue6.M0(2131747545, null), true, true);
                     o51Var.g(null, true);
                     o51Var.setOnClickListener(new gwa(xzaVar, (byte) 10));
                     break;
@@ -232,7 +232,7 @@ public final /* synthetic */ class iwa implements Runnable {
                     vzaVar2.b.addView(vzaVar2.P1, vxe.e(-1, -2, 87));
                     ub9 ub9Var = vzaVar2.j1;
                     ub9Var.setPadding(ub9Var.getPaddingLeft(), ub9Var.getPaddingTop(), ub9Var.getPaddingRight(), gl.M(80.0f) + ub9Var.getPaddingBottom());
-                    vzaVar2.Q1.i(xza.f2(ue6.M0(2131743533, null)), false, true);
+                    vzaVar2.Q1.i(xza.f2(ue6.M0(2131743530, null)), false, true);
                     vzaVar2.Q1.setOnClickListener(new nxa(vzaVar2, (byte) 3));
                     xzaVar.h2 = vzaVar2;
                     vzaVar2.show();
@@ -367,7 +367,7 @@ public final /* synthetic */ class iwa implements Runnable {
                     String M0 = ue6.M0(2131750177, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = gl.T2(ue6.G(max, "Gift2ConvertText2", (rgc.C(j6) || j6 == j) ? ue6.M0(2131744596, null) : bh3.s(j6), ue6.H(',', "Gift2ConvertStars", (int) j2)));
+                    hdVar.U = gl.T2(ue6.G(max, "Gift2ConvertText2", (rgc.C(j6) || j6 == j) ? ue6.M0(2131744593, null) : bh3.s(j6), ue6.H(',', "Gift2ConvertStars", (int) j2)));
                     final long j8 = j2;
                     alertDialog$Builder.j(ue6.M0(2131750184, null), new ed() { // from class: wxa
                         @Override // ed

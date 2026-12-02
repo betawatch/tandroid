@@ -90,7 +90,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b, bkb, y94, xsb {
     public static long W7;
@@ -540,7 +540,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
     public yo3 z6;
     public int z7;
 
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     public class RecordCircle extends View {
         public int E;
         public final float F;
@@ -1914,7 +1914,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     public class SlideTextView extends View {
         public StaticLayout E;
         public StaticLayout F;
@@ -1960,7 +1960,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
             paint.setStrokeWidth(gl.O(z ? 1.0f : 1.6f));
             paint.setStrokeCap(Paint.Cap.ROUND);
             paint.setStrokeJoin(Paint.Join.ROUND);
-            String M0 = ue6.M0(2131745031, null);
+            String M0 = ue6.M0(2131745028, null);
             this.d = M0;
             String M02 = ue6.M0(2131752562, "Cancel");
             this.e = M02;
@@ -2583,7 +2583,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
         qx1 qx1Var = new qx1(this, activity, c() ? R.drawable.input_schedule : R.drawable.send_plane_24, atbVar);
         this.K0 = qx1Var;
         qx1Var.setVisibility(b);
-        qx1Var.setContentDescription(ue6.M0(2131745358, null));
+        qx1Var.setContentDescription(ue6.M0(2131745355, null));
         byte b4 = 0;
         qx1Var.setSoundEffectsEnabled(false);
         qx1Var.setScaleX(0.1f);
@@ -2796,7 +2796,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                         }
                     }
                     if (document == null || !z77.m3(document)) {
-                        p31.b0(eVar).r(document, gl.T2(ue6.M0(2131743509, "UnlockPremiumEmojiHint")), ue6.M0(2131746752, "PremiumMore"), new nw1(eVar, (byte) 0)).j();
+                        p31.b0(eVar).r(document, gl.T2(ue6.M0(2131743506, "UnlockPremiumEmojiHint")), ue6.M0(2131746749, "PremiumMore"), new nw1(eVar, (byte) 0)).j();
                         return true;
                     }
                 } else {
@@ -4995,7 +4995,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
         if (kj5Var == null) {
             return;
         }
-        kj5Var.u(yw3.o(gl.T2(ue6.a0(null, null, 2131743407, rgc.k(this.E3.i(), true))), this.M.getTextPaint().getFontMetricsInt(), 20, new bw1(this, (byte) 10)));
+        kj5Var.u(yw3.o(gl.T2(ue6.a0(null, null, 2131743404, rgc.k(this.E3.i(), true))), this.M.getTextPaint().getFontMetricsInt(), 20, new bw1(this, (byte) 10)));
         kj5 kj5Var2 = this.M;
         kj5Var2.h = kj5.a(kj5Var2.getText(), this.M.getTextPaint());
     }
@@ -10481,7 +10481,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
         this.y2 = rx1Var;
         rx1Var.setImageDrawable(co2Var);
         this.y2.setVisibility(8);
-        this.y2.setContentDescription(ue6.M0(2131745566, null));
+        this.y2.setContentDescription(ue6.M0(2131745563, null));
         this.y2.setScaleType(ImageView.ScaleType.CENTER);
         rx1 rx1Var2 = this.y2;
         int i2 = etb.i6;
@@ -10965,9 +10965,9 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                             a8 a8Var = new a8(0, this.K4, getContext(), true, z9);
                             this.q6 = a8Var;
                             if (z6) {
-                                a8Var.j(ue6.M0(2131745232, null), R.drawable.msg_calendar2, null);
+                                a8Var.j(ue6.M0(2131745229, null), R.drawable.msg_calendar2, null);
                             } else {
-                                a8Var.j(ue6.M0(2131745577, null), R.drawable.msg_calendar2, null);
+                                a8Var.j(ue6.M0(2131745574, null), R.drawable.msg_calendar2, null);
                             }
                             this.q6.setMinimumWidth(gl.M(196.0f));
                             this.q6.setOnClickListener(new ew1(this, (byte) 14));
@@ -10979,7 +10979,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                             if (!z6 && this.F3 > 0) {
                                 a8 a8Var2 = new a8(0, this.K4, getContext(), true, z9);
                                 this.c = a8Var2;
-                                a8Var2.j(ue6.M0(2131745304, null), R.drawable.msg_online, null);
+                                a8Var2.j(ue6.M0(2131745301, null), R.drawable.msg_online, null);
                                 this.c.setMinimumWidth(gl.M(196.0f));
                                 this.c.setOnClickListener(new ew1(this, (byte) 15));
                                 this.P0.a(this.c, vxe.o(-1, 44));
@@ -10988,7 +10988,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                         if (z8) {
                             a8 a8Var3 = new a8(0, this.K4, getContext(), !z7, true);
                             user = null;
-                            a8Var3.j(ue6.M0(2131745301, null), R.drawable.input_notify_off, null);
+                            a8Var3.j(ue6.M0(2131745298, null), R.drawable.input_notify_off, null);
                             a8Var3.setMinimumWidth(gl.M(196.0f));
                             a8Var3.setOnClickListener(new ew1(this, b3));
                             this.P0.a(a8Var3, vxe.o(-1, 44));
@@ -11205,20 +11205,20 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                         hx5Var.k();
                     }
                     if (z4) {
-                        hx5Var.b(R.drawable.msg_calendar2, ue6.M0(z3 ? 2131745232 : 2131745577, null), new uw1(this, (byte) 11), false);
+                        hx5Var.b(R.drawable.msg_calendar2, ue6.M0(z3 ? 2131745229 : 2131745574, null), new uw1(this, (byte) 11), false);
                         if (!z3 && this.F3 > 0) {
-                            hx5Var.b(R.drawable.msg_online, ue6.M0(2131745304, null), new uw1(this, (byte) 12), false);
+                            hx5Var.b(R.drawable.msg_online, ue6.M0(2131745301, null), new uw1(this, (byte) 12), false);
                             this.c = hx5Var.B();
                         }
                     }
                     if (ov1Var == null && this.O3 != null && ae2.p0(ov1Var.e)) {
                         str = null;
-                        hx5Var.b(R.drawable.input_suggest_paid_24, ue6.M0(2131746788, null), new uw1(this, (byte) 13), false);
+                        hx5Var.b(R.drawable.input_suggest_paid_24, ue6.M0(2131746785, null), new uw1(this, (byte) 13), false);
                     } else {
                         str = null;
                     }
                     if (b4 != 0) {
-                        hx5Var.b(R.drawable.input_notify_off, ue6.M0(2131745301, str), new kw1(this, z12, (byte) 3), false);
+                        hx5Var.b(R.drawable.input_notify_off, ue6.M0(2131745298, str), new kw1(this, z12, (byte) 3), false);
                     }
                     hx5Var.b0();
                     if (this.c != null) {
@@ -11302,51 +11302,51 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
             p31 b0 = p31.b0(this.E3);
             StringBuilder sb = new StringBuilder();
             if (ae2.p(M0)) {
-                sb.append(ue6.M0(2131745325, null));
+                sb.append(ue6.M0(2131745322, null));
             }
             if (ae2.u(M0)) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(ue6.M0(2131745322, null));
+                sb.append(ue6.M0(2131745319, null));
             }
             if (ae2.t(M0)) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(ue6.M0(2131745323, null));
+                sb.append(ue6.M0(2131745320, null));
             }
             if (ae2.o(M0)) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(ue6.M0(2131745326, null));
+                sb.append(ue6.M0(2131745323, null));
             }
             if (ae2.l(M0)) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(ue6.M0(2131745327, null));
+                sb.append(ue6.M0(2131745324, null));
             }
             if (ae2.v(M0)) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(ue6.M0(2131745321, null));
+                sb.append(ue6.M0(2131745318, null));
             }
             if (ae2.s(M0)) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(ue6.M0(2131745324, null));
+                sb.append(ue6.M0(2131745321, null));
             }
             if (ae2.m(M0)) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(ue6.M0(2131745328, null));
+                sb.append(ue6.M0(2131745325, null));
             }
-            b0.G(R.raw.passcode_lock_close, 3, ue6.a0("SendPlainTextRestrictionHint", null, 2131745310, sb.toString())).j();
+            b0.G(R.raw.passcode_lock_close, 3, ue6.a0("SendPlainTextRestrictionHint", null, 2131745307, sb.toString())).j();
         }
     }
 
@@ -11475,7 +11475,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                 kj5Var.r(13.0f);
                 setHintGlass(this.O);
                 this.O.q(true);
-                this.O.u(ue6.a0(null, null, 2131744065, qq4.i(this.R, this.F3)));
+                this.O.u(ue6.a0(null, null, 2131744062, qq4.i(this.R, this.F3)));
                 this.O.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
                 this.O.p(1.0f, -((getWidth() - gl.M(12.0f)) - ((this.l2.getMeasuredWidth() / 2.0f) + (this.l2.getX() + (this.e2.getX() + this.n2.getX())))));
                 addView(this.O, vxe.d(-1, 200.0f, 48, 0.0f, -192.0f, 0.0f, 0.0f));
@@ -13007,11 +13007,11 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                 }
                 if (hmb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeRequestGeoLocation.class)) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = ue6.M0(2131745141, "ShareYouLocationTitle");
+                    String M0 = ue6.M0(2131745138, "ShareYouLocationTitle");
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = ue6.M0(2131745143, "ShareYouLocationInfo");
-                    alertDialog$Builder.j(ue6.M0(2131747548, "OK"), new he((Object) this, (Object) z77Var2, (Object) keyboardButtonProto, (byte) 17));
+                    hdVar.U = ue6.M0(2131745140, "ShareYouLocationInfo");
+                    alertDialog$Builder.j(ue6.M0(2131747545, "OK"), new he((Object) this, (Object) z77Var2, (Object) keyboardButtonProto, (byte) 17));
                     alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
                     ov1Var.showDialog(hdVar);
                     return true;
@@ -13758,7 +13758,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                 return;
             }
             if (!this.A0 && !T0()) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" d ".concat(ue6.M0(2131746938, "PlainTextRestrictedHint")));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" d ".concat(ue6.M0(2131746935, "PlainTextRestrictedHint")));
                 spannableStringBuilder.setSpan(new zn2(R.drawable.msg_mini_lock3, 0), 1, 2, 0);
                 this.F0.r(spannableStringBuilder, z);
                 this.F0.setText((CharSequence) null);
@@ -13781,7 +13781,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
             }
             int i2 = ov1Var != null ? ov1Var.g4 : -1;
             if (i2 == 9) {
-                this.F0.setHintText(ue6.M0(2131742443, null));
+                this.F0.setHintText(ue6.M0(2131742440, null));
                 return;
             }
             if (i2 == 5) {
@@ -13801,7 +13801,7 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
             }
             zn2[] zn2VarArr = this.j7;
             if (z5) {
-                this.F0.setHintText(M1 > 0 ? m4b.T0(ue6.a0(null, null, 2131744046, ue6.E((int) M1, ','), zn2VarArr)) : ue6.a0(null, null, 2131744047, new Object[0]));
+                this.F0.setHintText(M1 > 0 ? m4b.T0(ue6.a0(null, null, 2131744043, ue6.E((int) M1, ','), zn2VarArr)) : ue6.a0(null, null, 2131744044, new Object[0]));
                 zn2 zn2Var = zn2VarArr[0];
                 if (zn2Var != null) {
                     zn2Var.H = 0.9f;
@@ -13819,11 +13819,11 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                 return;
             }
             if (this.O2 != null) {
-                this.F0.setHintText(this.P2 ? ue6.M0(2131752534, null) : ue6.M0(2131743573, null));
+                this.F0.setHintText(this.P2 ? ue6.M0(2131752534, null) : ue6.M0(2131743570, null));
                 return;
             }
             if (M1 > 0) {
-                this.F0.setHintText(m4b.Z0(false, ue6.a0(null, null, 2131743571, ue6.E((int) M1, ',')), zn2VarArr));
+                this.F0.setHintText(m4b.Z0(false, ue6.a0(null, null, 2131743568, ue6.E((int) M1, ',')), zn2VarArr));
                 zn2 zn2Var2 = zn2VarArr[0];
                 if (zn2Var2 != null) {
                     zn2Var2.H = 0.9f;
@@ -13838,15 +13838,15 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
             if (ov1Var != null && ov1Var.U7()) {
                 z77 z77Var3 = this.J3;
                 if (z77Var3 != null && (tL_forumTopic = z77Var3.j1) != null && (str2 = tL_forumTopic.title) != null) {
-                    this.F0.r(ue6.a0(null, null, 2131743570, str2), z);
+                    this.F0.r(ue6.a0(null, null, 2131743567, str2), z);
                     return;
                 }
                 TLRPC.TL_forumTopic f = fg7.s1(this.R).h4.f(ov1Var.e.id, 1L);
                 if (f == null || (str = f.title) == null) {
-                    this.F0.r(ue6.M0(2131743573, null), z);
+                    this.F0.r(ue6.M0(2131743570, null), z);
                     return;
                 } else {
-                    this.F0.r(ue6.a0(null, null, 2131743570, str), z);
+                    this.F0.r(ue6.a0(null, null, 2131743567, str), z);
                     return;
                 }
             }
@@ -13860,12 +13860,12 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                 z3 = false;
             }
             if (z2) {
-                this.F0.setHintText(ue6.M0(2131745356, "SendAnonymously"));
+                this.F0.setHintText(ue6.M0(2131745353, "SendAnonymously"));
                 return;
             }
             TLRPC.User X1 = fg7.s1(this.S.a).X1(Long.valueOf(this.F3));
             if (X1 != null && X1.bot_forum_view && !X1.bot_forum_can_manage_topics && ov1Var != null && !ov1Var.x4) {
-                this.F0.setHintText(ue6.M0(2131745351, null));
+                this.F0.setHintText(ue6.M0(2131745348, null));
                 return;
             }
             if (ov1Var != null && ov1Var.j8() && !ov1Var.x4) {
@@ -13875,12 +13875,12 @@ public class ChatActivityEnterView extends FrameLayout implements kr7, vra, r9b,
                     iy1Var4.setHintText(ue6.M0(2131751962, null));
                     return;
                 } else {
-                    iy1Var4.setHintText(ue6.M0(2131745980, "Reply"));
+                    iy1Var4.setHintText(ue6.M0(2131745977, "Reply"));
                     return;
                 }
             }
             if (!z3) {
-                this.F0.setHintText(ue6.M0(2131743573, null));
+                this.F0.setHintText(ue6.M0(2131743570, null));
                 return;
             }
             boolean z7 = this.V2;

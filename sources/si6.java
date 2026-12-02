@@ -14,7 +14,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class si6 extends csa {
     public final /* synthetic */ xk6 E;
@@ -60,7 +60,7 @@ public final class si6 extends csa {
                 this.d = textView;
                 textView.setTextSize(1, 18.0f);
                 textView.setTypeface(gl.o());
-                textView.setText(ue6.M0(2131742351, null));
+                textView.setText(ue6.M0(2131742348, null));
                 textView.setGravity(17);
                 textView.setLineSpacing(gl.M(2.0f), 1.0f);
                 addView(textView, vxe.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
@@ -69,7 +69,7 @@ public final class si6 extends csa {
                 textView2.setTextSize(1, 14.0f);
                 textView2.setGravity(1);
                 textView2.setLineSpacing(gl.M(2.0f), 1.0f);
-                textView2.setText(ue6.M0(2131748470, null));
+                textView2.setText(ue6.M0(2131748467, null));
                 addView(textView2, vxe.t(-2, -2, 1, 12, 8, 12, 0));
                 sy7 sy7Var = new sy7(context, null);
                 this.y = sy7Var;
@@ -113,7 +113,7 @@ public final class si6 extends csa {
         this.d = textView4;
         textView4.setTextSize(1, 18.0f);
         textView4.setTypeface(gl.o());
-        textView4.setText(ue6.M0(2131742351, null));
+        textView4.setText(ue6.M0(2131742348, null));
         textView4.setGravity(17);
         textView4.setLineSpacing(gl.M(2.0f), 1.0f);
         addView(textView4, vxe.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
@@ -122,7 +122,7 @@ public final class si6 extends csa {
         textView22.setTextSize(1, 14.0f);
         textView22.setGravity(1);
         textView22.setLineSpacing(gl.M(2.0f), 1.0f);
-        textView22.setText(ue6.M0(2131748470, null));
+        textView22.setText(ue6.M0(2131748467, null));
         addView(textView22, vxe.t(-2, -2, 1, 12, 8, 12, 0));
         sy7 sy7Var2 = new sy7(context, null);
         this.y = sy7Var2;
@@ -179,7 +179,7 @@ public final class si6 extends csa {
 
     @Override // csa
     public String getHeaderName() {
-        return ue6.M0(2131748472, "LoginPassword");
+        return ue6.M0(2131748469, "LoginPassword");
     }
 
     @Override // csa

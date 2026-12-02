@@ -10,7 +10,7 @@ import java.util.HashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class f04 extends wz9 {
     public static final int[] e0 = {R.drawable.msg_emoji_smiles, R.drawable.msg_emoji_cat, R.drawable.msg_emoji_food, R.drawable.msg_emoji_activities, R.drawable.msg_emoji_travel, R.drawable.msg_emoji_objects, R.drawable.msg_emoji_other, R.drawable.msg_emoji_flags};
@@ -90,7 +90,7 @@ public abstract class f04 extends wz9 {
             c04 c04Var2 = new c04(this, context, i3, false);
             this.y = c04Var2;
             linearLayout2.addView(c04Var2);
-            c04Var2.setContentDescription(ue6.M0(2131746078, null));
+            c04Var2.setContentDescription(ue6.M0(2131746075, null));
             c04Var2.a = -934918565L;
         }
         if (z2) {
@@ -126,7 +126,7 @@ public abstract class f04 extends wz9 {
             c04 c04Var5 = new c04(this, context, R.drawable.smiles_tab_settings, true);
             this.F = c04Var5;
             linearLayout5.addView(c04Var5);
-            c04Var5.setContentDescription(ue6.M0(2131745213, null));
+            c04Var5.setContentDescription(ue6.M0(2131745210, null));
             c04Var5.a = 1434631203L;
             c04Var5.setAlpha(0.0f);
         }

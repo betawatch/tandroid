@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class en8 {
     public static int a(z77 z77Var) {
@@ -64,7 +64,7 @@ public abstract class en8 {
                     }
                     boolean z = tL_messageMediaPoll.poll.subscribers_only;
                     if (arrayList.size() == 1) {
-                        return gl.T2(ue6.a0(null, null, z ? 2131746834 : 2131746831, arrayList.get(0)));
+                        return gl.T2(ue6.a0(null, null, z ? 2131746831 : 2131746828, arrayList.get(0)));
                     }
                     StringBuffer stringBuffer = new StringBuffer();
                     for (int i4 = 0; i4 < arrayList.size() - 1; i4++) {
@@ -73,14 +73,14 @@ public abstract class en8 {
                         }
                         stringBuffer.append((String) arrayList.get(i4));
                     }
-                    return gl.T2(ue6.a0(null, null, z ? 2131746833 : 2131746830, stringBuffer, m00.g(1, arrayList)));
+                    return gl.T2(ue6.a0(null, null, z ? 2131746830 : 2131746827, stringBuffer, m00.g(1, arrayList)));
                 }
                 if (bzd.a(i, 1)) {
                     TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
-                    return gl.T2(ue6.a0(null, null, 2131746835, bh3.t(fg7.s1(i2).M0(Long.valueOf(-(messageFwdHeader != null ? bh3.n(messageFwdHeader.from_id) : z77.B0(z77Var.k)))))));
+                    return gl.T2(ue6.a0(null, null, 2131746832, bh3.t(fg7.s1(i2).M0(Long.valueOf(-(messageFwdHeader != null ? bh3.n(messageFwdHeader.from_id) : z77.B0(z77Var.k)))))));
                 }
                 if (bzd.a(i, 2)) {
-                    return gl.T2(ue6.M0(2131746832, null));
+                    return gl.T2(ue6.M0(2131746829, null));
                 }
             }
         }

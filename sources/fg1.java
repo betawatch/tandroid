@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class fg1 implements ol1 {
     public final /* synthetic */ hg1 a;
@@ -102,7 +102,7 @@ public final class fg1 implements ol1 {
                 kg1Var.e1((TLRPC.TL_messages_exportedChatInvite) obj, kg1Var.B0);
                 return;
             } else {
-                et2.u(null, 2131748659, p31.b0(kg1Var), R.raw.linkbroken, 36);
+                et2.u(null, 2131748656, p31.b0(kg1Var), R.raw.linkbroken, 36);
                 return;
             }
         }

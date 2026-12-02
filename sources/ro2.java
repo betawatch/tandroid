@@ -24,7 +24,7 @@ import org.telegram.ui.DataSettingsActivity;
 import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ro2 extends d6 {
     public final /* synthetic */ byte a;
@@ -226,7 +226,7 @@ public final class ro2 extends d6 {
                         hd hdVar2 = alertDialog$Builder2.a;
                         hdVar2.S = G;
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                        spannableStringBuilder.append((CharSequence) gl.T2(ue6.G(hashMap.size(), "RemoveDocumentsMessage", new Object[0]))).append((CharSequence) "\n\n").append((CharSequence) ue6.M0(2131746036, null));
+                        spannableStringBuilder.append((CharSequence) gl.T2(ue6.G(hashMap.size(), "RemoveDocumentsMessage", new Object[0]))).append((CharSequence) "\n\n").append((CharSequence) ue6.M0(2131746033, null));
                         hdVar2.U = spannableStringBuilder;
                         alertDialog$Builder2.g(ue6.M0(2131752562, null), new ew9((byte) 18));
                         alertDialog$Builder2.j(ue6.M0(2131751555, null), new u1a(fk3Var, arrayList2, b2));

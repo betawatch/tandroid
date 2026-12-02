@@ -24,7 +24,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class pz4 extends zy0 implements kr7 {
     public static pz4 o2;
@@ -108,10 +108,10 @@ public final class pz4 extends zy0 implements kr7 {
         }
         lqaVar.setActionBarMenuOnItemClick(new ro2(this, (byte) 19));
         sqa a = lqaVar.F().a(2, R.drawable.outline_header_search);
-        a.setContentDescription(ue6.M0(2131745554, null));
+        a.setContentDescription(ue6.M0(2131745551, null));
         a.N();
         a.E0 = new b20(this, (byte) 11);
-        lqaVar.setSearchFieldHint(ue6.M0(2131745554, null));
+        lqaVar.setSearchFieldHint(ue6.M0(2131745551, null));
         pg0Var.j((FrameLayout) this.b, this.j1, lqaVar, atbVar);
         int i4 = this.s0;
         gl.w3(lqaVar, i4, 0, i4, 0);

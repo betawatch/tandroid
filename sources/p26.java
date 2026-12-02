@@ -15,7 +15,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class p26 extends tb9 {
     public final /* synthetic */ byte c;
@@ -285,7 +285,7 @@ public final class p26 extends tb9 {
                         if (i4 != i2) {
                             i3 = languageSelectActivity.autoTranslationPosition;
                             if (i4 == i3) {
-                                CharSequence M0 = ue6.M0(2131745044, null);
+                                CharSequence M0 = ue6.M0(2131745041, null);
                                 boolean f0 = languageSelectActivity.f0();
                                 if (!languageSelectActivity.g0() && !languageSelectActivity.f0()) {
                                     r6 = false;
@@ -295,12 +295,12 @@ public final class p26 extends tb9 {
                                 break;
                             }
                         } else {
-                            bqbVar.f(ue6.M0(2131745045, null), languageSelectActivity.g0(), true);
+                            bqbVar.f(ue6.M0(2131745042, null), languageSelectActivity.g0(), true);
                             bqbVar.setCheckBoxIcon(0);
                             break;
                         }
                     } else if (i5 == 3) {
-                        ((li5) view).setText(ue6.M0((i4 == 0 && (languageSelectActivity.getMessagesController().N2() || languageSelectActivity.getMessagesController().M2())) ? 2131743600 : 2131748800, null));
+                        ((li5) view).setText(ue6.M0((i4 == 0 && (languageSelectActivity.getMessagesController().N2() || languageSelectActivity.getMessagesController().M2())) ? 2131743597 : 2131748800, null));
                         break;
                     } else if (i5 == 4) {
                         vrb vrbVar = (vrb) view;
@@ -366,7 +366,7 @@ public final class p26 extends tb9 {
                             nqbVar.setBottomPadding(16);
                             break;
                         } else {
-                            nqbVar.setText(ue6.M0(2131743599, null));
+                            nqbVar.setText(ue6.M0(2131743596, null));
                             nqbVar.setTopPadding(11);
                             nqbVar.setBottomPadding(16);
                             break;

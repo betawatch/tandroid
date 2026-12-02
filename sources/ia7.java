@@ -21,7 +21,7 @@ import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class ia7 extends e implements kr7 {
     public boolean E;
@@ -176,7 +176,7 @@ public class ia7 extends e implements kr7 {
         FrameLayout frameLayout2 = (FrameLayout) this.fragmentView;
         j44 j44Var = new j44(context, null);
         this.e = j44Var;
-        j44Var.setText(ue6.M0(2131747888, null));
+        j44Var.setText(ue6.M0(2131747885, null));
         this.e.setVisibility(8);
         LinearLayout linearLayout = new LinearLayout(context);
         this.U = linearLayout;
@@ -192,14 +192,14 @@ public class ia7 extends e implements kr7 {
         int i = etb.Fj;
         cub.X(textView, i, getResourceProvider());
         textView.setTag(Integer.valueOf(i));
-        textView.setText(ue6.M0(2131748523, null));
+        textView.setText(ue6.M0(2131748520, null));
         textView.setGravity(1);
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 15.0f);
         int i2 = etb.Gj;
         cub.X(textView2, i2, getResourceProvider());
         textView2.setTag(Integer.valueOf(i2));
-        textView2.setText(ue6.M0(2131748522, null));
+        textView2.setText(ue6.M0(2131748519, null));
         textView2.setGravity(1);
         this.U.addView(this.T, vxe.t(or7.E1, or7.E1, 1, 0, 0, 0, 20));
         this.U.addView(textView, vxe.t(-2, -2, 1, 0, 0, 0, 10));
@@ -310,7 +310,7 @@ public class ia7 extends e implements kr7 {
         if (!z77Var.w4() || !(z77Var.l instanceof TL_stories.TL_storyItemDeleted)) {
             return false;
         }
-        et2.u(null, 2131744250, p31.b0(this), R.raw.story_bomb1, 36);
+        et2.u(null, 2131744247, p31.b0(this), R.raw.story_bomb1, 36);
         return true;
     }
 
@@ -441,8 +441,8 @@ public class ia7 extends e implements kr7 {
             statsGraph = tL_messageStats.views_graph;
             statsGraph2 = tL_messageStats.reactions_by_emotion_graph;
         }
-        this.r = w6b.g0(statsGraph, ue6.M0(2131743172, null), 1, false);
-        this.s = w6b.g0(statsGraph2, ue6.M0(2131746102, null), 2, false);
+        this.r = w6b.g0(statsGraph, ue6.M0(2131743169, null), 1, false);
+        this.s = w6b.g0(statsGraph2, ue6.M0(2131746099, null), 2, false);
         i6b i6bVar = this.r;
         if (i6bVar == null || i6bVar.d.a.length > 5) {
             m0();
@@ -581,7 +581,7 @@ public class ia7 extends e implements kr7 {
         boolean w4 = z77Var.w4();
         ea7 ea7Var = this.c0;
         if (!w4) {
-            ea7Var.setTitle(ue6.M0(2131746814, null));
+            ea7Var.setTitle(ue6.M0(2131746811, null));
             TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(this.b));
             if (M0 == null || this.Z) {
                 return;
@@ -589,7 +589,7 @@ public class ia7 extends e implements kr7 {
             this.c0.setChatAvatar(M0);
             return;
         }
-        ea7Var.setTitle(ue6.M0(2131744102, null));
+        ea7Var.setTitle(ue6.M0(2131744099, null));
         ea7 ea7Var2 = this.c0;
         if (ea7Var2.getSubtitleTextView() != null) {
             ea7Var2.getSubtitleTextView().setVisibility(8);
@@ -615,7 +615,7 @@ public class ia7 extends e implements kr7 {
                 arrayList.clear();
             }
             x.removeAllViews();
-            x.a(0, R.drawable.ic_ab_other).e(1, R.drawable.msg_stats, ue6.M0(2131743201, null));
+            x.a(0, R.drawable.ic_ab_other).e(1, R.drawable.msg_stats, ue6.M0(2131743198, null));
         }
     }
 

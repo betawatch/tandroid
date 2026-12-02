@@ -47,7 +47,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class va7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -317,7 +317,7 @@ public final /* synthetic */ class va7 implements Runnable {
             } else {
                 hdVar.U = ue6.M0(2131748821, null);
             }
-            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
             launchActivity.F0(alertDialog$Builder);
             return;
         }
@@ -427,7 +427,7 @@ public final /* synthetic */ class va7 implements Runnable {
             zd4.g(e, true);
             return;
         }
-        psb.y(null, 2131747930, b0, null);
+        psb.y(null, 2131747927, b0, null);
     }
 
     private final void h() {
@@ -789,7 +789,7 @@ public final /* synthetic */ class va7 implements Runnable {
         j2b.v(this.b, false).P();
         e S = LaunchActivity.S();
         if (S != null) {
-            p31.b0(S).V(Collections.singletonList(tLObject), ue6.M0(2131744626, null), gl.T2(ue6.a0(null, null, 2131744625, str)), null).k(false);
+            p31.b0(S).V(Collections.singletonList(tLObject), ue6.M0(2131744623, null), gl.T2(ue6.a0(null, null, 2131744622, str)), null).k(false);
         }
     }
 
@@ -1084,7 +1084,7 @@ public final /* synthetic */ class va7 implements Runnable {
                                         tL_messageMediaVenue.query_id = -1L;
                                         tL_messageMediaVenue.title = sb6.toString();
                                         tL_messageMediaVenue.icon = "pin";
-                                        tL_messageMediaVenue.address = ue6.M0(2131747319, null);
+                                        tL_messageMediaVenue.address = ue6.M0(2131747316, null);
                                         arrayList7.add(tL_messageMediaVenue);
                                     }
                                     hashSet4 = hashSet6;
@@ -1102,7 +1102,7 @@ public final /* synthetic */ class va7 implements Runnable {
                                         tL_messageMediaVenue2.query_id = -1L;
                                         tL_messageMediaVenue2.title = sb5.toString();
                                         tL_messageMediaVenue2.icon = "pin";
-                                        tL_messageMediaVenue2.address = z4 ? ue6.M0(2131747312, null) : ue6.M0(2131747177, null);
+                                        tL_messageMediaVenue2.address = z4 ? ue6.M0(2131747309, null) : ue6.M0(2131747174, null);
                                         if (address != null) {
                                             TL_stories.TL_geoPointAddress tL_geoPointAddress = new TL_stories.TL_geoPointAddress();
                                             tL_messageMediaVenue2.geoAddress = tL_geoPointAddress;
@@ -1201,7 +1201,7 @@ public final /* synthetic */ class va7 implements Runnable {
                                             tL_messageMediaVenue3.icon = "city";
                                             tL_messageMediaVenue3.emoji = og6.b(address3.getCountryCode());
                                             hashSet4.add(tL_messageMediaVenue3.title);
-                                            tL_messageMediaVenue3.address = ue6.M0(2131747312, null);
+                                            tL_messageMediaVenue3.address = ue6.M0(2131747309, null);
                                             if (address != null) {
                                                 TL_stories.TL_geoPointAddress tL_geoPointAddress5 = new TL_stories.TL_geoPointAddress();
                                                 tL_messageMediaVenue3.geoAddress = tL_geoPointAddress5;

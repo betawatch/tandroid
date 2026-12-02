@@ -24,7 +24,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hba implements RequestDelegate {
     public final /* synthetic */ byte a = 2;
@@ -362,7 +362,7 @@ public final /* synthetic */ class hba implements RequestDelegate {
                                 textView4.setTextSize(1, 16.0f);
                                 nm9.p(textView4, (ue6.a0 ? 5 : 3) | 48, null, 2131751255);
                                 linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                alertDialog$Builder2.g(ue6.M0(2131747548, null), null);
+                                alertDialog$Builder2.g(ue6.M0(2131747545, null), null);
                             }
                             ov1Var2.showDialog(alertDialog$Builder2.a);
                             return;
@@ -461,7 +461,7 @@ public final /* synthetic */ class hba implements RequestDelegate {
                             if (ov1Var2.getParentActivity() != null) {
                                 AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(ov1Var2.getParentActivity());
                                 alertDialog$Builder3.a.S = str4;
-                                alertDialog$Builder3.j(ue6.M0(2131747548, null), null);
+                                alertDialog$Builder3.j(ue6.M0(2131747545, null), null);
                                 String str7 = tL_messages_botCallbackAnswer.message;
                                 hd hdVar = alertDialog$Builder3.a;
                                 hdVar.U = str7;

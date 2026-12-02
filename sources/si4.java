@@ -3,7 +3,7 @@
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class si4 extends tb9 {
     public final /* synthetic */ zi4 c;
@@ -59,7 +59,7 @@ public final class si4 extends tb9 {
         } else {
             if (i != 3) {
                 r2 = new m85(viewGroup.getContext(), null);
-                r2.setText(ue6.M0(2131745474, null));
+                r2.setText(ue6.M0(2131745471, null));
                 return rw6.h(r2, r2, -1, -2);
             }
             ?? rm4Var = new rm4(viewGroup.getContext(), null);

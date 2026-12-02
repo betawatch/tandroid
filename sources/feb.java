@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class feb extends yx0 implements kr7 {
     public final int h1;
@@ -65,7 +65,7 @@ public final class feb extends yx0 implements kr7 {
         textView.setPadding(gl.M(22.0f) + this.s0, gl.M(2.0f), gl.M(22.0f) + this.s0, gl.M(14.0f));
         cub.h(etb.h5, atbVar, textView);
         textView.setTypeface(gl.o());
-        textView.setText(ue6.M0(z ? 2131744161 : 2131744162, null));
+        textView.setText(ue6.M0(z ? 2131744158 : 2131744159, null));
         this.b.addView(textView, vxe.c(-2.0f, -1));
     }
 

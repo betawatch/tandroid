@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pm3 implements vm3, kb9 {
     public final /* synthetic */ xm3 a;
@@ -51,7 +51,7 @@ public final /* synthetic */ class pm3 implements vm3, kb9 {
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = gl.T2(ue6.a0("ChatHintsDeleteAlert", null, 2131752192, pw2.m(0, X1.first_name, X1.last_name)));
-                alertDialog$Builder.j(ue6.M0(2131744502, null), new u02((Object) hk3Var, longValue, (byte) 2));
+                alertDialog$Builder.j(ue6.M0(2131744499, null), new u02((Object) hk3Var, longValue, (byte) 2));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 yk3Var.showDialog(hdVar);
                 TextView textView = (TextView) hdVar.c(-1);

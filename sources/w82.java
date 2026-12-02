@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class w82 extends x12 implements kr7 {
     public static final int[] n0 = {1, 2, 16, 8, 256, 4, TLObject.FLAG_14, 32768};
@@ -455,7 +455,7 @@ public final class w82 extends x12 implements kr7 {
         in9 in9Var = this.K;
         if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
             if ((this.d.k1 instanceof ov1) && in9Var.s2() && l0()) {
-                et2.u(null, 2131745720, new p31(this.L, this.c), R.raw.contact_check, 36);
+                et2.u(null, 2131745717, new p31(this.L, this.c), R.raw.contact_check, 36);
                 return true;
             }
         } else if (!in9Var.j3(keyEvent)) {
@@ -530,7 +530,7 @@ public final class w82 extends x12 implements kr7 {
                 }
             }
         });
-        alertDialog$Builder.j(ue6.M0(2131745664, null), new ed(this) { // from class: i82
+        alertDialog$Builder.j(ue6.M0(2131745661, null), new ed(this) { // from class: i82
             public final /* synthetic */ w82 b;
 
             {

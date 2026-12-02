@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i72 implements ib9 {
     public final /* synthetic */ byte a = 0;
@@ -65,7 +65,7 @@ public final /* synthetic */ class i72 implements ib9 {
                     while (true) {
                         int[] iArr = b82Var.f1;
                         if (i5 >= iArr.length) {
-                            I.b(R.drawable.msg_customize, ue6.M0(2131746848, null), new po1(b82Var, context, view, atbVar, (byte) 6), false);
+                            I.b(R.drawable.msg_customize, ue6.M0(2131746845, null), new po1(b82Var, context, view, atbVar, (byte) 6), false);
                             I.t = false;
                             I.s = (short) 0;
                             I.c0();
@@ -282,7 +282,7 @@ public final /* synthetic */ class i72 implements ib9 {
                                     pm8Var.n(b82Var.o0, true);
                                     pm8Var.r.a(zArr[i22 - b82Var.F0], z4);
                                     if (pm8Var.getTop() > gl.M(40.0f) && i == b82Var.S0 && !b82Var.p0) {
-                                        lj5Var.setText(ue6.M0(2131746872, null));
+                                        lj5Var.setText(ue6.M0(2131746869, null));
                                         lj5Var.c(pm8Var.getCheckBox());
                                         b82Var.p0 = true;
                                     }

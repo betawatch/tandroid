@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j30 implements Runnable {
     public final /* synthetic */ byte a;
@@ -233,7 +233,7 @@ public final /* synthetic */ class j30 implements Runnable {
                 ((z55) this.b).a((ArrayList) this.c);
                 return;
             case 12:
-                h31 I = p31.b0((ov1) this.b).I(R.raw.stars_send, ue6.M0(2131744739, null), gl.T2(ue6.H(',', "StarsGiveawaySentPopupInfo", (int) ((TL_stars.TL_starsGiveawayOption) this.c).stars)));
+                h31 I = p31.b0((ov1) this.b).I(R.raw.stars_send, ue6.M0(2131744736, null), gl.T2(ue6.H(',', "StarsGiveawaySentPopupInfo", (int) ((TL_stars.TL_starsGiveawayOption) this.c).stars)));
                 I.j = 5000;
                 I.k(true);
                 return;

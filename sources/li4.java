@@ -26,7 +26,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class li4 implements lb9, xjc, znc, rm5, ym5, j70, y94, m19, o18, e40, ai4, d22, cd9, ml0, khb {
     public final /* synthetic */ byte a;
@@ -317,19 +317,19 @@ public final class li4 implements lb9, xjc, znc, rm5, ym5, j70, y94, m19, o18, e
                         switch (c) {
                             case 0:
                             case 1:
-                                substring = ue6.M0(2131747008, null);
+                                substring = ue6.M0(2131747005, null);
                                 break;
                             case 2:
-                                substring = ue6.M0(2131747010, null);
+                                substring = ue6.M0(2131747007, null);
                                 break;
                             case 3:
-                                substring = ue6.M0(2131747009, null);
+                                substring = ue6.M0(2131747006, null);
                                 break;
                             case 4:
-                                substring = ue6.M0(2131746998, null);
+                                substring = ue6.M0(2131746995, null);
                                 break;
                             case 5:
-                                substring = ue6.M0(2131746999, null);
+                                substring = ue6.M0(2131746996, null);
                                 break;
                         }
                     } else {

@@ -9,13 +9,13 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ga3 extends e {
     public static final int[][] r = {new int[]{-14899731, -15431455}, new int[]{-11154873, -14175180}, new int[]{-11565578, -13276952}, new int[]{-1007845, -1996271}, new int[]{-765355, -2148011}, new int[]{-3903756, -6335009}, new int[]{-13451058, -14836538}};
     public static final int[] s = {etb.Yj, etb.Zj, etb.ck, etb.bk, etb.ak, etb.gk, etb.hk};
     public static final int[] w = {R.drawable.msg_filled_data_videos, R.drawable.msg_filled_data_files, R.drawable.msg_filled_data_photos, R.drawable.msg_filled_data_messages, R.drawable.msg_filled_data_music, R.drawable.msg_filled_data_voice, R.drawable.msg_filled_data_calls};
-    public static final int[] x = {2131748505, 2131748514, 2131748509, 2131748195, 2131748511, 2131748521, 2131752568};
+    public static final int[] x = {2131748502, 2131748511, 2131748506, 2131748192, 2131748508, 2131748518, 2131752568};
     public static final int[] y = {2, 5, 4, 1, 7, 3, 0};
     public boc a;
     public aoc b;
@@ -34,7 +34,7 @@ public final class ga3 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ue6.M0(2131748044, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131748041, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 10));
         b6 b6Var = new b6(context, (byte) 10);
         cub.h(etb.a7, null, b6Var);

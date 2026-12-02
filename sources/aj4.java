@@ -33,7 +33,7 @@ import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aj4 implements ib9 {
     public final /* synthetic */ byte a;
@@ -201,9 +201,9 @@ public final /* synthetic */ class aj4 implements ib9 {
                     if (i != cg5Var.s) {
                         if (i == cg5Var.r) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(cg5Var.getParentActivity());
-                            alertDialog$Builder.a.U = ue6.M0(2131745743, null);
-                            alertDialog$Builder.a.S = ue6.M0(2131745740, null);
-                            alertDialog$Builder.j(ue6.M0(2131745741, null), new t25(cg5Var, b2));
+                            alertDialog$Builder.a.U = ue6.M0(2131745740, null);
+                            alertDialog$Builder.a.S = ue6.M0(2131745737, null);
+                            alertDialog$Builder.j(ue6.M0(2131745738, null), new t25(cg5Var, b2));
                             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                             cg5Var.showDialog(alertDialog$Builder.a);
                             return;
@@ -303,7 +303,7 @@ public final /* synthetic */ class aj4 implements ib9 {
                             String l = j >= 0 ? rgc.l(fg7.s1(o76Var.a).X1(Long.valueOf(j))) : "";
                             boolean M3 = fg7.s1(o76Var.a).M3();
                             ViewGroup viewGroup = o76Var.b;
-                            (M3 ? new p31((FrameLayout) viewGroup, o76Var.H0).Q(R.raw.star_premium_2, 36, gl.T2(ue6.a0(null, null, 2131743405, l))) : new p31((FrameLayout) viewGroup, o76Var.H0).K(R.raw.star_premium_2, gl.T2(ue6.a0(null, null, 2131743405, l)), ue6.M0(2131743404, null), new y66(o76Var, r14))).j();
+                            (M3 ? new p31((FrameLayout) viewGroup, o76Var.H0).Q(R.raw.star_premium_2, 36, gl.T2(ue6.a0(null, null, 2131743402, l))) : new p31((FrameLayout) viewGroup, o76Var.H0).K(R.raw.star_premium_2, gl.T2(ue6.a0(null, null, 2131743402, l)), ue6.M0(2131743401, null), new y66(o76Var, r14))).j();
                             return;
                         }
                         return;
@@ -672,7 +672,7 @@ public final /* synthetic */ class aj4 implements ib9 {
                 os8 os8Var = (os8) obj;
                 boolean z10 = os8Var.E;
                 if (i == os8Var.x) {
-                    hd hdVar2 = ij.L(os8Var.getParentActivity(), ue6.M0(2131747630, null), ue6.M0(2131747631, null), ue6.M0(2131751555, null), new wj6((Object) os8Var, (byte) 16), null).a;
+                    hd hdVar2 = ij.L(os8Var.getParentActivity(), ue6.M0(2131747627, null), ue6.M0(2131747628, null), ue6.M0(2131751555, null), new wj6((Object) os8Var, (byte) 16), null).a;
                     hdVar2.show();
                     hdVar2.h();
                     return;
@@ -745,7 +745,7 @@ public final /* synthetic */ class aj4 implements ib9 {
                         if (!l49Var.getUserConfig().p() && ((j49Var = l49Var.h) == null || !j49Var.I.contains(Long.valueOf(j2)))) {
                             z49 z49Var = l49Var.d;
                             z49Var.getClass();
-                            z49Var.d1(0, ue6.M0(2131746192, null), ue6.M0(2131746190, null));
+                            z49Var.d1(0, ue6.M0(2131746189, null), ue6.M0(2131746187, null));
                             z49Var.i0();
                             return;
                         }

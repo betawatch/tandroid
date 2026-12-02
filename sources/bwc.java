@@ -15,7 +15,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class bwc extends FrameLayout {
     public final TextView a;
@@ -60,7 +60,7 @@ public final class bwc extends FrameLayout {
         }
         TextView textView = new TextView(context);
         this.a = textView;
-        textView.setText(ue6.M0(2131742793, null));
+        textView.setText(ue6.M0(2131742790, null));
         textView.setTextColor(-15556886);
         textView.setTextSize(1, 14.0f);
         textView.setGravity(17);
@@ -107,7 +107,7 @@ public final class bwc extends FrameLayout {
         textView2.setMaxLines(4);
         textView2.setLineSpacing(0.0f, 1.0f);
         TextView l = zo8.l(this.e, textView2, vxe.d(-1, 112.0f, 55, 8.0f, 32.0f, 8.0f, 0.0f), context);
-        l.setText(ue6.M0(2131742841, null));
+        l.setText(ue6.M0(2131742838, null));
         l.setTextColor(-15556886);
         l.setTextSize(1, 14.0f);
         l.setTypeface(gl.o1("fonts/rmedium.ttf"));
@@ -119,7 +119,7 @@ public final class bwc extends FrameLayout {
         l.setCompoundDrawables(mutate, null, null, null);
         TextView l2 = zo8.l(this.e, l, vxe.d(-2, 28.0f, 49, 0.0f, 149.0f, 0.0f, 0.0f), context);
         this.b = l2;
-        l2.setText(ue6.M0(2131742634, null));
+        l2.setText(ue6.M0(2131742631, null));
         l2.setTextColor(-15556886);
         l2.setTextSize(1, 14.0f);
         l2.setTypeface(gl.o1("fonts/rmedium.ttf"));

@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class kb5 extends d6 {
     public final /* synthetic */ LaunchActivity a;
@@ -67,14 +67,14 @@ public final class kb5 extends d6 {
             boolean W = ae2.W(jc5Var.O2);
             hd hdVar = alertDialog$Builder.a;
             if (W) {
-                hdVar.S = ue6.M0(2131743124, null);
-                hdVar.U = ue6.M0(2131743125, null);
+                hdVar.S = ue6.M0(2131743121, null);
+                hdVar.U = ue6.M0(2131743122, null);
             } else {
-                hdVar.S = ue6.M0(2131743023, null);
-                hdVar.U = ue6.M0(2131743024, null);
+                hdVar.S = ue6.M0(2131743020, null);
+                hdVar.U = ue6.M0(2131743021, null);
             }
             hdVar.J = etb.gh;
-            alertDialog$Builder.j(ue6.M0(2131743025, null), new db5(this));
+            alertDialog$Builder.j(ue6.M0(2131743022, null), new db5(this));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             hdVar.j(etb.w0(null, etb.lh, false));
             hdVar.show();
@@ -107,13 +107,13 @@ public final class kb5 extends d6 {
             int i2 = etb.gh;
             hd hdVar2 = alertDialog$Builder2.a;
             hdVar2.J = i2;
-            hdVar2.S = ue6.M0(2131742963, null);
+            hdVar2.S = ue6.M0(2131742960, null);
             if (ae2.W(jc5Var.O2)) {
-                hdVar2.U = ue6.M0(2131743096, null);
+                hdVar2.U = ue6.M0(2131743093, null);
             } else {
-                hdVar2.U = ue6.M0(2131742964, null);
+                hdVar2.U = ue6.M0(2131742961, null);
             }
-            alertDialog$Builder2.j(ue6.M0(2131744488, null), new f51(b3, this, z));
+            alertDialog$Builder2.j(ue6.M0(2131744485, null), new f51(b3, this, z));
             alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
             hdVar2.j(etb.w0(null, etb.lh, false));
             hdVar2.show();
@@ -157,9 +157,9 @@ public final class kb5 extends d6 {
             hd hdVar3 = alertDialog$Builder3.a;
             hdVar3.J = i3;
             if (ae2.W(jc5Var.O2)) {
-                hdVar3.S = ue6.M0(2131743095, null);
+                hdVar3.S = ue6.M0(2131743092, null);
             } else {
-                hdVar3.S = ue6.M0(2131742962, null);
+                hdVar3.S = ue6.M0(2131742959, null);
             }
             hdVar3.z0 = false;
             alertDialog$Builder3.g(ue6.M0(2131752562, null), new ag4(editTextBoldCursor, b));
@@ -189,7 +189,7 @@ public final class kb5 extends d6 {
                 editTextBoldCursor.setText(jc5Var.P2.b.title);
                 editTextBoldCursor.setSelection(editTextBoldCursor.length());
             }
-            alertDialog$Builder3.j(ue6.M0(2131745664, null), new iv2(this, editTextBoldCursor, alertDialog$Builder3, false, (byte) 14));
+            alertDialog$Builder3.j(ue6.M0(2131745661, null), new iv2(this, editTextBoldCursor, alertDialog$Builder3, false, (byte) 14));
             hdVar3.j(etb.w0(null, etb.Wg, false));
             hdVar3.setOnShowListener(new eb5(this, hdVar3, editTextBoldCursor, b2));
             hdVar3.setOnDismissListener(new dg4(editTextBoldCursor, b));
@@ -206,7 +206,7 @@ public final class kb5 extends d6 {
             fg7.e1().edit().putBoolean("asr_live_captions", !yb6.a()).apply();
             boolean a = yb6.a();
             jc5Var.f3.a(a, true);
-            a8Var.setSubtext(ue6.M0(a ? 2131744954 : 2131744955, null));
+            a8Var.setSubtext(ue6.M0(a ? 2131744951 : 2131744952, null));
             jc5Var.B1();
             return;
         }
@@ -228,17 +228,17 @@ public final class kb5 extends d6 {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
-        m00.s(null, 2131743141, arrayList, R.drawable.msg_voice_speaker, arrayList2);
+        m00.s(null, 2131743138, arrayList, R.drawable.msg_voice_speaker, arrayList2);
         arrayList3.add(0);
         if (sharedInstance.hasEarpiece()) {
-            arrayList.add(ue6.M0(sharedInstance.isHeadsetPlugged() ? 2131743143 : 2131743142, null));
+            arrayList.add(ue6.M0(sharedInstance.isHeadsetPlugged() ? 2131743140 : 2131743139, null));
             arrayList2.add(Integer.valueOf(sharedInstance.isHeadsetPlugged() ? R.drawable.msg_voice_headphones : R.drawable.msg_voice_phone));
             arrayList3.add(1);
         }
         if (sharedInstance.isBluetoothHeadsetConnected()) {
             String str = sharedInstance.currentBluetoothDeviceName;
             if (str == null) {
-                str = ue6.M0(2131743145, null);
+                str = ue6.M0(2131743142, null);
             }
             arrayList.add(str);
             arrayList2.add(Integer.valueOf(R.drawable.msg_voice_bluetooth));
@@ -253,7 +253,7 @@ public final class kb5 extends d6 {
         }
         yx0 yx0Var = new yx0(1, (atb) null, (Context) this.a, false);
         yx0Var.G();
-        yx0Var.O = ue6.M0(2131742885, null);
+        yx0Var.O = ue6.M0(2131742882, null);
         yx0Var.P = true;
         nh nhVar = new nh((Object) this, arrayList3, b4);
         yx0Var.L = charSequenceArr;

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ufb implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -28,7 +28,7 @@ public final /* synthetic */ class ufb implements Runnable {
                 runnable.run();
                 vgb vgbVar = vfbVar.a;
                 gj5 gj5Var = vgbVar.U0;
-                gj5Var.a.t(ue6.M0(z ? 2131744304 : 2131744305, null), false, true);
+                gj5Var.a.t(ue6.M0(z ? 2131744301 : 2131744302, null), false, true);
                 gj5Var.invalidate();
                 vgbVar.f(true, true);
                 vgbVar.d0(true);

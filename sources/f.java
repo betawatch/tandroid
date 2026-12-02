@@ -18,7 +18,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PasskeysActivity;
 import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f implements ohc {
     public final /* synthetic */ byte a;
@@ -293,11 +293,11 @@ public final /* synthetic */ class f implements ohc {
                 if (!"CANCELLED".equalsIgnoreCase(str)) {
                     if ("EMPTY".equalsIgnoreCase(str)) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                        String M0 = ue6.M0(2131747349, null);
+                        String M0 = ue6.M0(2131747346, null);
                         hd hdVar3 = alertDialog$Builder.a;
                         hdVar3.S = M0;
-                        hdVar3.U = ue6.M0(2131747350, null);
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        hdVar3.U = ue6.M0(2131747347, null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         hdVar3.setOnDismissListener(new o1(yx0Var, (byte) 28));
                         alertDialog$Builder.o();
                         break;

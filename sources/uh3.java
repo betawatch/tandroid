@@ -30,7 +30,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class uh3 extends FrameLayout implements kr7, y94 {
     public Paint A0;
@@ -1330,7 +1330,7 @@ public abstract class uh3 extends FrameLayout implements kr7, y94 {
         if (H) {
             arrayList2 = arrayList4;
             if (ebbVar.L(dgc.h(i2).e())) {
-                String M0 = ue6.M0(2131743445, null);
+                String M0 = ue6.M0(2131743442, null);
                 if (M0.indexOf("…") > 0) {
                     SpannableStringBuilder spannableStringBuilder = this.j0;
                     if (spannableStringBuilder == null) {
@@ -1346,7 +1346,7 @@ public abstract class uh3 extends FrameLayout implements kr7, y94 {
                     this.g0 = M0;
                 }
             } else {
-                this.g0 = this.t0 < ((float) gl.M(50.0f)) ? null : ue6.M0(2131748047, null);
+                this.g0 = this.t0 < ((float) gl.M(50.0f)) ? null : ue6.M0(2131748044, null);
             }
         } else {
             arrayList2 = arrayList4;

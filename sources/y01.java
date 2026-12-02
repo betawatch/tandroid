@@ -37,7 +37,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class y01 {
     public static t07 a;
@@ -968,7 +968,7 @@ public abstract class y01 {
                                 intent.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", etb.w0(null, etb.S8, false));
                                 intent.putExtra("android.support.customtabs.extra.TITLE_VISIBILITY", 1);
                                 decodeResource = BitmapFactory.decodeResource(context.getResources(), R.drawable.msg_filled_shareout);
-                                M0 = ue6.M0(2131745177, null);
+                                M0 = ue6.M0(2131745174, null);
                                 z12 = false;
                             } catch (Exception e5) {
                                 e = e5;

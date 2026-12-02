@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class mm8 extends e implements kr7, vra {
     public TLRPC.MessageMedia A0;
@@ -204,13 +204,13 @@ public final class mm8 extends e implements kr7, vra {
         atb atbVar = null;
         boolean z = this.e0;
         if (z) {
-            this.actionBar.setTitle(ue6.M0(this.J ? 2131743749 : 2131743717, null));
+            this.actionBar.setTitle(ue6.M0(this.J ? 2131743746 : 2131743714, null));
         } else {
             a aVar2 = this.actionBar;
             if (this.O == 1) {
-                aVar2.setTitle(ue6.M0(2131748010, null));
+                aVar2.setTitle(ue6.M0(2131748007, null));
             } else {
-                aVar2.setTitle(ue6.M0(2131748011, null));
+                aVar2.setTitle(ue6.M0(2131748008, null));
             }
         }
         wn5 wn5Var = this.parentLayout;
@@ -221,7 +221,7 @@ public final class mm8 extends e implements kr7, vra {
         this.actionBar.setActionBarMenuOnItemClick(new em8(this));
         r6 x = this.actionBar.x();
         if (z) {
-            upperCase = ue6.M0(this.J ? 2131743750 : 2131743718, null);
+            upperCase = ue6.M0(this.J ? 2131743747 : 2131743715, null);
         } else {
             upperCase = ue6.M0(2131751710, null).toUpperCase();
         }
@@ -253,7 +253,7 @@ public final class mm8 extends e implements kr7, vra {
         this.c.setOnScrollListener(new wt7(this, (byte) 2));
         lj5 lj5Var = new lj5(context, 4);
         this.h = lj5Var;
-        lj5Var.setText(ue6.M0(2131746872, null));
+        lj5Var.setText(ue6.M0(2131746869, null));
         this.h.setAlpha(0.0f);
         this.h.setVisibility(4);
         frameLayout.addView(this.h, vxe.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
@@ -387,7 +387,7 @@ public final class mm8 extends e implements kr7, vra {
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             hdVar.U = ue6.M0(z5 ? 2131752541 : 2131752547, null);
-            alertDialog$Builder.j(ue6.M0(2131747297, null), new s38((Object) this, (byte) 9));
+            alertDialog$Builder.j(ue6.M0(2131747294, null), new s38((Object) this, (byte) 9));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             showDialog(hdVar);
         }

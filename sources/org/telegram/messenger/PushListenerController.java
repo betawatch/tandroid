@@ -6,7 +6,7 @@ import java.util.concurrent.CountDownLatch;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class PushListenerController {
     public static final int NOTIFICATION_ID = 1;
@@ -14,7 +14,7 @@ public class PushListenerController {
     public static final int PUSH_TYPE_HUAWEI = 13;
     private static CountDownLatch countDownLatch = new CountDownLatch(1);
 
-    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
     public interface IPushListenerServiceProvider {
         String getLogTitle();
 
@@ -29,146 +29,146 @@ public class PushListenerController {
         str.getClass();
         switch (str) {
             case "CHAT_REACT_CONTACT":
-                return ue6.a0(null, null, 2131746291, objArr);
+                return ue6.a0(null, null, 2131746288, objArr);
             case "REACT_WALLET_TONCONNECT_REQUEST":
-                return ue6.a0(null, null, 2131746228, objArr);
+                return ue6.a0(null, null, 2131746225, objArr);
             case "CHAT_REACT_POLL_APPEND":
-                return ue6.a0(null, null, 2131746280, objArr);
+                return ue6.a0(null, null, 2131746277, objArr);
             case "REACT_GEOLIVE":
-                return ue6.a0(null, null, 2131746264, objArr);
+                return ue6.a0(null, null, 2131746261, objArr);
             case "REACT_GAME_SCORE":
-                return ue6.a0(null, null, 2131746266, objArr);
+                return ue6.a0(null, null, 2131746263, objArr);
             case "REACT_STORY_HIDDEN":
-                return ue6.a0(null, null, 2131746240, objArr);
+                return ue6.a0(null, null, 2131746237, objArr);
             case "CHAT_REACT_TODO_DONE":
             case "CHAT_REACT_TODO_APPEND":
-                return ue6.a0(null, null, 2131746272, objArr);
+                return ue6.a0(null, null, 2131746269, objArr);
             case "REACT_RECURRING_PAY":
-                return ue6.a0(null, null, 2131746250, objArr);
+                return ue6.a0(null, null, 2131746247, objArr);
             case "REACT_STARGIFT_UPGRADE":
-                return ue6.a0(null, null, 2131746243, objArr);
+                return ue6.a0(null, null, 2131746240, objArr);
             case "REACT_HIDDEN":
-                return ue6.a0(null, null, 2131746259, objArr);
+                return ue6.a0(null, null, 2131746256, objArr);
             case "CHAT_REACT_NOTEXT":
-                return ue6.a0(null, null, 2131746283, objArr);
+                return ue6.a0(null, null, 2131746280, objArr);
             case "CHAT_REACT_GAME_SCORE":
-                return ue6.a0(null, null, 2131746288, objArr);
+                return ue6.a0(null, null, 2131746285, objArr);
             case "REACT_NOTEXT":
-                return ue6.a0(null, null, 2131746257, objArr);
-            case "REACT_PHOTO_SECRET":
                 return ue6.a0(null, null, 2131746254, objArr);
+            case "REACT_PHOTO_SECRET":
+                return ue6.a0(null, null, 2131746251, objArr);
             case "REACT_WALLPAPER":
-                return ue6.a0(null, null, 2131746227, objArr);
+                return ue6.a0(null, null, 2131746224, objArr);
             case "CHAT_REACT_INVOICE":
-                return ue6.a0(null, null, 2131746284, objArr);
+                return ue6.a0(null, null, 2131746281, objArr);
             case "CHAT_REACT_NOTHEME":
             case "CHAT_REACT_THEME":
-                return ue6.a0(null, null, 2131746274, objArr);
+                return ue6.a0(null, null, 2131746271, objArr);
             case "REACT_CONTACT":
-                return ue6.a0(null, null, 2131746269, objArr);
+                return ue6.a0(null, null, 2131746266, objArr);
             case "REACT_STARGIFT_PREPAID_UPGRADE":
-                return ue6.a0(null, null, 2131746245, objArr);
+                return ue6.a0(null, null, 2131746242, objArr);
             case "CHAT_REACT_STICKER":
-                return ue6.a0(null, null, 2131746277, objArr);
+                return ue6.a0(null, null, 2131746274, objArr);
             case "REACT_SAME_WALLPAPER":
-                return ue6.a0(null, null, 2131746248, objArr);
+                return ue6.a0(null, null, 2131746245, objArr);
             case "REACT_GRAM_TRANSFER_COMMENT":
-                return ue6.a0(null, null, 2131746260, objArr);
+                return ue6.a0(null, null, 2131746257, objArr);
             case "REACT_GAME":
-                return ue6.a0(null, null, 2131746267, objArr);
+                return ue6.a0(null, null, 2131746264, objArr);
             case "REACT_POLL":
-                return ue6.a0(null, null, 2131746253, objArr);
+                return ue6.a0(null, null, 2131746250, objArr);
             case "REACT_QUIZ":
-                return ue6.a0(null, null, 2131746251, objArr);
+                return ue6.a0(null, null, 2131746248, objArr);
             case "REACT_TEXT":
-                return ue6.a0(null, null, 2131746235, objArr);
+                return ue6.a0(null, null, 2131746232, objArr);
             case "REACT_TODO":
-                return ue6.a0(null, null, 2131746233, objArr);
+                return ue6.a0(null, null, 2131746230, objArr);
             case "REACT_INVOICE":
-                return ue6.a0(null, null, 2131746258, objArr);
+                return ue6.a0(null, null, 2131746255, objArr);
             case "REACT_SCREENSHOT":
-                return ue6.a0(null, null, 2131746247, objArr);
+                return ue6.a0(null, null, 2131746244, objArr);
             case "CHAT_REACT_DOC":
-                return ue6.a0(null, null, 2131746290, objArr);
-            case "CHAT_REACT_GEO":
                 return ue6.a0(null, null, 2131746287, objArr);
+            case "CHAT_REACT_GEO":
+                return ue6.a0(null, null, 2131746284, objArr);
             case "CHAT_REACT_GIF":
-                return ue6.a0(null, null, 2131746285, objArr);
+                return ue6.a0(null, null, 2131746282, objArr);
             case "REACT_TODO_DONE":
             case "REACT_TODO_APPEND":
-                return ue6.a0(null, null, 2131746232, objArr);
+                return ue6.a0(null, null, 2131746229, objArr);
             case "REACT_NOTHEME":
             case "REACT_THEME":
             case "REACT_GIFT_THEME":
-                return ue6.a0(null, null, 2131746234, objArr);
-            case "REACT_GRAM_TRANSFER":
-                return ue6.a0(null, null, 2131746261, objArr);
-            case "REACT_STARGIFT_UNPACK_UPGRADE":
-                return ue6.a0(null, null, 2131746244, objArr);
-            case "REACT_GIFTCODE":
-                return ue6.a0(null, null, 2131746262, objArr);
-            case "REACT_STICKER":
-                return ue6.a0(null, null, 2131746242, objArr);
-            case "CHAT_REACT_AUDIO":
-                return ue6.a0(null, null, 2131746292, objArr);
-            case "CHAT_REACT_PHOTO":
-                return ue6.a0(null, null, 2131746282, objArr);
-            case "CHAT_REACT_ROUND":
-                return ue6.a0(null, null, 2131746278, objArr);
-            case "CHAT_REACT_STORY":
-                return ue6.a0(null, null, 2131746276, objArr);
-            case "CHAT_REACT_VIDEO":
-                return ue6.a0(null, null, 2131746271, objArr);
-            case "CHAT_REACT_GIVEAWAY":
-                return ue6.a0(null, null, 2131747766, objArr);
-            case "REACT_UNIQUE_STARGIFT":
                 return ue6.a0(null, null, 2131746231, objArr);
-            case "REACT_STORY_MENTION":
-                return ue6.a0(null, null, 2131746238, objArr);
-            case "REACT_GIVEAWAY_STARS":
-                return ue6.a0(null, null, 2131747654, objArr);
-            case "REACT_GIVEAWAY":
-                return ue6.a0(null, null, 2131747654, objArr);
-            case "REACT_STARGIFT":
-                return ue6.a0(null, null, 2131746246, objArr);
-            case "CHAT_REACT_GEOLIVE":
-                return ue6.a0(null, null, 2131746286, objArr);
-            case "REACT_VIDEO_SECRET":
-                return ue6.a0(null, null, 2131746229, objArr);
-            case "REACT_SUGGEST_BIRTHDAY":
-                return ue6.a0(null, null, 2131746237, objArr);
-            case "REACT_PROXIMITY":
-                return ue6.a0(null, null, 2131746252, objArr);
-            case "REACT_PAID_MEDIA":
-                return ue6.a0(null, null, 2131746256, objArr);
-            case "REACT_AUDIO":
-                return ue6.a0(null, null, 2131746270, objArr);
-            case "REACT_PHOTO":
-                return ue6.a0(null, null, 2131746255, objArr);
-            case "REACT_ROUND":
-                return ue6.a0(null, null, 2131746249, objArr);
-            case "REACT_STORY":
+            case "REACT_GRAM_TRANSFER":
+                return ue6.a0(null, null, 2131746258, objArr);
+            case "REACT_STARGIFT_UNPACK_UPGRADE":
                 return ue6.a0(null, null, 2131746241, objArr);
-            case "REACT_VIDEO":
-                return ue6.a0(null, null, 2131746230, objArr);
-            case "REACT_SUGGEST_USERPIC":
-                return ue6.a0(null, null, 2131746236, objArr);
-            case "REACT_DOC":
-                return ue6.a0(null, null, 2131746268, objArr);
-            case "REACT_GEO":
-                return ue6.a0(null, null, 2131746265, objArr);
-            case "REACT_GIF":
-                return ue6.a0(null, null, 2131746263, objArr);
-            case "CHAT_REACT_GAME":
+            case "REACT_GIFTCODE":
+                return ue6.a0(null, null, 2131746259, objArr);
+            case "REACT_STICKER":
+                return ue6.a0(null, null, 2131746239, objArr);
+            case "CHAT_REACT_AUDIO":
                 return ue6.a0(null, null, 2131746289, objArr);
-            case "CHAT_REACT_POLL":
-                return ue6.a0(null, null, 2131746281, objArr);
-            case "CHAT_REACT_QUIZ":
+            case "CHAT_REACT_PHOTO":
                 return ue6.a0(null, null, 2131746279, objArr);
-            case "CHAT_REACT_TEXT":
+            case "CHAT_REACT_ROUND":
                 return ue6.a0(null, null, 2131746275, objArr);
-            case "CHAT_REACT_TODO":
+            case "CHAT_REACT_STORY":
                 return ue6.a0(null, null, 2131746273, objArr);
+            case "CHAT_REACT_VIDEO":
+                return ue6.a0(null, null, 2131746268, objArr);
+            case "CHAT_REACT_GIVEAWAY":
+                return ue6.a0(null, null, 2131747763, objArr);
+            case "REACT_UNIQUE_STARGIFT":
+                return ue6.a0(null, null, 2131746228, objArr);
+            case "REACT_STORY_MENTION":
+                return ue6.a0(null, null, 2131746235, objArr);
+            case "REACT_GIVEAWAY_STARS":
+                return ue6.a0(null, null, 2131747651, objArr);
+            case "REACT_GIVEAWAY":
+                return ue6.a0(null, null, 2131747651, objArr);
+            case "REACT_STARGIFT":
+                return ue6.a0(null, null, 2131746243, objArr);
+            case "CHAT_REACT_GEOLIVE":
+                return ue6.a0(null, null, 2131746283, objArr);
+            case "REACT_VIDEO_SECRET":
+                return ue6.a0(null, null, 2131746226, objArr);
+            case "REACT_SUGGEST_BIRTHDAY":
+                return ue6.a0(null, null, 2131746234, objArr);
+            case "REACT_PROXIMITY":
+                return ue6.a0(null, null, 2131746249, objArr);
+            case "REACT_PAID_MEDIA":
+                return ue6.a0(null, null, 2131746253, objArr);
+            case "REACT_AUDIO":
+                return ue6.a0(null, null, 2131746267, objArr);
+            case "REACT_PHOTO":
+                return ue6.a0(null, null, 2131746252, objArr);
+            case "REACT_ROUND":
+                return ue6.a0(null, null, 2131746246, objArr);
+            case "REACT_STORY":
+                return ue6.a0(null, null, 2131746238, objArr);
+            case "REACT_VIDEO":
+                return ue6.a0(null, null, 2131746227, objArr);
+            case "REACT_SUGGEST_USERPIC":
+                return ue6.a0(null, null, 2131746233, objArr);
+            case "REACT_DOC":
+                return ue6.a0(null, null, 2131746265, objArr);
+            case "REACT_GEO":
+                return ue6.a0(null, null, 2131746262, objArr);
+            case "REACT_GIF":
+                return ue6.a0(null, null, 2131746260, objArr);
+            case "CHAT_REACT_GAME":
+                return ue6.a0(null, null, 2131746286, objArr);
+            case "CHAT_REACT_POLL":
+                return ue6.a0(null, null, 2131746278, objArr);
+            case "CHAT_REACT_QUIZ":
+                return ue6.a0(null, null, 2131746276, objArr);
+            case "CHAT_REACT_TEXT":
+                return ue6.a0(null, null, 2131746272, objArr);
+            case "CHAT_REACT_TODO":
+                return ue6.a0(null, null, 2131746270, objArr);
             default:
                 return null;
         }

@@ -22,7 +22,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o92 implements ohc {
     public final /* synthetic */ byte a;
@@ -46,7 +46,7 @@ public final /* synthetic */ class o92 implements ohc {
         if (TextUtils.isEmpty(e2aVar.e0)) {
             if (arrayList3 != null && !arrayList3.isEmpty()) {
                 if (arrayList3.size() > 5) {
-                    arrayList.add(hdc.t(ue6.M0(2131745457, null), ue6.M0(e2aVar.X ? 2131745058 : 2131745057, null), new View.OnClickListener() { // from class: rl3
+                    arrayList.add(hdc.t(ue6.M0(2131745454, null), ue6.M0(e2aVar.X ? 2131745055 : 2131745054, null), new View.OnClickListener() { // from class: rl3
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
                             byte b3 = b;
@@ -72,7 +72,7 @@ public final /* synthetic */ class o92 implements ohc {
                         }
                     }));
                 } else {
-                    arrayList.add(hdc.s(ue6.M0(2131745457, null)));
+                    arrayList.add(hdc.s(ue6.M0(2131745454, null)));
                 }
                 int size = arrayList3.size();
                 if (!e2aVar.X) {
@@ -111,7 +111,7 @@ public final /* synthetic */ class o92 implements ohc {
                 }
             }
             if (!arrayList4.isEmpty()) {
-                arrayList.add(hdc.s(ue6.M0(2131745429, null)));
+                arrayList.add(hdc.s(ue6.M0(2131745426, null)));
             }
             int size3 = arrayList4.size();
             while (i2 < size3) {
@@ -160,9 +160,9 @@ public final /* synthetic */ class o92 implements ohc {
         }
         if (!arrayList6.isEmpty()) {
             if (arrayList6.size() <= 5 || arrayList2.isEmpty()) {
-                arrayList.add(hdc.s(ue6.M0(2131745532, null)));
+                arrayList.add(hdc.s(ue6.M0(2131745529, null)));
             } else {
-                arrayList.add(hdc.t(ue6.M0(2131745532, null), ue6.M0(e2aVar.W ? 2131745058 : 2131745057, null), new View.OnClickListener() { // from class: rl3
+                arrayList.add(hdc.t(ue6.M0(2131745529, null), ue6.M0(e2aVar.W ? 2131745055 : 2131745054, null), new View.OnClickListener() { // from class: rl3
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
                         byte b3 = b2;
@@ -199,7 +199,7 @@ public final /* synthetic */ class o92 implements ohc {
         if (arrayList2.isEmpty()) {
             return;
         }
-        arrayList.add(hdc.s(ue6.M0(2131745474, null)));
+        arrayList.add(hdc.s(ue6.M0(2131745471, null)));
         int size8 = arrayList2.size();
         while (b < size8) {
             Object obj8 = arrayList2.get(b);
@@ -233,12 +233,12 @@ public final /* synthetic */ class o92 implements ohc {
                 }
                 M.p(13, -1, tL_sponsoredPeer.additional_info);
             }
-            L.b(R.drawable.msg_channel, ue6.M0(2131744895, null), new m10(L, M, b), false);
+            L.b(R.drawable.msg_channel, ue6.M0(2131744892, null), new m10(L, M, b), false);
         }
         L.b(R.drawable.msg_info, ue6.M0(2131754939, null), new eu8((Object) c2aVar, (Object) yk3Var, (Object) c2aVar.K0, (Object) L, (byte) 14), false);
-        L.b(R.drawable.msg_block2, ue6.M0(2131745951, null), new eu8((Object) c2aVar, (Object) yk3Var, (Object) tL_sponsoredPeer, (Object) L, (byte) 15), false);
+        L.b(R.drawable.msg_block2, ue6.M0(2131745948, null), new eu8((Object) c2aVar, (Object) yk3Var, (Object) tL_sponsoredPeer, (Object) L, (byte) 15), false);
         L.k();
-        L.b(R.drawable.msg_cancel, ue6.M0(2131746037, null), new sr9((Object) c2aVar, (Object) yk3Var, (Object) L, (byte) 10), false);
+        L.b(R.drawable.msg_cancel, ue6.M0(2131746034, null), new sr9((Object) c2aVar, (Object) yk3Var, (Object) L, (byte) 10), false);
         L.Y(ue6.a0 ? 3 : 5);
         L.j0 = true;
         L.t = false;
@@ -386,17 +386,17 @@ public final /* synthetic */ class o92 implements ohc {
     private final void h(Object obj, Object obj2) {
         p44 p44Var = (p44) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        String M0 = ue6.M0(2131743634, null);
+        String M0 = ue6.M0(2131743631, null);
         hdc hdcVar = new hdc(2);
         hdcVar.m = M0;
         hdcVar.k = R.raw.topics_top;
         arrayList.add(hdcVar);
-        hdc i = hdc.i(1, ue6.M0(2131743637, null));
+        hdc i = hdc.i(1, ue6.M0(2131743634, null));
         i.M(p44Var.c);
         arrayList.add(i);
         if (p44Var.c) {
             arrayList.add(hdc.D(null));
-            arrayList.add(hdc.v(ue6.M0(2131743633, null)));
+            arrayList.add(hdc.v(ue6.M0(2131743630, null)));
             dl3 dl3Var = new dl3(p44Var, (byte) 7);
             int i2 = n44.b;
             hdc L = hdc.L(n44.class);
@@ -404,7 +404,7 @@ public final /* synthetic */ class o92 implements ohc {
             L.H = dl3Var;
             L.A = p44Var.e ? 2 : p44Var.d ? 0 : 1;
             arrayList.add(L);
-            arrayList.add(hdc.D(ue6.M0(2131743632, null)));
+            arrayList.add(hdc.D(ue6.M0(2131743629, null)));
         }
     }
 
@@ -482,18 +482,18 @@ public final /* synthetic */ class o92 implements ohc {
                 TL_account.TL_connectedBot tL_connectedBot = gh2Var.O1;
                 if (tL_connectedBot != null) {
                     if (TLObject.hasFlag(tL_connectedBot.flags, 1) || TLObject.hasFlag(tL_connectedBot.flags, 2) || TLObject.hasFlag(tL_connectedBot.flags, 4)) {
-                        pp1.o(2131745277, null, arrayList3);
+                        pp1.o(2131745274, null, arrayList3);
                         if (TLObject.hasFlag(tL_connectedBot.flags, 1)) {
-                            arrayList3.add(hdc.f(ue6.M0(2131745274, null), tL_connectedBot.device, 1));
+                            arrayList3.add(hdc.f(ue6.M0(2131745271, null), tL_connectedBot.device, 1));
                         }
                         if (TLObject.hasFlag(tL_connectedBot.flags, 4)) {
                             i = 2;
-                            arrayList3.add(hdc.f(ue6.M0(2131745273, null), tL_connectedBot.location, 2));
+                            arrayList3.add(hdc.f(ue6.M0(2131745270, null), tL_connectedBot.location, 2));
                         } else {
                             i = 2;
                         }
                         if (TLObject.hasFlag(tL_connectedBot.flags, i)) {
-                            arrayList3.add(hdc.f(ue6.M0(2131745275, null), ue6.x(tL_connectedBot.date, false), 3));
+                            arrayList3.add(hdc.f(ue6.M0(2131745272, null), ue6.x(tL_connectedBot.date, false), 3));
                         }
                         arrayList3.add(hdc.D(null));
                     }
@@ -1083,9 +1083,9 @@ public final /* synthetic */ class o92 implements ohc {
                 arrayList6.add(hdc.k(fv2Var.b));
                 arrayList6.add(hdc.k(fv2Var.c));
                 if (TextUtils.isEmpty(fv2Var.b0())) {
-                    arrayList6.add(hdc.D(gl.H2(gl.T2(ue6.M0(2131748155, null)), rgc.k(X1, true), "%1$s")));
+                    arrayList6.add(hdc.D(gl.H2(gl.T2(ue6.M0(2131748152, null)), rgc.k(X1, true), "%1$s")));
                 } else if (fv2Var.L) {
-                    arrayList6.add(hdc.D(gl.T2(ue6.a0("MobileVisibleInfo", null, 2131748154, rgc.k(X1, true)))));
+                    arrayList6.add(hdc.D(gl.T2(ue6.a0("MobileVisibleInfo", null, 2131748151, rgc.k(X1, true)))));
                 } else {
                     arrayList6.add(hdc.D(null));
                 }
@@ -1211,7 +1211,7 @@ public final /* synthetic */ class o92 implements ohc {
                     u1Var3.addView(w69Var, vxe.t(or7.w1, or7.w1, 49, 0, 24, 0, 0));
                     TextView textView = new TextView(context);
                     textView.setTypeface(gl.o());
-                    textView.setText(ue6.a0(null, null, 2131744081, new Object[0]));
+                    textView.setText(ue6.a0(null, null, 2131744078, new Object[0]));
                     textView.setTextSize(1, 20.0f);
                     cub.X(textView, etb.G6, atbVar);
                     u1Var3.addView(textView, vxe.t(-2, -2, 1, 0, 14, 0, 7));
@@ -1219,7 +1219,7 @@ public final /* synthetic */ class o92 implements ohc {
                     textView2.setTextSize(1, 14.0f);
                     textView2.setGravity(1);
                     cub.X(textView2, etb.j5, atbVar);
-                    textView2.setText(ue6.a0(null, null, 2131742878, new Object[0]));
+                    textView2.setText(ue6.a0(null, null, 2131742875, new Object[0]));
                     textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
                     u1Var3.addView(textView2, vxe.t(-2, -2, 1, 28, 0, 28, 17));
                     c33Var.X1 = u1Var3;
@@ -1227,9 +1227,9 @@ public final /* synthetic */ class o92 implements ohc {
                 }
                 arrayList11.add(hdc.k(u1Var2));
                 arrayList11.add(hdc.D(null));
-                arrayList11.add(hdc.v(ue6.M0(2131743073, null)));
+                arrayList11.add(hdc.v(ue6.M0(2131743070, null)));
                 String str3 = c33Var.S1;
-                String M07 = ue6.M0(2131743074, null);
+                String M07 = ue6.M0(2131743071, null);
                 int i14 = b33.b;
                 hdc L3 = hdc.L(b33.class);
                 L3.m = str3;
@@ -1238,14 +1238,14 @@ public final /* synthetic */ class o92 implements ohc {
                 L3.g = false;
                 arrayList11.add(L3);
                 SpannableStringBuilder spannableStringBuilder = c33Var.U1;
-                String M08 = ue6.M0(2131743075, null);
+                String M08 = ue6.M0(2131743072, null);
                 hdc L4 = hdc.L(b33.class);
                 L4.m = spannableStringBuilder;
                 L4.o = M08;
                 L4.j = true;
                 L4.g = false;
                 arrayList11.add(L4);
-                arrayList11.add(hdc.D(c33Var.W1 ? ue6.M0(c33Var.O1 ? 2131743070 : 2131743071, null) : null));
+                arrayList11.add(hdc.D(c33Var.W1 ? ue6.M0(c33Var.O1 ? 2131743067 : 2131743068, null) : null));
                 break;
             case 16:
                 y53 y53Var = (y53) this.b;
@@ -1289,7 +1289,7 @@ public final /* synthetic */ class o92 implements ohc {
                     ql3Var.a0 = arrayList12.size();
                     if (!arrayList15.isEmpty() && !z6) {
                         if (arrayList15.size() > 5) {
-                            arrayList12.add(hdc.t(ue6.M0(2131745538, null), ue6.M0(ql3Var.X ? 2131745058 : 2131745057, null), new View.OnClickListener() { // from class: nl3
+                            arrayList12.add(hdc.t(ue6.M0(2131745535, null), ue6.M0(ql3Var.X ? 2131745055 : 2131745054, null), new View.OnClickListener() { // from class: nl3
                                 @Override // android.view.View.OnClickListener
                                 public final void onClick(View view2) {
                                     byte b12 = b4;
@@ -1307,7 +1307,7 @@ public final /* synthetic */ class o92 implements ohc {
                                 }
                             }));
                         } else {
-                            arrayList12.add(hdc.s(ue6.M0(2131745538, null)));
+                            arrayList12.add(hdc.s(ue6.M0(2131745535, null)));
                         }
                         int i17 = 0;
                         for (int i18 = 5; i17 < arrayList15.size() && (i17 < i18 || ql3Var.X); i18 = 5) {
@@ -1328,7 +1328,7 @@ public final /* synthetic */ class o92 implements ohc {
                     ArrayList arrayList16 = pl3Var.h;
                     if (!arrayList16.isEmpty()) {
                         if (!z6) {
-                            arrayList12.add(hdc.s(ue6.M0(2131745537, null)));
+                            arrayList12.add(hdc.s(ue6.M0(2131745534, null)));
                         }
                         boolean z7 = false;
                         while (i3 < arrayList16.size()) {
@@ -1371,9 +1371,9 @@ public final /* synthetic */ class o92 implements ohc {
                     arrayList17.addAll(ql3Var.V);
                     if (!arrayList17.isEmpty()) {
                         if (arrayList17.size() <= 5 || arrayList13.isEmpty() || z6) {
-                            arrayList12.add(hdc.s(ue6.M0(2131745540, null)));
+                            arrayList12.add(hdc.s(ue6.M0(2131745537, null)));
                         } else {
-                            arrayList12.add(hdc.t(ue6.M0(2131745540, null), ue6.M0(ql3Var.Y ? 2131745058 : 2131745057, null), new View.OnClickListener() { // from class: nl3
+                            arrayList12.add(hdc.t(ue6.M0(2131745537, null), ue6.M0(ql3Var.Y ? 2131745055 : 2131745054, null), new View.OnClickListener() { // from class: nl3
                                 @Override // android.view.View.OnClickListener
                                 public final void onClick(View view2) {
                                     byte b12 = b5;
@@ -1403,7 +1403,7 @@ public final /* synthetic */ class o92 implements ohc {
                         }
                     }
                     if (!arrayList13.isEmpty() && !z6) {
-                        arrayList12.add(hdc.s(ue6.M0(2131745474, null)));
+                        arrayList12.add(hdc.s(ue6.M0(2131745471, null)));
                         int size3 = arrayList13.size();
                         while (i2 < size3) {
                             Object obj4 = arrayList13.get(i2);

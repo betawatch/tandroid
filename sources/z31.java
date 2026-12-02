@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class z31 implements za6, kv7, zp6, pkc, g59 {
     public final /* synthetic */ byte a;
@@ -275,7 +275,7 @@ public final class z31 implements za6, kv7, zp6, pkc, g59 {
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             hdVar.U = ue6.M0(2131752535, null);
-            alertDialog$Builder.j(ue6.M0(2131747534, "Open"), new s38((Object) this, (byte) 6));
+            alertDialog$Builder.j(ue6.M0(2131747531, "Open"), new s38((Object) this, (byte) 6));
             alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
             photoViewer.b2(alertDialog$Builder);
         }

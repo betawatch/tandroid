@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lw1 implements vhc {
     public final /* synthetic */ byte a = 1;
@@ -99,7 +99,7 @@ public final /* synthetic */ class lw1 implements vhc {
                     }
                 }
                 if (l.longValue() <= 0) {
-                    h31 r = new p31(ya8Var.S0, ya8Var.r0).r(e, ue6.M0(2131746106, null), ue6.M0(2131743194, null), new f58(aa8Var, (byte) 7));
+                    h31 r = new p31(ya8Var.S0, ya8Var.r0).r(e, ue6.M0(2131746103, null), ue6.M0(2131743191, null), new f58(aa8Var, (byte) 7));
                     r.j = 5000;
                     r.j();
                 }
@@ -121,25 +121,25 @@ public final /* synthetic */ class lw1 implements vhc {
                     if (z2) {
                         p31 p31Var2 = new p31(da8Var, d73Var);
                         if (z) {
-                            str = ue6.M0(2131744226, null);
+                            str = ue6.M0(2131744223, null);
                         } else {
-                            String M0 = ue6.M0(2131744374, null);
+                            String M0 = ue6.M0(2131744371, null);
                             i5 = R.raw.chats_archived;
                             str = M0;
                         }
                         p31Var2.Q(i5, 36, str).j();
                         break;
                     } else if (z) {
-                        new p31(da8Var, d73Var).I(R.raw.contact_check, ue6.M0(2131744228, null), ue6.M0(2131744227, null)).j();
+                        new p31(da8Var, d73Var).I(R.raw.contact_check, ue6.M0(2131744225, null), ue6.M0(2131744224, null)).j();
                         break;
                     } else {
                         p31Var = new p31(da8Var, d73Var);
-                        i2 = 2131744098;
+                        i2 = 2131744095;
                     }
                 } else {
                     p31Var = new p31(da8Var, d73Var);
                     i = R.raw.error;
-                    i2 = 2131743524;
+                    i2 = 2131743521;
                 }
                 et2.u(null, i2, p31Var, i, 36);
                 break;

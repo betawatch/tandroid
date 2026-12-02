@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class gy3 extends View {
     public final Paint a;
@@ -42,7 +42,7 @@ public final class gy3 extends View {
         boolean z = false;
         setPadding(0, 0, 0, 0);
         if (iy3Var.z0(4)) {
-            dy3 dy3Var = new dy3(this, 4, R.drawable.msg_limit_links, ue6.M0(2131744086, null));
+            dy3 dy3Var = new dy3(this, 4, R.drawable.msg_limit_links, ue6.M0(2131744083, null));
             int i = iy3.y1;
             if (!dgc.h(iy3Var.a).p()) {
                 Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_mini_lock3).mutate();
@@ -55,7 +55,7 @@ public final class gy3 extends View {
             arrayList.add(dy3Var);
         }
         if (iy3Var.z0(0)) {
-            arrayList.add(new dy3(this, 0, R.drawable.map_pin3, ue6.M0(2131744085, null)));
+            arrayList.add(new dy3(this, 0, R.drawable.map_pin3, ue6.M0(2131744082, null)));
         }
         if (iy3Var.z0(5)) {
             k2d k2dVar = l2d.b;
@@ -73,7 +73,7 @@ public final class gy3 extends View {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("___");
                     spannableStringBuilder.setSpan(new de6(gl.M(68.0f), this), 0, spannableStringBuilder.length(), 33);
                     dy3VarArr[0] = new dy3(this, spannableStringBuilder);
-                    k1f.c(R.raw.permission_request_location, 2131747019, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new ra((byte) 10, new ra((byte) 9, new gy1((Object) this, (Object) dy3VarArr, (byte) 15), z), z));
+                    k1f.c(R.raw.permission_request_location, 2131747016, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new ra((byte) 10, new ra((byte) 9, new gy1((Object) this, (Object) dy3VarArr, (byte) 15), z), z));
                     charSequence = spannableStringBuilder;
                 }
             }
@@ -81,13 +81,13 @@ public final class gy3 extends View {
             arrayList.add(dy3Var2 == null ? new dy3(this, charSequence) : dy3Var2);
         }
         if (iy3Var.z0(6)) {
-            arrayList.add(new dy3(this, 6, R.drawable.filled_widget_captions, ue6.M0(2131744087, null)));
+            arrayList.add(new dy3(this, 6, R.drawable.filled_widget_captions, ue6.M0(2131744084, null)));
         }
         if (iy3Var.z0(1)) {
-            arrayList.add(new dy3(this, 1, R.drawable.filled_widget_music, ue6.M0(2131744088, null)));
+            arrayList.add(new dy3(this, 1, R.drawable.filled_widget_music, ue6.M0(2131744085, null)));
         }
         if (iy3Var.z0(2)) {
-            arrayList.add(new dy3(this, 2, R.drawable.filled_premium_camera, ue6.M0(2131744084, null)));
+            arrayList.add(new dy3(this, 2, R.drawable.filled_premium_camera, ue6.M0(2131744081, null)));
         }
         if (iy3Var.z0(3)) {
             arrayList.add(new fy3(this));

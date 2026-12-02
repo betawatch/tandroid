@@ -7,7 +7,7 @@ import android.widget.TextView;
 import java.util.Date;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class yt0 extends FrameLayout {
     public final String a;
@@ -26,7 +26,7 @@ public final class yt0 extends FrameLayout {
         b.setText(zt0Var.c);
         addView(b, vxe.t(-1, -2, 7, 62, 9, 8, 0));
         TextView b2 = v5f.b(context, 14.0f, etb.y6, false, null);
-        b2.setText(ue6.a0(null, null, 2131752966, ue6.a0(null, null, 2131742331, ue6.T(zt0Var.d / 1000), ue6.D0().o0().format(new Date(zt0Var.d / 1000)))));
+        b2.setText(ue6.a0(null, null, 2131752966, ue6.a0(null, null, 2131742328, ue6.T(zt0Var.d / 1000), ue6.D0().o0().format(new Date(zt0Var.d / 1000)))));
         addView(b2, vxe.t(-1, -2, 7, 62, 32, 8, 0));
         this.c = z;
         setWillNotDraw(!z);

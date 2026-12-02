@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class v0a extends FrameLayout implements kr7 {
     public int E;
@@ -147,7 +147,7 @@ public final class v0a extends FrameLayout implements kr7 {
             if (this.H.hasStoryViewer()) {
                 return;
             }
-            h31 I = p31.b0(this.H).I(R.raw.speed_limit, ue6.M0(z ? 2131743447 : 2131751305, null), gl.H2(gl.O2(ue6.M0(z ? 2131743446 : 2131751304, null), -1, 2, new b88((byte) 10, (Object) this, z), null), spannableString, "%d"));
+            h31 I = p31.b0(this.H).I(R.raw.speed_limit, ue6.M0(z ? 2131743444 : 2131751305, null), gl.H2(gl.O2(ue6.M0(z ? 2131743443 : 2131751304, null), -1, 2, new b88((byte) 10, (Object) this, z), null), spannableString, "%d"));
             I.j = 8000;
             I.k(false);
         }
@@ -201,7 +201,7 @@ public final class v0a extends FrameLayout implements kr7 {
         e(this.h, this.n, z);
         if (this.r == 0) {
             this.a.e(false, false);
-            this.a.d.setText(ue6.M0(2131745526, null));
+            this.a.d.setText(ue6.M0(2131745523, null));
             this.a.e.setVisibility(8);
         }
         this.a.setStickerType(9);

@@ -7,7 +7,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class g implements Runnable {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -184,7 +184,7 @@ public final class g implements Runnable {
             if (DictationAsr.z(sn3Var)) {
                 if (!sn3Var.i) {
                     sn3Var.i = true;
-                    DictationAsr.d.execute(new pn3(sn3Var, (byte) 0));
+                    DictationAsr.e.execute(new on3(sn3Var, (byte) 0));
                 }
             }
         }

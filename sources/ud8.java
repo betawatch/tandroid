@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ud8 extends e implements kr7 {
     public int E;
@@ -208,16 +208,16 @@ public final class ud8 extends e implements kr7 {
         if (hr6Var != null) {
             this.actionBar.setTitle(hr6Var.c);
         } else if (!z) {
-            this.actionBar.setTitle(ue6.M0(2131745479, null));
+            this.actionBar.setTitle(ue6.M0(2131745476, null));
         } else if (z) {
-            this.actionBar.setTitle(ue6.M0(2131745482, null));
+            this.actionBar.setTitle(ue6.M0(2131745479, null));
         }
         this.actionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 20));
         if (this.m0) {
             r7 a = this.actionBar.x().a(0, R.drawable.ic_ab_other);
             a.setSubMenuDelegate(new th4((Object) this, (byte) 27));
-            this.R = a.e(1, R.drawable.msg_list, ue6.M0(2131745063, null));
-            a.e(2, R.drawable.msg_openin, ue6.M0(2131747513, null));
+            this.R = a.e(1, R.drawable.msg_list, ue6.M0(2131745060, null));
+            a.e(2, R.drawable.msg_openin, ue6.M0(2131747510, null));
         }
         if (hr6Var == null) {
             r7 a2 = this.actionBar.x().a(0, R.drawable.outline_header_search);
@@ -229,9 +229,9 @@ public final class ud8 extends e implements kr7 {
             cub.v(searchField, i2, null);
             cub.D(searchField, etb.Me, null);
             if (!z) {
-                this.Q.setSearchFieldHint(ue6.M0(2131745479, null));
+                this.Q.setSearchFieldHint(ue6.M0(2131745476, null));
             } else if (z) {
-                this.Q.setSearchFieldHint(ue6.M0(2131745482, null));
+                this.Q.setSearchFieldHint(ue6.M0(2131745479, null));
             }
         }
         pd8 pd8Var = new pd8(this, context);
@@ -280,9 +280,9 @@ public final class ud8 extends e implements kr7 {
         this.O.addView(this.P, 0);
         a8b a8bVar2 = this.O;
         if (hr6Var != null) {
-            a8bVar2.d.setText(ue6.M0(2131747901, null));
+            a8bVar2.d.setText(ue6.M0(2131747898, null));
         } else {
-            a8bVar2.d.setText(ue6.M0(2131747890, null));
+            a8bVar2.d.setText(ue6.M0(2131747887, null));
         }
         this.O.e(false, false);
         this.g0.addView(this.O, vxe.d(-1, -1.0f, 51, 0.0f, 126.0f, 0.0f, 0.0f));
@@ -419,9 +419,9 @@ public final class ud8 extends e implements kr7 {
         this.w = obj;
         if (obj.length() == 0) {
             this.w = null;
-            this.O.d.setText(ue6.M0(2131747890, null));
+            this.O.d.setText(ue6.M0(2131747887, null));
         } else {
-            this.O.d.setText(ue6.a0("NoResultFoundFor", null, 2131747887, this.w));
+            this.O.d.setText(ue6.a0("NoResultFoundFor", null, 2131747884, this.w));
         }
         o0();
     }

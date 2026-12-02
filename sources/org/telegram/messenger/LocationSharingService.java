@@ -14,7 +14,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public class LocationSharingService extends Service implements kr7 {
     public static final /* synthetic */ int d = 0;
@@ -64,18 +64,18 @@ public class LocationSharingService extends Service implements kr7 {
                     intent.addCategory("android.intent.category.LAUNCHER");
                     PendingIntent activity = PendingIntent.getActivity(context, 0, intent, 167772160);
                     Intent intent2 = new Intent(context, (Class<?>) StopLiveLocationReceiver.class);
-                    String M0 = ue6.M0(2131748585, null);
+                    String M0 = ue6.M0(2131748582, null);
                     pt7.c();
                     bs7 bs7Var = new bs7(context, pt7.k0);
                     bs7Var.F.icon = R.drawable.live_loc;
-                    bs7Var.e(ue6.M0(2131748584, null));
+                    bs7Var.e(ue6.M0(2131748581, null));
                     bs7Var.d(M0);
                     wr7 wr7Var = new wr7((byte) 0);
                     wr7Var.f = bs7.c(M0);
                     bs7Var.i(wr7Var);
                     bs7Var.g = activity;
                     bs7Var.f(16, true);
-                    bs7Var.a(0, PendingIntent.getBroadcast(context, 2, intent2, 167772160), ue6.M0(2131744485, null));
+                    bs7Var.a(0, PendingIntent.getBroadcast(context, 2, intent2, 167772160), ue6.M0(2131744482, null));
                     if (!z2) {
                         bs7Var.B = j;
                     }
@@ -176,7 +176,7 @@ public class LocationSharingService extends Service implements kr7 {
                 bs7Var3.y = pt7.k0;
                 bs7Var3.e(ue6.M0(R.string.AppName, null));
                 Intent intent3 = new Intent(a.b, (Class<?>) StopLiveLocationReceiver.class);
-                this.a.a(0, PendingIntent.getBroadcast(a.b, 2, intent3, 167772160), ue6.M0(2131744485, null));
+                this.a.a(0, PendingIntent.getBroadcast(a.b, 2, intent3, 167772160), ue6.M0(2131744482, null));
             }
             c(false);
             Notification b = this.a.b();

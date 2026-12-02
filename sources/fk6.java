@@ -29,7 +29,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class fk6 extends csa {
     public final ImageView a;
@@ -91,21 +91,21 @@ public final class fk6 extends csa {
         wu4Var.b();
         frameLayout.addView(oa4Var, vxe.e(or7.p2, or7.p2, 1));
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(2131745684, null));
+        textView.setText(ue6.M0(2131745681, null));
         nf4.x(textView, i, null, 1, 20.0f);
         textView.setGravity(17);
         frameLayout.addView(textView, vxe.d(-1, -2.0f, 49, 16.0f, 152.0f, 16.0f, 0.0f));
         atbVar2 = ((e) xk6Var).resourceProvider;
         q84 q84Var = new q84(1, atbVar2, context);
-        q84Var.a(R.drawable.menu_high_price, ue6.M0(2131745698, null), ue6.M0(2131745700, null));
+        q84Var.a(R.drawable.menu_high_price, ue6.M0(2131745695, null), ue6.M0(2131745697, null));
         addView(q84VarArr[0], vxe.t(-1, -2, 55, 0, 0, 0, 6));
         atbVar3 = ((e) xk6Var).resourceProvider;
         q84 q84Var2 = new q84(1, atbVar3, context);
-        q84Var2.a(R.drawable.menu_feature_code, ue6.M0(2131745696, null), ue6.M0(2131745697, null));
+        q84Var2.a(R.drawable.menu_feature_code, ue6.M0(2131745693, null), ue6.M0(2131745694, null));
         addView(q84VarArr[1], vxe.t(-1, -2, 55, 0, 0, 0, 6));
         atbVar4 = ((e) xk6Var).resourceProvider;
         q84 q84Var3 = new q84(1, atbVar4, context);
-        q84Var3.a(R.drawable.menu_feature_hands, gl.F2(gl.O2(ue6.M0(2131745691, null), -1, 0, new bk6(this, (byte) 1), null), true, gl.M(2.6666667f), gl.M(1.0f)), ue6.M0(2131745695, null));
+        q84Var3.a(R.drawable.menu_feature_hands, gl.F2(gl.O2(ue6.M0(2131745688, null), -1, 0, new bk6(this, (byte) 1), null), true, gl.M(2.6666667f), gl.M(1.0f)), ue6.M0(2131745692, null));
         addView(q84VarArr[2], vxe.t(-1, -2, 55, 0, 0, 0, 6));
         addView(new Space(context), vxe.p(0, 0, 1.0f, or7.D1));
         o51 i4 = psb.i(24, null, context, true);
@@ -170,13 +170,13 @@ public final class fk6 extends csa {
         boolean isEmpty = TextUtils.isEmpty(str);
         q84[] q84VarArr = this.c;
         if (isEmpty) {
-            q84VarArr[0].c.setText(ue6.M0(2131745700, null));
+            q84VarArr[0].c.setText(ue6.M0(2131745697, null));
             i2 = 0;
         } else {
             i2 = 0;
-            q84VarArr[0].c.setText(ue6.a0(null, null, 2131745699, str));
+            q84VarArr[0].c.setText(ue6.a0(null, null, 2131745696, str));
         }
-        q84VarArr[2].setSubtitle(i == 7 ? ue6.M0(2131745695, null) : ue6.H(',', "SMSFee3TextDays", i));
+        q84VarArr[2].setSubtitle(i == 7 ? ue6.M0(2131745692, null) : ue6.H(',', "SMSFee3TextDays", i));
         this.a.setOnClickListener(new bg((Object) this, (Object) str2, (Object) str4, (Object) string, (byte) 12));
         o51 o51Var = this.b;
         o51Var.setEnabled(true);
@@ -205,7 +205,7 @@ public final class fk6 extends csa {
             o51Var.setVisibility(z2 ? 1 : 0);
             o51Var.setLoading(z2);
             o51Var.setEnabled(z2);
-            o51Var.i(ue6.M0(2131743558, null), z2, true);
+            o51Var.i(ue6.M0(2131743555, null), z2, true);
             return;
         }
         boolean z3 = i2;
@@ -213,8 +213,8 @@ public final class fk6 extends csa {
         o51Var.setLoading(z3);
         Object[] objArr = new Object[1];
         objArr[z3 ? 1 : 0] = ni0.h().e(j, str5);
-        o51Var.i(ue6.a0(null, null, 2131745685, objArr), z3, true);
-        o51Var.g(i == 7 ? ue6.M0(2131745689, null) : ue6.H(',', "SMSFeePurchaseTextDays", i), z3);
+        o51Var.i(ue6.a0(null, null, 2131745682, objArr), z3, true);
+        o51Var.g(i == 7 ? ue6.M0(2131745686, null) : ue6.H(',', "SMSFeePurchaseTextDays", i), z3);
         o51Var.setOnClickListener(new ks0(this, str5, j, str6, string, i));
     }
 
@@ -404,7 +404,7 @@ public final class fk6 extends csa {
             intent.putExtra("android.intent.extra.TEXT", sb.toString());
             getContext().startActivity(Intent.createChooser(intent, "Send email..."));
         } catch (Exception unused2) {
-            this.w.z1(ue6.M0(R.string.AppName, null), ue6.M0(2131747920, "NoMailInstalled"));
+            this.w.z1(ue6.M0(R.string.AppName, null), ue6.M0(2131747917, "NoMailInstalled"));
         }
     }
 

@@ -16,7 +16,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class dhc extends yx0 {
     public int A1;
@@ -98,10 +98,10 @@ public abstract class dhc extends yx0 {
         a8b a8bVar = new a8b(context, rm4Var, 1, null);
         this.p1 = a8bVar;
         a8bVar.addView(rm4Var, 0, vxe.d(-1, -1.0f, 0, 0.0f, 2.0f, 0.0f, 0.0f));
-        String M0 = ue6.M0(2131747888, null);
+        String M0 = ue6.M0(2131747885, null);
         sua suaVar = a8bVar.d;
         suaVar.setText(M0);
-        String M02 = ue6.M0(2131745525, null);
+        String M02 = ue6.M0(2131745522, null);
         t96 t96Var = a8bVar.e;
         t96Var.setText(M02);
         a8bVar.setVisibility(8);

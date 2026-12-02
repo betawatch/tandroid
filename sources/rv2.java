@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class rv2 extends pb9 {
     public ArrayList E;
@@ -448,10 +448,10 @@ public abstract class rv2 extends pb9 {
                     m85Var.setText(ue6.M0(2131751737, null));
                     return;
                 } else if (b == 1) {
-                    m85Var.setText(ue6.M0(2131745002, null));
+                    m85Var.setText(ue6.M0(2131744999, null));
                     return;
                 } else {
-                    m85Var.setText(ue6.M0(2131745003, null));
+                    m85Var.setText(ue6.M0(2131745000, null));
                     return;
                 }
             }
@@ -476,10 +476,10 @@ public abstract class rv2 extends pb9 {
                 li5Var.setText(ue6.M0(2131748897, null));
                 return;
             } else if (this.G == 1) {
-                li5Var.setText(ue6.M0(2131745002, null));
+                li5Var.setText(ue6.M0(2131744999, null));
                 return;
             } else {
-                li5Var.setText(ue6.M0(2131745003, null));
+                li5Var.setText(ue6.M0(2131745000, null));
                 return;
             }
         }
@@ -515,7 +515,7 @@ public abstract class rv2 extends pb9 {
                 return;
             } else {
                 if (i2 == 1) {
-                    xpbVar.r(ue6.M0(2131746086, null), "", false, R.drawable.settings_calls, -11154873, -14175180, false);
+                    xpbVar.r(ue6.M0(2131746083, null), "", false, R.drawable.settings_calls, -11154873, -14175180, false);
                     return;
                 }
                 return;
@@ -531,9 +531,9 @@ public abstract class rv2 extends pb9 {
             }
         }
         if (i2 == 0) {
-            xpbVar.r(ue6.M0(2131748019, null), "", false, R.drawable.settings_group, -14899731, -15431455, false);
+            xpbVar.r(ue6.M0(2131748016, null), "", false, R.drawable.settings_group, -14899731, -15431455, false);
         } else if (i2 == 1) {
-            xpbVar.r(ue6.M0(2131748032, null), "", false, R.drawable.settings_channel, -11154873, -14175180, false);
+            xpbVar.r(ue6.M0(2131748029, null), "", false, R.drawable.settings_channel, -11154873, -14175180, false);
         }
     }
 

@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o08 implements Runnable {
     public final /* synthetic */ byte a;
@@ -49,7 +49,7 @@ public final /* synthetic */ class o08 implements Runnable {
                     textView.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
                     textView.setTextSize(1, 14.0f);
                     textView.setTag(0);
-                    textView.setText(ue6.M0(2131747389, "PaintDelete"));
+                    textView.setText(ue6.M0(2131747386, "PaintDelete"));
                     textView.setOnClickListener(new View.OnClickListener() { // from class: s08
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
@@ -184,7 +184,7 @@ public final /* synthetic */ class o08 implements Runnable {
                     textView2.setTextSize(1, 14.0f);
                     if ((!x08Var.c() || x08Var.d) && m18Var.n2 <= 0) {
                         textView2.setTag(1);
-                        textView2.setText(ue6.M0(2131747387, null));
+                        textView2.setText(ue6.M0(2131747384, null));
                         final byte b5 = 2;
                         textView2.setOnClickListener(new View.OnClickListener() { // from class: s08
                             @Override // android.view.View.OnClickListener
@@ -307,7 +307,7 @@ public final /* synthetic */ class o08 implements Runnable {
                         });
                     } else {
                         textView2.setTag(3);
-                        textView2.setText(ue6.M0(2131747152, null));
+                        textView2.setText(ue6.M0(2131747149, null));
                         textView2.setOnClickListener(new View.OnClickListener() { // from class: s08
                             @Override // android.view.View.OnClickListener
                             public final void onClick(View view) {
@@ -430,7 +430,7 @@ public final /* synthetic */ class o08 implements Runnable {
                     }
                     linearLayout.addView(textView2, vxe.o(-2, 44));
                 } else if (o54Var instanceof zg6) {
-                    TextView d0 = m18Var.d0(1, ue6.M0(2131747387, null));
+                    TextView d0 = m18Var.d0(1, ue6.M0(2131747384, null));
                     d0.setOnClickListener(new View.OnClickListener() { // from class: s08
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
@@ -552,7 +552,7 @@ public final /* synthetic */ class o08 implements Runnable {
                     });
                     linearLayout.addView(d0, vxe.o(-2, 44));
                 } else if (o54Var instanceof w96) {
-                    TextView d02 = m18Var.d0(1, ue6.M0(2131747387, null));
+                    TextView d02 = m18Var.d0(1, ue6.M0(2131747384, null));
                     final byte b6 = 4;
                     d02.setOnClickListener(new View.OnClickListener() { // from class: s08
                         @Override // android.view.View.OnClickListener
@@ -811,7 +811,7 @@ public final /* synthetic */ class o08 implements Runnable {
                     textView3.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
                     textView3.setTextSize(1, 14.0f);
                     textView3.setTag(2);
-                    textView3.setText(ue6.M0(2131747392, null));
+                    textView3.setText(ue6.M0(2131747389, null));
                     final byte b8 = 6;
                     textView3.setOnClickListener(new View.OnClickListener() { // from class: s08
                         @Override // android.view.View.OnClickListener
@@ -944,7 +944,7 @@ public final /* synthetic */ class o08 implements Runnable {
                     textView4.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
                     textView4.setTextSize(1, 14.0f);
                     textView4.setTag(2);
-                    textView4.setText(ue6.M0(2131747388, "PaintDuplicate"));
+                    textView4.setText(ue6.M0(2131747385, "PaintDuplicate"));
                     final byte b9 = 7;
                     textView4.setOnClickListener(new View.OnClickListener() { // from class: s08
                         @Override // android.view.View.OnClickListener

@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class yca extends m8 {
     public boolean A;
@@ -96,9 +96,9 @@ public abstract class yca extends m8 {
                 int themedColor = f7aVar.getThemedColor(etb.yj);
                 f7aVar.c = themedColor;
                 ne0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-                f7aVar.b.setText(gl.T2(ue6.M0(2131745373, null)));
+                f7aVar.b.setText(gl.T2(ue6.M0(2131745370, null)));
                 f31 f31Var = new f31(mv1Var, context, true);
-                f31Var.e(ue6.M0(2131745372, null));
+                f31Var.e(ue6.M0(2131745369, null));
                 f31Var.b = vbaVar2;
                 f7aVar.setButton(f31Var);
                 h31 f = h31.f(vcaVar, f7aVar, 1500);

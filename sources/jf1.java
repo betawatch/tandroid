@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class jf1 extends e {
     public static final Paint I = new Paint(1);
@@ -87,7 +87,7 @@ public final class jf1 extends e {
             if (str.startsWith("_") || str.endsWith("_")) {
                 hf1 hf1Var2 = this.H;
                 if (hf1Var2 != null) {
-                    hf1Var2.setText(ue6.M0(2131743301, null));
+                    hf1Var2.setText(ue6.M0(2131743298, null));
                     hf1 hf1Var3 = this.H;
                     int i2 = etb.p7;
                     hf1Var3.setTag(Integer.valueOf(i2));
@@ -105,7 +105,7 @@ public final class jf1 extends e {
                     if (i4 == 0 && charAt >= '0' && charAt <= '9') {
                         hf1 hf1Var4 = this.H;
                         if (hf1Var4 != null) {
-                            hf1Var4.setText(ue6.M0(2131743297, null));
+                            hf1Var4.setText(ue6.M0(2131743294, null));
                             hf1 hf1Var5 = this.H;
                             int i5 = etb.p7;
                             hf1Var5.setTag(Integer.valueOf(i5));
@@ -120,7 +120,7 @@ public final class jf1 extends e {
                     } else if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
                         hf1 hf1Var6 = this.H;
                         if (hf1Var6 != null) {
-                            hf1Var6.setText(ue6.M0(2131743301, null));
+                            hf1Var6.setText(ue6.M0(2131743298, null));
                             hf1 hf1Var7 = this.H;
                             int i7 = etb.p7;
                             hf1Var7.setTag(Integer.valueOf(i7));
@@ -140,7 +140,7 @@ public final class jf1 extends e {
         if (str == null || str.length() < 4) {
             hf1 hf1Var8 = this.H;
             if (hf1Var8 != null) {
-                hf1Var8.setText(ue6.M0(2131743299, null));
+                hf1Var8.setText(ue6.M0(2131743296, null));
                 hf1 hf1Var9 = this.H;
                 int i9 = etb.p7;
                 hf1Var9.setTag(Integer.valueOf(i9));
@@ -161,7 +161,7 @@ public final class jf1 extends e {
                 hf1 hf1Var10 = this.H;
                 if (equals) {
                     if (hf1Var10 != null) {
-                        hf1Var10.setText(ue6.a0("UsernameAvailable", null, 2131743312, str));
+                        hf1Var10.setText(ue6.a0("UsernameAvailable", null, 2131743309, str));
                         hf1 hf1Var11 = this.H;
                         int i11 = etb.w6;
                         hf1Var11.setTag(Integer.valueOf(i11));
@@ -175,7 +175,7 @@ public final class jf1 extends e {
                     return true;
                 }
                 if (hf1Var10 != null) {
-                    hf1Var10.setText(ue6.M0(2131743311, null));
+                    hf1Var10.setText(ue6.M0(2131743308, null));
                     hf1 hf1Var12 = this.H;
                     int i13 = etb.F6;
                     hf1Var12.setTag(Integer.valueOf(i13));
@@ -194,7 +194,7 @@ public final class jf1 extends e {
             }
             hf1 hf1Var13 = this.H;
             if (hf1Var13 != null) {
-                hf1Var13.setText(ue6.M0(2131743300, null));
+                hf1Var13.setText(ue6.M0(2131743297, null));
                 hf1 hf1Var14 = this.H;
                 int i15 = etb.p7;
                 hf1Var14.setTag(Integer.valueOf(i15));
@@ -215,9 +215,9 @@ public final class jf1 extends e {
         String str;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ue6.M0(2131743319, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131743316, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 19));
-        this.a = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.a = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         TLRPC.User X1 = fg7.s1(this.currentAccount).X1(Long.valueOf(f0()));
         if (X1 == null) {
             X1 = e0();

@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class vcb extends View implements xsb {
     public static Object J;
@@ -151,7 +151,7 @@ public final class vcb extends View implements xsb {
         } else {
             charSequence = spannableString.subSequence(2, spannableString.length());
         }
-        setText(gl.H2(this.w ? this.x ? ue6.M0(2131744339, null) : ue6.M0(2131744344, null) : ue6.M0(2131744336, null), charSequence, "%s"));
+        setText(gl.H2(this.w ? this.x ? ue6.M0(2131744336, null) : ue6.M0(2131744341, null) : ue6.M0(2131744333, null), charSequence, "%s"));
     }
 
     public final void a(boolean z) {
@@ -385,11 +385,11 @@ public final class vcb extends View implements xsb {
             charSequence = spannableString.subSequence(2, spannableString.length());
         }
         if (!this.w) {
-            M0 = ue6.M0(2131744336, null);
+            M0 = ue6.M0(2131744333, null);
         } else if (this.x) {
-            M0 = ue6.M0(2131744339, null);
+            M0 = ue6.M0(2131744336, null);
         } else {
-            M0 = ue6.M0(2131744344, null);
+            M0 = ue6.M0(2131744341, null);
         }
         setText(gl.H2(M0, charSequence, "%s"));
     }

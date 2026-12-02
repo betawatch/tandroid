@@ -46,7 +46,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uba implements Runnable {
     public final /* synthetic */ byte a;
@@ -507,7 +507,7 @@ public final /* synthetic */ class uba implements Runnable {
                 cub.X(textView, i3, null);
                 textView.setTextSize(1, 16.0f);
                 textView.setGravity((ue6.a0 ? 5 : 3) | 48);
-                textView.setText(gl.T2(ue6.M0(2131742412, null)));
+                textView.setText(gl.T2(ue6.M0(2131742409, null)));
                 linearLayout.addView(textView, vxe.o(-1, -2));
                 LinearLayout linearLayout2 = new LinearLayout(activity);
                 linearLayout2.setOrientation(0);
@@ -558,7 +558,7 @@ public final /* synthetic */ class uba implements Runnable {
                     textView4.setTextSize(1, 16.0f);
                     nm9.p(textView4, (ue6.a0 ? i : 3) | 48, null, 2131751255);
                     linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                    alertDialog$Builder.g(ue6.M0(2131747548, null), null);
+                    alertDialog$Builder.g(ue6.M0(2131747545, null), null);
                 }
                 twoStepVerificationActivity.showDialog(alertDialog$Builder.a);
                 return;
@@ -869,19 +869,19 @@ public final /* synthetic */ class uba implements Runnable {
                     if (z11 && qq7Var.a().l4.v0.f) {
                         str = null;
                         r15 = 0;
-                        L.b(R.drawable.ic_gram, ue6.M0(2131742638, null), new lq7(qq7Var, str6, b2), false);
+                        L.b(R.drawable.ic_gram, ue6.M0(2131742635, null), new lq7(qq7Var, str6, b2), false);
                     } else {
                         str = null;
                         r15 = 0;
                     }
-                    L.b(R.drawable.msg_copy, ue6.M0(2131742793, str), new nq7(qq7Var, e4, str6, r15), r15);
+                    L.b(R.drawable.msg_copy, ue6.M0(2131742790, str), new nq7(qq7Var, e4, str6, r15), r15);
                     if (z11) {
-                        L.b(R.drawable.msg_search, ue6.M0(2131742511, str), new lq7(qq7Var, str6, b3), r15);
+                        L.b(R.drawable.msg_search, ue6.M0(2131742508, str), new lq7(qq7Var, str6, b3), r15);
                         L.k();
                         if (userArr[r15] != null) {
                             L.j(qq7Var.a.getCurrentAccount(), userArr[r15].id, new cp7(qq7Var, userArr, b3));
                         } else {
-                            L.p(13, -1, ue6.M0(2131742839, null));
+                            L.p(13, -1, ue6.M0(2131742836, null));
                         }
                     }
                     qq7Var.h(e4, L, t96Var, characterStyle, null);

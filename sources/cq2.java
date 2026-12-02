@@ -19,7 +19,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cq2 implements vhc {
     public final /* synthetic */ byte a;
@@ -113,7 +113,7 @@ public final /* synthetic */ class cq2 implements vhc {
                 if (tL_storyAlbum == null) {
                     p31 Y = p31.Y();
                     if (Y != null) {
-                        et2.u(null, 2131744377, Y, R.raw.story_bomb2, 36);
+                        et2.u(null, 2131744374, Y, R.raw.story_bomb2, 36);
                         break;
                     }
                 } else {
@@ -202,7 +202,7 @@ public final /* synthetic */ class cq2 implements vhc {
                 TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
                 if (savedStarGift != null) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k51Var.getText());
-                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l51.b(ue6.M0(2131744866, null), new dka(this.b, (Object) context, (Object) atbVar, (Object) savedStarGift, (byte) 4), atbVar, null));
+                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l51.b(ue6.M0(2131744863, null), new dka(this.b, (Object) context, (Object) atbVar, (Object) savedStarGift, (byte) 4), atbVar, null));
                     k51Var.setText(spannableStringBuilder);
                     break;
                 }

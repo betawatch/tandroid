@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class jj6 extends csa implements xq5 {
     public final TextView E;
@@ -136,7 +136,7 @@ public final class jj6 extends csa implements xq5 {
         o(false);
         TextView textView = new TextView(context);
         this.E = textView;
-        textView.setText(ue6.M0(2131746055, null));
+        textView.setText(ue6.M0(2131746052, null));
         textView.setTextSize(1, 18.0f);
         textView.setTypeface(gl.o());
         textView.setLineSpacing(gl.M(2.0f), 1.0f);
@@ -144,7 +144,7 @@ public final class jj6 extends csa implements xq5 {
         addView(textView, vxe.t(-2, -2, 1, 8, 12, 8, 0));
         TextView textView2 = new TextView(context);
         this.w = textView2;
-        textView2.setText(ue6.M0(2131746056, "RegisterText2"));
+        textView2.setText(ue6.M0(2131746053, "RegisterText2"));
         textView2.setGravity(1);
         textView2.setTextSize(1, 14.0f);
         textView2.setLineSpacing(gl.M(2.0f), 1.0f);
@@ -221,7 +221,7 @@ public final class jj6 extends csa implements xq5 {
         });
         sy7 sy7Var2 = new sy7(context, null);
         this.b = sy7Var2;
-        sy7Var2.setText(ue6.M0(2131748778, null));
+        sy7Var2.setText(ue6.M0(2131748775, null));
         EditTextBoldCursor editTextBoldCursor2 = new EditTextBoldCursor(context);
         this.d = editTextBoldCursor2;
         editTextBoldCursor2.setCursorSize(gl.M(20.0f));
@@ -295,7 +295,7 @@ public final class jj6 extends csa implements xq5 {
             LinearLayout linearLayout = new LinearLayout(xk6Var.getParentActivity());
             linearLayout.setOrientation(0);
             sy7Var.setText(ue6.M0(2131750645, null));
-            sy7Var2.setText(ue6.M0(2131748777, null));
+            sy7Var2.setText(ue6.M0(2131748774, null));
             linearLayout.addView(sy7Var, vxe.m(1.0f, 0, -2, 0, 8, 0));
             linearLayout.addView(sy7Var2, vxe.m(1.0f, 0, -2, 8, 0, 0));
             frameLayout2.addView(linearLayout);
@@ -308,7 +308,7 @@ public final class jj6 extends csa implements xq5 {
             }
         } else {
             sy7Var.setText(ue6.M0(2131750646, null));
-            sy7Var2.setText(ue6.M0(2131748778, null));
+            sy7Var2.setText(ue6.M0(2131748775, null));
             frameLayout2.addView(sy7Var, vxe.d(-1, -2.0f, 48, 8.0f, 0.0f, 8.0f, 0.0f));
             frameLayout2.addView(sy7Var2, vxe.d(-1, -2.0f, 48, 8.0f, 82.0f, 8.0f, 0.0f));
         }
@@ -363,7 +363,7 @@ public final class jj6 extends csa implements xq5 {
         textView4.setGravity(16);
         frameLayout3.addView(textView4, vxe.d(-2, 56.0f, 83, 14.0f, 0.0f, 70.0f, 32.0f));
         is9.b(textView4);
-        String M0 = ue6.M0(2131743840, "TermsOfServiceLogin");
+        String M0 = ue6.M0(2131743837, "TermsOfServiceLogin");
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
         int indexOf = M0.indexOf(42);
         int lastIndexOf = M0.lastIndexOf(42);
@@ -396,11 +396,11 @@ public final class jj6 extends csa implements xq5 {
             return true;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xk6Var.getParentActivity());
-        String M0 = ue6.M0(2131742496, null);
+        String M0 = ue6.M0(2131742493, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         hdVar.U = ue6.M0(2131754065, "AreYouSureRegistration");
-        alertDialog$Builder.g(ue6.M0(2131744488, "Stop"), new dj6(this, b));
+        alertDialog$Builder.g(ue6.M0(2131744485, "Stop"), new dj6(this, b));
         alertDialog$Builder.j(ue6.M0(2131751728, "Continue"), null);
         xk6Var.showDialog(hdVar);
         return false;
@@ -423,7 +423,7 @@ public final class jj6 extends csa implements xq5 {
 
     @Override // csa
     public String getHeaderName() {
-        return ue6.M0(2131742358, "YourName");
+        return ue6.M0(2131742355, "YourName");
     }
 
     @Override // xq5
@@ -594,14 +594,14 @@ public final class jj6 extends csa implements xq5 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xk6Var.getParentActivity());
-        String M0 = ue6.M0(2131743841, "TermsOfService");
+        String M0 = ue6.M0(2131743838, "TermsOfService");
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         if (z) {
             alertDialog$Builder.j(ue6.M0(2131754712, "Accept"), new dj6(this, (byte) 1));
             alertDialog$Builder.g(ue6.M0(2131751561, "Decline"), new dj6(this, (byte) 2));
         } else {
-            alertDialog$Builder.j(ue6.M0(2131747548, "OK"), null);
+            alertDialog$Builder.j(ue6.M0(2131747545, "OK"), null);
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(xk6Var.s0.text);
         z77.b(spannableStringBuilder, xk6Var.s0.entities, false, false, false, false, 0);

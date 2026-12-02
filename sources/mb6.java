@@ -7,7 +7,7 @@ import java.util.HashSet;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public abstract class mb6 {
     public static int a = 198684;
@@ -39,7 +39,7 @@ public abstract class mb6 {
         if (!m && (l == 0 || elapsedRealtime - l > 60000)) {
             m = true;
             l = elapsedRealtime;
-            Utilities.e.c(new on3((byte) 23));
+            Utilities.e.c(new nn3((byte) 23));
         }
         return k;
     }
@@ -165,7 +165,7 @@ public abstract class mb6 {
             l = SystemClock.elapsedRealtime();
             if (k != b2) {
                 k = b2;
-                gl.d3(new on3((byte) 24));
+                gl.d3(new nn3((byte) 24));
             }
         }
     }

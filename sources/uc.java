@@ -3,7 +3,7 @@
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uc implements Runnable {
     public final /* synthetic */ byte a;
@@ -50,15 +50,15 @@ public final /* synthetic */ class uc implements Runnable {
                 break;
             case 8:
                 wja.H(0);
-                ((vrb) view).c.c(ue6.M0(2131744044, null), true, true);
+                ((vrb) view).c.c(ue6.M0(2131744041, null), true, true);
                 break;
             case 9:
                 wja.H(1);
-                ((vrb) view).c.c(ue6.M0(2131744043, null), true, true);
+                ((vrb) view).c.c(ue6.M0(2131744040, null), true, true);
                 break;
             default:
                 wja.H(2);
-                ((vrb) view).c.c(ue6.M0(2131744042, null), true, true);
+                ((vrb) view).c.c(ue6.M0(2131744039, null), true, true);
                 break;
         }
     }

@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class or0 extends LinearLayout {
     public final /* synthetic */ byte a = 3;
@@ -118,12 +118,12 @@ public final class or0 extends LinearLayout {
         tb tbVar = new tb(context, true, atbVar, (byte) 2);
         this.c = tbVar;
         tbVar.setMinWidth(gl.M(200.0f));
-        tbVar.i(ue6.M0(2131746434, null), false, true);
+        tbVar.i(ue6.M0(2131746431, null), false, true);
         addView(tbVar, vxe.r(-2, 44, 17));
         t8 t8Var = new t8(context, atbVar);
         this.d = t8Var;
         cub.X(t8Var, i, atbVar);
-        t8Var.setText(ue6.M0(2131746420, null));
+        t8Var.setText(ue6.M0(2131746417, null));
         t8Var.setTextSize(1, 14.0f);
         t8Var.setTextAlignment(4);
         t8Var.setGravity(17);

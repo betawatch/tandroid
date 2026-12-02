@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class kk3 extends FrameLayout {
     public final /* synthetic */ byte a = 2;
@@ -40,13 +40,13 @@ public final class kk3 extends FrameLayout {
         i.addView(ne0Var, vxe.r(or7.N1, or7.N1, 1));
         TextView textView = new TextView(context);
         textView.setTextColor(-1);
-        textView.setText(ue6.M0(2131748568, null));
+        textView.setText(ue6.M0(2131748565, null));
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(gl.o());
         i.addView(textView, vxe.t(-2, -2, 1, 0, 8, 0, 0));
         o51 o51Var = new o51(null, context, true);
         this.d = o51Var;
-        o51Var.i(ue6.M0(2131748567, null), false, true);
+        o51Var.i(ue6.M0(2131748564, null), false, true);
         i.addView(o51Var, vxe.t((int) ((o51Var.d.e() + gl.M(24.0f)) / gl.p), 38, 1, 0, 18, 0, 0));
         o51Var.setOnClickListener(new i10((byte) 1));
         setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{-16777216, -11184811}));

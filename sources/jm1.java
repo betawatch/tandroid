@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jm1 implements View.OnClickListener {
     public final /* synthetic */ byte a = 0;
@@ -79,7 +79,7 @@ public final /* synthetic */ class jm1 implements View.OnClickListener {
             default:
                 yk3 yk3Var = (yk3) eVar;
                 ArrayList arrayList = (ArrayList) serializable;
-                String M0 = ue6.M0(2131743552, null);
+                String M0 = ue6.M0(2131743549, null);
                 int i5 = etb.xj;
                 SpannableStringBuilder O2 = gl.O2(M0, i5, 0, new hi3(yk3Var, (byte) 19), null);
                 SpannableString spannableString = new SpannableString(">");
@@ -90,7 +90,7 @@ public final /* synthetic */ class jm1 implements View.OnClickListener {
                 zn2Var.F = gl.M(12.0f);
                 spannableString.setSpan(zn2Var, 0, spannableString.length(), 33);
                 gl.H2(O2, spannableString, ">");
-                p31.b0(yk3Var).I(R.raw.contact_check, ue6.M0(z ? 2131743553 : 2131743554, null), O2).j();
+                p31.b0(yk3Var).I(R.raw.contact_check, ue6.M0(z ? 2131743550 : 2131743551, null), O2).j();
                 fg7.s1(i).R1().f(true, arrayList, new g5c((byte) 1));
                 fg7.s1(i).R1().a();
                 break;

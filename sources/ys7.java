@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ys7 extends yx0 implements kr7 {
     public final xs7 h1;
@@ -80,23 +80,23 @@ public final class ys7 extends yx0 implements kr7 {
         textView.setTypeface(gl.o());
         textView.setTextSize(1, 20.0f);
         textView.setGravity(1);
-        textView.setText(ue6.M0(2131747603, null));
+        textView.setText(ue6.M0(2131747600, null));
         textView.setPadding(gl.M(30.0f), 0, gl.M(30.0f), 0);
         i.addView(textView, vxe.o(-1, -2));
         TextView textView2 = new TextView(context);
         cub.X(textView2, i3, null);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
-        textView2.setText(ue6.M0(2131747604, null));
+        textView2.setText(ue6.M0(2131747601, null));
         textView2.setPadding(gl.M(30.0f), gl.M(10.0f), gl.M(30.0f), gl.M(21.0f));
         i.addView(textView2, vxe.o(-1, -2));
-        i.addView(new b6(R.drawable.msg_message_s, context, ue6.M0(2131747607, null)), vxe.o(-1, -2));
-        i.addView(new b6(R.drawable.msg_members_list2, context, ue6.M0(2131747606, null)), vxe.o(-1, -2));
-        i.addView(new b6(R.drawable.msg_customize_s, context, ue6.M0(2131747605, null)), vxe.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_message_s, context, ue6.M0(2131747604, null)), vxe.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_members_list2, context, ue6.M0(2131747603, null)), vxe.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_customize_s, context, ue6.M0(2131747602, null)), vxe.o(-1, -2));
         this.N = i;
         I(etb.h5);
         TextView textView3 = new TextView(context);
-        textView3.setText(ue6.M0(z ? 2131747601 : 2131747602, null));
+        textView3.setText(ue6.M0(z ? 2131747598 : 2131747599, null));
         textView3.setGravity(17);
         textView3.setTypeface(gl.o());
         textView3.setTextSize(1, 14.0f);

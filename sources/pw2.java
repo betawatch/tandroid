@@ -30,7 +30,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes.dex */
 public final class pw2 extends bg0 {
     public static Locale o0;
@@ -1335,21 +1335,21 @@ public final class pw2 extends bg0 {
                                                     String string5 = query.getString(3);
                                                     ArrayList arrayList4 = mw2Var2.f;
                                                     if (string5 == null) {
-                                                        string5 = ue6.M0(2131747008, null);
+                                                        string5 = ue6.M0(2131747005, null);
                                                     }
                                                     arrayList4.add(string5);
                                                 } else if (i5 == 1) {
-                                                    mw2Var2.f.add(ue6.M0(2131747010, null));
+                                                    mw2Var2.f.add(ue6.M0(2131747007, null));
                                                 } else if (i5 == 2) {
-                                                    mw2Var2.f.add(ue6.M0(2131747008, null));
+                                                    mw2Var2.f.add(ue6.M0(2131747005, null));
                                                 } else {
                                                     ArrayList arrayList5 = mw2Var2.f;
                                                     if (i5 == 3) {
-                                                        arrayList5.add(ue6.M0(2131746998, null));
+                                                        arrayList5.add(ue6.M0(2131746995, null));
                                                     } else if (i5 == 12) {
-                                                        arrayList5.add(ue6.M0(2131747009, null));
+                                                        arrayList5.add(ue6.M0(2131747006, null));
                                                     } else {
-                                                        arrayList5.add(ue6.M0(2131746999, null));
+                                                        arrayList5.add(ue6.M0(2131746996, null));
                                                     }
                                                 }
                                                 hashMap4.put(substring, mw2Var2);
@@ -1563,7 +1563,7 @@ public final class pw2 extends bg0 {
                                                         mw2Var4.e.add(ow2Var2.d);
                                                         mw2Var4.g.add(str7);
                                                         mw2Var4.h.add(0);
-                                                        mw2Var4.f.add(ue6.M0(2131746999, null));
+                                                        mw2Var4.f.add(ue6.M0(2131746996, null));
                                                         if (hashMap6 == null) {
                                                             hashMap6 = new HashMap();
                                                         }

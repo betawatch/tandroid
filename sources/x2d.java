@@ -5,7 +5,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class x2d {
     public vh2 a;
@@ -15,7 +15,7 @@ public final class x2d {
     public static void a(Context context, vhc vhcVar, Runnable runnable) {
         x2d x2dVar = new x2d();
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-        String M0 = ue6.M0(2131743838, null);
+        String M0 = ue6.M0(2131743835, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         LinearLayout i = nm9.i(context, 1);

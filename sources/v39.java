@@ -14,7 +14,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class v39 extends FrameLayout implements kr7 {
     public static final long[] L = {5449505950283078474L, 5420315771991497307L, 5373141891321699086L, 5373026167722876724L, 5435957248314579621L, 5440354006335495210L, 5436040291507247633L, 5445284980978621387L, 5442983582882601962L, 5409008750893734809L, 5371017798065592581L, 5472030678633684592L, 5467583879948803288L, 5471952986970267163L, 5415696465945173620L, 5397915559037785261L, 5283020991981693429L, 5283051451889756068L, 5282816560128336499L, 5465449362807070392L, 5470012829983580233L};
@@ -259,7 +259,7 @@ public abstract class v39 extends FrameLayout implements kr7 {
             str2 = "application/x-tgsticker";
         }
         if (!arrayList10.isEmpty()) {
-            arrayList6.add(new s39(0, ue6.M0(2131746214, null), arrayList10));
+            arrayList6.add(new s39(0, ue6.M0(2131746211, null), arrayList10));
         }
         ArrayList arrayList11 = new ArrayList();
         HashSet hashSet2 = new HashSet();
@@ -319,7 +319,7 @@ public abstract class v39 extends FrameLayout implements kr7 {
             i = 1;
         } else {
             i = 1;
-            arrayList6.add(new s39(1, ue6.M0(2131746078, null), arrayList11));
+            arrayList6.add(new s39(1, ue6.M0(2131746075, null), arrayList11));
         }
         arrayList6.addAll(arrayList7);
         int size6 = arrayList6.size();

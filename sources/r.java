@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r implements whc {
     public final /* synthetic */ byte a;
@@ -151,7 +151,7 @@ public final /* synthetic */ class r implements whc {
                 }
                 if (num.intValue() == 5) {
                     zArr[0] = false;
-                    k1f.c(R.raw.permission_request_location, 2131747019, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new ra((byte) 10, new ra((byte) 9, new z55(m18Var, b18Var, b3), z), c3 == true ? 1 : 0));
+                    k1f.c(R.raw.permission_request_location, 2131747016, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new ra((byte) 10, new ra((byte) 9, new z55(m18Var, b18Var, b3), z), c3 == true ? 1 : 0));
                     return Boolean.FALSE;
                 }
                 if (num.intValue() == 6) {
@@ -191,7 +191,7 @@ public final /* synthetic */ class r implements whc {
                         px0Var.performHapticFeedback(3);
                     } catch (Exception unused) {
                     }
-                    new p31(px0Var, un5Var).Q(R.raw.star_premium_2, 36, gl.O2(ue6.M0(2131744279, null), -1, 2, new p08(m18Var, c2 == true ? 1 : 0), null)).k(true);
+                    new p31(px0Var, un5Var).Q(R.raw.star_premium_2, 36, gl.O2(ue6.M0(2131744276, null), -1, 2, new p08(m18Var, c2 == true ? 1 : 0), null)).k(true);
                     return Boolean.FALSE;
                 }
                 int i = 0;
@@ -201,7 +201,7 @@ public final /* synthetic */ class r implements whc {
                     }
                 }
                 if (i >= 3) {
-                    new p31(px0Var, un5Var).I(R.raw.linkbroken, ue6.M0(2131744282, null), ue6.G(3, "StoryLinkLimitMessage", new Object[0])).k(true);
+                    new p31(px0Var, un5Var).I(R.raw.linkbroken, ue6.M0(2131744279, null), ue6.G(3, "StoryLinkLimitMessage", new Object[0])).k(true);
                     return Boolean.FALSE;
                 }
                 zArr[0] = false;

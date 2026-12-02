@@ -12,7 +12,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class pa4 extends FrameLayout {
     public final ne0 a;
@@ -40,7 +40,7 @@ public final class pa4 extends FrameLayout {
             ne0Var.getImageReceiver().U(f, bc0Var, null);
             TextView textView = new TextView(context);
             et2.s(textView, 1, 20.0f);
-            zo8.x(textView, etb.G6, atbVar, null, 2131743450);
+            zo8.x(textView, etb.G6, atbVar, null, 2131743447);
             addView(textView, vxe.d(-2, -2.0f, 1, 0.0f, 111.0f, 0.0f, 0.0f));
             d45Var.m = true;
             d45Var.a = true;
@@ -71,12 +71,12 @@ public final class pa4 extends FrameLayout {
             TextView textView2 = new TextView(context);
             textView2.setTextSize(1, 20.0f);
             textView2.setTypeface(gl.o());
-            zo8.x(textView2, etb.G6, atbVar, null, 2131743895);
+            zo8.x(textView2, etb.G6, atbVar, null, 2131743892);
             textView2.setGravity(17);
             addView(textView2, vxe.d(-2, -2.0f, 1, 33.0f, 150.0f, 33.0f, 0.0f));
             TextView textView3 = new TextView(context);
             textView3.setTextSize(1, 14.0f);
-            zo8.x(textView3, etb.z6, atbVar, null, 2131743891);
+            zo8.x(textView3, etb.z6, atbVar, null, 2131743888);
             textView3.setGravity(17);
             addView(textView3, vxe.d(-2, -2.0f, 1, 33.0f, 183.0f, 33.0f, 20.0f));
         }

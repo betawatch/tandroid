@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class kj6 extends csa {
     public Boolean E;
@@ -53,7 +53,7 @@ public final class kj6 extends csa {
         this.b = textView;
         textView.setTextSize(1, 18.0f);
         textView.setTypeface(gl.o());
-        textView.setText(ue6.M0(2131745834, null));
+        textView.setText(ue6.M0(2131745831, null));
         textView.setGravity(17);
         textView.setLineSpacing(gl.M(2.0f), 1.0f);
         linearLayout.addView(textView, vxe.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
@@ -66,7 +66,7 @@ public final class kj6 extends csa {
         addView(linearLayout, vxe.l(1.0f, -1, 0));
         TextView textView3 = new TextView(context);
         this.f = textView3;
-        nm9.p(textView3, 1, "ResetAccountStatus", 2131745830);
+        nm9.p(textView3, 1, "ResetAccountStatus", 2131745827);
         textView3.setTextSize(1, 14.0f);
         textView3.setLineSpacing(gl.M(2.0f), 1.0f);
         addView(textView3, vxe.t(-2, -2, 49, 0, 24, 0, 0));
@@ -80,7 +80,7 @@ public final class kj6 extends csa {
         TextView textView5 = new TextView(context);
         this.d = textView5;
         textView5.setGravity(17);
-        textView5.setText(ue6.M0(2131745834, null));
+        textView5.setText(ue6.M0(2131745831, null));
         textView5.setTypeface(gl.o());
         textView5.setTextSize(1, 15.0f);
         textView5.setLineSpacing(gl.M(2.0f), 1.0f);
@@ -106,7 +106,7 @@ public final class kj6 extends csa {
 
     @Override // csa
     public String getHeaderName() {
-        return ue6.M0(2131745834, "ResetAccount");
+        return ue6.M0(2131745831, "ResetAccount");
     }
 
     @Override // csa
@@ -137,7 +137,7 @@ public final class kj6 extends csa {
         this.w = bundle.getString("code");
         this.x = bundle.getInt("startTime");
         this.y = bundle.getInt("waitTime");
-        nm9.q("ResetAccountInfo", null, 2131745831, new Object[]{ue6.a(pb8.f().e("+" + this.r))}, this.c);
+        nm9.q("ResetAccountInfo", null, 2131745828, new Object[]{ue6.a(pb8.f().e("+" + this.r))}, this.c);
         n();
         lv3 lv3Var = new lv3(this, (byte) 25);
         this.h = lv3Var;

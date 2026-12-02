@@ -42,7 +42,7 @@ import org.telegram.ui.NotificationsSettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ah7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -1101,11 +1101,11 @@ public final /* synthetic */ class ah7 implements Runnable {
         }
         TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery = (TLRPC.TL_auth_passwordRecovery) tLObject;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(l58Var.getParentActivity());
-        String a0 = ue6.a0("RestoreEmailSent", null, 2131745797, tL_auth_passwordRecovery.email_pattern);
+        String a0 = ue6.a0("RestoreEmailSent", null, 2131745794, tL_auth_passwordRecovery.email_pattern);
         hd hdVar = alertDialog$Builder.a;
         hdVar.U = a0;
-        hdVar.S = ue6.M0(2131745795, null);
-        alertDialog$Builder.j(ue6.M0(2131747548, null), new wp6(l58Var, tL_auth_passwordRecovery, (byte) 15));
+        hdVar.S = ue6.M0(2131745792, null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), new wp6(l58Var, tL_auth_passwordRecovery, (byte) 15));
         Dialog showDialog = l58Var.showDialog(hdVar);
         if (showDialog != null) {
             showDialog.setCanceledOnTouchOutside(false);
@@ -1695,7 +1695,7 @@ public final /* synthetic */ class ah7 implements Runnable {
                         }
                     }
                     hq7.p1(eq7VarArr[0]);
-                    h31 Q = p31.b0(hq7Var).Q(R.raw.contact_check, 36, ue6.M0(2131747979, null));
+                    h31 Q = p31.b0(hq7Var).Q(R.raw.contact_check, 36, ue6.M0(2131747976, null));
                     l21 l21Var = Q.e;
                     Q.l = true;
                     l21Var.pillStyle = true;
@@ -1706,7 +1706,7 @@ public final /* synthetic */ class ah7 implements Runnable {
                     }
                     Q.j();
                 } else {
-                    psb.y(null, 2131747980, p31.b0(hq7Var), null);
+                    psb.y(null, 2131747977, p31.b0(hq7Var), null);
                 }
                 hq7Var.q1(true);
                 return;

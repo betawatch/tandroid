@@ -16,7 +16,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class xm3 extends tb9 {
     public boolean A0;
@@ -1362,7 +1362,7 @@ public abstract class xm3 extends tb9 {
                                         tL_sponsoredPeer = null;
                                         charSequence4 = null;
                                         z6 = true;
-                                        charSequence5 = ue6.M0(2131745619, null);
+                                        charSequence5 = ue6.M0(2131745616, null);
                                     } else {
                                         tL_sponsoredPeer = null;
                                         charSequence4 = charSequence3;
@@ -1709,7 +1709,7 @@ public abstract class xm3 extends tb9 {
                     if (arrayList6.isEmpty()) {
                         i4 = i6;
                     } else if (i6 == 0) {
-                        m85Var2.b(ue6.M0(2131746301, null), gl.F2(ue6.M0(2131746303, null), false, gl.M(-2.0f), gl.M(1.0f)), new View.OnClickListener(this) { // from class: jm3
+                        m85Var2.b(ue6.M0(2131746298, null), gl.F2(ue6.M0(2131746300, null), false, gl.M(-2.0f), gl.M(1.0f)), new View.OnClickListener(this) { // from class: jm3
                             public final /* synthetic */ xm3 b;
 
                             {
@@ -1786,14 +1786,14 @@ public abstract class xm3 extends tb9 {
                         if (i4 >= L) {
                             if (i4 != L || !O()) {
                                 if (i4 == J() + (arrayList7.isEmpty() ? 0 : arrayList7.size() + 1) + (arrayList15.isEmpty() ? 0 : arrayList15.size() + 1) && !this.s.isEmpty()) {
-                                    m85Var2.setText(ue6.M0(2131745541, null));
+                                    m85Var2.setText(ue6.M0(2131745538, null));
                                     break;
                                 } else {
                                     i4 -= J();
                                 }
                             } else if (!this.O) {
                                 final byte b5 = 2;
-                                m85Var2.b(ue6.M0(2131746087, null), ue6.M0(2131752056, null), new View.OnClickListener(this) { // from class: jm3
+                                m85Var2.b(ue6.M0(2131746084, null), ue6.M0(2131752056, null), new View.OnClickListener(this) { // from class: jm3
                                     public final /* synthetic */ xm3 b;
 
                                     {
@@ -1860,7 +1860,7 @@ public abstract class xm3 extends tb9 {
                                 break;
                             } else {
                                 final byte b6 = 3;
-                                m85Var2.b(ue6.M0(2131746087, null), ue6.M0(2131752058, null), new View.OnClickListener(this) { // from class: jm3
+                                m85Var2.b(ue6.M0(2131746084, null), ue6.M0(2131752058, null), new View.OnClickListener(this) { // from class: jm3
                                     public final /* synthetic */ xm3 b;
 
                                     {
@@ -1958,7 +1958,7 @@ public abstract class xm3 extends tb9 {
                     } else {
                         if (i4 == 0) {
                             str3 = null;
-                            str6 = ue6.M0(2131743641, null);
+                            str6 = ue6.M0(2131743638, null);
                         } else {
                             str3 = null;
                             str6 = null;
@@ -1998,7 +1998,7 @@ public abstract class xm3 extends tb9 {
                                                     xm3 xm3Var = this.b;
                                                     boolean z13 = xm3Var.I0;
                                                     xm3Var.I0 = !z13;
-                                                    m85Var.setRightText(ue6.M0(!z13 ? 2131745057 : 2131745058, null));
+                                                    m85Var.setRightText(ue6.M0(!z13 ? 2131745054 : 2131745055, null));
                                                     xm3Var.f();
                                                     break;
                                                 default:
@@ -2019,7 +2019,7 @@ public abstract class xm3 extends tb9 {
                                             }
                                         }
                                     };
-                                    str4 = ue6.M0(2131745474, null);
+                                    str4 = ue6.M0(2131745471, null);
                                     spannableStringBuilder = H4;
                                     runnable = runnable3;
                                 } else {
@@ -2036,7 +2036,7 @@ public abstract class xm3 extends tb9 {
                                     }
                                     Object[] objArr = new Object[1];
                                     objArr[c] = str5;
-                                    str4 = ue6.a0(null, null, 2131745462, objArr);
+                                    str4 = ue6.a0(null, null, 2131745459, objArr);
                                 }
                             } else {
                                 r72 = null;
@@ -2059,7 +2059,7 @@ public abstract class xm3 extends tb9 {
                             b2 = 1;
                             r0 = obj2;
                         } else {
-                            str4 = ue6.M0(2131747000, null);
+                            str4 = ue6.M0(2131746997, null);
                             if (arrayList14.size() > 3) {
                                 z10 = this.I0;
                                 final byte b7 = 0;
@@ -2077,7 +2077,7 @@ public abstract class xm3 extends tb9 {
                                                 xm3 xm3Var = this.b;
                                                 boolean z13 = xm3Var.I0;
                                                 xm3Var.I0 = !z13;
-                                                m85Var2.setRightText(ue6.M0(!z13 ? 2131745057 : 2131745058, null));
+                                                m85Var2.setRightText(ue6.M0(!z13 ? 2131745054 : 2131745055, null));
                                                 xm3Var.f();
                                                 break;
                                             default:
@@ -2113,7 +2113,7 @@ public abstract class xm3 extends tb9 {
                         }
                         if (r0 == 0) {
                             if (spannableStringBuilder == null) {
-                                m85Var.b(str4, ue6.M0(z10 ? 2131745057 : 2131745058, r72), new im3(r0, (byte) 0));
+                                m85Var.b(str4, ue6.M0(z10 ? 2131745054 : 2131745055, r72), new im3(r0, (byte) 0));
                                 m85Var.setRightTextMargin(16);
                                 break;
                             } else {
@@ -2250,19 +2250,19 @@ public abstract class xm3 extends tb9 {
                 int i3 = etb.G6;
                 cub.X(textView, i3, null);
                 textView.setTypeface(gl.o());
-                textView.setText(ue6.M0(2131745467, null));
+                textView.setText(ue6.M0(2131745464, null));
                 textView.setGravity(17);
                 stbVar.addView(textView, vxe.t(-1, -2, 1, 0, 8, 0, 9));
                 TextView textView2 = new TextView(activity);
                 stbVar.b = textView2;
                 textView2.setTextSize(1, 14.0f);
                 cub.X(textView2, i3, null);
-                textView2.setText(ue6.a0(null, null, 2131745468, ""));
+                textView2.setText(ue6.a0(null, null, 2131745465, ""));
                 textView2.setGravity(17);
                 stbVar.addView(textView2, vxe.t(-1, -2, 1, 0, 0, 0, 14));
                 TextView textView3 = new TextView(activity);
                 textView3.setPadding(gl.M(12.0f), gl.M(4.0f), gl.M(12.0f), gl.M(4.0f));
-                et2.q(14.0f, 1, 2131745469, textView3, null);
+                et2.q(14.0f, 1, 2131745466, textView3, null);
                 int i4 = etb.Fi;
                 cub.X(textView3, i4, null);
                 int p1 = etb.p1(0.15f, etb.w0(null, i4, false));
@@ -2273,7 +2273,7 @@ public abstract class xm3 extends tb9 {
                 textView3.setOnClickListener(new ri3(ie3Var, b));
                 stbVar.addView(textView3, vxe.t(-2, -2, 1, 0, 0, 0, 38));
                 this.F0 = stbVar;
-                textView2.setText(ue6.a0(null, null, 2131745468, this.a0));
+                textView2.setText(ue6.a0(null, null, 2131745465, this.a0));
                 view = stbVar;
                 break;
         }

@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xj1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -132,7 +132,7 @@ public final /* synthetic */ class xj1 implements Runnable {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 ov1Var5.getClass();
                 if (tL_error.text.startsWith("SLOWMODE_WAIT_")) {
-                    ij.t0(ue6.M0(2131745020, null), ov1Var5);
+                    ij.t0(ue6.M0(2131745017, null), ov1Var5);
                     break;
                 } else if (tL_error.text.equals("CHAT_SEND_MEDIA_FORBIDDEN")) {
                     ij.t0(ue6.M0(2131753940, null), ov1Var5);
@@ -232,7 +232,7 @@ public final /* synthetic */ class xj1 implements Runnable {
                 Long l = (Long) obj;
                 ov1 ov1Var11 = ((su1) obj2).R2.a;
                 String str = (l.longValue() >= 0 || (M0 = ov1Var11.getMessagesController().M0(Long.valueOf(-l.longValue()))) == null) ? "" : M0.title;
-                m00.v(TextUtils.isEmpty(str) ? ue6.M0(2131745899, null) : ue6.a0(null, null, 2131745900, str), p31.b0(ov1Var11), R.raw.contact_check, 36);
+                m00.v(TextUtils.isEmpty(str) ? ue6.M0(2131745896, null) : ue6.a0(null, null, 2131745897, str), p31.b0(ov1Var11), R.raw.contact_check, 36);
                 break;
             case 24:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;

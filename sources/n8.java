@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class n8 extends FrameLayout {
     public final o51 a;
@@ -68,7 +68,7 @@ public final class n8 extends FrameLayout {
         o51 o51Var = this.a;
         o51Var.setShowZero(false);
         o51Var.setEnabled(true);
-        o51Var.i(z ? ue6.a0("BoostingUseLink", null, 2131753159, new Object[0]) : ue6.a0("OK", null, 2131747548, new Object[0]), false, true);
+        o51Var.i(z ? ue6.a0("BoostingUseLink", null, 2131753159, new Object[0]) : ue6.a0("OK", null, 2131747545, new Object[0]), false, true);
     }
 
     @Override // android.view.View

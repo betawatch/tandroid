@@ -18,7 +18,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class xt1 extends wa9 {
     public int E;
@@ -923,7 +923,7 @@ public final class xt1 extends wa9 {
             pq0 pq0Var2 = (pq0) view;
             if (rgc.B(ov1Var.f)) {
                 pq0Var = pq0Var2;
-                pq0Var.b(false, 0L, ue6.M0(2131745984, null), null, null, null);
+                pq0Var.b(false, 0L, ue6.M0(2131745981, null), null, null, null);
             } else {
                 TLRPC.User user = ov1Var.f;
                 if (user == null || user.id != 489000) {
@@ -951,7 +951,7 @@ public final class xt1 extends wa9 {
                     pq0Var.b(true, j4, str5, tLObject, botInfo, str);
                 } else {
                     pq0Var = pq0Var2;
-                    pq0Var.b(false, 0L, ue6.M0(2131743262, null), null, null, null);
+                    pq0Var.b(false, 0L, ue6.M0(2131743259, null), null, null, null);
                 }
             }
             ov1Var.Mc(pq0Var);
@@ -992,11 +992,11 @@ public final class xt1 extends wa9 {
             rl1Var.setMessageObject(ov1Var.X3);
             int i15 = ov1Var.g4;
             if (i15 == 3) {
-                rl1Var.setCustomText(ue6.M0(2131745612, null));
+                rl1Var.setCustomText(ue6.M0(2131745609, null));
             } else if (i15 == 5) {
                 rl1Var.setCustomText(ue6.M0(2131752644, null));
             } else if (i15 == 9) {
-                rl1Var.setCustomText(ue6.M0(2131742441, null));
+                rl1Var.setCustomText(ue6.M0(2131742438, null));
             }
             rl1Var.setAlpha(1.0f);
             rl1Var.setSpoilersSuppressed(ov1Var.A0.getScrollState() != 0);
@@ -1006,7 +1006,7 @@ public final class xt1 extends wa9 {
             rl1 rl1Var2 = (rl1) view;
             ov1Var.X5();
             rl1Var2.setMessageObject(ov1Var.Y3);
-            rl1Var2.setCustomText(ue6.M0(2131742442, null));
+            rl1Var2.setCustomText(ue6.M0(2131742439, null));
             rl1Var2.setAlpha(1.0f);
             rl1Var2.setSpoilersSuppressed(ov1Var.A0.getScrollState() != 0);
             return;
@@ -1022,7 +1022,7 @@ public final class xt1 extends wa9 {
             if (!(view instanceof rl1)) {
                 if (view instanceof eg2) {
                     eg2 eg2Var = (eg2) view;
-                    eg2Var.setText(ue6.M0(2131743483, null));
+                    eg2Var.setText(ue6.M0(2131743480, null));
                     eg2Var.getTextView().setTranslationX(ov1Var.n7() / 2.0f);
                     if (ov1Var.W7 != 0) {
                         ov1Var.W7 = 0;
@@ -1929,7 +1929,7 @@ public final class xt1 extends wa9 {
                         if (ov1Var.i8 != null) {
                             long currentTimeMillis = System.currentTimeMillis();
                             if (!yc2Var.w3(true, ov1Var.l8, ov1Var.i8, ov1Var.g8 || currentTimeMillis - ov1Var.h8 < 200) && ov1Var.f8) {
-                                p31.b0(ov1Var).Q(R.raw.error, 36, ue6.M0(2131746152, null)).k(true);
+                                p31.b0(ov1Var).Q(R.raw.error, 36, ue6.M0(2131746149, null)).k(true);
                             }
                             ov1Var.f8 = false;
                             if (ov1Var.g8) {

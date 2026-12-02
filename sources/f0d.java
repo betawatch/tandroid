@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class f0d extends LinearLayout {
     public final atb a;
@@ -80,26 +80,26 @@ public final class f0d extends LinearLayout {
         CharSequence charSequence = null;
         TextView textView2 = this.b;
         if (z2) {
-            textView2.setText(ue6.V(null, null, 2131742582, c.x(h0d.d(j2))));
+            textView2.setText(ue6.V(null, null, 2131742579, c.x(h0d.d(j2))));
             if (z) {
-                zo8.x(textView, etb.z6, atbVar, null, 2131742575);
+                zo8.x(textView, etb.z6, atbVar, null, 2131742572);
             } else {
                 cub.X(textView, etb.lk, atbVar);
-                textView.setText(ue6.V(null, null, 2131742619, b, h0d.c(h0d.j(walletstakinginfo.apr, walletstakinginfo.staked))));
+                textView.setText(ue6.V(null, null, 2131742616, b, h0d.c(h0d.j(walletstakinginfo.apr, walletstakinginfo.staked))));
             }
         } else {
-            textView2.setText(ue6.a0(null, null, 2131742618, b));
-            zo8.x(textView, etb.z6, atbVar, null, 2131742617);
+            textView2.setText(ue6.a0(null, null, 2131742615, b));
+            zo8.x(textView, etb.z6, atbVar, null, 2131742614);
         }
         if (walletstakinginfo.halted) {
-            charSequence = ue6.M0(2131742604, null);
+            charSequence = ue6.M0(2131742601, null);
         } else if (z2) {
             if (walletstakinginfo.deposits_closed) {
-                charSequence = ue6.M0(2131742615, null);
+                charSequence = ue6.M0(2131742612, null);
             } else if (!z) {
                 long max = Math.max(0L, j - 1060000000);
                 if (max >= 1000000000) {
-                    charSequence = gl.H2(gl.O2(ue6.M0(2131742605, null), etb.Fi, 0, this.e, atbVar), h0d.c(h0d.j(walletstakinginfo.apr, max)), "%1$s");
+                    charSequence = gl.H2(gl.O2(ue6.M0(2131742602, null), etb.Fi, 0, this.e, atbVar), h0d.c(h0d.j(walletstakinginfo.apr, max)), "%1$s");
                 }
             }
         }

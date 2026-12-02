@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class g24 extends tb9 {
     public int E;
@@ -370,7 +370,7 @@ public final class g24 extends tb9 {
                     return;
                 }
                 if (i3 == this.f) {
-                    v8bVar.a(0, ue6.M0(2131746078, null));
+                    v8bVar.a(0, ue6.M0(2131746075, null));
                     return;
                 } else {
                     if (i6 < strArr.length) {
@@ -423,9 +423,9 @@ public final class g24 extends tb9 {
                 o24Var.d.l(k24Var2.b.title, false);
                 o24Var.e.setVisibility(k24Var2.i ? 0 : 8);
                 if (!k24Var2.f || k24Var2.b.official) {
-                    fp8Var.b(ue6.M0(2131743521, null), new n24(o24Var, b), false);
+                    fp8Var.b(ue6.M0(2131743518, null), new n24(o24Var, b), false);
                 } else {
-                    fp8Var.b(ue6.M0(2131745799, null), new n24(o24Var, b2), false);
+                    fp8Var.b(ue6.M0(2131745796, null), new n24(o24Var, b2), false);
                 }
                 o24Var.a(false);
                 return;

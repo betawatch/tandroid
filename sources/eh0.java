@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public abstract class eh0 extends ir4 {
     public int P = -1;
@@ -20,7 +20,7 @@ public abstract class eh0 extends ir4 {
         boolean z = iArr.length > 0 && iArr[0] == 0;
         if (i == 104) {
             if (!z) {
-                y(R.raw.permission_request_camera, ue6.M0(2131742927, null));
+                y(R.raw.permission_request_camera, ue6.M0(2131742924, null));
                 return true;
             }
             jc5 jc5Var = jc5.o5;
@@ -34,7 +34,7 @@ public abstract class eh0 extends ir4 {
                     hq5.z().e(null);
                     return true;
                 }
-                y(R.raw.permission_request_folder, i == 151 ? ue6.M0(2131747018, null) : ue6.M0(2131747016, null));
+                y(R.raw.permission_request_folder, i == 151 ? ue6.M0(2131747015, null) : ue6.M0(2131747013, null));
                 return true;
             }
             if (i == 5) {
@@ -42,7 +42,7 @@ public abstract class eh0 extends ir4 {
                     pw2.r(this.P).l();
                     return true;
                 }
-                y(R.raw.permission_request_contacts, ue6.M0(2131747023, null));
+                y(R.raw.permission_request_contacts, ue6.M0(2131747020, null));
                 return false;
             }
             if (i == 3 || i == 150) {
@@ -57,15 +57,15 @@ public abstract class eh0 extends ir4 {
                     }
                 }
                 if (i == 150 && (!z2 || !z3)) {
-                    y(R.raw.permission_request_camera, ue6.M0(2131747026, null));
+                    y(R.raw.permission_request_camera, ue6.M0(2131747023, null));
                     return true;
                 }
                 if (!z2) {
-                    y(R.raw.permission_request_microphone, ue6.M0(2131747028, null));
+                    y(R.raw.permission_request_microphone, ue6.M0(2131747025, null));
                     return true;
                 }
                 if (!z3) {
-                    y(R.raw.permission_request_camera, ue6.M0(2131747025, null));
+                    y(R.raw.permission_request_camera, ue6.M0(2131747022, null));
                     return true;
                 }
                 if (wja.v0) {
@@ -93,7 +93,7 @@ public abstract class eh0 extends ir4 {
                     return true;
                 }
             } else if (!z) {
-                y(R.raw.permission_request_camera, ue6.M0(2131747025, null));
+                y(R.raw.permission_request_camera, ue6.M0(2131747022, null));
             }
         }
         return true;
@@ -107,7 +107,7 @@ public abstract class eh0 extends ir4 {
         SpannableStringBuilder T2 = gl.T2(str);
         hd hdVar = alertDialog$Builder.a;
         hdVar.U = T2;
-        alertDialog$Builder.j(ue6.M0(2131747017, null), new ng0(this, (byte) 1));
+        alertDialog$Builder.j(ue6.M0(2131747014, null), new ng0(this, (byte) 1));
         alertDialog$Builder.g(ue6.M0(2131751729, null), null);
         return hdVar;
     }

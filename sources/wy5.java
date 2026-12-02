@@ -38,7 +38,7 @@ import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wy5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -221,8 +221,8 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                         if (kh1Var.b) {
                             if (!dgc.h(o76Var.a).p() || !zn0.k()) {
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, o76Var.H0, context);
-                                alertDialog$Builder.a.S = ue6.M0(2131746751, null);
-                                alertDialog$Builder.a.U = gl.T2(ue6.M0(o76Var.d1() ? 2131746749 : 2131746750, null));
+                                alertDialog$Builder.a.S = ue6.M0(2131746748, null);
+                                alertDialog$Builder.a.U = gl.T2(ue6.M0(o76Var.d1() ? 2131746746 : 2131746747, null));
                                 alertDialog$Builder.j(ue6.M0(2131752109, null), new z66(o76Var, (byte) 0));
                                 alertDialog$Builder.g(ue6.M0(2131752562, null), new a95(b7));
                                 alertDialog$Builder.o();
@@ -280,8 +280,8 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                                 ne0Var2.g(M02, bc0Var2);
                                 ?? alertDialog$Builder2 = new AlertDialog$Builder(context);
                                 alertDialog$Builder2.n(frameLayout2);
-                                nm9.q("ReplaceBoostChannelDescription", null, 2131745987, new Object[]{M0.title, M02.title}, textView);
-                                alertDialog$Builder2.j(ue6.M0(2131745989, null), new z66(o76Var, (byte) 1));
+                                nm9.q("ReplaceBoostChannelDescription", null, 2131745984, new Object[]{M0.title, M02.title}, textView);
+                                alertDialog$Builder2.j(ue6.M0(2131745986, null), new z66(o76Var, (byte) 1));
                                 alertDialog$Builder2.g(ue6.M0(2131752562, null), new a95(b5));
                                 alertDialog$Builder2.o();
                                 break;
@@ -297,7 +297,7 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                 }
                 break;
             case 4:
-                ij.x((Context) this.c, ue6.M0(2131750834, null), ue6.M0(2131745228, null), -1L, new o86((y86) this.b, (byte) 0));
+                ij.x((Context) this.c, ue6.M0(2131750834, null), ue6.M0(2131745225, null), -1L, new o86((y86) this.b, (byte) 0));
                 break;
             case 5:
                 y86 y86Var = (y86) this.b;
@@ -361,8 +361,8 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                     spannableStringBuilder.setSpan(new xrb(wrbVar, 0), indexOf, i12, 0);
                 }
                 AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(context2);
-                alertDialog$Builder3.a.S = ue6.M0(2131748474, null);
-                SpannableStringBuilder T2 = gl.T2(ue6.M0(2131748478, null));
+                alertDialog$Builder3.a.S = ue6.M0(2131748471, null);
+                SpannableStringBuilder T2 = gl.T2(ue6.M0(2131748475, null));
                 int i13 = ki6Var.H;
                 int i14 = i13 / 86400;
                 int i15 = i13 % 86400;
@@ -375,21 +375,21 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                     c = 0;
                     if (i16 == 0 || i17 == 0) {
                         c2 = 1;
-                        a0 = i14 != 0 ? ue6.a0(null, null, 2131748480, ue6.G(i14, "Days", new Object[0])) : i16 != 0 ? ue6.a0(null, null, 2131748480, ue6.G(i14, "Hours", new Object[0])) : ue6.a0(null, null, 2131748480, ue6.G(i17, "Minutes", new Object[0]));
+                        a0 = i14 != 0 ? ue6.a0(null, null, 2131748477, ue6.G(i14, "Days", new Object[0])) : i16 != 0 ? ue6.a0(null, null, 2131748477, ue6.G(i14, "Hours", new Object[0])) : ue6.a0(null, null, 2131748477, ue6.G(i17, "Minutes", new Object[0]));
                     } else {
                         c2 = 1;
-                        a0 = ue6.a0(null, null, 2131748481, ue6.G(i16, "Hours", new Object[0]), ue6.G(i17, "Minutes", new Object[0]));
+                        a0 = ue6.a0(null, null, 2131748478, ue6.G(i16, "Hours", new Object[0]), ue6.G(i17, "Minutes", new Object[0]));
                     }
                 } else {
                     c = 0;
-                    a0 = ue6.a0(null, null, 2131748481, ue6.G(i14, "Days", new Object[0]), ue6.G(i16, "Hours", new Object[0]));
+                    a0 = ue6.a0(null, null, 2131748478, ue6.G(i14, "Days", new Object[0]), ue6.G(i16, "Hours", new Object[0]));
                     c2 = 1;
                 }
                 CharSequence[] charSequenceArr = new CharSequence[2];
                 charSequenceArr[c] = spannableStringBuilder;
                 charSequenceArr[c2] = a0;
                 alertDialog$Builder3.a.U = gl.n0(T2, charSequenceArr);
-                alertDialog$Builder3.j(ue6.M0(2131748482, null), new t25((Object) ki6Var, (byte) 26));
+                alertDialog$Builder3.j(ue6.M0(2131748479, null), new t25((Object) ki6Var, (byte) 26));
                 alertDialog$Builder3.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder3.o();
                 break;
@@ -407,10 +407,10 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                     } else {
                         gl.u1(si6Var.a);
                         AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(context3);
-                        alertDialog$Builder4.a.S = ue6.M0(2131745788, null);
-                        alertDialog$Builder4.a.U = ue6.M0(2131745790, null);
+                        alertDialog$Builder4.a.S = ue6.M0(2131745785, null);
+                        alertDialog$Builder4.a.U = ue6.M0(2131745787, null);
                         alertDialog$Builder4.j(ue6.M0(2131751998, null), null);
-                        alertDialog$Builder4.g(ue6.M0(2131745834, null), new t25((Object) si6Var, (byte) 27));
+                        alertDialog$Builder4.g(ue6.M0(2131745831, null), new t25((Object) si6Var, (byte) 27));
                         alertDialog$Builder4.o();
                         break;
                     }
@@ -444,7 +444,7 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                             }
                             ak6Var.v0.getConnectionsManager().sendRequest(tL_auth_reportMissingCode, null, 8);
                             AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(context4);
-                            alertDialog$Builder5.a.S = ue6.M0(2131745788, null);
+                            alertDialog$Builder5.a.S = ue6.M0(2131745785, null);
                             Object[] objArr = new Object[i2];
                             objArr[0] = ak6Var.b;
                             alertDialog$Builder5.a.U = gl.T2(ue6.a0(null, null, 2131751402, objArr));
@@ -485,7 +485,7 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                     wk6Var.P = i3;
                     wk6Var.Q = 0L;
                     AlertDialog$Builder alertDialog$Builder6 = new AlertDialog$Builder(wk6Var.getContext());
-                    alertDialog$Builder6.a.S = ue6.M0(2131745204, null);
+                    alertDialog$Builder6.a.S = ue6.M0(2131745201, null);
                     alertDialog$Builder6.e(new String[]{ue6.M0(r11.a ? 2131751596 : 2131751588, null), ue6.M0(2131751570, null)}, new b30(wk6Var, b4));
                     alertDialog$Builder6.o();
                     break;
@@ -570,7 +570,7 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                         break;
                     }
                 } else {
-                    h31 Q = new p31(ya8Var2.S0, ya8Var2.r0).Q(R.raw.error, 36, ue6.M0(2131744308, null));
+                    h31 Q = new p31(ya8Var2.S0, ya8Var2.r0).Q(R.raw.error, 36, ue6.M0(2131744305, null));
                     Q.a = 3;
                     Q.k(true);
                     break;
@@ -690,7 +690,7 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                                 }
                                 if (photoViewer2.F != null) {
                                     photoViewer2.l1 = new kj5(photoViewer2.F, 3);
-                                    SpannableStringBuilder append = new SpannableStringBuilder("x ").append((CharSequence) ue6.M0(c3 ? 2131746978 : 2131746977, null));
+                                    SpannableStringBuilder append = new SpannableStringBuilder("x ").append((CharSequence) ue6.M0(c3 ? 2131746975 : 2131746974, null));
                                     append.setSpan(new zn2(c3 ? R.drawable.menu_quality_hd_filled : R.drawable.menu_quality_sd_filled, 0), 0, 1, 33);
                                     photoViewer2.l1.u(append);
                                     photoViewer2.f0.addView(photoViewer2.l1, vxe.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 48.0f));
@@ -723,7 +723,7 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                                 r2cVar.setVisibility(8);
                                 photoViewer2.n1 = r2cVar;
                             }
-                            r2cVar.setText(ue6.M0(2131743228, "VideoQualityIsTooLow"));
+                            r2cVar.setText(ue6.M0(2131743225, "VideoQualityIsTooLow"));
                             r2c r2cVar2 = photoViewer2.n1;
                             pjc pjcVar = photoViewer2.k1;
                             hxb hxbVar = r2cVar2.d;
@@ -783,9 +783,9 @@ public final /* synthetic */ class wy5 implements View.OnClickListener {
                     TLRPC.User user = (TLRPC.User) c54Var.c;
                     if (ag6Var2.getLocationController().h(ag6Var2.m0) == null) {
                         AlertDialog$Builder alertDialog$Builder8 = new AlertDialog$Builder(ag6Var2.getParentActivity());
-                        alertDialog$Builder8.a.S = ue6.M0(2131745171, null);
-                        alertDialog$Builder8.a.U = ue6.M0(2131745172, null);
-                        alertDialog$Builder8.j(ue6.M0(2131745173, null), new af(ag6Var2, user, max, r5));
+                        alertDialog$Builder8.a.S = ue6.M0(2131745168, null);
+                        alertDialog$Builder8.a.U = ue6.M0(2131745169, null);
+                        alertDialog$Builder8.j(ue6.M0(2131745170, null), new af(ag6Var2, user, max, r5));
                         alertDialog$Builder8.g(ue6.M0(2131752562, null), null);
                         ag6Var2.showDialog(alertDialog$Builder8.a);
                     } else {

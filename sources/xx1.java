@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class xx1 extends yca {
     public final /* synthetic */ ChatActivityEnterView H;
@@ -52,7 +52,7 @@ public final class xx1 extends yca {
         this.p = textView;
         cub.X(textView, etb.m5, atbVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(ue6.M0(2131745318, null));
+        textView.setText(ue6.M0(2131745315, null));
         textView.setTypeface(gl.o(), 1);
         int M = gl.M(18.0f);
         textView.setPadding(M, gl.M(12.0f), M, gl.M(12.0f));

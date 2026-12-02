@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import java.util.Date;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ka3 extends FrameLayout {
     public final era a;
@@ -45,6 +45,6 @@ public final class ka3 extends FrameLayout {
     public void setDate(long j) {
         this.b = j;
         Date date = new Date(j);
-        this.a.l(ue6.a0("formatDateAtTime", null, 2131742331, ue6.D0().p0().format(date), ue6.D0().o0().format(date)), false);
+        this.a.l(ue6.a0("formatDateAtTime", null, 2131742328, ue6.D0().p0().format(date), ue6.D0().o0().format(date)), false);
     }
 }

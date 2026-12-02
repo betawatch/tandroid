@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class l5 extends FrameLayout {
     public final era a;
@@ -51,7 +51,7 @@ public final class l5 extends FrameLayout {
         }
         addView(eraVar, vxe.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
         cub.W(eraVar, etb.eh, null);
-        eraVar.l(ue6.M0(2131743028, null), false);
+        eraVar.l(ue6.M0(2131743025, null), false);
         TextView textView = new TextView(activity);
         this.b = textView;
         cub.X(textView, etb.fh, null);

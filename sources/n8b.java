@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class n8b extends d31 {
     /* JADX WARN: Removed duplicated region for block: B:110:? A[RETURN, SYNTHETIC] */
@@ -75,15 +75,15 @@ public final class n8b extends d31 {
                     case 0:
                         if (stickerSet2 != null) {
                             if (stickerSet2.masks) {
-                                this.b.setText(ue6.M0(2131748418, null));
-                                this.c.setText(ue6.a0("MasksRemovedInfo", null, 2131748417, stickerSet2.title));
+                                this.b.setText(ue6.M0(2131748415, null));
+                                this.c.setText(ue6.a0("MasksRemovedInfo", null, 2131748414, stickerSet2.title));
                                 return;
                             }
                             boolean z3 = stickerSet2.emojis;
                             TextView textView = this.b;
                             if (!z3) {
-                                textView.setText(ue6.M0(2131744500, null));
-                                this.c.setText(ue6.a0("StickersRemovedInfo", null, 2131744499, stickerSet2.title));
+                                textView.setText(ue6.M0(2131744497, null));
+                                this.c.setText(ue6.a0("StickersRemovedInfo", null, 2131744496, stickerSet2.title));
                                 return;
                             }
                             textView.setText(ue6.M0(2131751128, null));
@@ -100,8 +100,8 @@ public final class n8b extends d31 {
                     case 1:
                         if (stickerSet2 != null) {
                             if (stickerSet2.masks) {
-                                this.b.setText(ue6.M0(2131748424, null));
-                                this.c.setText(ue6.a0("MasksArchivedInfo", null, 2131748423, stickerSet2.title));
+                                this.b.setText(ue6.M0(2131748421, null));
+                                this.c.setText(ue6.a0("MasksArchivedInfo", null, 2131748420, stickerSet2.title));
                                 return;
                             }
                             boolean z4 = stickerSet2.emojis;
@@ -111,8 +111,8 @@ public final class n8b extends d31 {
                                 this.c.setText(ue6.a0("EmojiArchivedInfo", null, 2131751143, stickerSet2.title));
                                 return;
                             } else {
-                                textView3.setText(ue6.M0(2131744515, null));
-                                this.c.setText(ue6.a0("StickersArchivedInfo", null, 2131744514, stickerSet2.title));
+                                textView3.setText(ue6.M0(2131744512, null));
+                                this.c.setText(ue6.a0("StickersArchivedInfo", null, 2131744511, stickerSet2.title));
                                 return;
                             }
                         }
@@ -143,11 +143,11 @@ public final class n8b extends d31 {
                         }
                         return;
                     case 3:
-                        this.b.setText(ue6.M0(2131745999, null));
+                        this.b.setText(ue6.M0(2131745996, null));
                         this.c.setVisibility(8);
                         return;
                     case 4:
-                        this.b.setText(ue6.M0(2131746000, null));
+                        this.b.setText(ue6.M0(2131745997, null));
                         this.c.setVisibility(8);
                         return;
                     case 5:
@@ -156,25 +156,25 @@ public final class n8b extends d31 {
                         return;
                     case 6:
                         if (dgc.h(dgc.t0).p() || fg7.s1(dgc.t0).M3()) {
-                            this.b.setText(ue6.a0("LimitReachedFavoriteStickers", null, 2131748712, Integer.valueOf(fg7.s1(dgc.t0).l4.f1.f())));
-                            this.c.setText(ue6.a0("LimitReachedFavoriteStickersSubtitlePremium", null, 2131748710, new Object[0]));
+                            this.b.setText(ue6.a0("LimitReachedFavoriteStickers", null, 2131748709, Integer.valueOf(fg7.s1(dgc.t0).l4.f1.f())));
+                            this.c.setText(ue6.a0("LimitReachedFavoriteStickersSubtitlePremium", null, 2131748707, new Object[0]));
                             return;
                         } else {
-                            this.b.setText(ue6.a0("LimitReachedFavoriteStickers", null, 2131748712, Integer.valueOf(fg7.s1(dgc.t0).l4.e1.f())));
-                            this.c.setText(gl.O2(ue6.a0("LimitReachedFavoriteStickersSubtitle", null, 2131748711, Integer.valueOf(fg7.s1(dgc.t0).l4.f1.f())), -1, 2, new lg1(context, (byte) 22), null));
+                            this.b.setText(ue6.a0("LimitReachedFavoriteStickers", null, 2131748709, Integer.valueOf(fg7.s1(dgc.t0).l4.e1.f())));
+                            this.c.setText(gl.O2(ue6.a0("LimitReachedFavoriteStickersSubtitle", null, 2131748708, Integer.valueOf(fg7.s1(dgc.t0).l4.f1.f())), -1, 2, new lg1(context, (byte) 22), null));
                             return;
                         }
                     case 7:
                         boolean p = dgc.h(dgc.t0).p();
                         if (!fg7.s1(dgc.t0).M3() && !p) {
-                            this.b.setText(ue6.a0(null, null, 2131748715, Integer.valueOf(fg7.s1(dgc.t0).l4.c1.f())));
-                            this.c.setText(gl.O2(ue6.a0(null, null, 2131748714, Integer.valueOf(fg7.s1(dgc.t0).l4.d1.f())), -1, 2, new lg1(context, (byte) 23), null));
+                            this.b.setText(ue6.a0(null, null, 2131748712, Integer.valueOf(fg7.s1(dgc.t0).l4.c1.f())));
+                            this.c.setText(gl.O2(ue6.a0(null, null, 2131748711, Integer.valueOf(fg7.s1(dgc.t0).l4.d1.f())), -1, 2, new lg1(context, (byte) 23), null));
                             return;
                         } else {
                             TextView textView6 = this.b;
                             fr frVar = fg7.s1(dgc.t0).l4;
-                            textView6.setText(ue6.a0(null, null, 2131748715, Integer.valueOf((p ? frVar.d1 : frVar.c1).f())));
-                            this.c.setText(ue6.M0(2131748713, null));
+                            textView6.setText(ue6.a0(null, null, 2131748712, Integer.valueOf((p ? frVar.d1 : frVar.c1).f())));
+                            this.c.setText(ue6.M0(2131748710, null));
                             return;
                         }
                     default:

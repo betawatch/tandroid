@@ -62,7 +62,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final class vgb implements kr7 {
     public static vgb H2;
@@ -442,7 +442,7 @@ public final class vgb implements kr7 {
         this.q0.setGravity(19);
         this.q0.setTextColor(-1);
         this.q0.setTypeface(gl.o());
-        this.q0.l(ue6.M0(2131746070, null), false);
+        this.q0.l(ue6.M0(2131746067, null), false);
         this.q0.getPaint().setShadowLayer(gl.O(1.0f), 0.0f, 1.0f, TLObject.FLAG_30);
         this.q0.setAlpha(0.0f);
         this.q0.setVisibility(8);
@@ -551,7 +551,7 @@ public final class vgb implements kr7 {
         kj5Var2.o(1.0f, -20.0f);
         kj5Var2.d = 5000L;
         kj5Var2.j(true);
-        kj5Var2.u(ue6.M0(2131744360, null));
+        kj5Var2.u(ue6.M0(2131744357, null));
         kj5Var2.r0 = new oxa((byte) 4);
         this.m1 = kj5Var2;
         kj5Var2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
@@ -565,7 +565,7 @@ public final class vgb implements kr7 {
         kj5 kj5Var4 = new kj5(activity, 1);
         kj5Var4.o(1.0f, -20.0f);
         kj5Var4.d = 5000L;
-        kj5Var4.u(ue6.M0(2131744348, null));
+        kj5Var4.u(ue6.M0(2131744345, null));
         this.o1 = kj5Var4;
         kj5Var4.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
         this.j0.addView(this.o1, vxe.d(-1, -1.0f, 48, 0.0f, 52.0f, 0.0f, 0.0f));
@@ -606,7 +606,7 @@ public final class vgb implements kr7 {
         this.Q0 = o51Var;
         o51Var.setRoundRadius(24);
         this.Q0.setColor(-2473124);
-        this.Q0.i(ue6.M0(2131748534, null), false, true);
+        this.Q0.i(ue6.M0(2131748531, null), false, true);
         this.Q0.setAlpha(0.0f);
         this.Q0.setScaleX(0.8f);
         this.Q0.setScaleY(0.8f);
@@ -615,7 +615,7 @@ public final class vgb implements kr7 {
         this.Q0.setOnClickListener(new ffb(this, (byte) 10));
         kj5 kj5Var5 = new kj5(activity, 3);
         kj5Var5.q(true);
-        kj5Var5.u(ue6.M0(2131744358, null));
+        kj5Var5.u(ue6.M0(2131744355, null));
         kj5Var5.h = gl.M(320.0f);
         kj5Var5.d = 5000L;
         kj5Var5.L = Layout.Alignment.ALIGN_CENTER;
@@ -652,7 +652,7 @@ public final class vgb implements kr7 {
         this.S0.setOnClickListener(new ffb(this, (byte) 11));
         nm4 nm4Var5 = new nm4(activity);
         this.T0 = nm4Var5;
-        nm4Var5.setContentDescription(ue6.M0(2131748536, null));
+        nm4Var5.setContentDescription(ue6.M0(2131748533, null));
         this.T0.setImageResource(R.drawable.stream_settings);
         this.T0.setScaleType(scaleType);
         this.T0.setColorFilter(new PorterDuffColorFilter(-1, mode));
@@ -666,7 +666,7 @@ public final class vgb implements kr7 {
         this.s.a(this.U0);
         gj5 gj5Var2 = new gj5(activity);
         this.V0 = gj5Var2;
-        gj5Var2.a.t(ue6.M0(2131744347, null), false, true);
+        gj5Var2.a.t(ue6.M0(2131744344, null), false, true);
         gj5Var2.invalidate();
         this.V0.setAlpha(0.0f);
         this.n0.addView(this.V0, vxe.d(-1, 32.0f, 17, 8.0f, 0.0f, 8.0f, 8.0f));
@@ -676,7 +676,7 @@ public final class vgb implements kr7 {
         this.v1 = o51Var2;
         o51Var2.setVisibility(8);
         this.v1.setAlpha(0.0f);
-        this.v1.i(ue6.M0(2131744333, null), false, true);
+        this.v1.i(ue6.M0(2131744330, null), false, true);
         this.v1.setOnClickListener(new ffb(this, (byte) 13));
         this.n0.addView(this.v1, vxe.d(-1, 48.0f, or7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
         ar8 ar8Var = new ar8(activity);
@@ -692,12 +692,12 @@ public final class vgb implements kr7 {
         ar8Var.a(1, R.drawable.msg_photo_text2, ue6.M0(2131754802, null));
         ar8Var.a(3, R.drawable.media_crop, ue6.M0(2131751656, null));
         ar8Var.a(4, R.drawable.msg_photo_settings, ue6.M0(2131754806, null));
-        String M0 = ue6.M0(2131745358, null);
+        String M0 = ue6.M0(2131745355, null);
         ar8Var.d = M0;
         ar8Var.e = true;
         zq8 zq8Var = new zq8(ar8Var, activity, M0, true);
         ar8Var.c = zq8Var;
-        zq8Var.setContentDescription(ue6.M0(2131745358, null));
+        zq8Var.setContentDescription(ue6.M0(2131745355, null));
         ar8Var.addView(ar8Var.c, vxe.c(-2.0f, -2));
         ar8Var.e();
         this.c1 = ar8Var;
@@ -1162,13 +1162,13 @@ public final class vgb implements kr7 {
                             String M0 = ue6.M0(2131751362, null);
                             hd hdVar = alertDialog$Builder.a;
                             hdVar.S = M0;
-                            hdVar.U = ue6.M0(2131746995, null);
+                            hdVar.U = ue6.M0(2131746992, null);
                             ddb ddbVar6 = this.L1;
                             if (ddbVar6 != null && !ddbVar6.g && !ddbVar6.o) {
-                                alertDialog$Builder.h(ue6.M0(ddbVar6.c ? 2131744297 : 2131744129, null), new lfb(this, (byte) 9));
+                                alertDialog$Builder.h(ue6.M0(ddbVar6.c ? 2131744294 : 2131744126, null), new lfb(this, (byte) 9));
                             }
                             ddb ddbVar7 = this.L1;
-                            alertDialog$Builder.j(ue6.M0((ddbVar7 == null || !ddbVar7.c || ddbVar7.g) ? 2131751363 : 2131744330, null), new lfb(this, (byte) 10));
+                            alertDialog$Builder.j(ue6.M0((ddbVar7 == null || !ddbVar7.c || ddbVar7.g) ? 2131751363 : 2131744327, null), new lfb(this, (byte) 10));
                             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                             hdVar.show();
                             View c = hdVar.c(-1);
@@ -1462,7 +1462,7 @@ public final class vgb implements kr7 {
                     }
                     String str3 = this.L1.s;
                     if (TextUtils.isEmpty(str3)) {
-                        SpannableString spannableString = new SpannableString(ue6.M0(2131744382, null));
+                        SpannableString spannableString = new SpannableString(ue6.M0(2131744379, null));
                         i3 = i4;
                         spannableString.setSpan(new t67((byte) 4), 0, spannableString.length(), 33);
                         str = spannableString;
@@ -1496,7 +1496,7 @@ public final class vgb implements kr7 {
                 str2 = null;
             } else {
                 str2 = null;
-                eraVar.l(ue6.M0(2131746072, null), false);
+                eraVar.l(ue6.M0(2131746069, null), false);
             }
             idbVar.setVisibility(0);
             o51Var.setVisibility(0);
@@ -1506,7 +1506,7 @@ public final class vgb implements kr7 {
             str2 = null;
         }
         if (i2 == i6) {
-            eraVar.l(ue6.M0(2131746072, str2), z);
+            eraVar.l(ue6.M0(2131746069, str2), z);
         }
         rfb rfbVar = this.e1;
         if (i2 == 1) {
@@ -1514,7 +1514,7 @@ public final class vgb implements kr7 {
             ddb ddbVar20 = this.L1;
             boolean z8 = (ddbVar20 == null || ddbVar20.J0 == 0) ? false : true;
             boolean z9 = ddbVar20 != null && ddbVar20.g;
-            String M02 = ue6.M0(z9 ? 2131751311 : z8 ? 2131743449 : 2131747971, null);
+            String M02 = ue6.M0(z9 ? 2131751311 : z8 ? 2131743446 : 2131747968, null);
             boolean z10 = !z8;
             boolean z11 = z9;
             if (TextUtils.equals(M02, ar8Var.d) && z10 == ar8Var.e) {
@@ -1587,10 +1587,10 @@ public final class vgb implements kr7 {
                                     eraVar.l(charSequence2, false);
                                 } else if (ddbVar3.g) {
                                     hx5Var = null;
-                                    eraVar.l(ue6.M0(2131746071, null), false);
+                                    eraVar.l(ue6.M0(2131746068, null), false);
                                     z2 = true;
                                 } else if (ddbVar3.u) {
-                                    eraVar.l(ue6.M0(2131746069, null), false);
+                                    eraVar.l(ue6.M0(2131746066, null), false);
                                 } else if (ddbVar3.n) {
                                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                                     int i7 = i3;
@@ -1619,7 +1619,7 @@ public final class vgb implements kr7 {
                                 z5 = false;
                             }
                             hx5Var = null;
-                            eraVar.l(ue6.M0(2131746070, null), z5);
+                            eraVar.l(ue6.M0(2131746067, null), z5);
                             z2 = true;
                         }
                     }
@@ -1635,7 +1635,7 @@ public final class vgb implements kr7 {
                     if (ddbVar3 == null) {
                     }
                     hx5Var = null;
-                    eraVar.l(ue6.M0(2131746070, null), z5);
+                    eraVar.l(ue6.M0(2131746067, null), z5);
                     z2 = true;
                 } else {
                     if (ddbVar22.P0 != null) {
@@ -1673,7 +1673,7 @@ public final class vgb implements kr7 {
                 if (ddbVar3 == null) {
                 }
                 hx5Var = null;
-                eraVar.l(ue6.M0(2131746070, null), z5);
+                eraVar.l(ue6.M0(2131746067, null), z5);
                 z2 = true;
             }
             z4 = false;
@@ -1688,7 +1688,7 @@ public final class vgb implements kr7 {
             if (ddbVar3 == null) {
             }
             hx5Var = null;
-            eraVar.l(ue6.M0(2131746070, null), z5);
+            eraVar.l(ue6.M0(2131746067, null), z5);
             z2 = true;
         } else {
             hx5Var = null;
@@ -2339,7 +2339,7 @@ public final class vgb implements kr7 {
             if (text instanceof Spannable) {
                 Spannable spannable = (Spannable) text;
                 if (((xrb[]) spannable.getSpans(0, text.length(), xrb.class)).length > 0 || ((URLSpan[]) spannable.getSpans(0, text.length(), URLSpan.class)).length > 0) {
-                    new p31(this.n, d73Var).Q(R.raw.voip_invite, 36, gl.O2(ue6.M0(2131744225, null), etb.Xc, 0, new pfb(this, (byte) 2), d73Var)).k(true);
+                    new p31(this.n, d73Var).Q(R.raw.voip_invite, 36, gl.O2(ue6.M0(2131744222, null), etb.Xc, 0, new pfb(this, (byte) 2), d73Var)).k(true);
                     int i5 = -this.V1;
                     this.V1 = i5;
                     gl.B3(i5, lgbVar, null);
@@ -2546,10 +2546,10 @@ public final class vgb implements kr7 {
                         int i = etb.L5;
                         alertDialog$Builder.l(R.raw.permission_request_camera, 72, etb.w0(null, i, false), null);
                         alertDialog$Builder.m(i, null);
-                        SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747025, null));
+                        SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747022, null));
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.U = T2;
-                        alertDialog$Builder.j(ue6.M0(2131747017, null), new lfb(this, (byte) 5));
+                        alertDialog$Builder.j(ue6.M0(2131747014, null), new lfb(this, (byte) 5));
                         alertDialog$Builder.g(ue6.M0(2131751729, null), null);
                         hdVar.show();
                         return;

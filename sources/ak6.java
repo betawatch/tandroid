@@ -41,7 +41,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ak6 extends csa implements kr7 {
     public final FrameLayout E;
@@ -141,7 +141,7 @@ public final class ak6 extends csa implements kr7 {
         textView2.setGravity(49);
         String M0 = xk6Var.G != 1 ? null : ue6.M0(2131752561, null);
         if (i == 11) {
-            textView2.setText(M0 == null ? ue6.M0(2131748157, null) : M0);
+            textView2.setText(M0 == null ? ue6.M0(2131748154, null) : M0);
             FrameLayout frameLayout = new FrameLayout(context);
             ImageView imageView = new ImageView(context);
             this.M = imageView;
@@ -158,7 +158,7 @@ public final class ak6 extends csa implements kr7 {
             textView3.setTextSize(1, 14.0f);
             textView3.setGravity(1);
             textView3.setLineSpacing(gl.M(2.0f), 1.0f);
-            textView3.setText(gl.T2(ue6.M0(2131748159, null)));
+            textView3.setText(gl.T2(ue6.M0(2131748156, null)));
             addView(textView3, vxe.t(-1, -2, 49, 36, 16, 36, 0));
             xj6 xj6Var = new xj6(this, context, b);
             this.f = xj6Var;
@@ -178,7 +178,7 @@ public final class ak6 extends csa implements kr7 {
             textView5.setTextSize(1, 14.0f);
             textView5.setGravity(1);
             textView5.setLineSpacing(gl.M(2.0f), 1.0f);
-            textView5.setText(gl.T2(ue6.M0(2131748158, null)));
+            textView5.setText(gl.T2(ue6.M0(2131748155, null)));
             addView(textView5, vxe.t(-1, -2, 49, 36, 28, 36, 12));
         } else {
             int i3 = 64;
@@ -199,7 +199,7 @@ public final class ak6 extends csa implements kr7 {
                 this.a = t69Var2;
                 w69Var.setAnimation(t69Var2);
                 frameLayout3.addView(w69Var, vxe.c(64.0f, 64));
-                textView2.setText(M0 == null ? ue6.M0(2131742375, null) : M0);
+                textView2.setText(M0 == null ? ue6.M0(2131742372, null) : M0);
                 linearLayout.addView(textView2, vxe.t(-2, -2, 1, 0, 16, 0, 0));
                 linearLayout.addView(textView, vxe.t(-2, -2, 1, 0, 8, 0, 0));
                 viewGroup = frameLayout2;
@@ -258,7 +258,7 @@ public final class ak6 extends csa implements kr7 {
                                         if (i6 == 4 || i6 == 11) {
                                             yj6Var.setText(ue6.M0(2131752570, null));
                                         } else {
-                                            yj6Var.setText(ue6.M0(2131745295, null));
+                                            yj6Var.setText(ue6.M0(2131745292, null));
                                         }
                                         Bundle bundle = new Bundle();
                                         bundle.putString("phone", ak6Var.b);
@@ -335,7 +335,7 @@ public final class ak6 extends csa implements kr7 {
                                         if (i6 == 4 || i6 == 11) {
                                             yj6Var2.setText(ue6.M0(2131752570, null));
                                         } else {
-                                            yj6Var2.setText(ue6.M0(2131745295, null));
+                                            yj6Var2.setText(ue6.M0(2131745292, null));
                                         }
                                         Bundle bundle = new Bundle();
                                         bundle.putString("phone", ak6Var.b);
@@ -444,7 +444,7 @@ public final class ak6 extends csa implements kr7 {
                                             if (i62 == 4 || i62 == 11) {
                                                 yj6Var22.setText(ue6.M0(2131752570, null));
                                             } else {
-                                                yj6Var22.setText(ue6.M0(2131745295, null));
+                                                yj6Var22.setText(ue6.M0(2131745292, null));
                                             }
                                             Bundle bundle = new Bundle();
                                             bundle.putString("phone", ak6Var.b);
@@ -478,7 +478,7 @@ public final class ak6 extends csa implements kr7 {
                     w69Var2.f(R.raw.fragment, 36, 36, null);
                     linearLayout2.addView(w69Var2, vxe.t(36, 36, 16, 0, 0, 2, 0));
                     TextView textView6 = new TextView(context);
-                    textView6.setText(ue6.M0(2131747522, null));
+                    textView6.setText(ue6.M0(2131747519, null));
                     textView6.setTextColor(-1);
                     textView6.setTextSize(1, 15.0f);
                     textView6.setGravity(17);
@@ -487,7 +487,7 @@ public final class ak6 extends csa implements kr7 {
                 }
                 TextView textView7 = new TextView(context);
                 this.F = textView7;
-                textView7.setText(ue6.M0(2131742409, null));
+                textView7.setText(ue6.M0(2131742406, null));
                 textView7.setLineSpacing(gl.M(2.0f), 1.0f);
                 textView7.setTextSize(1, 15.0f);
                 textView7.setGravity(49);
@@ -532,7 +532,7 @@ public final class ak6 extends csa implements kr7 {
             }
             frameLayout6.addView(w69Var3, vxe.d(i3, i3, 51, 0.0f, 0.0f, 0.0f, (i != 1 || gl.N1()) ? 0.0f : -gl.M(16.0f)));
             if (M0 == null) {
-                M0 = ue6.M0(i == 1 ? 2131745290 : 2131745284, null);
+                M0 = ue6.M0(i == 1 ? 2131745287 : 2131745281, null);
             }
             textView2.setText(M0);
             addView(textView2, vxe.t(-2, -2, 49, 0, 18, 0, 0));
@@ -591,7 +591,7 @@ public final class ak6 extends csa implements kr7 {
                                 if (i62 == 4 || i62 == 11) {
                                     yj6Var22.setText(ue6.M0(2131752570, null));
                                 } else {
-                                    yj6Var22.setText(ue6.M0(2131745295, null));
+                                    yj6Var22.setText(ue6.M0(2131745292, null));
                                 }
                                 Bundle bundle = new Bundle();
                                 bundle.putString("phone", ak6Var.b);
@@ -668,7 +668,7 @@ public final class ak6 extends csa implements kr7 {
                                 if (i62 == 4 || i62 == 11) {
                                     yj6Var22.setText(ue6.M0(2131752570, null));
                                 } else {
-                                    yj6Var22.setText(ue6.M0(2131745295, null));
+                                    yj6Var22.setText(ue6.M0(2131745292, null));
                                 }
                                 Bundle bundle = new Bundle();
                                 bundle.putString("phone", ak6Var.b);
@@ -703,7 +703,7 @@ public final class ak6 extends csa implements kr7 {
         }
         TextView textView72 = new TextView(context);
         this.F = textView72;
-        textView72.setText(ue6.M0(2131742409, null));
+        textView72.setText(ue6.M0(2131742406, null));
         textView72.setLineSpacing(gl.M(2.0f), 1.0f);
         textView72.setTextSize(1, 15.0f);
         textView72.setGravity(49);
@@ -860,7 +860,7 @@ public final class ak6 extends csa implements kr7 {
     @Override // csa
     public String getHeaderName() {
         byte b = this.i0;
-        return (b == 3 || b == 11) ? this.b : ue6.M0(2131742375, "YourCode");
+        return (b == 3 || b == 11) ? this.b : ue6.M0(2131742372, "YourCode");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -1064,7 +1064,7 @@ public final class ak6 extends csa implements kr7 {
                 yj6Var.setVisibility(0);
                 cub.X(this.y, etb.I6, null);
                 int i3 = this.j0;
-                this.y.setText(gl.F2(ue6.M0(i3 == 17 ? 2131745767 : i3 == 16 ? 2131745765 : 2131745766, null), true, gl.M(1.0f), gl.M(1.0f)));
+                this.y.setText(gl.F2(ue6.M0(i3 == 17 ? 2131745764 : i3 == 16 ? 2131745762 : 2131745763, null), true, gl.M(1.0f), gl.M(1.0f)));
                 return;
             }
             return;
@@ -1135,7 +1135,7 @@ public final class ak6 extends csa implements kr7 {
         } else {
             byte b7 = this.i0;
             if (b7 != 1) {
-                T2 = b7 == 2 ? gl.T2(ue6.a0("SentSmsCode", null, 2131745285, ue6.a(e))) : b7 == 3 ? gl.T2(ue6.a0("SentCallCode", null, 2131745288, ue6.a(e))) : b7 == 4 ? gl.T2(ue6.a0("SentCallOnly", null, 2131745287, ue6.a(e))) : b7 == 15 ? gl.T2(ue6.a0("SentFragmentCode", null, 2131745286, ue6.a(e))) : "";
+                T2 = b7 == 2 ? gl.T2(ue6.a0("SentSmsCode", null, 2131745282, ue6.a(e))) : b7 == 3 ? gl.T2(ue6.a0("SentCallCode", null, 2131745285, ue6.a(e))) : b7 == 4 ? gl.T2(ue6.a0("SentCallOnly", null, 2131745284, ue6.a(e))) : b7 == 15 ? gl.T2(ue6.a0("SentFragmentCode", null, 2131745283, ue6.a(e))) : "";
                 this.n.setText(T2);
                 b = this.i0;
                 if (b != 15) {
@@ -1177,9 +1177,9 @@ public final class ak6 extends csa implements kr7 {
                 } else if (b2 == 3) {
                     int i6 = this.j0;
                     if (i6 == 4 || i6 == 2) {
-                        i = 2131745015;
+                        i = 2131745012;
                     } else {
-                        i = 2131745015;
+                        i = 2131745012;
                         if (i6 != 17 && i6 != 16 && i6 != 11) {
                             this.w.setVisibility(8);
                             if (z) {
@@ -1241,7 +1241,7 @@ public final class ak6 extends csa implements kr7 {
                         int i9 = this.j0;
                         if (i9 == 2 || i9 == 17 || i9 == 16 || i9 == 4 || i9 == 3) {
                             if (i9 == 2 || i9 == 17 || i9 == 16) {
-                                this.w.setText(ue6.a0("SmsAvailableIn", null, 2131745015, 1, 0));
+                                this.w.setText(ue6.a0("SmsAvailableIn", null, 2131745012, 1, 0));
                             } else {
                                 this.w.setText(ue6.a0("CallAvailableIn", null, 2131752603, 2, 0));
                             }
@@ -1277,7 +1277,7 @@ public final class ak6 extends csa implements kr7 {
                         int i10 = this.j0;
                         int i11 = (i10 == 2 || i10 == 17 || i10 == 11) ? 16 : 16;
                         if (i10 == 2 || i10 == 17 || i10 == i11) {
-                            this.w.setText(ue6.a0("SmsAvailableIn", null, 2131745015, 1, 0));
+                            this.w.setText(ue6.a0("SmsAvailableIn", null, 2131745012, 1, 0));
                         } else {
                             this.w.setText(ue6.a0("CallAvailableIn", null, 2131752603, 2, 0));
                         }
@@ -1299,7 +1299,7 @@ public final class ak6 extends csa implements kr7 {
                             if (i13 == 4 || i13 == 11) {
                                 this.w.setText(ue6.a0("CallAvailableIn", null, 2131752603, 1, 0));
                             } else if (i13 == 2 || i13 == 17 || i13 == 16) {
-                                this.w.setText(ue6.a0("SmsAvailableIn", null, 2131745015, 1, 0));
+                                this.w.setText(ue6.a0("SmsAvailableIn", null, 2131745012, 1, 0));
                             }
                             r();
                         }
@@ -1330,7 +1330,7 @@ public final class ak6 extends csa implements kr7 {
                 }
                 return;
             }
-            T22 = gl.T2(ue6.a0("SentAppCodeWithPhone", null, 2131745289, ue6.a(e)));
+            T22 = gl.T2(ue6.a0("SentAppCodeWithPhone", null, 2131745286, ue6.a(e)));
         }
         T2 = T22;
         this.n.setText(T2);
@@ -1629,7 +1629,7 @@ public final class ak6 extends csa implements kr7 {
             intent.putExtra("android.intent.extra.TEXT", sb2.toString());
             getContext().startActivity(Intent.createChooser(intent, "Send email..."));
         } catch (Exception unused2) {
-            this.v0.z1(ue6.M0(R.string.AppName, null), ue6.M0(2131747920, "NoMailInstalled"));
+            this.v0.z1(ue6.M0(R.string.AppName, null), ue6.M0(2131747917, "NoMailInstalled"));
         }
     }
 

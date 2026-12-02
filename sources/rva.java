@@ -18,7 +18,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class rva extends zy0 {
     public static final /* synthetic */ int U1 = 0;
@@ -60,20 +60,20 @@ public final class rva extends zy0 {
         int i2 = etb.j5;
         TextView b = v5f.b(context, 20.0f, i2, true, null);
         b.setGravity(17);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131744885, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131744882, null));
         spannableStringBuilder.append((CharSequence) " ");
         int length = spannableStringBuilder.length();
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131744884, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131744881, null));
         spannableStringBuilder.setSpan(new kc6(atbVar), length, spannableStringBuilder.length(), 33);
         b.setText(spannableStringBuilder);
         linearLayout.addView(b, vxe.k(32.0f, 0.0f, 32.0f, 8.0f, -1, -2));
         TextView b2 = v5f.b(context, 14.0f, i2, false, null);
-        nm9.p(b2, 17, null, 2131744886);
+        nm9.p(b2, 17, null, 2131744883);
         linearLayout.addView(b2, vxe.k(32.0f, 0.0f, 32.0f, 12.0f, -1, -2));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
         TextView b3 = v5f.b(context, 14.0f, etb.L6, true, null);
-        b3.setText(ue6.M0(2131744888, null));
+        b3.setText(ue6.M0(2131744885, null));
         linearLayout2.addView(b3, vxe.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
         lob lobVar = new lob(context, atbVar);
         linearLayout2.addView(lobVar, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
@@ -99,7 +99,7 @@ public final class rva extends zy0 {
         zn2Var.I = 0.8f;
         zn2Var.J = 0.8f;
         spannableStringBuilder2.setSpan(zn2Var, 0, spannableStringBuilder2.length(), 33);
-        b4.setText(gl.J2(ue6.M0(2131744887, null), spannableStringBuilder2, "🎲"));
+        b4.setText(gl.J2(ue6.M0(2131744884, null), spannableStringBuilder2, "🎲"));
         linearLayout2.addView(b4, vxe.k(0.0f, 4.0f, 0.0f, 16.0f, -1, -2));
         linearLayout.addView(linearLayout2, vxe.k(8.0f, 0.0f, 8.0f, 0.0f, -1, -2));
         LinearLayout linearLayout3 = new LinearLayout(context);
@@ -110,7 +110,7 @@ public final class rva extends zy0 {
         final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         final sy7 sy7Var = new sy7(context, atbVar);
         sy7Var.setForceForceUseCenter(true);
-        sy7Var.setText(ue6.M0(2131744889, null));
+        sy7Var.setText(ue6.M0(2131744886, null));
         sy7Var.setLeftPadding(gl.M(36.0f));
         cub.X(editTextBoldCursor, etb.G6, atbVar);
         editTextBoldCursor.setCursorSize(gl.M(20.0f));
@@ -166,7 +166,7 @@ public final class rva extends zy0 {
                 zn2 zn2Var2 = new zn2(R.drawable.mini_roll, 0);
                 zn2Var2.s = gl.M(f);
                 spannableStringBuilder3.setSpan(zn2Var2, 0, spannableStringBuilder3.length(), 33);
-                spannableStringBuilder3.append((CharSequence) "  ").append((CharSequence) ue6.M0(2131744890, null));
+                spannableStringBuilder3.append((CharSequence) "  ").append((CharSequence) ue6.M0(2131744887, null));
                 o51Var.i(spannableStringBuilder3, false, true);
                 o51Var.setOnClickListener(new View.OnClickListener() { // from class: pva
                     @Override // android.view.View.OnClickListener
@@ -243,7 +243,7 @@ public final class rva extends zy0 {
 
     @Override // zy0
     public final CharSequence E0() {
-        return ue6.M0(2131744885, null);
+        return ue6.M0(2131744882, null);
     }
 
     @Override // yx0

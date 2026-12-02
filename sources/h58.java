@@ -22,7 +22,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class h58 extends csa implements kr7, xsb {
     public int E;
@@ -108,14 +108,14 @@ public final class h58 extends csa implements kr7, xsb {
                 imageView.setImageResource(R.drawable.sms_bubble);
                 cub.s(imageView, etb.P9, null, mode);
                 frameLayout2.addView(imageView, vxe.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-                textView2.setText(ue6.M0(2131745290, null));
+                textView2.setText(ue6.M0(2131745287, null));
             } else {
                 ImageView imageView2 = new ImageView(context);
                 this.h = imageView2;
                 imageView2.setImageResource(R.drawable.sms_code);
                 cub.s(imageView2, etb.P9, null, PorterDuff.Mode.MULTIPLY);
                 frameLayout2.addView(imageView2, vxe.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-                textView2.setText(ue6.M0(2131745284, null));
+                textView2.setText(ue6.M0(2131745281, null));
             }
             addView(textView2, vxe.t(-2, -2, 49, 0, 18, 0, 0));
             addView(textView, vxe.t(-2, -2, 49, 0, 17, 0, 0));
@@ -198,9 +198,9 @@ public final class h58 extends csa implements kr7, xsb {
             String M0 = ue6.M0(R.string.AppName, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131744470, null);
+            hdVar.U = ue6.M0(2131744467, null);
             alertDialog$Builder.j(ue6.M0(2131751728, null), null);
-            alertDialog$Builder.g(ue6.M0(2131744488, null), new c58(this, b));
+            alertDialog$Builder.g(ue6.M0(2131744485, null), new c58(this, b));
             l58Var.showDialog(hdVar);
             return false;
         }
@@ -416,11 +416,11 @@ public final class h58 extends csa implements kr7, xsb {
             }
             String l = psb.l(new StringBuilder("+"), this.a, pb8.f());
             if (i3 == 2) {
-                charSequence = gl.T2(ue6.a0("SentSmsCode", null, 2131745285, ue6.a(l)));
+                charSequence = gl.T2(ue6.a0("SentSmsCode", null, 2131745282, ue6.a(l)));
             } else if (i3 == 3) {
-                charSequence = gl.T2(ue6.a0("SentCallCode", null, 2131745288, ue6.a(l)));
+                charSequence = gl.T2(ue6.a0("SentCallCode", null, 2131745285, ue6.a(l)));
             } else if (i3 == 4) {
-                charSequence = gl.T2(ue6.a0("SentCallOnly", null, 2131745287, ue6.a(l)));
+                charSequence = gl.T2(ue6.a0("SentCallOnly", null, 2131745284, ue6.a(l)));
             }
             this.e.setText(charSequence);
             EditTextBoldCursor[] editTextBoldCursorArr4 = this.d;
@@ -445,7 +445,7 @@ public final class h58 extends csa implements kr7, xsb {
                     if (i10 == 4) {
                         wbVar2.setText(ue6.a0("CallText", null, 2131752574, 1, 0));
                     } else if (i10 == 2) {
-                        wbVar2.setText(ue6.a0("SmsText", null, 2131745013, 1, 0));
+                        wbVar2.setText(ue6.a0("SmsText", null, 2131745010, 1, 0));
                     }
                     p();
                     return;
@@ -478,7 +478,7 @@ public final class h58 extends csa implements kr7, xsb {
             Object[] objArr2 = new Object[2];
             objArr2[i2] = 2;
             objArr2[1] = 0;
-            wbVar2.setText(ue6.a0("SmsText", null, 2131745013, objArr2));
+            wbVar2.setText(ue6.a0("SmsText", null, 2131745010, objArr2));
             wbVar.setVisibility(this.E < 1000 ? i2 : 8);
             wbVar2.setVisibility(this.E < 1000 ? 8 : i2);
             p();

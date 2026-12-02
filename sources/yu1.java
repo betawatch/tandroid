@@ -79,7 +79,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class yu1 implements sc2 {
     public final /* synthetic */ ov1 a;
@@ -191,15 +191,15 @@ public final class yu1 implements sc2 {
         Activity parentActivity = ov1Var.getParentActivity();
         byte b3 = 0;
         md mdVar = new md(0, null, parentActivity);
-        String M0 = ue6.M0(2131744030, null);
+        String M0 = ue6.M0(2131744027, null);
         hd hdVar = mdVar.a;
         hdVar.S = M0;
-        hdVar.U = gl.T2(ue6.a0(null, null, 2131744029, fg7.s1(dgc.t0).A1(n, false)));
+        hdVar.U = gl.T2(ue6.a0(null, null, 2131744026, fg7.s1(dgc.t0).A1(n, false)));
         FrameLayout frameLayout = new FrameLayout(parentActivity);
         frameLayout.setClipChildren(false);
         EditText editText = new EditText(parentActivity);
         cub.X(editText, etb.G6, null);
-        editText.setHint(ue6.M0(2131744028, null));
+        editText.setHint(ue6.M0(2131744025, null));
         cub.D(editText, etb.H6, null);
         editText.setTextSize(1, 16.0f);
         editText.setBackground(etb.T(parentActivity));
@@ -488,7 +488,7 @@ public final class yu1 implements sc2 {
                         calendar.setTimeInMillis(j);
                         int i9 = calendar.get(6);
                         int i10 = calendar.get(1);
-                        str3 = (i9 == i7 && i8 == i10) ? ue6.a0(null, null, 2131743724, ue6.D0().o0().format(new Date(j))) : (i9 + 1 == i7 && i8 == i10) ? ue6.a0(null, null, 2131743723, ue6.D0().o0().format(new Date(j))) : Math.abs(System.currentTimeMillis() - j) < 31536000000L ? ue6.a0(null, null, 2131743725, ue6.D0().p0().format(new Date(j)), ue6.D0().o0().format(new Date(j))) : ue6.a0(null, null, 2131743725, ue6.D0().B0().format(new Date(j)), ue6.D0().o0().format(new Date(j)));
+                        str3 = (i9 == i7 && i8 == i10) ? ue6.a0(null, null, 2131743721, ue6.D0().o0().format(new Date(j))) : (i9 + 1 == i7 && i8 == i10) ? ue6.a0(null, null, 2131743720, ue6.D0().o0().format(new Date(j))) : Math.abs(System.currentTimeMillis() - j) < 31536000000L ? ue6.a0(null, null, 2131743722, ue6.D0().p0().format(new Date(j)), ue6.D0().o0().format(new Date(j))) : ue6.a0(null, null, 2131743722, ue6.D0().B0().format(new Date(j)), ue6.D0().o0().format(new Date(j)));
                         b = 1;
                     } catch (Exception e2) {
                         e = e2;
@@ -499,7 +499,7 @@ public final class yu1 implements sc2 {
                         I.k();
                         str = null;
                         z = false;
-                        I.b(R.drawable.msg_cancel, ue6.M0(2131743695, null), new Runnable() { // from class: jyb
+                        I.b(R.drawable.msg_cancel, ue6.M0(2131743692, null), new Runnable() { // from class: jyb
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b2 = b;
@@ -516,7 +516,7 @@ public final class yu1 implements sc2 {
                                         break;
                                     case 1:
                                         if (ov1Var4.W7()) {
-                                            Toast.makeText(qybVar4.getContext(), ue6.M0(2131748239, null), 1).show();
+                                            Toast.makeText(qybVar4.getContext(), ue6.M0(2131748236, null), 1).show();
                                         } else {
                                             oyb oybVar3 = qybVar4.J;
                                             oybVar3.P3(oybVar3.e2(i11), false);
@@ -525,7 +525,7 @@ public final class yu1 implements sc2 {
                                         break;
                                     default:
                                         if (ov1Var4.W7()) {
-                                            Toast.makeText(qybVar4.getContext(), ue6.M0(2131748239, null), 1).show();
+                                            Toast.makeText(qybVar4.getContext(), ue6.M0(2131748236, null), 1).show();
                                         } else {
                                             oyb oybVar4 = qybVar4.J;
                                             oybVar4.P3(oybVar4.e2(i11), false);
@@ -605,7 +605,7 @@ public final class yu1 implements sc2 {
                     I.k();
                     str = null;
                     z = false;
-                    I.b(R.drawable.msg_cancel, ue6.M0(2131743695, null), new Runnable() { // from class: jyb
+                    I.b(R.drawable.msg_cancel, ue6.M0(2131743692, null), new Runnable() { // from class: jyb
                         @Override // java.lang.Runnable
                         public final void run() {
                             byte b2 = b;
@@ -622,7 +622,7 @@ public final class yu1 implements sc2 {
                                     break;
                                 case 1:
                                     if (ov1Var4.W7()) {
-                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748239, null), 1).show();
+                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748236, null), 1).show();
                                     } else {
                                         oyb oybVar3 = qybVar4.J;
                                         oybVar3.P3(oybVar3.e2(i11), false);
@@ -631,7 +631,7 @@ public final class yu1 implements sc2 {
                                     break;
                                 default:
                                     if (ov1Var4.W7()) {
-                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748239, null), 1).show();
+                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748236, null), 1).show();
                                     } else {
                                         oyb oybVar4 = qybVar4.J;
                                         oybVar4.P3(oybVar4.e2(i11), false);
@@ -646,7 +646,7 @@ public final class yu1 implements sc2 {
                     str = null;
                     z = false;
                     final byte b2 = 2;
-                    I.b(R.drawable.msg_select, ue6.M0(2131743732, null), new Runnable() { // from class: jyb
+                    I.b(R.drawable.msg_select, ue6.M0(2131743729, null), new Runnable() { // from class: jyb
                         @Override // java.lang.Runnable
                         public final void run() {
                             byte b22 = b2;
@@ -663,7 +663,7 @@ public final class yu1 implements sc2 {
                                     break;
                                 case 1:
                                     if (ov1Var4.W7()) {
-                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748239, null), 1).show();
+                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748236, null), 1).show();
                                     } else {
                                         oyb oybVar3 = qybVar4.J;
                                         oybVar3.P3(oybVar3.e2(i11), false);
@@ -672,7 +672,7 @@ public final class yu1 implements sc2 {
                                     break;
                                 default:
                                     if (ov1Var4.W7()) {
-                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748239, null), 1).show();
+                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748236, null), 1).show();
                                     } else {
                                         oyb oybVar4 = qybVar4.J;
                                         oybVar4.P3(oybVar4.e2(i11), false);
@@ -684,7 +684,7 @@ public final class yu1 implements sc2 {
                     }, false);
                 }
                 if (todoItem2 == null) {
-                    I.b(R.drawable.menu_reply, ue6.M0(2131743716, str), new byb((Object) qybVar3, (Object) ov1Var3, (Object) todoItem2, (byte) 1), z);
+                    I.b(R.drawable.menu_reply, ue6.M0(2131743713, str), new byb((Object) qybVar3, (Object) ov1Var3, (Object) todoItem2, (byte) 1), z);
                     if (z77.B0(qybVar3.H.k) < 0) {
                         fg7 s1 = fg7.s1(qybVar3.H.K1);
                         String q = bh3.q(s1.b2(z77.B0(qybVar3.H.k)));
@@ -713,7 +713,7 @@ public final class yu1 implements sc2 {
                     r11 = z;
                 }
                 if (qybVar3.H.u(ov1Var3.e)) {
-                    I.b(R.drawable.msg_edit, ue6.M0(2131743719, null), new Runnable() { // from class: jyb
+                    I.b(R.drawable.msg_edit, ue6.M0(2131743716, null), new Runnable() { // from class: jyb
                         @Override // java.lang.Runnable
                         public final void run() {
                             byte b22 = r11;
@@ -730,7 +730,7 @@ public final class yu1 implements sc2 {
                                     break;
                                 case 1:
                                     if (ov1Var4.W7()) {
-                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748239, null), 1).show();
+                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748236, null), 1).show();
                                     } else {
                                         oyb oybVar3 = qybVar4.J;
                                         oybVar3.P3(oybVar3.e2(i11), false);
@@ -739,7 +739,7 @@ public final class yu1 implements sc2 {
                                     break;
                                 default:
                                     if (ov1Var4.W7()) {
-                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748239, null), 1).show();
+                                        Toast.makeText(qybVar4.getContext(), ue6.M0(2131748236, null), 1).show();
                                     } else {
                                         oyb oybVar4 = qybVar4.J;
                                         oybVar4.P3(oybVar4.e2(i11), false);
@@ -753,7 +753,7 @@ public final class yu1 implements sc2 {
                         ov1Var = ov1Var3;
                         nybVar2 = nybVar;
                         i2 = 51;
-                        I.b(R.drawable.msg_delete, ue6.M0(2131743720, null), new dka((Object) qybVar3, (Object) tL_messageMediaToDo, i4, (Object) ov1Var, (byte) 12), r11);
+                        I.b(R.drawable.msg_delete, ue6.M0(2131743717, null), new dka((Object) qybVar3, (Object) tL_messageMediaToDo, i4, (Object) ov1Var, (byte) 12), r11);
                         I.W(etb.p1(0.06f, etb.v0(etb.E8, atbVar)));
                         zl0 k2 = izd.k(atbVar);
                         wl0Var = qybVar3.G;
@@ -1076,7 +1076,7 @@ public final class yu1 implements sc2 {
         boolean J3 = z77.J3(document);
         yc2Var.setScrimBlockBounds(rectF);
         hx5 K = hx5.K(ov1Var, yc2Var);
-        K.b(R.drawable.msg_download, ue6.M0(J3 ? 2131745629 : 2131745649, null), new co1(this, yc2Var, document, (byte) 6), false);
+        K.b(R.drawable.msg_download, ue6.M0(J3 ? 2131745626 : 2131745646, null), new co1(this, yc2Var, document, (byte) 6), false);
         K.p = new ju1(yc2Var, rectF, (byte) 0);
         K.c0();
     }
@@ -1193,7 +1193,7 @@ public final class yu1 implements sc2 {
         if (messageObject != null) {
             if (messageObject.e4() && (storyItem = (message3 = messageObject.k).replyStory) != null) {
                 if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    et2.u(null, 2131744250, p31.b0(ov1Var), R.raw.story_bomb1, 36);
+                    et2.u(null, 2131744247, p31.b0(ov1Var), R.raw.story_bomb1, 36);
                     return;
                 }
                 storyItem.dialogId = bh3.n(message3.reply_to.peer);
@@ -1363,7 +1363,7 @@ public final class yu1 implements sc2 {
                             message2 = messageObject.k;
                             if (message2 != null || (messageReplyHeader4 = message2.reply_to) == null || TextUtils.isEmpty(messageReplyHeader4.quote_text) || !messageObject.c1 || messageObject.d1 || messageObject.O5()) {
                                 TLRPC.Message message6 = messageObject.k;
-                                p31.b0(ov1Var).Q(R.raw.error, 36, ue6.M0((message6 == null && (messageReplyHeader3 = message6.reply_to) != null && messageReplyHeader3.quote) ? (M0 == null || !M0.megagroup) ? ae2.T(M0) ? 2131746149 : 2131746150 : 2131746148 : (M0 == null && M0.megagroup) ? 2131745973 : !ae2.T(M0) ? 2131745974 : 2131745975, null)).k(true);
+                                p31.b0(ov1Var).Q(R.raw.error, 36, ue6.M0((message6 == null && (messageReplyHeader3 = message6.reply_to) != null && messageReplyHeader3.quote) ? (M0 == null || !M0.megagroup) ? ae2.T(M0) ? 2131746146 : 2131746147 : 2131746145 : (M0 == null && M0.megagroup) ? 2131745970 : !ae2.T(M0) ? 2131745971 : 2131745972, null)).k(true);
                             } else {
                                 messageObject.d1 = true;
                                 ov1Var.Xc(messageObject, true);
@@ -1381,7 +1381,7 @@ public final class yu1 implements sc2 {
                     if (message2 != null) {
                     }
                     TLRPC.Message message62 = messageObject.k;
-                    p31.b0(ov1Var).Q(R.raw.error, 36, ue6.M0((message62 == null && (messageReplyHeader3 = message62.reply_to) != null && messageReplyHeader3.quote) ? (M0 == null || !M0.megagroup) ? ae2.T(M0) ? 2131746149 : 2131746150 : 2131746148 : (M0 == null && M0.megagroup) ? 2131745973 : !ae2.T(M0) ? 2131745974 : 2131745975, null)).k(true);
+                    p31.b0(ov1Var).Q(R.raw.error, 36, ue6.M0((message62 == null && (messageReplyHeader3 = message62.reply_to) != null && messageReplyHeader3.quote) ? (M0 == null || !M0.megagroup) ? ae2.T(M0) ? 2131746146 : 2131746147 : 2131746145 : (M0 == null && M0.megagroup) ? 2131745970 : !ae2.T(M0) ? 2131745971 : 2131745972, null)).k(true);
                 }
                 str3 = str2;
                 j = j2;
@@ -1394,7 +1394,7 @@ public final class yu1 implements sc2 {
                 if (message2 != null) {
                 }
                 TLRPC.Message message622 = messageObject.k;
-                p31.b0(ov1Var).Q(R.raw.error, 36, ue6.M0((message622 == null && (messageReplyHeader3 = message622.reply_to) != null && messageReplyHeader3.quote) ? (M0 == null || !M0.megagroup) ? ae2.T(M0) ? 2131746149 : 2131746150 : 2131746148 : (M0 == null && M0.megagroup) ? 2131745973 : !ae2.T(M0) ? 2131745974 : 2131745975, null)).k(true);
+                p31.b0(ov1Var).Q(R.raw.error, 36, ue6.M0((message622 == null && (messageReplyHeader3 = message622.reply_to) != null && messageReplyHeader3.quote) ? (M0 == null || !M0.megagroup) ? ae2.T(M0) ? 2131746146 : 2131746147 : 2131746145 : (M0 == null && M0.megagroup) ? 2131745970 : !ae2.T(M0) ? 2131745971 : 2131745972, null)).k(true);
             }
             num = Integer.valueOf(messageReplyHeader7.todo_item_id);
             str = null;
@@ -1415,7 +1415,7 @@ public final class yu1 implements sc2 {
             if (message2 != null) {
             }
             TLRPC.Message message6222 = messageObject.k;
-            p31.b0(ov1Var).Q(R.raw.error, 36, ue6.M0((message6222 == null && (messageReplyHeader3 = message6222.reply_to) != null && messageReplyHeader3.quote) ? (M0 == null || !M0.megagroup) ? ae2.T(M0) ? 2131746149 : 2131746150 : 2131746148 : (M0 == null && M0.megagroup) ? 2131745973 : !ae2.T(M0) ? 2131745974 : 2131745975, null)).k(true);
+            p31.b0(ov1Var).Q(R.raw.error, 36, ue6.M0((message6222 == null && (messageReplyHeader3 = message6222.reply_to) != null && messageReplyHeader3.quote) ? (M0 == null || !M0.megagroup) ? ae2.T(M0) ? 2131746146 : 2131746147 : 2131746145 : (M0 == null && M0.megagroup) ? 2131745970 : !ae2.T(M0) ? 2131745971 : 2131745972, null)).k(true);
         }
     }
 
@@ -1465,12 +1465,12 @@ public final class yu1 implements sc2 {
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert4, 2, ov1Var.getResourceProvider(), ov1Var.getParentActivity());
         cub.h(etb.G8, ov1Var.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
         a8 a8Var = new a8(ov1Var.getParentActivity(), false, false);
-        a8Var.j(ue6.M0(2131747528, null), R.drawable.msg_channel, null);
+        a8Var.j(ue6.M0(2131747525, null), R.drawable.msg_channel, null);
         a8Var.setMinimumWidth(or7.p2);
         a8Var.setOnClickListener(new f91(this, (byte) 9));
         actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
         a8 a8Var2 = new a8(ov1Var.getParentActivity(), false, false);
-        a8Var2.j(ue6.M0(2131746379, null), R.drawable.msg_addbot, null);
+        a8Var2.j(ue6.M0(2131746376, null), R.drawable.msg_addbot, null);
         a8Var2.setMinimumWidth(or7.p2);
         a8Var2.setOnClickListener(new c0(this, (TLRPC.Chat) tLObject, yc2Var, (byte) 19));
         actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var2);
@@ -1491,7 +1491,7 @@ public final class yu1 implements sc2 {
             long n = bh3.n(message != null ? message.from_id : null);
             p31 b0 = p31.b0(ov1Var);
             i2 = ((e) ov1Var).currentAccount;
-            b0.Q(R.raw.passcode_lock_close, 36, gl.T2(ue6.a0(null, null, 2131743730, bh3.k(i2, n)))).k(true);
+            b0.Q(R.raw.passcode_lock_close, 36, gl.T2(ue6.a0(null, null, 2131743727, bh3.k(i2, n)))).k(true);
             return false;
         }
         if (!yc2Var.getMessageObject().q()) {
@@ -1499,11 +1499,11 @@ public final class yu1 implements sc2 {
             long n2 = bh3.n(message2 != null ? message2.from_id : null);
             p31 b02 = p31.b0(ov1Var);
             i = ((e) ov1Var).currentAccount;
-            b02.Q(R.raw.passcode_lock_close, 36, gl.T2(ue6.a0(null, null, 2131743731, bh3.k(i, n2)))).k(true);
+            b02.Q(R.raw.passcode_lock_close, 36, gl.T2(ue6.a0(null, null, 2131743728, bh3.k(i, n2)))).k(true);
             return false;
         }
         if (!ov1Var.getUserConfig().p()) {
-            p31.b0(ov1Var).Q(R.raw.star_premium_2, 36, gl.O2(ue6.M0(2131743707, null), -1, 2, new hu1(this, (byte) 9), null)).k(true);
+            p31.b0(ov1Var).Q(R.raw.star_premium_2, 36, gl.O2(ue6.M0(2131743704, null), -1, 2, new hu1(this, (byte) 9), null)).k(true);
             return false;
         }
         final long M = ae2.M(ov1Var.e, ov1Var.s8, true);
@@ -2483,7 +2483,7 @@ public final class yu1 implements sc2 {
             if (i == 2 || i == 3) {
                 String x2 = ue6.x(ov1Var.getMessagesController().I3, true);
                 p31 b0 = p31.b0(ov1Var);
-                SpannableStringBuilder append = new SpannableStringBuilder().append((CharSequence) gl.T2(ue6.G(ov1Var.getMessagesController().H3, "TranscriptionTrialEnd", new Object[0]))).append((CharSequence) " ").append(i == 2 ? gl.O2(ue6.M0(2131743613, null), -1, 0, new hu1(this, b2), null) : ov1Var.getMessagesController().I3 <= 0 ? "" : gl.O2(ue6.a0(null, null, 2131743612, x2), -1, 0, new hu1(this, b), null));
+                SpannableStringBuilder append = new SpannableStringBuilder().append((CharSequence) gl.T2(ue6.G(ov1Var.getMessagesController().H3, "TranscriptionTrialEnd", new Object[0]))).append((CharSequence) " ").append(i == 2 ? gl.O2(ue6.M0(2131743610, null), -1, 0, new hu1(this, b2), null) : ov1Var.getMessagesController().I3 <= 0 ? "" : gl.O2(ue6.a0(null, null, 2131743609, x2), -1, 0, new hu1(this, b), null));
                 b0.getClass();
                 o21 o21Var = new o21(b0.X(), b0.c);
                 o21Var.g(R.raw.transcribe, 36, 36, new String[0]);
@@ -2560,7 +2560,7 @@ public final class yu1 implements sc2 {
             return true;
         }
         hx5 K = hx5.K(ov1Var, yc2Var);
-        K.b(R.drawable.msg_openprofile, ue6.M0(2131747503, null), new Runnable(this) { // from class: mu1
+        K.b(R.drawable.msg_openprofile, ue6.M0(2131747500, null), new Runnable(this) { // from class: mu1
             public final /* synthetic */ yu1 b;
 
             {
@@ -2585,8 +2585,8 @@ public final class yu1 implements sc2 {
                 }
             }
         }, false);
-        K.b(R.drawable.msg_discussion, ue6.M0(2131745319, null), new co1(this, yc2Var, user, (byte) 7), false);
-        K.l(R.drawable.msg_mention, ue6.M0(2131748355, null), new Runnable(this) { // from class: mu1
+        K.b(R.drawable.msg_discussion, ue6.M0(2131745316, null), new co1(this, yc2Var, user, (byte) 7), false);
+        K.l(R.drawable.msg_mention, ue6.M0(2131748352, null), new Runnable(this) { // from class: mu1
             public final /* synthetic */ yu1 b;
 
             {
@@ -3348,7 +3348,7 @@ public final class yu1 implements sc2 {
         }
         String N0 = ue6.N0("PsaMessageInfo_" + messageObject.k.fwd_from.psa_type);
         if (TextUtils.isEmpty(N0)) {
-            N0 = ue6.M0(2131746311, null);
+            N0 = ue6.M0(2131746308, null);
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(N0);
         z77.d(spannableStringBuilder, false);
@@ -3750,7 +3750,7 @@ public final class yu1 implements sc2 {
                     if (streamVolume == 0) {
                         audioManager.adjustStreamVolume(3, streamVolume, 1);
                         if (!z77Var.O3()) {
-                            p31.b0(this.a).w(R.drawable.tooltip_sound, ue6.M0(2131743155, null)).k(true);
+                            p31.b0(this.a).w(R.drawable.tooltip_sound, ue6.M0(2131743152, null)).k(true);
                             return false;
                         }
                     }
@@ -3913,9 +3913,9 @@ public final class yu1 implements sc2 {
                                 str = M0.title;
                             }
                         }
-                        f3aVar2.y.u(gl.T2(ue6.a0(null, null, f3aVar2.T ? 2131743235 : 2131743156, str)));
+                        f3aVar2.y.u(gl.T2(ue6.a0(null, null, f3aVar2.T ? 2131743232 : 2131743153, str)));
                     } else {
-                        f3aVar2.y.u(gl.T2(ue6.M0(f3aVar2.T ? 2131743236 : 2131743157, null)));
+                        f3aVar2.y.u(gl.T2(ue6.M0(f3aVar2.T ? 2131743233 : 2131743154, null)));
                     }
                     f3aVar2.y.r(12.0f);
                     f3aVar2.y.setPadding(gl.M((z2 || f3aVar2.P.G) ? 0.0f : 6.0f), 0, 0, 0);
@@ -3961,7 +3961,7 @@ public final class yu1 implements sc2 {
                 }
                 f3aVar2.E.setPadding(gl.M(12.0f), gl.M(6.0f), gl.M(12.0f), gl.M(6.0f));
                 g4f.a(f3aVar2.E);
-                f3aVar2.E.setText(ue6.M0(z2 ? 2131743161 : 2131743158, null));
+                f3aVar2.E.setText(ue6.M0(z2 ? 2131743158 : 2131743155, null));
                 f3aVar2.E.setOnClickListener(new b3a(f3aVar2, (byte) 1));
                 viewGroup.addView(f3aVar2.E, vxe.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 18.0f));
                 if (!z2 && (e3aVar = f3aVar2.O) != null && e3aVar.getMessageObject() != null && f3aVar2.O.getMessageObject().k != null) {
@@ -4166,16 +4166,16 @@ public final class yu1 implements sc2 {
             return true;
         }
         hx5 K = hx5.K(ov1Var, yc2Var);
-        K.b(R.drawable.msg_openprofile, ue6.M0(2131747503, str), new ku1(this, chat, b), false);
+        K.b(R.drawable.msg_openprofile, ue6.M0(2131747500, str), new ku1(this, chat, b), false);
         if (chat.broadcast) {
             i6 = R.drawable.msg_channel;
-            i7 = 2131747528;
+            i7 = 2131747525;
         } else {
             i6 = R.drawable.msg_discussion;
-            i7 = 2131747516;
+            i7 = 2131747513;
         }
         K.l(i6, ue6.M0(i7, str), new co1(this, yc2Var, chat, (byte) 8), i3);
-        K.l(R.drawable.msg_mention, ue6.M0(2131748355, str), new ku1(this, chat, (byte) 2), i4);
+        K.l(R.drawable.msg_mention, ue6.M0(2131748352, str), new ku1(this, chat, (byte) 2), i4);
         K.l(R.drawable.msg_search, ue6.M0(2131753743, str), new ku1(this, chat, (byte) 3), i5);
         K.t = false;
         K.i = (byte) 3;
@@ -4716,7 +4716,7 @@ public final class yu1 implements sc2 {
             }
             TLRPC.TL_forumTopic tL_forumTopic = ov1Var.r4;
             if (tL_forumTopic != null && (peer = tL_forumTopic.from_id) != null && (peer.user_id == j || peer.channel_id == j || peer.chat_id == j)) {
-                return ue6.M0(2131743667, null);
+                return ue6.M0(2131743664, null);
             }
         }
         return null;
@@ -4999,7 +4999,7 @@ public final class yu1 implements sc2 {
                         z8 = false;
                     } else if (z7) {
                         str = null;
-                        CharSequence M0 = ue6.M0(2131743469, null);
+                        CharSequence M0 = ue6.M0(2131743466, null);
                         an8Var2 = an8Var5;
                         TLRPC.PollAnswer pollAnswer6 = pollAnswer2;
                         Runnable tm8Var = new tm8(an8Var2, z6, ov1Var3, arrayList, pollAnswer6);
@@ -5015,11 +5015,11 @@ public final class yu1 implements sc2 {
                         str = null;
                         z8 = false;
                         if (en8.a(an8Var2.I) == 0) {
-                            J.b(R.drawable.msg_select, ue6.M0(2131746873, null), new tm8(an8Var2, z6, pollAnswer3, ov1Var, arrayList6), false);
+                            J.b(R.drawable.msg_select, ue6.M0(2131746870, null), new tm8(an8Var2, z6, pollAnswer3, ov1Var, arrayList6), false);
                         }
                     }
                     if (ov1Var.N4()) {
-                        J.b(R.drawable.menu_reply, ue6.M0(2131746887, str), new la8((Object) an8Var2, (Object) ov1Var, (Object) pollAnswer3, (byte) 8), z8);
+                        J.b(R.drawable.menu_reply, ue6.M0(2131746884, str), new la8((Object) an8Var2, (Object) ov1Var, (Object) pollAnswer3, (byte) 8), z8);
                     }
                     if (z77.B0(an8Var2.I.k) >= 0 || pollAnswer3.option == null) {
                         tL_messageMediaPoll3 = tL_messageMediaPoll2;
@@ -5062,7 +5062,7 @@ public final class yu1 implements sc2 {
                         }
                         J.k();
                         TLObject b2 = fg7.s1(an8Var2.I.K1).b2(n);
-                        SpannableStringBuilder S2 = gl.S2(ue6.V(null, null, 2131746898, bh3.t(b2), ue6.x(pollAnswer3.date, true)));
+                        SpannableStringBuilder S2 = gl.S2(ue6.V(null, null, 2131746895, bh3.t(b2), ue6.x(pollAnswer3.date, true)));
                         ov1Var = ov1Var4;
                         ft6 ft6Var = new ft6((Object) an8Var2, n, (Object) ov1Var, (byte) 23);
                         Context context = J.e;
@@ -5464,7 +5464,7 @@ public final class yu1 implements sc2 {
                     e = messageObject.Z1.toString();
                 } else if (TextUtils.isEmpty(user.phone)) {
                     String str6 = z77.n1(messageObject.k).phone_number;
-                    e = !TextUtils.isEmpty(str6) ? pb8.f().e(str6) : ue6.M0(2131747549, null);
+                    e = !TextUtils.isEmpty(str6) ? pb8.f().e(str6) : ue6.M0(2131747546, null);
                 } else {
                     e = psb.l(new StringBuilder("+"), user.phone, pb8.f());
                 }

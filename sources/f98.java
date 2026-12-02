@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class f98 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -66,10 +66,10 @@ public final /* synthetic */ class f98 implements View.OnClickListener {
                             }
                             if (storyItem.close_friends) {
                                 ya8Var.v0.n(15.0f, 8.0f, 15.0f, 8.0f);
-                                T2 = gl.T2(ue6.a0("StoryCloseFriendsHint", null, 2131744350, str));
+                                T2 = gl.T2(ue6.a0("StoryCloseFriendsHint", null, 2131744347, str));
                             } else if (storyItem.contacts) {
                                 ya8Var.v0.n(11.0f, 6.0f, 11.0f, 7.0f);
-                                T2 = gl.T2(ue6.a0("StoryContactsHint", null, 2131744346, str));
+                                T2 = gl.T2(ue6.a0("StoryContactsHint", null, 2131744343, str));
                                 z = false;
                                 CharSequence m = yw3.m(T2, ya8Var.v0.getTextPaint().getFontMetricsInt(), false, null, 0);
                                 kj5 kj5Var2 = ya8Var.v0;
@@ -86,7 +86,7 @@ public final /* synthetic */ class f98 implements View.OnClickListener {
                                 break;
                             } else if (storyItem.selected_contacts) {
                                 ya8Var.v0.n(15.0f, 8.0f, 15.0f, 8.0f);
-                                T2 = gl.T2(ue6.a0("StorySelectedContactsHint", null, 2131744123, str));
+                                T2 = gl.T2(ue6.a0("StorySelectedContactsHint", null, 2131744120, str));
                             }
                             z = true;
                             CharSequence m2 = yw3.m(T2, ya8Var.v0.getTextPaint().getFontMetricsInt(), false, null, 0);
@@ -215,21 +215,21 @@ public final /* synthetic */ class f98 implements View.OnClickListener {
                 textView.setTypeface(gl.o());
                 textView.setGravity(17);
                 cub.X(textView, etb.j5, d73Var);
-                et2.q(20.0f, 1, 2131744150, textView, null);
+                et2.q(20.0f, 1, 2131744147, textView, null);
                 linearLayout.addView(textView, vxe.t(-1, -2, 1, 12, 0, 12, 0));
                 TextView textView2 = new TextView(ya8Var.getContext());
                 textView2.setGravity(17);
                 cub.X(textView2, etb.r5, d73Var);
                 textView2.setTextSize(1, 14.0f);
-                textView2.setText(gl.T2(ue6.M0(2131744149, null)));
+                textView2.setText(gl.T2(ue6.M0(2131744146, null)));
                 linearLayout.addView(textView2, vxe.t(-1, -2, 1, 32, 9, 32, 19));
                 o51 o51Var = new o51(d73Var, ya8Var.getContext(), true);
-                o51Var.i(ue6.M0(2131744153, null), false, true);
+                o51Var.i(ue6.M0(2131744150, null), false, true);
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("l");
                 zn2 zn2Var = new zn2(R.drawable.mini_switch_lock, 0);
                 zn2Var.n = 1;
                 spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-                o51Var.g(new SpannableStringBuilder().append((CharSequence) spannableStringBuilder).append((CharSequence) ue6.M0(2131747488, null)), false);
+                o51Var.g(new SpannableStringBuilder().append((CharSequence) spannableStringBuilder).append((CharSequence) ue6.M0(2131747485, null)), false);
                 linearLayout.addView(o51Var, vxe.r(-1, 48, 1));
                 o51Var.setOnClickListener(new wy5(ya8Var, yx0Var, (byte) 17));
                 yx0Var.N = linearLayout;

@@ -19,7 +19,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cp1 implements ed, jb9, uy4 {
     public final /* synthetic */ byte a;
@@ -182,20 +182,20 @@ public final /* synthetic */ class cp1 implements ed, jb9, uy4 {
                                 e eVar2 = foaVar2.y1;
                                 vh2 vh2Var = new vh2(1, eVar2 == null ? null : eVar2.getResourceProvider(), context2);
                                 vh2Var.setBackground(etb.L0(false));
-                                vh2Var.e(ue6.M0(2131748228, null), "", zArr[0], false, false);
+                                vh2Var.e(ue6.M0(2131748225, null), "", zArr[0], false, false);
                                 vh2Var.setPadding(ue6.a0 ? gl.M(16.0f) : gl.M(8.0f), 0, ue6.a0 ? gl.M(8.0f) : gl.M(16.0f), 0);
                                 frameLayout.addView(vh2Var, vxe.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                                 vh2Var.setOnClickListener(new ce(zArr, (byte) 14));
                             }
                             e eVar3 = foaVar2.y1;
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, eVar3 == null ? null : eVar3.getResourceProvider(), context2);
-                            alertDialog$Builder.a.S = ue6.M0(2131748219, null);
-                            alertDialog$Builder.a.U = ue6.M0(z3 ? 2131748221 : 2131748222, null);
+                            alertDialog$Builder.a.S = ue6.M0(2131748216, null);
+                            alertDialog$Builder.a.U = ue6.M0(z3 ? 2131748218 : 2131748219, null);
                             alertDialog$Builder.n(frameLayout);
                             alertDialog$Builder.a.H = (byte) 9;
-                            alertDialog$Builder.g(ue6.M0(z3 ? 2131748220 : 2131752562, null), null);
+                            alertDialog$Builder.g(ue6.M0(z3 ? 2131748217 : 2131752562, null), null);
                             if (!z3) {
-                                alertDialog$Builder.j(ue6.M0(2131748227, null), new ed() { // from class: vka
+                                alertDialog$Builder.j(ue6.M0(2131748224, null), new ed() { // from class: vka
                                     @Override // ed
                                     public final void r(hd hdVar3, int i4) {
                                         TL_account.contentSettings contentsettings2;
@@ -281,10 +281,10 @@ public final /* synthetic */ class cp1 implements ed, jb9, uy4 {
                         z = ((TLRPC.TL_messageMediaPoll) n1).poll.closed;
                         if (!z) {
                             if (messageObject3.C()) {
-                                I.b(R.drawable.msg_unvote, ue6.M0(2131743469, null), new tka(foaVar, atbVar, currentAccount2, messageObject3), false);
+                                I.b(R.drawable.msg_unvote, ue6.M0(2131743466, null), new tka(foaVar, atbVar, currentAccount2, messageObject3), false);
                             }
                             if (!z77.l3(messageObject3.k) && ((messageObject3.N3() && (!ae2.T(M0) || M0.megagroup)) || (ae2.T(M0) && !M0.megagroup && (M0.creator || ((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.edit_messages))))) {
-                                I.b(R.drawable.msg_pollstop, ue6.M0(messageObject3.b4() ? 2131744473 : 2131744478, null), new tka(foaVar, atbVar, messageObject3, currentAccount2), false);
+                                I.b(R.drawable.msg_pollstop, ue6.M0(messageObject3.b4() ? 2131744470 : 2131744475, null), new tka(foaVar, atbVar, messageObject3, currentAccount2), false);
                             }
                         }
                         I.c0();

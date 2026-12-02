@@ -10,7 +10,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProxyListActivity;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ww8 implements Runnable {
     public final /* synthetic */ byte a;
@@ -121,7 +121,7 @@ public final /* synthetic */ class ww8 implements Runnable {
                 break;
             default:
                 if (p31.a(eVar)) {
-                    p31.b0(eVar).I(R.raw.contact_check, ue6.M0(2131742791, null), ue6.M0(2131742790, null)).j();
+                    p31.b0(eVar).I(R.raw.contact_check, ue6.M0(2131742788, null), ue6.M0(2131742787, null)).j();
                     break;
                 }
                 break;

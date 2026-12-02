@@ -19,7 +19,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.UserInfoActivity;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class ms8 extends d6 {
     public final /* synthetic */ byte a;
@@ -158,7 +158,7 @@ public final class ms8 extends d6 {
                             hd hdVar = alertDialog$Builder.a;
                             hdVar.S = G;
                             hdVar.U = ue6.G(arrayList.size(), "BusinessRepliesDeleteMessage", new Object[0]);
-                            alertDialog$Builder.j(ue6.M0(2131746038, null), new s38((Object) this, (byte) 23));
+                            alertDialog$Builder.j(ue6.M0(2131746035, null), new s38((Object) this, (byte) 23));
                             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                             p59Var.showDialog(hdVar);
                             break;

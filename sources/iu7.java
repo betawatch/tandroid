@@ -27,7 +27,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class iu7 extends e implements f42, kr7 {
     public int E;
@@ -100,7 +100,7 @@ public final class iu7 extends e implements f42, kr7 {
         if (str != null && (lastIndexOf = str.lastIndexOf(46)) != -1) {
             str = str.substring(0, lastIndexOf);
         }
-        return (!TextUtils.isEmpty(str) || document == null) ? str : ue6.a0("SoundNameEmpty", null, 2131744996, ue6.u(document.date, true));
+        return (!TextUtils.isEmpty(str) || document == null) ? str : ue6.a0("SoundNameEmpty", null, 2131744993, ue6.u(document.date, true));
     }
 
     public final void c0(gu7 gu7Var) {
@@ -129,15 +129,15 @@ public final class iu7 extends e implements f42, kr7 {
         if (this.L == 0) {
             int i = this.M;
             if (i == 1) {
-                this.simpleActionBar.setTitle(ue6.M0(2131747585, null));
+                this.simpleActionBar.setTitle(ue6.M0(2131747582, null));
             } else if (i == 0) {
-                this.simpleActionBar.setTitle(ue6.M0(2131747586, null));
-            } else if (i == 2) {
-                this.simpleActionBar.setTitle(ue6.M0(2131747587, null));
-            } else if (i == 3) {
                 this.simpleActionBar.setTitle(ue6.M0(2131747583, null));
-            } else if (i == 5 || i == 4) {
+            } else if (i == 2) {
                 this.simpleActionBar.setTitle(ue6.M0(2131747584, null));
+            } else if (i == 3) {
+                this.simpleActionBar.setTitle(ue6.M0(2131747580, null));
+            } else if (i == 5 || i == 4) {
+                this.simpleActionBar.setTitle(ue6.M0(2131747581, null));
             }
         } else {
             this.K = new g92(context, null, false, this.f);
@@ -156,12 +156,12 @@ public final class iu7 extends e implements f42, kr7 {
                 this.K.setChatAvatar(M0);
                 this.simpleActionBar.setTitle(M0.title);
             }
-            this.simpleActionBar.setSubtitle(ue6.M0(2131747588, null));
+            this.simpleActionBar.setSubtitle(ue6.M0(2131747585, null));
             gl.C2(this.K.e);
             this.simpleActionBar.addView(this.K.e, vxe.d(42, 42.0f, 5, 0.0f, 0.0f, 8.0f, 0.0f));
         }
         rqa A = this.simpleActionBar.A();
-        A.c(2, R.drawable.msg_forward, gl.M(54.0f), ue6.M0(2131745177, null));
+        A.c(2, R.drawable.msg_forward, gl.M(54.0f), ue6.M0(2131745174, null));
         A.c(1, R.drawable.msg_delete, gl.M(54.0f), ue6.M0(2131751555, null));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
@@ -210,7 +210,7 @@ public final class iu7 extends e implements f42, kr7 {
         int i4 = this.G;
         this.G = i4 + 1;
         gu7Var3.c = i4;
-        gu7Var3.f = ue6.M0(2131747872, null);
+        gu7Var3.f = ue6.M0(2131747869, null);
         this.b.add(gu7Var3);
         gu7 gu7Var4 = new gu7();
         int i5 = this.G;

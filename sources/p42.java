@@ -35,7 +35,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class p42 extends x12 {
     public byte J;
@@ -179,8 +179,8 @@ public final class p42 extends x12 {
         a.N();
         a.E0 = new b20(this, b4);
         this.R = a;
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
-        a.setContentDescription(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
+        a.setContentDescription(ue6.M0(2131745551, null));
         EditTextBoldCursor searchField = a.getSearchField();
         int i2 = etb.j5;
         cub.X(searchField, i2, atbVar);
@@ -395,7 +395,7 @@ public final class p42 extends x12 {
         g0();
         n0();
         l0();
-        setHeaderTitle(ue6.M0(2131745375, null));
+        setHeaderTitle(ue6.M0(2131745372, null));
         this.Q.g1(0, 0);
     }
 
@@ -470,7 +470,7 @@ public final class p42 extends x12 {
             return false;
         }
         if (file.length() > fg7.s1(dgc.t0).l4.a1.f()) {
-            new p31(this.d.b, null).u(ue6.a0("TooLargeError", null, 2131743686, new Object[0]), ue6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(fg7.s1(dgc.t0).l4.a1.f() / 1024)), null).j();
+            new p31(this.d.b, null).u(ue6.a0("TooLargeError", null, 2131743683, new Object[0]), ue6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(fg7.s1(dgc.t0).l4.a1.f() / 1024)), null).j();
             return false;
         }
         try {
@@ -483,7 +483,7 @@ public final class p42 extends x12 {
         if (i <= fg7.s1(dgc.t0).l4.b1.f() * 1000) {
             return true;
         }
-        new p31(this.d.b, null).u(ue6.a0("TooLongError", null, 2131743685, new Object[0]), ue6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(fg7.s1(dgc.t0).l4.b1.f())), null).j();
+        new p31(this.d.b, null).u(ue6.a0("TooLongError", null, 2131743682, new Object[0]), ue6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(fg7.s1(dgc.t0).l4.b1.f())), null).j();
         return false;
     }
 
@@ -514,7 +514,7 @@ public final class p42 extends x12 {
                 this.f0.z();
                 return;
             } else if (fg7.s1(i3).M3() || fg7.s1(i3).l4.q1.f() <= j22Var.M0) {
-                psb.y(null, 2131743685, new p31(s12Var, atbVar), atbVar);
+                psb.y(null, 2131743682, new p31(s12Var, atbVar), atbVar);
                 return;
             } else {
                 new p31(s12Var, atbVar).f(fg7.s1(i3).l4.q1.f(), new gr0(j22Var, (byte) 8)).j();
@@ -618,7 +618,7 @@ public final class p42 extends x12 {
         try {
             File[] listFiles = file.listFiles();
             if (listFiles == null) {
-                k0(ue6.M0(2131743524, null));
+                k0(ue6.M0(2131743521, null));
                 return false;
             }
             this.d0 = file;
@@ -717,7 +717,7 @@ public final class p42 extends x12 {
         if (externalStorageState.equals("mounted") || externalStorageState.equals("mounted_ro")) {
             i42 i42Var = new i42();
             if (Environment.isExternalStorageRemovable()) {
-                i42Var.b = ue6.M0(2131745558, null);
+                i42Var.b = ue6.M0(2131745555, null);
                 i42Var.a = R.drawable.files_internal;
                 i42Var.c = ue6.M0(2131750813, null);
             } else {
@@ -763,7 +763,7 @@ public final class p42 extends x12 {
                                 try {
                                     i42 i42Var2 = new i42();
                                     if (nextToken.toLowerCase().contains("sd")) {
-                                        i42Var2.b = ue6.M0(2131745558, null);
+                                        i42Var2.b = ue6.M0(2131745555, null);
                                     } else {
                                         i42Var2.b = ue6.M0(2131750812, null);
                                     }
@@ -824,7 +824,7 @@ public final class p42 extends x12 {
         if (this.m0) {
             i42 i42Var5 = new i42();
             i42Var5.b = ue6.M0(2131753937, null);
-            i42Var5.c = ue6.M0(2131748061, null);
+            i42Var5.c = ue6.M0(2131748058, null);
             i42Var5.a = R.drawable.files_music;
             i42Var5.f = null;
             this.M.e.add(i42Var5);
@@ -940,7 +940,7 @@ public final class p42 extends x12 {
                     return false;
                 }
                 if (this.l0 && i42Var.e == null) {
-                    k0(ue6.a0("PassportUploadNotImage", null, 2131747167, new Object[0]));
+                    k0(ue6.a0("PassportUploadNotImage", null, 2131747164, new Object[0]));
                     return false;
                 }
                 if ((i42Var.f.length() > 2097152000 && !dgc.h(dgc.t0).p()) || i42Var.f.length() > 4194304000L) {
@@ -954,7 +954,7 @@ public final class p42 extends x12 {
                     int size = hashMap.size();
                     int i = this.k0;
                     if (size >= i) {
-                        k0(ue6.a0("PassportUploadMaxReached", null, 2131747168, ue6.G(i, "Files", new Object[0])));
+                        k0(ue6.a0("PassportUploadMaxReached", null, 2131747165, ue6.G(i, "Files", new Object[0])));
                         return false;
                     }
                 }
@@ -1139,7 +1139,7 @@ public final class p42 extends x12 {
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         hdVar.U = str;
-        m00.u(null, 2131747548, alertDialog$Builder, null);
+        m00.u(null, 2131747545, alertDialog$Builder, null);
     }
 
     public final void l0() {

@@ -17,7 +17,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class y86 extends e {
     public nqb E;
@@ -96,7 +96,7 @@ public final class y86 extends e {
         String[] strArr = new String[i4];
         for (int i5 = 0; i5 < i4; i5++) {
             if (i5 == size) {
-                strArr[i5] = ue6.M0(2131747923, null);
+                strArr[i5] = ue6.M0(2131747920, null);
             } else if (((Integer) arrayList.get(i5)).intValue() == iArr[0]) {
                 strArr[i5] = ue6.G(1, "Hours", new Object[0]);
             } else if (((Integer) arrayList.get(i5)).intValue() == iArr[1]) {
@@ -106,7 +106,7 @@ public final class y86 extends e {
             } else {
                 long j2 = currentTime;
                 if (j2 < 86400) {
-                    strArr[i5] = ue6.M0(2131748277, null);
+                    strArr[i5] = ue6.M0(2131748274, null);
                 } else if (j2 < 31449600) {
                     strArr[i5] = ue6.D0().v0().format(1000 * j);
                 } else {
@@ -161,7 +161,7 @@ public final class y86 extends e {
         String[] strArr = new String[i5];
         for (int i6 = 0; i6 < i5; i6++) {
             if (i6 == size) {
-                strArr[i6] = ue6.M0(2131747923, null);
+                strArr[i6] = ue6.M0(2131747920, null);
             } else {
                 strArr[i6] = ((Integer) arrayList.get(i6)).toString();
             }
@@ -176,7 +176,7 @@ public final class y86 extends e {
         while (true) {
             int[] iArr = this.S;
             if (i >= iArr.length) {
-                this.c.b(3, null, "1", "10", "100", ue6.M0(2131747923, null));
+                this.c.b(3, null, "1", "10", "100", ue6.M0(2131747920, null));
                 return;
             }
             i = nf4.g(iArr[i], i, 1, arrayList);
@@ -191,13 +191,13 @@ public final class y86 extends e {
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         boolean z = this.a;
         if (!z) {
-            this.simpleActionBar.setTitle(ue6.M0(2131748018, null));
+            this.simpleActionBar.setTitle(ue6.M0(2131748015, null));
         } else if (z) {
             this.simpleActionBar.setTitle(ue6.M0(2131751234, null));
         }
         byte b2 = 2;
         this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, b2));
-        this.simpleActionBar.C(1, ue6.M0(!z ? 2131751710 : 2131745664, null), null, null);
+        this.simpleActionBar.C(1, ue6.M0(!z ? 2131751710 : 2131745661, null), null, null);
         s86 s86Var = new s86(this, context);
         i3a i3aVar = new i3a(context, s86Var, this.resourceProvider, true);
         this.K = i3aVar;
@@ -221,7 +221,7 @@ public final class y86 extends e {
         this.K.addView(s86Var);
         li5 li5Var = new li5(context);
         this.y = li5Var;
-        li5Var.setText(ue6.M0(2131748728, null));
+        li5Var.setText(ue6.M0(2131748725, null));
         s86Var.addView(this.y);
         zra zraVar = new zra(context, null);
         this.d = zraVar;
@@ -231,7 +231,7 @@ public final class y86 extends e {
         textView.setPadding(gl.M(22.0f), 0, gl.M(22.0f), 0);
         this.x.setGravity(16);
         this.x.setTextSize(1, 16.0f);
-        this.x.setHint(ue6.M0(2131743782, null));
+        this.x.setHint(ue6.M0(2131743779, null));
         this.x.setOnClickListener(new wy5(this, context, b3));
         this.d.setCallback(new o86(this, b2));
         ArrayList arrayList = this.P;
@@ -244,15 +244,15 @@ public final class y86 extends e {
             }
             i = nf4.g(iArr[i], i, 1, arrayList);
         }
-        this.d.b(3, null, ue6.G(1, "Hours", new Object[0]), ue6.G(1, "Days", new Object[0]), ue6.G(1, "Weeks", new Object[0]), ue6.M0(2131747923, null));
+        this.d.b(3, null, ue6.G(1, "Hours", new Object[0]), ue6.G(1, "Days", new Object[0]), ue6.G(1, "Weeks", new Object[0]), ue6.M0(2131747920, null));
         s86Var.addView(this.x, vxe.o(-1, 50));
         nqb nqbVar = new nqb(12, this.resourceProvider, context);
         this.E = nqbVar;
-        nqbVar.setText(ue6.M0(2131743783, null));
+        nqbVar.setText(ue6.M0(2131743780, null));
         s86Var.addView(this.E);
         li5 li5Var2 = new li5(context);
         this.F = li5Var2;
-        li5Var2.setText(ue6.M0(2131748726, null));
+        li5Var2.setText(ue6.M0(2131748723, null));
         s86Var.addView(this.F);
         zra zraVar2 = new zra(context, null);
         this.c = zraVar2;
@@ -264,14 +264,14 @@ public final class y86 extends e {
         t86Var.setPadding(gl.M(22.0f), 0, gl.M(22.0f), 0);
         this.G.setGravity(16);
         this.G.setTextSize(1, 16.0f);
-        this.G.setHint(ue6.M0(2131743265, null));
+        this.G.setHint(ue6.M0(2131743262, null));
         this.G.setKeyListener(DigitsKeyListener.getInstance("0123456789."));
         this.G.setInputType(2);
         this.G.addTextChangedListener(new u86(this, (byte) 0));
         s86Var.addView(this.G, vxe.o(-1, 50));
         nqb nqbVar2 = new nqb(12, this.resourceProvider, context);
         this.H = nqbVar2;
-        nqbVar2.setText(ue6.M0(2131743266, null));
+        nqbVar2.setText(ue6.M0(2131743263, null));
         s86Var.addView(this.H);
         fg7 messagesController = getMessagesController();
         long j = this.b;
@@ -301,7 +301,7 @@ public final class y86 extends e {
                 this.n = bqbVar;
                 cub.h(i2, null, bqbVar);
                 this.n.setDrawCheckRipple(true);
-                this.n.f(ue6.M0(2131745876, null), false, true);
+                this.n.f(ue6.M0(2131745873, null), false, true);
                 if (this.e != null) {
                     this.n.setCheckBoxIcon(R.drawable.permission_locked);
                     this.n.setEnabled(false);
@@ -312,7 +312,7 @@ public final class y86 extends e {
                 this.s = textView2;
                 textView2.setTextSize(1, 16.0f);
                 cub.X(this.s, etb.A6, null);
-                w86 w86Var = new w86(this, context, ue6.M0(getConnectionsManager().isTestBackend() ? 2131745870 : 2131745871, null), this.resourceProvider);
+                w86 w86Var = new w86(this, context, ue6.M0(getConnectionsManager().isTestBackend() ? 2131745867 : 2131745868, null), this.resourceProvider);
                 this.r = w86Var;
                 w86Var.d.setInputType(2);
                 this.r.d.setRawInputType(2);
@@ -344,9 +344,9 @@ public final class y86 extends e {
                 nqb nqbVar4 = new nqb(12, this.resourceProvider, context);
                 this.w = nqbVar4;
                 if (this.e != null) {
-                    nqbVar4.setText(ue6.M0(2131745874, null));
+                    nqbVar4.setText(ue6.M0(2131745871, null));
                 } else {
-                    nqbVar4.setText(gl.Y3(ue6.M0(2131745875, null), new r86(this, (byte) 0)));
+                    nqbVar4.setText(gl.Y3(ue6.M0(2131745872, null), new r86(this, (byte) 0)));
                 }
                 s86Var.addView(this.w, vxe.o(-1, -2));
             }
@@ -357,7 +357,7 @@ public final class y86 extends e {
         this.L.setCursorVisible(false);
         this.L.setFilters(new InputFilter[]{new InputFilter.LengthFilter(32)});
         this.L.setGravity(16);
-        this.L.setHint(ue6.M0(2131748642, null));
+        this.L.setHint(ue6.M0(2131748639, null));
         t86 t86Var3 = this.L;
         int i3 = etb.y6;
         cub.D(t86Var3, i3, null);
@@ -371,13 +371,13 @@ public final class y86 extends e {
         s86Var.addView(this.L, vxe.o(-1, 50));
         nqb nqbVar5 = new nqb(12, this.resourceProvider, context);
         this.M = nqbVar5;
-        nqbVar5.setText(ue6.M0(2131748643, null));
+        nqbVar5.setText(ue6.M0(2131748640, null));
         s86Var.addView(this.M);
         if (z) {
             vrb vrbVar = new vrb(context);
             this.J = vrbVar;
             cub.h(i2, null, vrbVar);
-            this.J.b(ue6.M0(2131745740, null), false);
+            this.J.b(ue6.M0(2131745737, null), false);
             cub.X(this.J.getTextView(), etb.p7, null);
             this.J.setOnClickListener(new sd5(this, (byte) 18));
             s86Var.addView(this.J);

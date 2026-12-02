@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class v59 extends LinearLayout implements xsb {
     public final /* synthetic */ byte a = 0;
@@ -49,8 +49,8 @@ public final class v59 extends LinearLayout implements xsb {
         int i2 = 22;
         if (i == 9) {
             w69Var.setImageResource(R.drawable.large_greeting);
-            textView.setText(ue6.M0(2131742444, null));
-            u59Var.setText(ue6.M0(2131742445, null));
+            textView.setText(ue6.M0(2131742441, null));
+            u59Var.setText(ue6.M0(2131742442, null));
             u59Var.setMaxWidth(Math.min(gl.M(160.0f), kj5.a(u59Var.getText(), u59Var.getPaint())));
         } else if ("hello".equalsIgnoreCase(str)) {
             w69Var.setImageResource(R.drawable.large_greeting);

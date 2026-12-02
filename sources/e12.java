@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public final class e12 extends ub9 {
     public final qm0 f3;
@@ -133,7 +133,7 @@ public final class e12 extends ub9 {
                     } else if (i4 == c22Var.d) {
                         str = ue6.M0(2131752195, null);
                     } else if (i4 == c22Var.r) {
-                        str = ue6.M0(2131742835, null);
+                        str = ue6.M0(2131742832, null);
                     } else if (i4 == c22Var.n) {
                         str = ue6.M0(2131752197, null);
                     } else if (i4 == c22Var.F) {
@@ -141,13 +141,13 @@ public final class e12 extends ub9 {
                     } else if (i4 == c22Var.s) {
                         str = ue6.M0(2131753937, null);
                     } else if (i4 == c22Var.w) {
-                        str = ue6.M0(2131746902, null);
+                        str = ue6.M0(2131746899, null);
                     } else if (i4 == c22Var.y) {
                         str = ue6.M0(2131753964, null);
                     } else if (i4 == c22Var.E) {
                         str = ue6.M0(2131753927, null);
                     } else if (i4 == c22Var.x) {
-                        str = ue6.M0(2131743752, null);
+                        str = ue6.M0(2131743749, null);
                     } else if (i4 == c22Var.G) {
                         str = ue6.M0(2131752166, null);
                     } else if (i4 == c22Var.I) {

@@ -26,7 +26,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
 /* loaded from: classes2.dex */
 public class ze5 extends FrameLayout implements xsb {
     public final bc0 E;
@@ -418,17 +418,17 @@ public class ze5 extends FrameLayout implements xsb {
             } else {
                 if (i == 0) {
                     cub.W(this.d[i], etb.gh, null);
-                    this.d[i].k(ue6.M0(2131748623, null));
+                    this.d[i].k(ue6.M0(2131748620, null));
                 } else if (i == 1) {
                     cub.W(this.d[i], etb.hh, null);
-                    this.d[i].k(ue6.M0(2131744989, null));
+                    this.d[i].k(ue6.M0(2131744986, null));
                     this.d[i].setDrawablePadding(gl.M(2.0f));
                 } else if (i == 2) {
                     cub.W(this.d[i], etb.jh, null);
-                    this.d[i].k(ue6.M0(2131742999, null));
+                    this.d[i].k(ue6.M0(2131742996, null));
                 } else if (i == 3) {
                     cub.W(this.d[i], etb.gh, null);
-                    this.d[i].k(ue6.M0(2131742498, null));
+                    this.d[i].k(ue6.M0(2131742495, null));
                 }
                 View view2 = this.d[i];
                 boolean z5 = ue6.a0;
@@ -665,24 +665,24 @@ public class ze5 extends FrameLayout implements xsb {
                         TLRPC.User user = this.H;
                         if (z14) {
                             if (user != null) {
-                                eraVarArr22[4].k(ue6.M0(2131743909, null));
-                            } else {
-                                eraVarArr22[4].k(ue6.M0(2131743908, null));
-                            }
-                            cub.W(eraVarArr22[4], this.U, null);
-                        } else {
-                            if (user != null) {
                                 eraVarArr22[4].k(ue6.M0(2131743906, null));
                             } else {
                                 eraVarArr22[4].k(ue6.M0(2131743905, null));
                             }
                             cub.W(eraVarArr22[4], this.U, null);
+                        } else {
+                            if (user != null) {
+                                eraVarArr22[4].k(ue6.M0(2131743903, null));
+                            } else {
+                                eraVarArr22[4].k(ue6.M0(2131743902, null));
+                            }
+                            cub.W(eraVarArr22[4], this.U, null);
                         }
                     } else if (z14) {
-                        eraVarArr22[4].k(ue6.M0(2131743786, null));
+                        eraVarArr22[4].k(ue6.M0(2131743783, null));
                         cub.W(eraVarArr22[4], etb.gh, null);
                     } else {
-                        eraVarArr22[4].k(ue6.M0(2131743907, null));
+                        eraVarArr22[4].k(ue6.M0(2131743904, null));
                         cub.W(eraVarArr22[4], this.U, null);
                     }
                     if (isEmpty) {
@@ -726,11 +726,11 @@ public class ze5 extends FrameLayout implements xsb {
                                 if (H < 100) {
                                     i5 = 1;
                                 }
-                                eraVar3.k(ue6.a0("SpeakingWithVolume", null, 2131744988, Integer.valueOf(i5)));
+                                eraVar3.k(ue6.a0("SpeakingWithVolume", null, 2131744985, Integer.valueOf(i5)));
                             } else {
                                 i = 0;
                                 eraVarArr22[1].setLeftDrawable((Drawable) null);
-                                eraVarArr22[1].k(ue6.M0(2131744989, null));
+                                eraVarArr22[1].k(ue6.M0(2131744986, null));
                             }
                         } else {
                             i = 0;
@@ -1200,7 +1200,7 @@ public class ze5 extends FrameLayout implements xsb {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (accessibilityNodeInfo.isEnabled()) {
             TLRPC.GroupCallParticipant groupCallParticipant = this.G;
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0((!groupCallParticipant.muted || groupCallParticipant.can_self_unmute) ? 2131742935 : 2131742872, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0((!groupCallParticipant.muted || groupCallParticipant.can_self_unmute) ? 2131742932 : 2131742869, null)));
         }
     }
 
