@@ -5,7 +5,7 @@ import android.view.View;
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class hb4 extends gdc {
     public static final /* synthetic */ int b = 0;
@@ -18,14 +18,14 @@ public final class hb4 extends gdc {
     @Override // gdc
     public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         mb4 mb4Var = (mb4) view;
-        mb4Var.Q = z;
+        mb4Var.R = z;
         mb4Var.setHost(vecVar instanceof jb4 ? (jb4) vecVar : null);
-        if (mb4Var.h0 != 0.0f) {
-            mb4Var.h0 = 0.0f;
+        if (mb4Var.k0 != 0.0f) {
+            mb4Var.k0 = 0.0f;
             mb4Var.invalidate();
         }
         mb4Var.setScrimHidden(false);
-        mb4Var.o((z77) hdcVar.H, (ArrayList) hdcVar.I);
+        mb4Var.r((z77) hdcVar.H, (ArrayList) hdcVar.I);
         mb4Var.invalidate();
     }
 

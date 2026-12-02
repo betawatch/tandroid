@@ -2,7 +2,7 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mp7 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -19,11 +19,11 @@ public final /* synthetic */ class mp7 implements ValueAnimator.AnimatorUpdateLi
         hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                hq7Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hq7Var.v1();
+                hq7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hq7Var.w1();
                 break;
             default:
-                hq7Var.O0();
+                hq7Var.P0();
                 break;
         }
     }

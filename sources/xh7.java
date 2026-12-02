@@ -29,7 +29,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SessionsActivity;
 import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xh7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -61,9 +61,9 @@ public final /* synthetic */ class xh7 implements Runnable {
                 mn0 mn0Var = (mn0) this.c;
                 int i3 = this.b;
                 hq7 hq7Var = (hq7) mn0Var.c;
-                hq7Var.Q0(i3, true);
+                hq7Var.R0(i3, true);
                 if (i3 == 0) {
-                    hq7Var.P0();
+                    hq7Var.Q0();
                     break;
                 }
                 break;

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class mn0 extends tnc {
     public final /* synthetic */ byte a;
@@ -72,14 +72,14 @@ public final class mn0 extends tnc {
                 if (!eq7Var.t) {
                     boolean z = eq7Var.A;
                     if (z) {
-                        hq7Var.Q0(i, false);
+                        hq7Var.R0(i, false);
                     } else if ((i == 0 || i == 1) && !eq7Var.z && !z && !hq7Var.h) {
                         eq7Var.z = true;
                         vi7 messagesStorage = hq7Var.getMessagesStorage();
                         messagesStorage.a.c(new j95((Object) messagesStorage, i, (Object) new u61((Object) hq7Var, (Object) eq7Var, i, (byte) 3), (byte) 15));
                     }
                 }
-                hq7Var.s1(i, false);
+                hq7Var.t1(i, false);
                 break;
             case 4:
                 break;
@@ -206,7 +206,7 @@ public final class mn0 extends tnc {
                 hq7 hq7Var = (hq7) obj;
                 eq7 eq7Var = hq7Var.b[i];
                 Context context2 = (Context) obj2;
-                eq7Var.g = hq7Var.q0(context2, i);
+                eq7Var.g = hq7Var.r0(context2, i);
                 eq7Var.h = null;
                 dq7 dq7Var = eq7Var.g;
                 atbVar = ((e) hq7Var).resourceProvider;
@@ -224,9 +224,9 @@ public final class mn0 extends tnc {
                 frameLayout.setClipToOutline(false);
                 wp7Var.setClipChildren(false);
                 wp7Var.setClipToPadding(false);
-                hq7Var.r0(context2, i);
+                hq7Var.s0(context2, i);
                 eq7Var.i.addView(eq7Var.j, vxe.e(-2, 52, 49));
-                hq7Var.t1(i);
+                hq7Var.u1(i);
                 return eq7Var.i;
             case 4:
                 FrameLayout frameLayout2 = new FrameLayout((Activity) obj2);

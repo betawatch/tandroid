@@ -19,7 +19,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.UsersSelectActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class uk6 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -364,8 +364,8 @@ public final class uk6 implements TextWatcher {
                 break;
             case 3:
                 hq7 hq7Var = (hq7) this.b;
-                if (hq7Var.M) {
-                    hq7Var.h1(editable.toString().trim());
+                if (hq7Var.N) {
+                    hq7Var.i1(editable.toString().trim());
                     break;
                 }
                 break;

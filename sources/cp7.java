@@ -33,7 +33,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cp7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -92,12 +92,12 @@ public final /* synthetic */ class cp7 implements Runnable {
                             hashSet.clear();
                             hashSet.addAll(tL_interestCategories.selected);
                         }
-                        hq7Var.q1(false);
-                        hq7.p1(eq7VarArr[0]);
+                        hq7Var.r1(false);
+                        hq7.q1(eq7VarArr[0]);
                         break;
                     } else {
                         hq7Var.r = true;
-                        hq7.p1(eq7VarArr[0]);
+                        hq7.q1(eq7VarArr[0]);
                         break;
                     }
                 }

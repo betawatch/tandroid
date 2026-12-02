@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class up7 extends lh8 {
     public final /* synthetic */ int a;
@@ -40,7 +40,7 @@ public final class up7 extends lh8 {
                             while (i4 < media.size()) {
                                 z77 z77Var2 = media.get(i4);
                                 if (z77Var2.e1() == z77Var.e1() && z77.B0(z77Var2.k) == z77.B0(z77Var.k)) {
-                                    ArrayList arrayList = mb4Var.F;
+                                    ArrayList arrayList = mb4Var.G;
                                     ne0 ne0Var = (i4 < 0 || i4 >= arrayList.size()) ? null : (ne0) arrayList.get(i4);
                                     if (ne0Var != null && ne0Var.isAttachedToWindow() && ne0Var.getAlpha() > 0.0f) {
                                         int[] iArr = new int[2];
@@ -56,7 +56,7 @@ public final class up7 extends lh8 {
                                         sh8Var.e = imageReceiver.p();
                                         sh8Var.h = sh8Var.a.z();
                                         sh8Var.f = z77.B0(z77Var.k);
-                                        sh8Var.j = hq7Var.w0();
+                                        sh8Var.j = hq7Var.x0();
                                         return sh8Var;
                                     }
                                 } else {
@@ -74,6 +74,6 @@ public final class up7 extends lh8 {
 
     @Override // lh8, rh8
     public final void Y(ov1 ov1Var) {
-        this.c.a1(ov1Var, this.a, this.b);
+        this.c.b1(ov1Var, this.a, this.b);
     }
 }

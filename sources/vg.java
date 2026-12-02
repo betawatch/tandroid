@@ -32,7 +32,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vg implements lu7, nq5, xz0, mi7, gj, jb9, ro3, fb6, wf6, ed, fb9, ru2, uhc {
     public final /* synthetic */ byte a;
@@ -233,7 +233,7 @@ public final /* synthetic */ class vg implements lu7, nq5, xz0, mi7, gj, jb9, ro
 
     @Override // uhc
     public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
-        return ((hq7) this.c).L0(this.b, hdcVar, view);
+        return ((hq7) this.c).M0(this.b, hdcVar, view);
     }
 
     @Override // jb9

@@ -24,7 +24,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vl7 implements vhc {
     public final /* synthetic */ byte a;
@@ -106,8 +106,8 @@ public final /* synthetic */ class vl7 implements vhc {
                 if (!hashSet.remove(num)) {
                     hashSet.add(num);
                 }
-                hq7.p1(hq7Var.b[0]);
-                hq7Var.q1(true);
+                hq7.q1(hq7Var.b[0]);
+                hq7Var.r1(true);
                 break;
             case 5:
                 ((View) obj2).invalidate();

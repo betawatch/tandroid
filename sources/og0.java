@@ -9,7 +9,7 @@ import android.widget.FrameLayout;
 import j$.util.Objects;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class og0 implements yl5 {
     public final /* synthetic */ byte a;
@@ -80,8 +80,8 @@ public final /* synthetic */ class og0 implements yl5 {
                     if (dq7Var != null && dq7Var.H && dq7Var.getVisibility() == 0 && dq7Var.getAlpha() > 0.0f) {
                         float alpha = dq7Var.getAlpha();
                         if (eq7Var != eq7VarArr[2]) {
-                            if (hq7Var.w.getVisibility() == 0 && hq7Var.w.getAlpha() > 0.0f) {
-                                alpha *= hq7Var.w.getAlpha();
+                            if (hq7Var.x.getVisibility() == 0 && hq7Var.x.getAlpha() > 0.0f) {
+                                alpha *= hq7Var.x.getAlpha();
                             }
                         }
                         rectF2 = rectF3;

@@ -26,7 +26,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class li4 implements lb9, xjc, znc, rm5, ym5, j70, y94, m19, o18, e40, ai4, d22, cd9, ml0, khb {
     public final /* synthetic */ byte a;
@@ -483,7 +483,7 @@ public final class li4 implements lb9, xjc, znc, rm5, ym5, j70, y94, m19, o18, e
             case 4:
                 return true;
             default:
-                return !((hq7) this.b).M;
+                return !((hq7) this.b).N;
         }
     }
 
@@ -823,7 +823,7 @@ public final class li4 implements lb9, xjc, znc, rm5, ym5, j70, y94, m19, o18, e
 
     @Override // ai4
     public final void z(bi4 bi4Var, boolean z) {
-        vr1 vr1Var = ((hq7) this.b).w;
+        vr1 vr1Var = ((hq7) this.b).x;
         if (vr1Var != null) {
             vr1Var.E(bi4Var.a);
         }

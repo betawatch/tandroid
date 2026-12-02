@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class vr1 extends boc {
     public final /* synthetic */ byte W;
@@ -132,7 +132,7 @@ public final class vr1 extends boc {
             case 1:
                 return getCurrentPosition() != 2;
             case 4:
-                return !((hq7) this.a0).I0(false);
+                return !((hq7) this.a0).J0(false);
             default:
                 return super.d(motionEvent);
         }
@@ -191,8 +191,8 @@ public final class vr1 extends boc {
         switch (this.W) {
             case 4:
                 hq7 hq7Var = (hq7) this.a0;
-                if (hq7Var.M && TextUtils.isEmpty(hq7Var.Q)) {
-                    hq7Var.m0();
+                if (hq7Var.N && TextUtils.isEmpty(hq7Var.R)) {
+                    hq7Var.n0();
                     break;
                 }
                 break;
@@ -237,27 +237,27 @@ public final class vr1 extends boc {
                 break;
             case 4:
                 hq7 hq7Var = (hq7) obj;
-                vp7 vp7Var = hq7Var.x;
-                if (vp7Var != null && (vr1Var = hq7Var.w) != null && !vp7Var.Q) {
+                vp7 vp7Var = hq7Var.y;
+                if (vp7Var != null && (vr1Var = hq7Var.x) != null && !vp7Var.Q) {
                     int currentPosition = vr1Var.getCurrentPosition();
-                    float positionAnimated = hq7Var.w.getPositionAnimated();
+                    float positionAnimated = hq7Var.x.getPositionAnimated();
                     float f = currentPosition;
                     float abs = Math.abs(positionAnimated - f);
-                    vp7 vp7Var2 = hq7Var.x;
+                    vp7 vp7Var2 = hq7Var.y;
                     if (abs < 0.001f) {
                         vp7Var2.j(1.0f, currentPosition);
                     } else {
                         vp7Var2.j(abs, positionAnimated > f ? currentPosition + 1 : currentPosition - 1);
                     }
                 }
-                hq7Var.v1();
+                hq7Var.w1();
                 int currentPosition2 = getCurrentPosition();
-                hq7Var.Z0(currentPosition2);
-                if (currentPosition2 != hq7Var.d0) {
-                    hq7Var.d0 = currentPosition2;
-                    hq7Var.S0(currentPosition2);
-                    hq7Var.n1(currentPosition2);
-                    hq7Var.s1(currentPosition2, true);
+                hq7Var.a1(currentPosition2);
+                if (currentPosition2 != hq7Var.e0) {
+                    hq7Var.e0 = currentPosition2;
+                    hq7Var.T0(currentPosition2);
+                    hq7Var.o1(currentPosition2);
+                    hq7Var.t1(currentPosition2, true);
                     break;
                 }
                 break;

@@ -31,7 +31,7 @@ import org.telegram.ui.PopupNotificationActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class f56 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -268,7 +268,7 @@ public final class f56 extends FrameLayout {
         switch (this.a) {
             case 5:
                 if (motionEvent.getActionMasked() == 8) {
-                    for (ac4 ac4Var : ((hq7) this.b).Y) {
+                    for (ac4 ac4Var : ((hq7) this.b).Z) {
                         ac4Var.a.e();
                     }
                 }
@@ -284,7 +284,7 @@ public final class f56 extends FrameLayout {
         Object obj = this.b;
         switch (b) {
             case 5:
-                for (ac4 ac4Var : ((hq7) obj).Y) {
+                for (ac4 ac4Var : ((hq7) obj).Z) {
                     ac4Var.a.e();
                 }
                 return super.dispatchKeyEvent(keyEvent);
@@ -342,10 +342,10 @@ public final class f56 extends FrameLayout {
                 return true;
             case 5:
                 hq7 hq7Var = (hq7) obj;
-                for (ac4 ac4Var : hq7Var.Y) {
+                for (ac4 ac4Var : hq7Var.Z) {
                     ac4Var.a.e();
                 }
-                hq7Var.a0.d(motionEvent.getDownTime());
+                hq7Var.b0.d(motionEvent.getDownTime());
                 return super.dispatchTouchEvent(motionEvent);
             case 25:
                 xpa xpaVar = (xpa) obj;
@@ -766,22 +766,22 @@ public final class f56 extends FrameLayout {
                 break;
             case 5:
                 hq7 hq7Var = (hq7) obj;
-                int w0 = hq7Var.w0();
+                int x0 = hq7Var.x0();
                 int i4 = 0;
                 while (true) {
                     eq7[] eq7VarArr = hq7Var.b;
                     if (i4 >= eq7VarArr.length) {
-                        hq7Var.v1();
-                        xp7 xp7Var = hq7Var.K;
-                        if (xp7Var != null && xp7Var.getLayoutParams().height != gl.M(8.0f) + w0) {
-                            hq7Var.K.getLayoutParams().height = gl.M(8.0f) + w0;
-                            hq7Var.K.requestLayout();
+                        hq7Var.w1();
+                        xp7 xp7Var = hq7Var.L;
+                        if (xp7Var != null && xp7Var.getLayoutParams().height != gl.M(8.0f) + x0) {
+                            hq7Var.L.getLayoutParams().height = gl.M(8.0f) + x0;
+                            hq7Var.L.requestLayout();
                         }
                         super.onMeasure(i, i2);
                         break;
                     } else {
                         eq7 eq7Var = eq7VarArr[i4];
-                        int M2 = gl.M(48.0f) + (i4 == 2 ? hq7Var.z0() : hq7Var.w0() - gl.M(9.0f));
+                        int M2 = gl.M(48.0f) + (i4 == 2 ? hq7Var.A0() : hq7Var.x0() - gl.M(9.0f));
                         dq7 dq7Var = eq7Var.g;
                         if (dq7Var != null && dq7Var.getPaddingTop() != M2) {
                             dq7 dq7Var2 = eq7Var.g;

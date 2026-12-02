@@ -25,7 +25,7 @@ import java.util.Collections;
 import java.util.Stack;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class sb4 extends t96 {
     public final atb M;
@@ -437,7 +437,7 @@ public final class sb4 extends t96 {
                     p31.Y().i(ue6.M0(2131751979, null)).j();
                     performHapticFeedback(3);
                 }
-            } else if (b3 == 3 && (kdcVar = this.j0) != null && (qb4Var = this.N) != null && (jb4Var = (mb4Var = ((db4) qb4Var).a).I) != null && (z77Var = mb4Var.J) != null) {
+            } else if (b3 == 3 && (kdcVar = this.j0) != null && (qb4Var = this.N) != null && (jb4Var = (mb4Var = ((db4) qb4Var).a).J) != null && (z77Var = mb4Var.K) != null) {
                 ((dq7) jb4Var).q3.b(z77Var, kdcVar);
             }
             f();

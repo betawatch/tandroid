@@ -34,7 +34,7 @@ import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.PasskeysActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a76 implements Runnable {
     public final /* synthetic */ byte a;
@@ -532,7 +532,7 @@ public final /* synthetic */ class a76 implements Runnable {
                         TL_feed.TL_feedMessages tL_feedMessages = (TL_feed.TL_feedMessages) tLObject3;
                         hq7Var.k0(tL_feedMessages.users, tL_feedMessages.chats);
                         TL_feed.FeedPosition feedPosition = tL_feedMessages.read_max_position;
-                        if (feedPosition != null && hq7.G0(feedPosition, eq7Var.G)) {
+                        if (feedPosition != null && hq7.H0(feedPosition, eq7Var.G)) {
                             eq7Var.G = tL_feedMessages.read_max_position;
                         }
                         ArrayList<TLRPC.Message> arrayList5 = tL_feedMessages.messages;
@@ -563,7 +563,7 @@ public final /* synthetic */ class a76 implements Runnable {
                         }
                         if (z && !z2 && tL_feedMessages.messages.size() >= 30) {
                             eq7Var.D = true;
-                            hq7Var.s1(1, true);
+                            hq7Var.t1(1, true);
                             return;
                         }
                         ArrayList arrayList6 = new ArrayList();
@@ -580,18 +580,18 @@ public final /* synthetic */ class a76 implements Runnable {
                                 if (arrayList4.size() > size4) {
                                     i21++;
                                 }
-                                arrayList6.add(hq7.b1(message4));
+                                arrayList6.add(hq7.c1(message4));
                             }
                         }
                         if (i21 <= 0) {
-                            hq7Var.s1(1, true);
+                            hq7Var.t1(1, true);
                             return;
                         }
                         if (z && eq7Var.G == null) {
                             hashSet.addAll(arrayList6);
                         }
-                        hq7.o1(eq7Var);
-                        hq7Var.f1(1);
+                        hq7.p1(eq7Var);
+                        hq7Var.g1(1);
                         dq7 dq7Var2 = eq7Var.g;
                         if (dq7Var2 != null) {
                             dq7Var2.g3.O(false);
@@ -627,7 +627,7 @@ public final /* synthetic */ class a76 implements Runnable {
                                 if (arrayList4.size() > size6) {
                                     i24++;
                                 }
-                                arrayList8.add(hq7.b1(message5));
+                                arrayList8.add(hq7.c1(message5));
                             }
                         } else {
                             i4 = i6;
@@ -637,15 +637,15 @@ public final /* synthetic */ class a76 implements Runnable {
                                     i25++;
                                     hq7.i0(eq7Var, arrayList11, new cc4(valueOf, i25, "preview"));
                                 }
-                                TLRPC.Message W0 = hq7.W0(arrayList11);
+                                TLRPC.Message X0 = hq7.X0(arrayList11);
                                 int size7 = arrayList4.size();
-                                if (hq7Var.g0(eq7Var, W0, i24)) {
+                                if (hq7Var.g0(eq7Var, X0, i24)) {
                                     i5 = size5;
                                     if (arrayList4.size() > size7) {
                                         i24++;
                                     }
-                                    if (W0 != null) {
-                                        arrayList8.add(hq7.b1(W0));
+                                    if (X0 != null) {
+                                        arrayList8.add(hq7.c1(X0));
                                     }
                                 } else {
                                     i5 = size5;
@@ -658,7 +658,7 @@ public final /* synthetic */ class a76 implements Runnable {
                                         i26++;
                                         ArrayList<TLRPC.Message> arrayList12 = arrayList11;
                                         TLRPC.Message message7 = message6;
-                                        if (message7 != W0) {
+                                        if (message7 != X0) {
                                             hq7Var.g0(eq7Var, message7, i24);
                                         }
                                         arrayList11 = arrayList12;
@@ -679,8 +679,8 @@ public final /* synthetic */ class a76 implements Runnable {
                         if (z) {
                             hashSet.addAll(arrayList8);
                         }
-                        hq7.o1(eq7Var);
-                        hq7Var.f1(0);
+                        hq7.p1(eq7Var);
+                        hq7Var.g1(0);
                         dq7 dq7Var3 = eq7Var.g;
                         if (dq7Var3 != null) {
                             dq7Var3.g3.O(false);

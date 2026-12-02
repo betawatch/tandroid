@@ -3,7 +3,7 @@
 import android.view.View;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cv implements View.OnScrollChangeListener {
     public final /* synthetic */ byte a;
@@ -28,11 +28,11 @@ public final /* synthetic */ class cv implements View.OnScrollChangeListener {
                 break;
             default:
                 mb4 mb4Var = (mb4) obj;
-                float f = mb4Var.S;
+                float f = mb4Var.T;
                 if (f <= 0.0f || f >= 1.0f) {
                     if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < mb4Var.P; i5++) {
-                            if (mb4Var.j(i5)) {
+                        for (int i5 = 0; i5 < mb4Var.Q; i5++) {
+                            if (mb4Var.l(i5)) {
                             }
                         }
                         break;

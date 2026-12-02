@@ -28,7 +28,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.Components.ShutterButton;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class yc extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -567,14 +567,14 @@ public final class yc extends FrameLayout {
                     View childAt2 = getChildAt(i18);
                     if (childAt2.getVisibility() != 8) {
                         int intValue = ((Integer) childAt2.getTag()).intValue();
-                        int h = mb4.h() + mb4Var.e0[intValue];
+                        int j = mb4.j() + mb4Var.h0[intValue];
                         boolean z2 = childAt2 instanceof ne0;
-                        int[] iArr = mb4Var.f0;
+                        int[] iArr = mb4Var.i0;
                         if (z2) {
-                            childAt2.layout(h, 0, iArr[intValue] + h, mb4Var.d0);
+                            childAt2.layout(j, 0, iArr[intValue] + j, mb4Var.f0);
                         } else {
-                            int M6 = (h + iArr[intValue]) - gl.M(6.0f);
-                            childAt2.layout(M6 - childAt2.getMeasuredWidth(), mb4Var.d0 - gl.M(22.0f), M6, mb4Var.d0 - gl.M(6.0f));
+                            int M6 = (j + iArr[intValue]) - gl.M(6.0f);
+                            childAt2.layout(M6 - childAt2.getMeasuredWidth(), mb4Var.f0 - gl.M(22.0f), M6, mb4Var.f0 - gl.M(6.0f));
                         }
                     }
                 }
@@ -701,29 +701,29 @@ public final class yc extends FrameLayout {
                 break;
             case 20:
                 mb4 mb4Var = (mb4) this.b;
-                int h = mb4.h() + gl.M(ue6.a0 ? 60.0f : 14.0f);
+                int j = mb4.j() + (ue6.a0 ? mb4.i() : gl.M(14.0f));
                 int i4 = 0;
                 while (true) {
-                    int[] iArr = mb4Var.f0;
+                    int[] iArr = mb4Var.i0;
                     if (i4 >= iArr.length) {
                         while (r4 < getChildCount()) {
                             View childAt3 = getChildAt(r4);
                             if (childAt3.getVisibility() != 8) {
                                 int intValue = ((Integer) childAt3.getTag()).intValue();
                                 boolean z = childAt3 instanceof ne0;
-                                int[] iArr2 = mb4Var.f0;
+                                int[] iArr2 = mb4Var.i0;
                                 if (z) {
-                                    childAt3.measure(View.MeasureSpec.makeMeasureSpec(iArr2[intValue], TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(mb4Var.d0, TLObject.FLAG_30));
+                                    childAt3.measure(View.MeasureSpec.makeMeasureSpec(iArr2[intValue], TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(mb4Var.f0, TLObject.FLAG_30));
                                 } else {
                                     childAt3.measure(View.MeasureSpec.makeMeasureSpec(iArr2[intValue], TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(16.0f), TLObject.FLAG_30));
                                 }
                             }
                             r4++;
                         }
-                        setMeasuredDimension(h, mb4Var.d0);
+                        setMeasuredDimension(j, mb4Var.f0);
                         break;
                     } else {
-                        h += iArr[i4] + (i4 > 0 ? gl.M(4.0f) : 0);
+                        j += iArr[i4] + (i4 > 0 ? gl.M(4.0f) : 0);
                         i4++;
                     }
                 }

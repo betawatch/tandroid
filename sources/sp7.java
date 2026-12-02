@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sp7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,13 +20,13 @@ public final /* synthetic */ class sp7 implements Runnable {
         hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                hq7Var.n0(iq7Var.g);
+                hq7Var.o0(iq7Var.g);
                 break;
             case 1:
-                hq7Var.n0(iq7Var.h);
+                hq7Var.o0(iq7Var.h);
                 break;
             case 2:
-                hq7Var.n0(iq7Var.d);
+                hq7Var.o0(iq7Var.d);
                 break;
             default:
                 hq7Var.getClass();

@@ -42,7 +42,7 @@ import org.telegram.ui.NotificationsSettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ah7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -1694,7 +1694,7 @@ public final /* synthetic */ class ah7 implements Runnable {
                             eq7VarArr[0].a.remove(size3);
                         }
                     }
-                    hq7.p1(eq7VarArr[0]);
+                    hq7.q1(eq7VarArr[0]);
                     h31 Q = p31.b0(hq7Var).Q(R.raw.contact_check, 36, ue6.M0(2131747976, null));
                     l21 l21Var = Q.e;
                     Q.l = true;
@@ -1708,7 +1708,7 @@ public final /* synthetic */ class ah7 implements Runnable {
                 } else {
                     psb.y(null, 2131747977, p31.b0(hq7Var), null);
                 }
-                hq7Var.q1(true);
+                hq7Var.r1(true);
                 return;
             case 11:
                 hq7 hq7Var2 = (hq7) this.b;
@@ -1718,7 +1718,7 @@ public final /* synthetic */ class ah7 implements Runnable {
                     return;
                 }
                 eq7Var.c.remove(z77Var2);
-                hq7.p1(eq7Var);
+                hq7.q1(eq7Var);
                 return;
             case 12:
                 qq7 qq7Var = (qq7) this.b;

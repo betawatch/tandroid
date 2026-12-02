@@ -8,7 +8,7 @@ import android.os.Bundle;
 import android.view.Surface;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes3.dex */
 class MediaCodecWrapperFactoryImpl implements MediaCodecWrapperFactory {
     @Override // org.webrtc.MediaCodecWrapperFactory
@@ -16,7 +16,7 @@ class MediaCodecWrapperFactoryImpl implements MediaCodecWrapperFactory {
         return new MediaCodecWrapperImpl(MediaCodec.createByCodecName(str));
     }
 
-    /* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+    /* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
     private static class MediaCodecWrapperImpl implements MediaCodecWrapper {
         private final MediaCodec mediaCodec;
 

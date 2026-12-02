@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class sj4 extends ub9 implements xsb {
     public static final qj4[] k3 = {new qj4(R.drawable.search_media_filled, 2131745122, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new qj4(R.drawable.search_links_filled, 2131745125, new TLRPC.TL_inputMessagesFilterUrl(), 2), new qj4(R.drawable.search_files_filled, 2131745129, new TLRPC.TL_inputMessagesFilterDocument(), 1), new qj4(R.drawable.search_music_filled, 2131745120, new TLRPC.TL_inputMessagesFilterMusic(), 3), new qj4(R.drawable.search_voice_filled, 2131745117, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};

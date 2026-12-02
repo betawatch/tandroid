@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kp7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -34,37 +34,37 @@ public final /* synthetic */ class kp7 implements Runnable {
         hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                hq7Var.m0();
+                hq7Var.n0();
                 break;
             case 1:
-                hq7Var.R = null;
-                hq7Var.Q0(2, true);
+                hq7Var.S = null;
+                hq7Var.R0(2, true);
                 break;
             case 2:
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 d7d d7dVar = launchActivity != null ? launchActivity.g1 : null;
-                if ((d7dVar == null || d7dVar.c <= 0) && hq7Var.O != (i = hq7Var.P)) {
-                    hq7Var.O = i;
-                    hq7Var.q1(false);
+                if ((d7dVar == null || d7dVar.c <= 0) && hq7Var.P != (i = hq7Var.Q)) {
+                    hq7Var.P = i;
+                    hq7Var.r1(false);
                     break;
                 }
                 break;
             case 3:
-                hq7Var.M0();
+                hq7Var.N0();
                 break;
             case 4:
-                hq7Var.v1();
-                hq7Var.n1(0);
-                hq7Var.s1(0, true);
-                hq7Var.Z0(0);
-                hq7Var.X0(0);
+                hq7Var.w1();
+                hq7Var.o1(0);
+                hq7Var.t1(0, true);
+                hq7Var.a1(0);
+                hq7Var.Y0(0);
                 break;
             case 5:
-                hq7Var.v1();
-                hq7Var.n1(1);
-                hq7Var.s1(1, true);
-                hq7Var.Z0(1);
-                hq7Var.X0(1);
+                hq7Var.w1();
+                hq7Var.o1(1);
+                hq7Var.t1(1, true);
+                hq7Var.a1(1);
+                hq7Var.Y0(1);
                 break;
             case 6:
                 hq7Var.getClass();
@@ -72,8 +72,8 @@ public final /* synthetic */ class kp7 implements Runnable {
                 break;
             case 7:
                 eq7[] eq7VarArr2 = hq7Var.b;
-                kc4 kc4Var = hq7Var.a0;
-                ac4[] ac4VarArr = hq7Var.Y;
+                kc4 kc4Var = hq7Var.b0;
+                ac4[] ac4VarArr = hq7Var.Z;
                 if (hq7Var.getParentLayout() != null) {
                     lm6Var = null;
                     for (e eVar : hq7Var.getParentLayout().getFragmentStack()) {
@@ -88,17 +88,17 @@ public final /* synthetic */ class kp7 implements Runnable {
                 boolean z3 = bc4.e(lm6Var) && !bc4.b(hq7Var);
                 boolean z4 = z2 && z3;
                 kc4Var.c(z3, z4, PhotoViewer.C0() && PhotoViewer.r0().V0(), bc4.l(hq7Var));
-                if (!z2 && hq7Var.c0) {
+                if (!z2 && hq7Var.d0) {
                     kc4Var.b();
                 }
-                if (z2 && !hq7Var.c0) {
-                    for (jq7 jq7Var : hq7Var.e0) {
+                if (z2 && !hq7Var.d0) {
+                    for (jq7 jq7Var : hq7Var.f0) {
                         if (jq7Var != null) {
                             jq7Var.h = false;
                         }
                     }
                 }
-                hq7Var.c0 = z2;
+                hq7Var.d0 = z2;
                 int i2 = 0;
                 boolean z5 = false;
                 while (i2 < ac4VarArr.length) {
@@ -130,17 +130,17 @@ public final /* synthetic */ class kp7 implements Runnable {
                             }
                         }
                     }
-                    hq7Var.u1(i2);
+                    hq7Var.v1(i2);
                     ac4VarArr[i2].a.b(z6);
                     ac4VarArr[i2].a.c();
                     i2++;
                     eq7VarArr2 = eq7VarArr2;
                     z = false;
                 }
-                gl.e3(hq7Var.Z, (z5 || z4) ? 100L : 400L);
+                gl.e3(hq7Var.a0, (z5 || z4) ? 100L : 400L);
                 break;
             default:
-                hq7Var.H.setVisibility(8);
+                hq7Var.I.setVisibility(8);
                 break;
         }
     }

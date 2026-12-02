@@ -28,7 +28,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
 public class jp implements zi0, uu4, zia {
     public final /* synthetic */ byte a;
@@ -305,7 +305,7 @@ public class jp implements zi0, uu4, zia {
     @Override // zia
     public final boolean G() {
         hq7 hq7Var = (hq7) this.d;
-        hq7Var.c1(hq7Var.s0(this.b, (z77) this.c, "forward", "copy_link"));
+        hq7Var.d1(hq7Var.t0(this.b, (z77) this.c, "forward", "copy_link"));
         return false;
     }
 

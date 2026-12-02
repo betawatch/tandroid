@@ -24,7 +24,7 @@ import org.webrtc.StatsObserver;
 import org.webrtc.VideoSource;
 import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wp6 implements aq6, lx, ru2, s27, ed, rf7, jb9, xe3, nz2, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeRunnable, heb {
     public final /* synthetic */ byte a;

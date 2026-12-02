@@ -24,7 +24,7 @@ import org.telegram.ui.Components.RLottieNative;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f55 implements Runnable {
     public final /* synthetic */ byte a;
@@ -181,15 +181,15 @@ public final /* synthetic */ class f55 implements Runnable {
                 ArrayList arrayList = eq7Var.a;
                 if (eq7Var.w) {
                     eq7Var.w = false;
-                    hq7Var.Q0(i19, true);
+                    hq7Var.R0(i19, true);
                     return;
                 }
-                if (i19 == 2 && !str4.equals(hq7Var.Q)) {
-                    if (TextUtils.isEmpty(hq7Var.Q) || hq7Var.R != null) {
-                        hq7.p1(eq7Var);
+                if (i19 == 2 && !str4.equals(hq7Var.R)) {
+                    if (TextUtils.isEmpty(hq7Var.R) || hq7Var.S != null) {
+                        hq7.q1(eq7Var);
                         return;
                     } else {
-                        hq7Var.Q0(i19, true);
+                        hq7Var.R0(i19, true);
                         return;
                     }
                 }
@@ -242,8 +242,8 @@ public final /* synthetic */ class f55 implements Runnable {
                                     i20++;
                                     hq7.i0(eq7Var, arrayList3, new cc4(valueOf, i20, "preview"));
                                 }
-                                TLRPC.Message W0 = hq7.W0(arrayList3);
-                                if (hq7Var.g0(eq7Var, W0, -1)) {
+                                TLRPC.Message X0 = hq7.X0(arrayList3);
+                                if (hq7Var.g0(eq7Var, X0, -1)) {
                                     i21++;
                                 }
                                 if (arrayList3 != null) {
@@ -255,7 +255,7 @@ public final /* synthetic */ class f55 implements Runnable {
                                         ArrayList<TLRPC.Message> arrayList4 = arrayList3;
                                         TLRPC.Message message2 = message;
                                         int i24 = size;
-                                        if (message2 != W0) {
+                                        if (message2 != X0) {
                                             hq7Var.g0(eq7Var, message2, -1);
                                         }
                                         size = i24;
@@ -296,7 +296,7 @@ public final /* synthetic */ class f55 implements Runnable {
                         TL_feed.TL_feedMessages tL_feedMessages = (TL_feed.TL_feedMessages) tLObject;
                         hq7Var.k0(tL_feedMessages.users, tL_feedMessages.chats);
                         TL_feed.FeedPosition feedPosition = tL_feedMessages.read_max_position;
-                        if (feedPosition != null && hq7.G0(feedPosition, eq7Var.G)) {
+                        if (feedPosition != null && hq7.H0(feedPosition, eq7Var.G)) {
                             eq7Var.G = tL_feedMessages.read_max_position;
                         }
                         i = tL_feedMessages.messages.size();
@@ -337,14 +337,14 @@ public final /* synthetic */ class f55 implements Runnable {
                         }
                         eq7Var.u = r0;
                         if (i19 != 0 || i19 == 1) {
-                            hq7Var.f1(i19);
+                            hq7Var.g1(i19);
                         }
                     }
                     boolean z8 = true;
                     eq7Var.u = z8;
                     if (i19 != 0) {
                     }
-                    hq7Var.f1(i19);
+                    hq7Var.g1(i19);
                 }
                 boolean z9 = z & ((eq7Var.v || eq7Var.g == null) ? false : true);
                 if (z9) {
@@ -352,7 +352,7 @@ public final /* synthetic */ class f55 implements Runnable {
                     eq7Var.g.g3.O(false);
                 } else {
                     i3 = 0;
-                    hq7.p1(eq7Var);
+                    hq7.q1(eq7Var);
                 }
                 if (z6 && !eq7Var.v && (dq7Var3 = eq7Var.g) != null) {
                     dq7Var3.z0(i3);
@@ -371,7 +371,7 @@ public final /* synthetic */ class f55 implements Runnable {
                     dq7Var.post(new op7(hq7Var, eq7Var, b));
                 }
                 if (i19 == 0 || i19 == 1) {
-                    hq7Var.s1(i19, true);
+                    hq7Var.t1(i19, true);
                 }
                 if (z6) {
                     hq7Var.l0(i19);

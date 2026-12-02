@@ -3,7 +3,7 @@
 import android.text.TextUtils;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class yp7 extends pc9 {
     public final /* synthetic */ int a;
@@ -22,15 +22,15 @@ public final class yp7 extends pc9 {
     public final void a(RecyclerView recyclerView, int i) {
         if (i == 1) {
             hq7 hq7Var = this.d;
-            aq7[] aq7VarArr = hq7Var.X;
+            aq7[] aq7VarArr = hq7Var.Y;
             int i2 = this.a;
             aq7VarArr[i2] = null;
             if (i2 == 2) {
                 if (hq7Var.getParentActivity() != null) {
                     gl.u1(hq7Var.getParentActivity().getCurrentFocus());
                 }
-            } else if (hq7Var.M && TextUtils.isEmpty(hq7Var.Q)) {
-                hq7Var.m0();
+            } else if (hq7Var.N && TextUtils.isEmpty(hq7Var.R)) {
+                hq7Var.n0();
             }
         }
     }
@@ -40,24 +40,24 @@ public final class yp7 extends pc9 {
         hq7 hq7Var = this.d;
         int i3 = this.a;
         if (i3 != 2) {
-            hq7Var.v1();
-            hq7Var.n1(i3);
-            hq7Var.s1(i3, true);
+            hq7Var.w1();
+            hq7Var.o1(i3);
+            hq7Var.t1(i3, true);
         }
         eq7 eq7Var = this.c;
         if (i2 >= 0) {
             if (this.b.f3.M0() >= r2.g3.E.size() - 5 && !eq7Var.v) {
-                hq7Var.Q0(i3, false);
+                hq7Var.R0(i3, false);
             }
         }
         if (i3 == 1) {
-            hq7Var.R0(eq7Var);
+            hq7Var.S0(eq7Var);
         }
-        if (hq7Var.F0()) {
+        if (hq7Var.G0()) {
             return;
         }
-        hq7Var.u1(i3);
-        hq7Var.Z0(i3);
-        hq7Var.X0(i3);
+        hq7Var.v1(i3);
+        hq7Var.a1(i3);
+        hq7Var.Y0(i3);
     }
 }

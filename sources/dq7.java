@@ -13,7 +13,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-a161b403868ed48f4a165c6ecab334c922d57f4610ca63a79d4a4616207d1176 */
+/* compiled from: r8-map-id-f62e236920763c998eb624a0ee24bec0d616b5d14d253ce5ce80e1d3a8d76c43 */
 /* loaded from: classes2.dex */
 public final class dq7 extends vec implements jb4, va4 {
     public static final /* synthetic */ int w3 = 0;
@@ -56,24 +56,24 @@ public final class dq7 extends vec implements jb4, va4 {
             return true;
         }
         mb4 mb4Var = (mb4) view;
-        fb4 fb4Var = mb4Var.y;
-        return mb4Var.S <= 0.0f || fb4Var.getVisibility() != 0 || f2 < ((float) fb4Var.getTop()) || f2 > ((float) fb4Var.getBottom());
+        fb4 fb4Var = mb4Var.E;
+        return mb4Var.T <= 0.0f || fb4Var.getVisibility() != 0 || f2 < ((float) fb4Var.getTop()) || f2 > ((float) fb4Var.getBottom());
     }
 
     public final void R1() {
         int childCount;
         float top;
         hq7 hq7Var = this.v3;
-        boolean F0 = hq7Var.F0();
-        if ((F0 || this.s3) && (childCount = getChildCount()) != 0) {
-            if (!F0) {
+        boolean G0 = hq7Var.G0();
+        if ((G0 || this.s3) && (childCount = getChildCount()) != 0) {
+            if (!G0) {
                 for (int i = 0; i < childCount; i++) {
                     getChildAt(i).setTranslationY(0.0f);
                 }
                 this.s3 = false;
                 return;
             }
-            aq7 aq7Var = hq7Var.X[this.n3];
+            aq7 aq7Var = hq7Var.Y[this.n3];
             View m = (aq7Var == null || !aq7Var.c) ? null : this.f3.m(aq7Var.e);
             if (m != null) {
                 top = (aq7Var.a - Math.round(r0)) + m.getTop();
@@ -86,11 +86,11 @@ public final class dq7 extends vec implements jb4, va4 {
             for (int i2 = indexOfChild; i2 < childCount; i2++) {
                 View childAt = getChildAt(i2);
                 childAt.setTranslationY(f - childAt.getTop());
-                f += hq7.B0(childAt, -1.0f);
+                f += hq7.C0(childAt, -1.0f);
             }
             for (int i3 = indexOfChild - 1; i3 >= 0; i3--) {
                 View childAt2 = getChildAt(i3);
-                top -= hq7.B0(childAt2, -1.0f);
+                top -= hq7.C0(childAt2, -1.0f);
                 childAt2.setTranslationY(top - childAt2.getTop());
             }
             this.s3 = true;
@@ -134,7 +134,7 @@ public final class dq7 extends vec implements jb4, va4 {
             if (!z2) {
                 throw null;
             }
-            this.v3.A0();
+            this.v3.B0();
             throw null;
         }
     }
@@ -143,7 +143,7 @@ public final class dq7 extends vec implements jb4, va4 {
         String url;
         String str;
         hq7 hq7Var = this.v3;
-        kc4 kc4Var = hq7Var.a0;
+        kc4 kc4Var = hq7Var.b0;
         boolean z = clickableSpan instanceof odc;
         TLRPC.User X1 = z ? hq7Var.getMessagesController().X1(Utilities.A(((odc) clickableSpan).getURL())) : null;
         if (z) {
@@ -154,7 +154,7 @@ public final class dq7 extends vec implements jb4, va4 {
         }
         url = (!(clickableSpan instanceof URLSpan) || (clickableSpan instanceof mq4)) ? null : ((URLSpan) clickableSpan).getURL();
         String b = zqe.b(url, url != null && y01.h(url));
-        boolean z2 = b != null && kc4Var.b != null && url.equals(hq7Var.b0) && SystemClock.uptimeMillis() - kc4Var.c < 1000;
+        boolean z2 = b != null && kc4Var.b != null && url.equals(hq7Var.c0) && SystemClock.uptimeMillis() - kc4Var.c < 1000;
         if (b != null && !z2) {
             boolean equals = b.equals("iv");
             if (equals) {
@@ -163,8 +163,8 @@ public final class dq7 extends vec implements jb4, va4 {
             } else {
                 str = "open_link";
             }
-            hq7Var.j0(hq7Var.s0(this.n3, z77Var, str, b), false, equals ? y01.C(Uri.parse(url)).toString() : null);
-            hq7Var.b0 = url;
+            hq7Var.j0(hq7Var.t0(this.n3, z77Var, str, b), false, equals ? y01.C(Uri.parse(url)).toString() : null);
+            hq7Var.c0 = url;
         }
         if (!z) {
             return false;
@@ -201,7 +201,7 @@ public final class dq7 extends vec implements jb4, va4 {
     @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         boolean z = this.r3;
-        if (!z && (view instanceof mb4) && ((mb4) view).o0) {
+        if (!z && (view instanceof mb4) && ((mb4) view).r0) {
             return false;
         }
         if (!z && (view instanceof xa4) && ((xa4) view).P) {
@@ -213,11 +213,23 @@ public final class dq7 extends vec implements jb4, va4 {
     @Override // ub9, androidx.recyclerview.widget.RecyclerView
     public final void i0(View view) {
         super.i0(view);
-        if (view instanceof mb4) {
-            ((mb4) view).r();
-        } else if (view instanceof xa4) {
-            ((xa4) view).p();
+        if (!(view instanceof mb4)) {
+            if (view instanceof xa4) {
+                ((xa4) view).p();
+                return;
+            }
+            return;
         }
+        mb4 mb4Var = (mb4) view;
+        if (mb4Var.g0 != wja.S0) {
+            z77 z77Var = mb4Var.K;
+            if (z77Var != null) {
+                mb4Var.r(z77Var, mb4Var.L);
+            } else {
+                mb4Var.a();
+            }
+        }
+        mb4Var.u();
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView
